@@ -45,3 +45,5 @@ export const Disabled: Story = {
 export const Password: Story = {
   args: { placeholder: 'Passwort', type: 'password', autoComplete: 'current-password' },
 };
+
+export const ReadOnly: Story = { args: { readOnly: true, value: 'name@example.com' } };

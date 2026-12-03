@@ -39,7 +39,7 @@
     background: var(--surface);
     box-shadow: var(--shadow-card);
     pointer-events: none;
-    transition: transform 0.2s ease;
+    transition: transform var(--dur-spring) var(--spring-default);
   }
 
   .chayns-segmented-control__segment {

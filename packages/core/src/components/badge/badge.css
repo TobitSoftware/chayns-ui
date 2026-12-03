@@ -11,12 +11,12 @@
     font-weight: 500;
     line-height: 1.2;
     transition:
-      background 0.2s ease,
-      color 0.2s ease,
-      border-color 0.2s ease,
-      box-shadow 0.2s ease,
-      transform 0.15s ease,
-      filter 0.2s ease;
+      background var(--dur-micro) var(--ease-enter),
+      color var(--dur-micro) var(--ease-enter),
+      border-color var(--dur-micro) var(--ease-enter),
+      box-shadow var(--dur-micro) var(--ease-enter),
+      transform var(--dur-micro) var(--ease-enter),
+      filter var(--dur-micro) var(--ease-enter);
   }
 
   .chayns-badge--md {
@@ -53,7 +53,7 @@
 
   @media (hover: hover) {
     .chayns-badge:not(.chayns-badge--hover-disabled):hover {
-      transform: translateY(-2px);
+      transform: translateY(calc(-1 * var(--motion-lift-m)));
       filter: saturate(1.18);
       box-shadow: 0 5px 12px -5px rgb(16 40 46 / 30%);
     }

@@ -11,3 +11,8 @@ reduced motion and verification criteria are explicit. No relevant unresolved DE
 REVIEW. Storybook evidence to produce: Core/Slider Default and EdgeCases. Native
 semantics determine behaviour left to the platform. Business integration is absent.
 The implementation gate is separate from the release accessibility verification.
+
+
+## Bodywork review, 2026-12-03
+
+Checked #picker .ds-range; thumb uses micro transform and motion-scale-pop on hover/press. The component stories listed in the specification are the runtime examples. The [December audit](../bodywork-audit-2026-12-03.md) distinguishes property comparisons from manual acceptance.

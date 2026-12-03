@@ -48,20 +48,21 @@
     place-items: center;
     margin-block-start: 1px;
     border: 2px solid var(--input-border);
+    transition: border-color var(--dur-micro) var(--ease-enter);
     border-radius: 50%;
   }
 
   .chayns-radio__control::after {
-    inline-size: var(--k8);
-    block-size: var(--k8);
+    inline-size: var(--k10);
+    block-size: var(--k10);
     border-radius: 50%;
     background: var(--accent);
     content: '';
     opacity: 0;
-    transform: scale(0.6);
+    transform: scale(var(--motion-scale-mark));
     transition:
-      opacity 0.12s ease,
-      transform 0.18s cubic-bezier(0.22, 0.61, 0.36, 1);
+      opacity var(--dur-micro) var(--ease-enter),
+      transform var(--dur-micro) var(--ease-enter);
   }
 
   .chayns-radio__input:checked + .chayns-radio__control {
@@ -107,6 +108,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .chayns-radio__control,
     .chayns-radio__control::after {
       transition: none;
     }

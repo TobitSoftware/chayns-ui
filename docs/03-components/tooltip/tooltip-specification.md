@@ -19,7 +19,7 @@
   "sourceReferences": [
     "https://tappqa.tobit.com/Bodywork/DesignSystem/"
   ],
-  "checkedOn": "2026-10-06",
+  "checkedOn": "2026-12-03",
   "stories": [
     "Core/Tooltip:Default"
   ],
@@ -61,7 +61,7 @@ wrapper behavior. Hover continuity across the existing gap is a transparent hit
 bridge, not additional visible geometry.
 
 Bodywork .tipbox checked 2026-10-06: text background/surface foreground, fs-caption
-weight500, k6/k10 padding, radius8, 9px gap, 5px arrow, opacity/transform .15s ease
+weight500, k6/k10 padding, radius8, 9px gap, 5px arrow, opacity/transform --dur-micro / --ease-enter
 and 0 6px 16px -6px black/.4 shadow, z-tooltip. User confirmed upper centered
 placement with the existing overlay viewport fallback and multi-line wrapping at
 constrained widths. Internal portal uses document.body; SSR renders the trigger

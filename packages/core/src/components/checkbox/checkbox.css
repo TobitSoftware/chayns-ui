@@ -32,15 +32,18 @@
     background: transparent;
     color: var(--on-accent);
     font-size: var(--fs-micro);
-    transition: all 0.15s ease;
+    transition:
+      background var(--dur-micro) var(--ease-enter),
+      border-color var(--dur-micro) var(--ease-enter),
+      color var(--dur-micro) var(--ease-enter);
   }
 
   .chayns-checkbox__control > :is(i, svg) {
     opacity: 0;
-    transform: scale(0.4);
+    transform: scale(var(--motion-scale-mark));
     transition:
-      opacity 0.12s ease,
-      transform 0.18s cubic-bezier(0.22, 0.61, 0.36, 1);
+      opacity var(--dur-micro) var(--ease-enter),
+      transform var(--dur-micro) var(--ease-enter);
   }
 
   .chayns-checkbox__input:checked + .chayns-checkbox__control {
@@ -87,6 +90,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .chayns-checkbox__control,
     .chayns-checkbox__control > :is(i, svg) {
       transition: none;
     }

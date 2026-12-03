@@ -59,7 +59,7 @@
     border-radius: 50%;
     background: var(--surface);
     box-shadow: var(--shadow-card);
-    transition: transform 0.15s ease;
+    transition: transform var(--dur-micro) var(--ease-enter);
   }
 
   .chayns-slider__input::-moz-range-thumb {
@@ -69,7 +69,7 @@
     border-radius: 50%;
     background: var(--surface);
     box-shadow: var(--shadow-card);
-    transition: transform 0.15s ease;
+    transition: transform var(--dur-micro) var(--ease-enter);
   }
 
   .chayns-slider__input:focus-visible {
@@ -88,12 +88,12 @@
 
   .chayns-slider__input:hover:not(:disabled)::-webkit-slider-thumb,
   .chayns-slider__input:active:not(:disabled)::-webkit-slider-thumb {
-    transform: scale(1.12);
+    transform: scale(var(--motion-scale-pop));
   }
 
   .chayns-slider__input:hover:not(:disabled)::-moz-range-thumb,
   .chayns-slider__input:active:not(:disabled)::-moz-range-thumb {
-    transform: scale(1.12);
+    transform: scale(var(--motion-scale-pop));
   }
 
   .chayns-slider__input:disabled {

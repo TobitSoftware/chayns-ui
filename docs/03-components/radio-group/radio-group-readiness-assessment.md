@@ -20,3 +20,8 @@
 ## Final Assessment
 
 RadioGroup is READY for only the linked contract.
+
+
+## Bodywork review, 2026-12-03
+
+Checked #picker radios; k20 ring and k10 dot scale with density; border, scale and opacity use micro motion. The component stories listed in the specification are the runtime examples. The [December audit](../bodywork-audit-2026-12-03.md) distinguishes property comparisons from manual acceptance.

@@ -17,7 +17,7 @@
   "sourceReferences": [
     "https://tappqa.tobit.com/Bodywork/DesignSystem/"
   ],
-  "checkedOn": "2026-10-06",
+  "checkedOn": "2026-12-03",
   "stories": [
     "Core/Card:Default"
   ],
@@ -160,15 +160,14 @@ Not applicable; Card is not focusable and manages no focus.
 Confirmed user correction 2026-10-06 (CARD-006), superseding CARD-005:
 Bodywork `#motion`, `.lift` and `.card-icon` were checked against the live HTML
 and `tobit-ds.css` on 2026-10-06. Hover-capable devices apply `translateY(-4px)`
-and `--shadow-hover`; transform uses `220ms cubic-bezier(.22,.61,.36,1)` and
-box-shadow uses `220ms ease`. Card has no press effect. `disableHover` suppresses
+and `--shadow-hover`; transform and box-shadow use `--dur-short / --ease-enter` (current source, 2026-12-03). Card has no press effect. `disableHover` suppresses
 the Card lift, shadow and Header-icon hover feedback when an inline visual surface
 is required; it does not add disabled or interactive semantics.
 
 The existing Header icon area uses `--surface-alt` / `--accent` at rest. Hovering
 anywhere on Card switches its paired glyph from Regular to Solid, scales that
-area to `1.08` (`280ms cubic-bezier(.22,.61,.36,1)`) and changes its background
-to `--accent` and foreground to `--on-accent` (both `220ms ease`). Single-weight
+area to `1.08` with the same short transition and changes its background
+to `--accent` and foreground to `--on-accent` (both `--dur-short / --ease-enter`). Single-weight
 icons retain their available style. Only the owned header glyph changes; nested
 actions retain their own enabled/disabled state and consumers own arbitrary content.
 

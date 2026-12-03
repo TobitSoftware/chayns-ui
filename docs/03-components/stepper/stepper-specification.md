@@ -17,7 +17,7 @@
   "sourceReferences": [
     "https://tappqa.tobit.com/Bodywork/DesignSystem/"
   ],
-  "checkedOn": "2026-10-06",
+  "checkedOn": "2026-12-03",
   "stories": [
     "Core/Stepper:Default",
     "Core/Stepper:Decimal"
@@ -64,8 +64,7 @@ increment, surface background, fs-body/text weight600 value. The user confirmed
 the existing Slider label pattern (fs-body, weight500, k10 gap above). No external
 margins or local density prop. The 52px reference is mapped to the existing k52
 token. Native focus treatment and disabled state use existing semantic tokens;
-minimum target size is retained across densities. The Bodywork .tr background/color/border-color/box-shadow/filter .2s ease and
-transform .15s ease transitions are retained; reduced motion disables them. Longer
+minimum target size is retained across densities. The Bodywork .tr background/color/border-color/box-shadow/filter and transform --dur-micro / --ease-enter transitions are retained; reduced motion disables them. Longer
 labels/values reflow; fonts are consumer-owned. No RTL requirement is inferred.
 
 Acceptance: decimal 0.1 steps have no accumulated artifacts; bounds and disabled

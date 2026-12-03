@@ -17,7 +17,7 @@
   "sourceReferences": [
     "https://tappqa.tobit.com/Bodywork/DesignSystem/"
   ],
-  "checkedOn": "2026-10-06",
+  "checkedOn": "2026-12-03",
   "stories": [
     "Core/Switch:Default",
     "Core/Switch:Enabled",
@@ -70,7 +70,7 @@ The ref targets the input. Event handlers remain native and unwrapped. `role="sw
 
 One native `<label class="chayns-switch">` contains visible label content, the native input and one decorative track/knob. The input is the form, state and ref owner. There is no Context, subcomponent or React state.
 
-Bodywork specifies a 42px by 24px pill track with `--k3` padding, `999px` radius, `--input-border` unchecked and `--accent` checked. The white `--k18` knob moves 18px by transform. The project motion rule permits this transform; track-color changes are immediate and reduced motion removes the transform transition. The label uses `--fs-body`, weight 500 and `--text`; switch rows use `--k14` gap and no component external margin.
+Bodywork specifies a 42px by 24px pill track with `--k3` padding, `999px` radius, `--input-border` unchecked and `--accent` checked. The white `--k18` knob moves 18px by transform. The project motion rule permits this transform; the track changes background with --dur-micro / --ease-enter and the knob translates with --dur-spring / --spring-default. Reduced motion removes both transitions. The label uses `--fs-body`, weight 500 and `--text`; switch rows use `--k14` gap and no component external margin.
 
 ## Accessibility, keyboard and verification
 

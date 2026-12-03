@@ -83,6 +83,8 @@ export type CssVariable =
   | '--sk-placeholder'
   | '--input-border'
   | '--input-px'
+  | '--input-pt'
+  | '--input-pb'
   | '--input-py'
   | '--muted'
   | '--on-accent'

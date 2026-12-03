@@ -21,3 +21,8 @@
 ## Final Assessment
 
 TextArea is READY for only the linked contract.
+
+
+## Bodywork review, 2026-12-03
+
+Checked #inputs .ff-area; fixed 84px minimum, first-line resting label, spring float and split background. The component stories listed in the specification are the runtime examples. The [December audit](../bodywork-audit-2026-12-03.md) distinguishes property comparisons from manual acceptance.

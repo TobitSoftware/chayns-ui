@@ -10,3 +10,8 @@ READY is bounded to the documented contract. Native semantics, names, keyboard, 
 state, localization, density, motion and reflow are specified. No blocking OPEN or
 DESIGN REVIEW point remains for implementation. Manual accessibility and visual
 release evidence is still required; automated checks are not a blanket release approval.
+
+
+## Bodywork review, 2026-12-03
+
+Checked #overlays .tipbox; motion-shift-s with micro opacity/translation. The component stories listed in the specification are the runtime examples. The [December audit](../bodywork-audit-2026-12-03.md) distinguishes property comparisons from manual acceptance.

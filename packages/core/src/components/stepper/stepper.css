@@ -37,12 +37,12 @@
     font-size: var(--fs-bodyl);
     cursor: pointer;
     transition:
-      background 0.2s ease,
-      color 0.2s ease,
-      border-color 0.2s ease,
-      box-shadow 0.2s ease,
-      transform 0.15s ease,
-      filter 0.2s ease;
+      background var(--dur-micro) var(--ease-enter),
+      color var(--dur-micro) var(--ease-enter),
+      border-color var(--dur-micro) var(--ease-enter),
+      box-shadow var(--dur-micro) var(--ease-enter),
+      transform var(--dur-micro) var(--ease-enter),
+      filter var(--dur-micro) var(--ease-enter);
   }
 
   .chayns-stepper__button--increase {

@@ -8,8 +8,8 @@
     box-sizing: border-box;
     display: block;
     inline-size: 100%;
-    min-block-size: var(--k84);
-    padding: var(--input-py) var(--input-px);
+    min-block-size: 84px;
+    padding: var(--input-pt, var(--input-py)) var(--input-px) var(--input-pb, var(--input-py));
     border: 1.5px solid var(--input-border);
     border-radius: 10px;
     resize: vertical;
@@ -20,14 +20,17 @@
     background: var(--surface);
     outline: none;
     transition:
-      border-color 0.18s ease,
-      box-shadow 0.18s ease;
+      border-color var(--dur-micro) var(--ease-enter),
+      box-shadow var(--dur-micro) var(--ease-enter);
   }
 
   .chayns-text-area__label {
     position: absolute;
     inset-block-start: 0;
-    inset-inline-start: 10px;
+    inset-inline-start: calc(var(--input-px) + 1.5px - var(--k5));
+    max-inline-size: calc(100% - 2 * var(--input-px) + 2 * var(--k5));
+    overflow: hidden;
+    text-overflow: ellipsis;
     padding-inline: var(--k5);
     color: var(--text-3);
     pointer-events: none;
@@ -35,12 +38,14 @@
     font-weight: 400;
     line-height: 1.2;
     white-space: nowrap;
-    background: var(--surface);
-    transform: translateY(calc(var(--input-py) + 1.5px + 0.6em - 50%));
+    background: none;
+    transform: translateY(
+      calc(1.5px + var(--input-pt, var(--input-py)) + 2 * var(--u) + 0.6em - 50%)
+    );
     transform-origin: left center;
     transition:
-      transform 0.2s cubic-bezier(0.22, 0.61, 0.36, 1),
-      color 0.15s ease;
+      transform var(--dur-spring) var(--spring-default),
+      color var(--dur-micro) var(--ease-enter);
   }
 
   :where(.chayns-text-area__input:hover:not(:disabled)) {
@@ -60,7 +65,7 @@
     border-color: var(--disabled-border);
   }
 
-  .chayns-text-area__input:read-only {
+  .chayns-text-area__input:read-only:where(:not(:disabled)) {
     color: var(--text-2);
     cursor: text;
     background: var(--surface-2);
@@ -72,11 +77,12 @@
 
   .chayns-text-area__input:disabled + .chayns-text-area__label {
     color: var(--disabled-fg);
-    background: var(--disabled-bg);
+
+    --ff-label-inner: var(--disabled-bg);
   }
 
-  .chayns-text-area__input:read-only + .chayns-text-area__label {
-    background: var(--surface-2);
+  .chayns-text-area__input:read-only:where(:not(:disabled)) + .chayns-text-area__label {
+    --ff-label-inner: var(--surface-2);
   }
 
   .chayns-text-area--error .chayns-text-area__input {
@@ -86,6 +92,10 @@
   .chayns-text-area__input:focus + .chayns-text-area__label,
   .chayns-text-area__input:not(:placeholder-shown) + .chayns-text-area__label {
     transform: translateY(-50%) scale(0.8);
+    background: linear-gradient(
+      var(--ff-label-outer, var(--surface)) 50%,
+      var(--ff-label-inner, var(--surface)) 50%
+    );
   }
 
   .chayns-text-area__input:focus + .chayns-text-area__label {
@@ -104,7 +114,8 @@
 
   .chayns-text-area--error .chayns-text-area__input:disabled + .chayns-text-area__label {
     color: var(--disabled-fg);
-    background: var(--disabled-bg);
+
+    --ff-label-inner: var(--disabled-bg);
   }
 
   .chayns-text-area__help {
@@ -129,6 +140,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .chayns-text-area__input,
     .chayns-text-area__label {
       transition: none;
     }

@@ -83,3 +83,8 @@ rest, whole-Card hover, pointer down without press effect, leave and Reduced Mot
 Storybook evidence: `Core/Card:Default`. Native semantics and CARD-004 geometry
 remain confirmed; no API, token or variant is added. No open design review blocks
 this scope. CARD-005's Button comparison is superseded.
+
+
+## Bodywork review, 2026-12-03
+
+Checked #karten .lift.card and .card-icon; surface and icon use the short entrance curve. The component stories listed in the specification are the runtime examples. The [December audit](../bodywork-audit-2026-12-03.md) distinguishes property comparisons from manual acceptance.

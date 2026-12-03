@@ -28,3 +28,8 @@ applied to owned action/information glyphs. Existing internal wrappers and nativ
 owners determine Regular/Solid; API, token mapping, focus, events and geometry stay
 unchanged. Bodywork/global source checked 2026-10-06; states and findings are in the
 [icon rule review](../icon-rule-review-2026-10-06.md). No new design-review gap.
+
+
+## Bodywork review, 2026-12-03
+
+Checked #picker .checkbox-box; k20 box, k6 radius and micro transitions for ring, background and check. The component stories listed in the specification are the runtime examples. The [December audit](../bodywork-audit-2026-12-03.md) distinguishes property comparisons from manual acceptance.

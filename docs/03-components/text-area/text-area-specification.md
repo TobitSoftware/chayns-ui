@@ -17,9 +17,10 @@
   "sourceReferences": [
     "https://tappqa.tobit.com/Bodywork/DesignSystem/"
   ],
-  "checkedOn": "2026-10-06",
+  "checkedOn": "2026-12-03",
   "stories": [
     "Core/TextArea:Default",
+    "Core/TextArea:ReadOnly",
     "Core/TextArea:HelpAndCounter",
     "Core/TextArea:Error",
     "Core/TextArea:Disabled"

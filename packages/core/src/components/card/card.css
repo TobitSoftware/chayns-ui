@@ -9,8 +9,8 @@
     border: 1px solid var(--border);
     border-radius: 16px;
     transition:
-      transform 0.22s cubic-bezier(0.22, 0.61, 0.36, 1),
-      box-shadow 0.22s ease;
+      transform var(--dur-short) var(--ease-enter),
+      box-shadow var(--dur-short) var(--ease-enter);
   }
 
   .chayns-card__header {
@@ -33,9 +33,9 @@
     background: var(--surface-alt);
     color: var(--accent);
     transition:
-      transform 0.28s cubic-bezier(0.22, 0.61, 0.36, 1),
-      background 0.22s ease,
-      color 0.22s ease;
+      transform var(--dur-short) var(--ease-enter),
+      background var(--dur-short) var(--ease-enter),
+      color var(--dur-short) var(--ease-enter);
   }
 
   .chayns-card__header-content {
@@ -45,11 +45,11 @@
   @media (hover: hover) {
     .chayns-card:not(.chayns-card--hover-disabled):hover {
       box-shadow: var(--shadow-hover);
-      transform: translateY(-4px);
+      transform: translateY(calc(-1 * var(--motion-lift-l)));
     }
 
     .chayns-card:not(.chayns-card--hover-disabled):hover .chayns-card__header-icon {
-      transform: scale(1.08);
+      transform: scale(var(--motion-scale-grow));
       background: var(--accent);
       color: var(--on-accent);
     }

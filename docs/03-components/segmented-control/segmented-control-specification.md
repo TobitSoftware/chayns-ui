@@ -18,7 +18,7 @@
   "sourceReferences": [
     "https://tappqa.tobit.com/Bodywork/DesignSystem/"
   ],
-  "checkedOn": "2026-10-06",
+  "checkedOn": "2026-12-03",
   "stories": [
     "Core/SegmentedControl:Default",
     "Core/SegmentedControl:Selected",
@@ -85,7 +85,7 @@ The root ref targets the radiogroup div; each Segment ref targets its native but
 
 The root renders a visible label and a `role="radiogroup"` div labelled by it. Segments render `type="button" role="radio" aria-checked`, with exactly the selected segment at `tabIndex=0`; other enabled segments are `-1`. The Context records mounted segments in DOM order, provides selection and moves focus. Controlled mode uses `value`; uncontrolled mode accepts optional `defaultValue` and otherwise adopts the first enabled DOM-order entry. A child outside its parent throws a clear development error.
 
-Arrow Left/Up selects and focuses the previous enabled segment; Arrow Right/Down the next; both wrap. Home selects/focuses the first, End the last. Space and Enter activate the focused native button. Disabled segments are skipped. Selection updates immediately and calls `onValueChange`; a controlled parent then supplies the value. Bodywork supplies `--toggle-bg`, `--k4` interior gap/padding, 12px group radius, 8px selected surface radius and `--shadow-card`. The selection surface is its own decorative element: it has the active button’s measured width and glides to it with Bodywork’s `transform 0.2s ease`; the button labels stay in an equal-column inline grid above it. There is no local size prop or external margin.
+Arrow Left/Up selects and focuses the previous enabled segment; Arrow Right/Down the next; both wrap. Home selects/focuses the first, End the last. Space and Enter activate the focused native button. Disabled segments are skipped. Selection updates immediately and calls `onValueChange`; a controlled parent then supplies the value. Bodywork supplies `--toggle-bg`, `--k4` interior gap/padding, 12px group radius, 8px selected surface radius and `--shadow-card`. The selection surface is its own decorative element: it has the active button’s measured width and glides to it with Bodywork’s `transform var(--dur-spring) var(--spring-default)`; the button labels stay in an equal-column inline grid above it. There is no local size prop or external margin.
 
 ## Accessibility and verification
 

@@ -17,7 +17,7 @@
   "sourceReferences": [
     "https://tappqa.tobit.com/Bodywork/DesignSystem/"
   ],
-  "checkedOn": "2026-10-06",
+  "checkedOn": "2026-12-03",
   "stories": [
     "Core/Slider:Default",
     "Core/Slider:EdgeCases"
@@ -64,7 +64,7 @@ mode, root props bag, context, variants, local size, loading or async logic.
 
 Bodywork #picker .ds-range: 100% width, `--k20` input height; 4px pill track input-border,
 Firefox progress accent; `--k18` surface thumb, 2px accent border, shadow-card,
-transform .15s ease, hover/active scale(1.12), established focus ring. Label fs-body
+transform with --dur-micro / --ease-enter, hover/active scale(--motion-scale-pop), established focus ring. Label fs-body
 weight500/text; output fs-meta weight600/accent. A 24px minimum interactive height
 satisfies pointer targets without altering visible track/thumb. No exterior 26px margin,
 no component font loading. Reduced motion disables thumb transform transition.

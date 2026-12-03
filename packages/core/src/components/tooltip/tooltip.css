@@ -13,10 +13,10 @@
     white-space: normal;
     opacity: 0;
     visibility: hidden;
-    transform: translateY(4px);
+    transform: translateY(var(--motion-shift-s));
     transition:
-      opacity 0.15s ease,
-      transform 0.15s ease;
+      opacity var(--dur-micro) var(--ease-enter),
+      transform var(--dur-micro) var(--ease-enter);
     pointer-events: none;
     z-index: var(--z-tooltip);
     box-shadow: 0 6px 16px -6px rgb(0 0 0 / 40%);

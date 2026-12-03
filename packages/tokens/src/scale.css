@@ -11,6 +11,8 @@
   --btn-px: calc(22 * var(--u));
   --ctrl-h: calc(42 * var(--u));
   --input-py: calc(13 * var(--u));
+  --input-pt: var(--input-py);
+  --input-pb: var(--input-py);
   --input-px: calc(16 * var(--u));
   --icon: calc(16 * var(--u));
   --icon-lg: calc(19 * var(--u));

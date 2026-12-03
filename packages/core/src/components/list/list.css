@@ -31,7 +31,7 @@
     font-size: var(--fs-body);
     text-align: start;
     text-decoration: none;
-    transition: background 0.16s ease;
+    transition: background var(--dur-micro) var(--ease-enter);
   }
 
   .chayns-list-item__action:disabled {

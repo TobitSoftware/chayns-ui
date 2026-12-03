@@ -20,3 +20,8 @@
 ## Final Assessment
 
 List is READY for only the linked compound contract.
+
+
+## Bodywork review, 2026-12-03
+
+Checked #karten .row-anim; row hover uses the micro duration and enter curve. The component stories listed in the specification are the runtime examples. The [December audit](../bodywork-audit-2026-12-03.md) distinguishes property comparisons from manual acceptance.

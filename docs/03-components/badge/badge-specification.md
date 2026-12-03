@@ -17,7 +17,7 @@
   "sourceReferences": [
     "https://tappqa.tobit.com/Bodywork/DesignSystem/"
   ],
-  "checkedOn": "2026-10-06",
+  "checkedOn": "2026-12-03",
   "stories": [
     "Core/Badge:Status",
     "Core/Badge:Count",
@@ -79,8 +79,7 @@ Automated Storybook contrast checks cover the status examples.
 BADGE-003 confirms the user-requested `.tr.badge-anim` feedback, checked in live
 Bodywork `#status`, `#motion` and `tobit-ds.css` on 2026-10-06. Both existing sizes
 lift `-2px` on hover-capable devices, use `saturate(1.18)` and the evidenced shadow
-`0 5px 12px -5px rgba(16,40,46,.3)`. `.tr` gives transform `150ms ease` and
-background/color/border/shadow/filter `200ms ease`. These exact Bodywork shadow
+`0 5px 12px -5px rgba(16,40,46,.3)`. `.tr` gives transform, background, color, border, shadow and filter the current `--dur-micro / --ease-enter` timing (rechecked 2026-12-03). These exact Bodywork shadow
 values and transitions are documented component evidence; no tokens are invented.
 Reduced Motion disables lift and transitions, retaining immediate shadow/filter
 feedback. `disableHover` suppresses the complete hover treatment. There is no press

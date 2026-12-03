@@ -38,3 +38,5 @@ export const Error: Story = {
 export const Disabled: Story = {
   args: { disabled: true, value: 'Nicht bearbeitbar', onChange: () => undefined },
 };
+
+export const ReadOnly: Story = { args: { readOnly: true, value: 'Aus dem Verlauf übernommen.' } };
