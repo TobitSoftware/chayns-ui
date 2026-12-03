@@ -44,3 +44,12 @@ export type {
   PriorityMessage,
   PriorityPage,
 } from './components/priority-inbox/PriorityInbox.js';
+
+export { default as TaskBoard } from './components/task-board/TaskBoard.js';
+export type {
+  TaskBoardProps,
+  TaskBoardAdapter,
+  BoardTask,
+  TaskProposal,
+  TaskFollowUp,
+} from './components/task-board/TaskBoard.js';

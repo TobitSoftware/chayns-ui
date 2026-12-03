@@ -62,6 +62,7 @@
     "./context-menu.css": "./dist/context-menu.css",
     "./approval-card.css": "./dist/approval-card.css",
     "./priority-row.css": "./dist/priority-row.css",
+    "./task-row.css": "./dist/task-row.css",
     "./styles.css": "./dist/styles.css",
     "./breadcrumb.css": "./dist/breadcrumb.css",
     "./pagination.css": "./dist/pagination.css",

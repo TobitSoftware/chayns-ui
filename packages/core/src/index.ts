@@ -297,3 +297,6 @@ export type {
 export { default as PriorityRow } from './components/priority-row/PriorityRow.js';
 export { Priorities, PRIORITIES } from './components/priority-row/PriorityRow.types.js';
 export type { Priority, PriorityRowProps } from './components/priority-row/PriorityRow.types.js';
+
+export { default as TaskRow } from './components/task-row/TaskRow.js';
+export type { TaskRowProps } from './components/task-row/TaskRow.js';
