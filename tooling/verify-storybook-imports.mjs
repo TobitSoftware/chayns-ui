@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { extname, resolve, sep } from 'node:path';
 import { chromium, webkit } from 'playwright';
+import { verifyStoryTypography } from './verify-storybook-typography.mjs';
 
 const directory = resolve(import.meta.dirname, '../storybook-static');
 const mimeTypes = {
@@ -111,6 +112,7 @@ try {
           await page.locator('body:not(.sb-preparing-story)').waitFor();
           if (await page.locator('.sb-errordisplay').isVisible())
             errors.push(await page.locator('.sb-errordisplay').innerText());
+          await verifyStoryTypography(page, story.id);
           if (errors.length) throw new Error(`${name}: ${story.id}\n${errors.join('\n')}`);
         } finally {
           await page.close();
