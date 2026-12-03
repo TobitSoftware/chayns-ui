@@ -8,7 +8,6 @@
   --dur-medium-out: 220ms;
   --dur-spring: 450ms;
   --motion-stagger: 40ms;
-
   --ease-enter: cubic-bezier(0.22, 0.61, 0.36, 1);
   --ease-exit: cubic-bezier(0.4, 0, 0.6, 1);
   --ease-linear: linear;
@@ -74,14 +73,12 @@
     1.003,
     1
   );
-
   --motion-shift-s: 4px;
   --motion-shift-m: 12px;
   --motion-shift-l: 24px;
   --motion-lift-s: 1px;
   --motion-lift-m: 2px;
   --motion-lift-l: 4px;
-
   --motion-scale-in: 0.97;
   --motion-scale-press: 0.97;
   --motion-scale-press-s: 0.9;
