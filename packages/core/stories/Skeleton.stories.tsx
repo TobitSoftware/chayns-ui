@@ -22,6 +22,10 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
 
+export const Square: Story = {
+  args: { shape: 'square' },
+};
+
 export const Circular: Story = {
   args: { shape: 'circular', style: { height: 48, width: 48 } },
 };

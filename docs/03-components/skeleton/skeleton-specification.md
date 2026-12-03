@@ -20,6 +20,7 @@
   "checkedOn": "2026-10-06",
   "stories": [
     "Core/Skeleton:Default",
+    "Core/Skeleton:Square",
     "Core/Skeleton:Circular"
   ],
   "combinations": [
@@ -152,3 +153,11 @@ Light/Dark theme token resolution, and static rendering with reduced motion.
 ## Open Decisions
 
 No blocking open decisions remain.
+
+
+## Reference change awaiting a decision, 2026-12-03
+
+Bodywork now moves a clipped pseudo-element with a 1.4s linear transform. SKEL-005
+specifically confirms the previous background-position animation. Replacing it
+requires an amendment to that decision. The three public shapes are available
+independently in Storybook. Reduced motion keeps the placeholder static.
