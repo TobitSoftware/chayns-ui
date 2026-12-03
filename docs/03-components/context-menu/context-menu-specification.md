@@ -1,0 +1,46 @@
+---
+{
+  "name": "ContextMenu",
+  "package": "@chayns-ui/core",
+  "category": "Core",
+  "status": "implemented",
+  "useWhen": [
+    "Offer up to six secondary commands on an object."
+  ],
+  "doNotUseWhen": [
+    "Choose the components whose documented use case fits the task."
+  ],
+  "alternatives": [],
+  "combinations": [],
+  "sourceReferences": [
+    "https://tappqa.tobit.com/Bodywork/DesignSystem/#/komponenten/feedback",
+    "../bodywork-implementation-decisions-2026-12-03.md"
+  ],
+  "checkedOn": "2026-12-03",
+  "stories": [
+    "Core/ContextMenu:SecondaryActions"
+  ]
+}
+---
+# ContextMenu
+
+B8 confirms a native visible icon trigger plus optional secondary click
+on the supplied target. Both open the same anchored menu. Escape and activated
+actions close and restore focus to the trigger. Tab and outside pointer close
+without overriding native focus. The existing Popup and PopupList keyboard
+behavior is reused, including cyclic Up/Down, Home and End. The trigger ref
+and compatible native props target the button. The owner supplies its
+accessible name and command names, effects and any displayed shortcut.
+Right-click may be prevented by child event handlers. Native trigger handlers
+run before the internal toggle. An action can decline closure by preventing
+default. Destructive commands come last, separated by the Bodywork rule.
+At most six items per action group.
+
+Bodywork #feedback Context Menu checked 2026-12-03. 248px nominal width
+clamped to viewport, surface, border, radius 12, shadow-pop, k6 inset,
+k9/k12 padding, k12 gap, row radius 8, 16px icon column and fs-body text.
+Shortcut text uses the Mono role at fs-micro. Danger role for destructive
+commands and a 1px separator with 6px/4px margins. The focus background
+and border remain readable with forced colors. There is no separate gesture
+animation. Core/ContextMenu SecondaryActions covers visible, focus and
+ordered destructive states.

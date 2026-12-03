@@ -40,3 +40,6 @@
 @import url('./components/image-gallery/image-gallery.css');
 @import url('./components/setup-assistant/setup-assistant.css');
 @import url('./components/command-palette/command-palette.css');
+@import url('./components/section-state/section-state.css');
+@import url('./components/toast-queue/toast-queue.css');
+@import url('./components/context-menu/context-menu.css');

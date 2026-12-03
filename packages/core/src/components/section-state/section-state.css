@@ -1,0 +1,103 @@
+@import url('../button/button.css');
+@import url('../spinner/spinner.css');
+
+@layer chayns.components {
+  .chayns-section-state {
+    padding: var(--k26) var(--k20);
+    border: 1px solid var(--border-soft);
+    border-radius: 12px;
+    color: var(--text);
+    text-align: center;
+  }
+
+  .chayns-section-state[data-state='empty'] {
+    border-style: dashed;
+    border-color: var(--border);
+  }
+
+  .chayns-section-state[data-compact] {
+    padding: var(--k20);
+    text-align: start;
+  }
+
+  .chayns-section-state[data-state='partial'] {
+    border-color: var(--warning);
+    background: var(--warning-bg);
+  }
+
+  .chayns-section-state[data-state='offline'] {
+    border-color: var(--input-border);
+    background: var(--surface-2);
+  }
+
+  .chayns-section-state__heading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    font-size: var(--fs-body);
+  }
+
+  .chayns-section-state__heading strong {
+    font-weight: 600;
+  }
+
+  .chayns-section-state[data-state='loading'] .chayns-section-state__heading {
+    gap: var(--k14);
+    color: var(--text-3);
+    font-size: var(--fs-meta);
+  }
+
+  .chayns-section-state[data-state='loading'] .chayns-section-state__heading strong {
+    font-weight: 400;
+  }
+
+  .chayns-section-state[data-compact] .chayns-section-state__heading {
+    flex-direction: row;
+    gap: var(--k10);
+  }
+
+  .chayns-section-state__icon {
+    display: inline-flex;
+    inline-size: var(--k48);
+    block-size: var(--k48);
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--surface-alt);
+    color: var(--accent);
+    font-size: var(--fs-bodyl);
+  }
+
+  .chayns-section-state[data-state='error'] .chayns-section-state__icon {
+    background: var(--danger-bg);
+    color: var(--danger);
+  }
+
+  .chayns-section-state[data-compact] .chayns-section-state__icon {
+    inline-size: auto;
+    block-size: auto;
+    background: transparent;
+    color: inherit;
+    font-size: var(--icon);
+  }
+
+  .chayns-section-state[data-state='partial'] .chayns-section-state__heading {
+    color: var(--on-warning);
+  }
+
+  .chayns-section-state__body {
+    margin-block-start: 5px;
+    color: var(--text-3);
+    font-size: var(--fs-meta);
+    line-height: 1.5;
+  }
+
+  .chayns-section-state[data-compact] .chayns-section-state__body {
+    margin-block-start: var(--k8);
+  }
+
+  .chayns-section-state__action {
+    margin-block-start: 14px;
+  }
+}

@@ -1,0 +1,117 @@
+@import url('../button/button.css');
+
+@layer chayns.components {
+  .chayns-toast-queue {
+    position: fixed;
+    inset-inline-end: var(--k24);
+    inset-block-end: var(--k24);
+    z-index: var(--z-toast);
+    display: flex;
+    max-inline-size: calc(100vw - 2 * var(--k24));
+    flex-direction: column-reverse;
+    gap: var(--k10);
+    pointer-events: none;
+  }
+
+  .chayns-toast-queue__row {
+    --chayns-toast-tone: var(--accent);
+
+    display: flex;
+    box-sizing: border-box;
+    min-inline-size: min(288px, calc(100vw - 2 * var(--k24)));
+    align-items: center;
+    gap: var(--k12);
+    padding: var(--k13) var(--k15);
+    border: 1px solid var(--border);
+    border-inline-start: 4px solid var(--chayns-toast-tone);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 12px 28px -10px rgb(16 40 46 / 30%);
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity var(--dur-medium) var(--ease-enter),
+      transform var(--dur-spring) var(--spring-default);
+    pointer-events: auto;
+  }
+
+  .chayns-toast-queue__row[data-tone='success'] {
+    --chayns-toast-tone: var(--success);
+  }
+
+  .chayns-toast-queue__row[data-tone='warning'] {
+    --chayns-toast-tone: var(--warning);
+  }
+
+  .chayns-toast-queue__row[data-tone='error'] {
+    --chayns-toast-tone: var(--danger);
+  }
+
+  .chayns-toast-queue__row[data-closing] {
+    opacity: 0;
+    transform: translateX(var(--motion-shift-l));
+    transition:
+      opacity var(--dur-medium-out) var(--ease-exit),
+      transform var(--dur-medium-out) var(--ease-exit);
+    pointer-events: none;
+  }
+
+  @starting-style {
+    .chayns-toast-queue__row {
+      opacity: 0;
+      transform: translateX(var(--motion-shift-l));
+    }
+  }
+
+  .chayns-toast-queue__text {
+    min-inline-size: 0;
+    flex: 1;
+    overflow-wrap: anywhere;
+    font-size: var(--fs-body);
+    font-weight: 500;
+  }
+
+  .chayns-toast-queue__icon {
+    flex: none;
+    color: var(--chayns-toast-tone);
+    font-size: var(--icon-lg);
+  }
+
+  .chayns-toast-queue__description {
+    color: var(--text-3);
+    font-size: var(--fs-caption);
+    font-weight: 400;
+  }
+
+  .chayns-toast-queue__dismiss {
+    display: inline-flex;
+    min-inline-size: 24px;
+    min-block-size: 24px;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-3);
+    font: inherit;
+    font-size: var(--icon);
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .chayns-toast-queue__row,
+    .chayns-toast-queue__row[data-closing] {
+      transform: none;
+      transition-property: opacity;
+    }
+
+    @starting-style {
+      .chayns-toast-queue__row {
+        transform: none;
+      }
+    }
+  }
+}
