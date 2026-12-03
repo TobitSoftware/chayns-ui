@@ -111,9 +111,7 @@ Ein reproduziertes Beispiel für **42,39 px** ist ein Host mit `body { font: 17p
 
 ## Hinweise
 
-Die Bibliothek lädt keine Fonts, injiziert kein CSS und kalibriert keine
-Accent-Farbe zur Laufzeit. Farb-, Dichte- und Motion-Eingaben kommen aus den
-Design Tokens der Anwendung.
+Die globale Token-Baseline versorgt die Anwendung mit den gemeinsamen Schriften. Core-Komponenten erben diese und wenden ihre jeweilige Textrolle an.
 
 RichTextEditor verwendet ein kontrolliertes, versioniertes Dokument mit Text,
 Zeilenumbrüchen und atomaren Erwähnungen. MessageComposer ergänzt externe Items,

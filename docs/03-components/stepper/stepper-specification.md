@@ -65,7 +65,7 @@ the existing Slider label pattern (fs-body, weight500, k10 gap above). No extern
 margins or local density prop. The 52px reference is mapped to the existing k52
 token. Native focus treatment and disabled state use existing semantic tokens;
 minimum target size is retained across densities. The Bodywork .tr background/color/border-color/box-shadow/filter and transform --dur-micro / --ease-enter transitions are retained; reduced motion disables them. Longer
-labels/values reflow; fonts are consumer-owned. No RTL requirement is inferred.
+labels/values reflow; the token baseline provides the global font family. No RTL requirement is inferred.
 
 Acceptance: decimal 0.1 steps have no accumulated artifacts; bounds and disabled
 controls work; controlled refusal leaves display unchanged; invalid precision/raster/

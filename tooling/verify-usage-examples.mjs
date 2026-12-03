@@ -25,6 +25,17 @@ const applicationBindings = {
   wheelLabels: 'import("@chayns-ui/core").DateTimePickerWheelLabels',
 };
 
+// Shared stylesheets are published once for these component families.
+const sharedStyles = {
+  'accordion-group': ['@chayns-ui/core/accordion.css'],
+  'avatar-group': ['@chayns-ui/core/avatar.css'],
+  'icon-button': ['@chayns-ui/core/button.css'],
+  'popup-list': ['@chayns-ui/core/popup.css'],
+  'sidekick-input': ['@chayns-ui/core/message-composer.css'],
+  'markdown-editor': ['@chayns-ui/core/styles.css', '@chayns-ui/business/styles.css'],
+  'team-talk-input': ['@chayns-ui/core/styles.css', '@chayns-ui/business/styles.css'],
+};
+
 /** Validate imports and syntax without pretending a proposed public API already exists. */
 export function parseUsageExample(name, code, target = ts.ScriptTarget.Latest, styles = new Set()) {
   const parsed = ts.createSourceFile('example.tsx', code, target, true, ts.ScriptKind.TSX);
@@ -79,8 +90,15 @@ export async function verifyUsageExamples(root, guides) {
     for (const [index, example] of examples.entries()) {
       const code = example[1];
       parseUsageExample(guide.name, code, options.target, styles);
-      if (!/import\s+['"]@chayns-ui\/[^'"]+\.css['"]/.test(code))
-        throw new Error(`${guide.name}: usage example needs its public component stylesheet.`);
+      const imports = new Set(
+        [...code.matchAll(/^import\s+['"]([^'"]+\.css)['"]/gm)].map((match) => match[1]),
+      );
+      const requiredStyles = sharedStyles[guide.name] ?? [`${guide.package}/${guide.name}.css`];
+      for (const style of requiredStyles) {
+        const aggregate = style.replace(/[^/]+$/, 'styles.css');
+        if (!imports.has(style) && !imports.has(aggregate))
+          throw new Error(`${guide.name}: usage example needs ${style} or ${aggregate}.`);
+      }
       const bindings = Object.entries(applicationBindings)
         .filter(([name]) => new RegExp(`\\b${name}\\b`).test(code))
         .map(([name, type]) => `declare const ${name}: ${type};`)

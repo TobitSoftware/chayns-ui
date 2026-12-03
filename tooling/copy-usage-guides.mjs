@@ -1,4 +1,4 @@
-import { copyFile, mkdir, readdir, readFile } from 'node:fs/promises';
+import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 
 const docs = resolve(import.meta.dirname, '../docs/03-components');
@@ -17,7 +17,16 @@ export async function copyUsageGuides(packageDirectory) {
     const source = await readFile(join(directory, `${slug}-specification.md`), 'utf8');
     const [, header] = source.split(/^---$/m);
     const metadata = JSON.parse(header);
-    if (metadata.package === name && !metadata.preImplementation && metadata.stories.length)
-      await copyFile(join(directory, `${slug}-usage.md`), join(output, `${slug}.md`));
+    if (metadata.package !== name || metadata.preImplementation || !metadata.stories.length)
+      continue;
+    const guide = await readFile(join(directory, `${slug}-usage.md`), 'utf8');
+    const linkedGuide = guide
+      .replace(/\]\(\?path=/g, '](https://tobitsoftware.github.io/chayns-ui/?path=')
+      .replace(
+        /\]\((\.\.?\/[^)]+)\)/g,
+        (_, path) =>
+          `](${new URL(path, `https://github.com/TobitSoftware/chayns-ui/blob/main/docs/03-components/${slug}/`).href})`,
+      );
+    await writeFile(join(output, `${slug}.md`), linkedGuide);
   }
 }

@@ -265,7 +265,7 @@ Diese bestätigten Teilentscheidungen ersetzen keine komponentenspezifische READ
 
 | ID | Category | Decision | Status | Source | Follow-up |
 |---|---|---|---|---|---|
-| TYPE-001 | TYPE | chayns UI lädt keine Schriftarten. | CONFIRMED | AGENTS.md, Architecture | |
+| TYPE-001 | TYPE | Die Token-Baseline lädt Roboto und Font Awesome 7 vom chayns-CDN. Einzelne React-Komponenten erben die Schriftfamilie. Die Basisgröße auf dem Dokumentelement folgt --fs-body für S/M/L. | CONFIRMED | User decision, 2026-12-03; Architecture | |
 | TYPE-002 | TYPE | Die Font Family wird global außerhalb der Komponenten bereitgestellt. | CONFIRMED | Architecture | |
 | TYPE-003 | TYPE | Aktuelle Grundlage: Roboto; Roboto Mono für technische Inhalte. | CONFIRMED | Architecture | |
 | TYPE-004 | TYPE | Typografieparameter dürfen über Tokens verwendet werden. | CONFIRMED | Architecture | |

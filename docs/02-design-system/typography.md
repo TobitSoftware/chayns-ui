@@ -2,7 +2,7 @@
 
 ## Global provision (confirmed 2026-12-03)
 
-The global token baseline supplies Roboto and Font Awesome 7 from the chayns CDN. Root text uses Roboto with the Bodywork sans-serif fallback and `--fs-body`. For S/M/L the computed sizes are 12.6/14/15.75 CSS pixels. Apply density on the document element. The CDN's `Roboto/Regular.woff2` contains the **Light (300)** face. The **400** face is `Roboto%20Regular/Regular.woff2`; Medium (500) and Bold (700) use their corresponding faces. These mappings were verified from WOFF2 name and weight tables. Component-specific typography roles still apply. The generic fallback decision below is historical for the UI font. Roboto Mono provisioning remains a separate technical-content question.
+The global token baseline supplies Roboto and Font Awesome 7 from the chayns CDN. Root text uses Roboto with the Bodywork sans-serif fallback and `--fs-body`. For S/M/L the computed sizes are 12.6/14/15.75 CSS pixels. Apply density on the document element. The CDN's `Roboto/Regular.woff2` contains the **Light (300)** face. The **400** face is `Roboto%20Regular/Regular.woff2`; Medium (500) and Bold (700) use their corresponding faces. These mappings were verified from WOFF2 name and weight tables. Component-specific typography roles still apply. Roboto Mono provisioning remains a separate technical-content question.
 
 ## 1. Purpose
 
@@ -36,7 +36,7 @@ Lesbarkeit und Accessibility haben Vorrang vor lokaler visueller Verdichtung. Ko
 
 ### 3.1 Font Provision
 
-Der Host beziehungsweise die umgebende Anwendung stellt die verwendeten Font Families bereit. Diese Verantwortung liegt außerhalb von Core Components.
+Die Anwendung importiert die globale Token-Baseline einmal am Einstieg. Die Baseline definiert die CDN-Faces und setzt die Basisgröße auf dem Dokumentelement.
 
 ### 3.2 Typography Role Data
 
@@ -78,7 +78,7 @@ Roboto Mono ist ausschließlich für Code und technische Werte vorgesehen. Techn
 
 ### Fallbacks
 
-Das aktuelle DesignSystem referenziert für die Dokumentationsseite `Roboto` und `Roboto Mono` mit generischen CSS-Kategorien, aber keine bestätigte chayns-UI-Fallback-Strategie. Ein kanonischer Fallback-Stack wird deshalb nicht festgelegt. Die Fallback-Strategie ist TECH REVIEW, sobald sie Teil des Token-/Runtime-Vertrags werden soll.
+Die UI-Baseline verwendet `Roboto, sans-serif`. Technische Inhalte mit ausdrücklich vorgesehener Mono-Rolle verwenden `Roboto Mono, monospace`. Die CDN-Quelle für Roboto Mono ist offen.
 
 ## 5. Semantic Role Catalogue
 

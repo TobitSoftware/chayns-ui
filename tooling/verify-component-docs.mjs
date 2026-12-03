@@ -120,7 +120,7 @@ for (const entry of await readdir(directory, { withFileTypes: true })) {
     for (const example of usage.matchAll(/```tsx\n([\s\S]*?)\n```/g))
       parseUsageExample(entry.name, example[1]);
   }
-  usageGuides.push({ name: entry.name, source: usage, isPlanned });
+  usageGuides.push({ name: entry.name, package: metadata.package, source: usage, isPlanned });
   let hasUsageImport = false;
   for (const story of metadata.stories) {
     const [title, name] = story.split(':');

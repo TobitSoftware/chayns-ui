@@ -94,7 +94,7 @@ Radien kommen aus der globalen primitiven Skala. Komponenten nutzen definierte S
 
 # 14. Typography Tokens
 
-`chayns UI` lädt keine Font Families; diese werden global bereitgestellt. Grundlage sind Roboto und Roboto Mono für technische Inhalte. Tokens können Font Size, Font Weight, Line Height, Letter Spacing und Textrollen abbilden, ohne dass hier eine Skala definiert wird.
+Die Token-Baseline lädt Roboto und Font Awesome 7 vom chayns-CDN und setzt die dichteabhängige Basisgröße am Dokumentelement. Grundlage sind Roboto und Roboto Mono für technische Inhalte. Tokens können Font Size, Font Weight, Line Height, Letter Spacing und Textrollen abbilden, ohne dass hier eine Skala definiert wird.
 
 # 15. Color Tokens
 

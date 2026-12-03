@@ -103,7 +103,7 @@ Die vom Nutzer oder System gelieferte Primärfarbe darf für ausreichenden Kontr
 
 # 9. Typography
 
-`chayns UI` lädt keine Font Families; sie werden global außerhalb der Komponenten bereitgestellt. Die aktuelle Designgrundlage verwendet Roboto sowie Roboto Mono für entsprechende technische Inhalte.
+Die Token-Baseline stellt Roboto, Font Awesome 7 und die dichteabhängige Basisgröße global bereit. Die aktuelle Designgrundlage verwendet Roboto sowie Roboto Mono für entsprechende technische Inhalte.
 
 `chayns UI` definiert oder konsumiert Regeln für Font Size, Font Weight, Line Height, Letter Spacing und Textrollen. Komponenten erzeugen keine beliebigen Typografiegrößen. Falls Font Families später kundenabhängig variieren, müssen Komponenten ohne strukturelle Änderungen weiter funktionieren.
 

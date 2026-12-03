@@ -146,9 +146,7 @@ Nutzbarkeit und WCAG-Anforderungen haben Vorrang vor exakter Farbübereinstimmun
 
 ## Font responsibility
 
-`chayns UI` lädt keine Schriftarten.
-
-Die globale chayns-Umgebung stellt die verwendeten Font Families bereit.
+Die globale Token-Baseline lädt Roboto und Font Awesome 7 vom chayns-CDN. Die Anwendung importiert sie einmal und setzt die Dichte am Dokumentelement. Dort gelten Roboto und die Basisgröße `var(--fs-body)`.
 
 Die aktuelle Designgrundlage verwendet:
 
