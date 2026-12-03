@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import usage from '../../../docs/03-components/command-palette/command-palette-usage.md?raw';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, within } from 'storybook/test';
@@ -11,9 +11,11 @@ const run = fn();
 function PaletteExample(args: CommandPaletteProps) {
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState(false);
+  const opener = useRef<HTMLButtonElement>(null);
   return (
     <>
       <Button
+        ref={opener}
         variant="outline"
         onClick={() => {
           setQuery('');
@@ -28,6 +30,7 @@ function PaletteExample(args: CommandPaletteProps) {
           label.toLocaleLowerCase('de-DE').includes(query.toLocaleLowerCase('de-DE')),
         )}
         open={open}
+        openerRef={opener}
         query={query}
         onQueryChange={setQuery}
         onOpenChange={setOpen}

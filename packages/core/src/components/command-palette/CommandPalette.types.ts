@@ -1,4 +1,4 @@
-import type { ComponentPropsWithRef } from 'react';
+import type { ComponentPropsWithRef, RefObject } from 'react';
 import type { ButtonIcon } from '../button/Button.types.js';
 
 export interface PaletteCommand {
@@ -16,6 +16,8 @@ export interface CommandPaletteProps extends Omit<
   'aria-label': string;
   open: boolean;
   query: string;
+  /** Optional visible opener for browsers that leave clicked buttons unfocused. */
+  openerRef?: RefObject<HTMLElement | null>;
   commands: readonly PaletteCommand[];
   labels: { search: string; close: string; escapeHint: string; empty: string };
   onOpenChange: (open: boolean) => void;

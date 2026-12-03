@@ -30,7 +30,8 @@ this specific Bodywork pattern, with dialog/ref props and explicit localized
 name. There is no generic published Dialog. Escape, named close action and
 backdrop request close. Open focuses the native search input. Native modal
 behavior restricts focus and returns it to the originating element when
-closed. Query and filtering remain controlled. Results use focusable native
+closed. The consumer may supply the visible opener ref to cover browsers
+where a pointer click does not focus a button. Query and filtering remain controlled. Results use focusable native
 buttons. Down from the input focuses the first result; Up/Down in results
 moves through the visible result list. Enter/Space activate a focused result.
 The container handles native keyboard/pointer events after the consumer.

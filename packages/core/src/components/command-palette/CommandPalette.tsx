@@ -7,6 +7,7 @@ import type { CommandPaletteProps } from './CommandPalette.types.js';
 const CommandPalette = forwardRef<HTMLDialogElement, CommandPaletteProps>(function CommandPalette(
   {
     open,
+    openerRef,
     query,
     commands,
     labels,
@@ -23,6 +24,7 @@ const CommandPalette = forwardRef<HTMLDialogElement, CommandPaletteProps>(functi
 ) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const previousFocus = useRef<HTMLElement | null>(null);
   useImperativeHandle(ref, () => dialogRef.current!, []);
 
   useLayoutEffect(() => {
@@ -31,6 +33,9 @@ const CommandPalette = forwardRef<HTMLDialogElement, CommandPaletteProps>(functi
     if (open) {
       dialog.removeAttribute('data-closing');
       if (!dialog.open) {
+        const active = dialog.ownerDocument.activeElement;
+        previousFocus.current =
+          openerRef?.current ?? (active instanceof HTMLElement ? active : null);
         dialog.showModal();
         inputRef.current?.focus();
       }
@@ -40,9 +45,16 @@ const CommandPalette = forwardRef<HTMLDialogElement, CommandPaletteProps>(functi
     dialog.setAttribute('data-closing', '');
     const time = getComputedStyle(dialog).getPropertyValue('--dur-medium-out').trim();
     const duration = Number.parseFloat(time) * (time.endsWith('ms') ? 1 : 1000);
-    const timer = setTimeout(() => dialog.close(), Number.isFinite(duration) ? duration : 0);
+    const timer = setTimeout(
+      () => {
+        dialog.close();
+        if (previousFocus.current?.isConnected) previousFocus.current.focus();
+        previousFocus.current = null;
+      },
+      Number.isFinite(duration) ? duration : 0,
+    );
     return () => clearTimeout(timer);
-  }, [open]);
+  }, [open, openerRef]);
 
   function handleKeys(event: KeyboardEvent<HTMLDialogElement>) {
     onKeyDown?.(event);
