@@ -1,0 +1,35 @@
+@import url('../button/button.css');
+
+@layer chayns.components {
+  .chayns-expandable-content {
+    color: var(--text-2);
+    font-size: var(--fs-body);
+    line-height: 1.6;
+  }
+
+  .chayns-expandable-content__preview,
+  .chayns-expandable-content__full {
+    margin: 0 0 10px;
+  }
+
+  .chayns-expandable-content__preview:not([hidden]) {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+
+  .chayns-expandable-content__toggle .chayns-button-icon {
+    transition: transform var(--dur-spring) var(--spring-default);
+  }
+
+  .chayns-expandable-content__toggle[aria-expanded='true'] .chayns-button-icon {
+    transform: rotate(180deg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .chayns-expandable-content__toggle .chayns-button-icon {
+      transition: none;
+    }
+  }
+}

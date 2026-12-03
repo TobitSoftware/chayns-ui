@@ -1,0 +1,77 @@
+@import url('../button/button.css');
+
+@layer chayns.components {
+  .chayns-timeline {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .chayns-timeline__item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--k14);
+    margin-block-end: var(--k22);
+  }
+
+  .chayns-timeline__connector {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .chayns-timeline__connector::after {
+    inline-size: 2px;
+    min-block-size: var(--k16);
+    margin-block-start: var(--k4);
+    background: var(--border);
+    content: '';
+  }
+
+  .chayns-timeline__icon {
+    display: flex;
+    box-sizing: border-box;
+    inline-size: var(--k32);
+    block-size: var(--k32);
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--surface);
+    border-radius: 50%;
+    background: var(--surface-alt);
+    color: var(--accent);
+    font-size: var(--fs-meta);
+  }
+
+  [data-tone='success'] > .chayns-timeline__connector > .chayns-timeline__icon {
+    background: var(--success-bg);
+    color: var(--success);
+  }
+
+  [data-tone='warning'] > .chayns-timeline__connector > .chayns-timeline__icon {
+    background: var(--warning-bg);
+    color: var(--warning);
+  }
+
+  .chayns-timeline__content {
+    min-inline-size: 0;
+    padding-block-start: var(--k5);
+    overflow-wrap: anywhere;
+    color: var(--text);
+    font-size: var(--fs-body);
+    line-height: 1.5;
+  }
+
+  .chayns-timeline__content time {
+    display: block;
+    margin-block-start: 3px;
+    color: var(--text-3);
+    font-size: var(--fs-caption);
+  }
+
+  .chayns-timeline__content a {
+    color: var(--accent);
+  }
+}

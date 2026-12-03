@@ -219,3 +219,13 @@ export type {
 } from './components/range-slider/RangeSlider.types.js';
 export { default as AnimatedNumber } from './components/animated-number/AnimatedNumber.js';
 export type { AnimatedNumberProps } from './components/animated-number/AnimatedNumber.js';
+
+export { default as ExpandableContent } from './components/expandable-content/ExpandableContent.js';
+export type { ExpandableContentProps } from './components/expandable-content/ExpandableContent.js';
+export { default as Timeline } from './components/timeline/Timeline.js';
+export { TimelineTones, TIMELINE_TONES } from './components/timeline/Timeline.types.js';
+export type {
+  TimelineProps,
+  TimelineItem,
+  TimelineTone,
+} from './components/timeline/Timeline.types.js';
