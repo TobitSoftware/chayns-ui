@@ -104,6 +104,8 @@ console.table({
 
 Für abweichende Werte im Bereich „Computed“ die gewinnende Deklaration aufklappen. Normale, ungeschichtete Host-Regeln haben Vorrang vor Regeln in `@layer chayns.components`, unabhängig von der Importreihenfolge. Stimmen die Box-Werte, auch Kindhöhen, Zeilenumbruch, Streckung durch den Container und aktive Transforms prüfen. Bei iframes benötigt das innere Dokument die Stylesheets und Theme-Klassen.
 
+Ein reproduziertes Beispiel für **42,39 px** ist ein Host mit `body { font: 17px/1.2 sans-serif }` und ungeschichtetem `button { font: inherit }`. Bei Primary und Dichte M ergeben 20,4 px Zeilenhöhe plus 22 px Padding in Chromium und WebKit 42,390625 px. Ob das eigene Projekt denselben Fall hat, zeigt die gewinnende Regel für `font-size` **und** `line-height`. Den globalen Reset auf die eigenen Controls begrenzen oder in eine vor `chayns.components` deklarierte Reset-Schicht legen. Ein harter Höhenwert würde lokalisierte oder mehrzeilige Beschriftungen beschneiden.
+
 ## Hinweise
 
 Die Bibliothek lädt keine Fonts, injiziert kein CSS und kalibriert keine
