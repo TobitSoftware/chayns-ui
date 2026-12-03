@@ -302,9 +302,9 @@ export const DictationWaveform: Story = {
         canvasElement.querySelector('.chayns-message-composer__dictation-waveform'),
       ).toBeTruthy(),
     );
-    await expect(canvas.getByRole('button', { name: 'Diktieren' }).querySelector('i')).toHaveClass(
-      'fa-microphone',
-    );
+    await expect(
+      canvas.getByRole('button', { name: 'Diktierung pausieren' }).querySelector('i'),
+    ).toHaveClass('fa-microphone-slash');
     await expect(canvas.queryByRole('button', { name: 'Erklären' })).toBeNull();
     await expect(canvas.queryByRole('button', { name: /Automatisch/ })).toBeNull();
     await expect(canvasElement.querySelector('.chayns-message-composer__selector')).toBeNull();
@@ -414,6 +414,16 @@ export const ReversibleExpansion: Story = {
     await userEvent.type(editor, 'Erste Zeile');
     await userEvent.keyboard('{Shift>}{Enter}{/Shift}');
     await waitFor(() => expect(root).toHaveClass('chayns-message-composer--expanded'));
+    const surface = root.querySelector('.chayns-message-composer__surface')!;
+    await expect(
+      surface
+        .getAnimations()
+        .some((animation) =>
+          (animation.effect as KeyframeEffect)
+            .getKeyframes()
+            .some((keyframe) => 'height' in keyframe),
+        ),
+    ).toBe(false);
     await expect(add.getAnimations().some((animation) => animation.playState === 'running')).toBe(
       true,
     );

@@ -82,6 +82,11 @@ export const Default: Story = {
     },
   },
 };
+export const OneLine: Story = {
+  ...Default,
+  args: { ...Default.args, layout: 'oneLine' },
+};
+
 export const Attachments: Story = {
   args: { ...Default.args },
   render: (args) => <SideKickDemo {...args} withAttachment />,

@@ -52,6 +52,8 @@ function SideKickComposer() {
 }
 ```
 
+`layout={MessageComposerLayouts.OneLine}` zeigt die kompakte Eingabe im laufenden Chat. Bei Umbruch wechselt sie selbstständig in die mehrzeilige Anordnung. `TwoLine` zeigt das Textfeld von Anfang an über der Aktionsleiste. Beide wachsen bis zu zehn Textzeilen. [Kompakte Eingabe](?path=/story/business-sidekickinput--one-line) · [Neuer Chat](?path=/story/business-sidekickinput--default).
+
 ## Besonderheiten
 
 onSend erhält zuerst einen unabhängigen Snapshot; danach fordert die Komponente die kontrollierte Leerung an. Der Consumer sichert fehlgeschlagene Entwürfe und aktualisiert seine Attachment-Liste. Prompt-Chips verwenden eine eigene Aktion und leeren keinen Entwurf. Recents, Agent und Layout bleiben kontrolliert. Funktionale Audio-/Zusatzdarstellung ist noch keine finale Designfreigabe.

@@ -13,7 +13,6 @@ export function useComposerMotion(root: RefObject<HTMLDivElement | null>, isCapt
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     let capturing = false;
     let animations: Animation[] = [];
-    let heightAnimation: Animation | undefined;
     let frame: number | undefined;
 
     function snapshot() {
@@ -40,8 +39,6 @@ export function useComposerMotion(root: RefObject<HTMLDivElement | null>, isCapt
     function cancelAnimations() {
       animations.forEach((animation) => animation.cancel());
       animations = [];
-      heightAnimation = undefined;
-      surface!.style.overflow = '';
     }
 
     function updateSelectorShift() {
@@ -78,15 +75,12 @@ export function useComposerMotion(root: RefObject<HTMLDivElement | null>, isCapt
         sameRow &&
         sameExpansion &&
         width === previous.box.width
-      ) {
-        if (heightAnimation?.playState === 'running') return;
-        if (surface!.getBoundingClientRect().height === previous.box.height) return;
-      }
+      )
+        return;
       // React has already applied the next layout. Rebase ongoing transforms on
       // their previous target, rather than sampling that newly moved DOM as the start.
       const first = { ...previous };
       if (animations.some((animation) => animation.playState === 'running')) {
-        first.box = surface!.getBoundingClientRect();
         first.parts = new Map(
           Array.from(previous.parts, ([part, rect]) => {
             const transform = getComputedStyle(part).transform;
@@ -98,28 +92,13 @@ export function useComposerMotion(root: RefObject<HTMLDivElement | null>, isCapt
       cancelAnimations();
       const last = snapshot();
       previous = last;
-      if (capturing || reduced.matches) return;
-      const grow = last.box.height >= first.box.height;
-      const timing = {
-        duration: grow ? 220 : 140,
-        easing: grow ? 'cubic-bezier(.22,.61,.36,1)' : 'cubic-bezier(.4,0,.7,.2)',
-      };
-      if (Math.abs(last.box.height - first.box.height) > 0.5) {
-        surface!.style.overflow = 'hidden';
-        heightAnimation = surface!.animate(
-          [{ height: `${first.box.height}px` }, { height: `${last.box.height}px` }],
-          timing,
-        );
-        const current = heightAnimation;
-        current.onfinish = current.oncancel = () => {
-          if (heightAnimation === current) {
-            heightAnimation = undefined;
-            surface!.style.overflow = '';
-          }
-        };
-        animations.push(current);
-      }
-      if (first.expanded === last.expanded) return;
+      if (capturing || reduced.matches || sameExpansion) return;
+      const style = getComputedStyle(surface!);
+      const time = style.getPropertyValue('--dur-spring').trim();
+      const duration = Number.parseFloat(time) * (time.endsWith('ms') ? 1 : 1000);
+      const easing = style.getPropertyValue('--spring-default').trim();
+      if (!Number.isFinite(duration) || !CSS.supports('animation-timing-function', easing)) return;
+      const timing = { duration, easing };
       last.parts.forEach((end, part) => {
         const start = first.parts.get(part);
         if (!start) return;

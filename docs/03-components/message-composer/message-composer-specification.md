@@ -3,7 +3,7 @@
   "name": "MessageComposer",
   "package": "@chayns-ui/core",
   "category": "Core",
-  "status": "ready",
+  "status": "implemented",
   "useWhen": [
     "Compose a generic rich-text message with external actions, attachments, suggestions and native capture."
   ],
@@ -26,7 +26,7 @@
     "../sidekick-input/sidekick-input-visual-contract.md",
     "../sidekick-input/sidekick-input-acceptance-plan.md"
   ],
-  "checkedOn": "2026-10-23",
+  "checkedOn": "2026-12-03",
   "stories": [
     "Core/MessageComposer:DictationRecording",
     "Core/MessageComposer:DictationWaveform",

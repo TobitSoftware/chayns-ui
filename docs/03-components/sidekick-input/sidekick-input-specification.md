@@ -3,7 +3,7 @@
   "name": "SideKickInput",
   "package": "@chayns-ui/business",
   "category": "Business",
-  "status": "ready",
+  "status": "implemented",
   "useWhen": [
     "Provide a Sidekick dialog input with external agent/model context, prompt actions and optimistic draft handoff."
   ],
@@ -22,9 +22,10 @@
     "sidekick-input-visual-contract.md",
     "sidekick-input-acceptance-plan.md"
   ],
-  "checkedOn": "2026-10-23",
+  "checkedOn": "2026-12-03",
   "stories": [
     "Business/SideKickInput:Default",
+    "Business/SideKickInput:OneLine",
     "Business/SideKickInput:Attachments",
 
     "Business/SideKickInput:ControlledSend",

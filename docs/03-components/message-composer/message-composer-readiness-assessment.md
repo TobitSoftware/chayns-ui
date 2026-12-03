@@ -60,3 +60,7 @@ focus and performance corrections. The existing READY scope is unchanged. Final
 functional-first designer styling and the documented manual device/screenreader/
 zoom acceptance remain execution and release obligations, not silently completed
 gates or newly invented component decisions.
+
+## Bodywork refresh, 2026-12-03
+
+READY for the user-confirmed motion update to oneLine and twoLine. The current KI & Sidekick section, `resizeSkField` and `.sk-input`, action, menu and Reduced Motion rules establish intrinsic surface height and spring translation, including interruption. Token mapping is in the shared SideKick visual contract. Core/MessageComposer:ReversibleExpansion and StableActionTransitions exercise the shared interaction. Business/SideKickInput:OneLine and Default show the public layouts. The earlier capture-specific manual checks remain outstanding.

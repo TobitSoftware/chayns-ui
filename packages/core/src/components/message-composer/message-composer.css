@@ -24,9 +24,8 @@
   box-shadow: var(--sk-input-shadow);
   backdrop-filter: blur(20px);
   transition:
-    border-color 0.18s ease,
-    box-shadow 0.18s ease,
-    border-radius 0.15s ease;
+    border-color var(--dur-micro) var(--ease-enter),
+    box-shadow var(--dur-micro) var(--ease-enter);
 }
 
 .chayns-message-composer__surface:has(.chayns-rich-text-editor__control:focus) {
@@ -72,20 +71,20 @@
   opacity: 1;
   transform: scale(1);
   transition:
-    opacity 0.22s cubic-bezier(0.22, 0.61, 0.36, 1),
-    transform 0.22s cubic-bezier(0.22, 0.61, 0.36, 1),
-    background 0.12s ease,
-    box-shadow 0.12s ease;
+    opacity var(--dur-short) var(--ease-enter),
+    transform var(--dur-spring) var(--spring-default),
+    background var(--dur-micro) var(--ease-enter),
+    box-shadow var(--dur-micro) var(--ease-enter);
 }
 
 .chayns-message-composer__action--hidden {
   opacity: 0;
-  transform: scale(0.6);
+  transform: scale(var(--motion-scale-swap));
   pointer-events: none;
   transition:
-    opacity 0.14s cubic-bezier(0.4, 0, 0.7, 0.2),
-    transform 0.14s cubic-bezier(0.4, 0, 0.7, 0.2),
-    background 0.12s ease;
+    opacity var(--dur-micro) var(--ease-exit),
+    transform var(--dur-micro) var(--ease-exit),
+    background var(--dur-micro) var(--ease-enter);
 }
 
 /* Stable physical slots; outgoing controls never participate in layout. */
@@ -150,8 +149,8 @@
   font-size: var(--fs-body);
   cursor: pointer;
   transition:
-    background 0.12s ease,
-    box-shadow 0.12s ease;
+    background var(--dur-micro) var(--ease-enter),
+    box-shadow var(--dur-micro) var(--ease-enter);
 }
 
 .chayns-message-composer__chip {
@@ -200,10 +199,10 @@
   background: var(--sk-agent-bg);
   line-height: 1.4;
   transition:
-    opacity 0.22s cubic-bezier(0.22, 0.61, 0.36, 1),
-    transform 0.22s cubic-bezier(0.22, 0.61, 0.36, 1),
-    background 0.12s ease,
-    box-shadow 0.12s ease;
+    opacity var(--dur-short) var(--ease-enter),
+    transform var(--dur-spring) var(--spring-default),
+    background var(--dur-micro) var(--ease-enter),
+    box-shadow var(--dur-micro) var(--ease-enter);
 }
 
 .chayns-message-composer__selector .chayns-avatar {
@@ -309,7 +308,10 @@
   box-shadow: var(--shadow-pop);
   font: inherit;
   -webkit-font-smoothing: antialiased;
-  animation: chayns-composer-menu-in 0.18s ease;
+  transform-origin: bottom right;
+  transition:
+    opacity var(--dur-short) var(--ease-enter),
+    transform var(--dur-spring) var(--spring-default);
 }
 
 .chayns-message-composer__menu-item {
@@ -381,15 +383,10 @@
   }
 }
 
-@keyframes chayns-composer-menu-in {
-  from {
+@starting-style {
+  .chayns-message-composer__menu {
     opacity: 0;
-    transform: translateY(var(--k4));
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
+    transform: translateY(var(--motion-shift-s)) scale(var(--motion-scale-in));
   }
 }
 
@@ -423,6 +420,7 @@
 }
 
 .chayns-message-composer__menu--actions {
+  transform-origin: bottom left;
   width: max-content;
   min-width: 200px;
 }
@@ -473,7 +471,7 @@
 .chayns-message-composer__add .chayns-button-icon,
 .chayns-message-composer__selector > .chayns-button-icon:last-child {
   font-size: var(--k10);
-  transition: transform 0.2s cubic-bezier(0.22, 0.61, 0.36, 1);
+  transition: transform var(--dur-spring) var(--spring-default);
 }
 
 .chayns-message-composer__add[aria-expanded='true'] .chayns-button-icon {

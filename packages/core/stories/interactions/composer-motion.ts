@@ -35,7 +35,7 @@ export async function checkComposerActionMotion(canvasElement: HTMLElement) {
   const handleError = (event: ErrorEvent) => errors.push(event.message);
   window.addEventListener('error', handleError);
   try {
-    const recording = sample(root, 350);
+    const recording = sample(root, 650);
     await userEvent.type(editor, 'a');
     const frames = await recording;
     const final = frames.at(-1)!;

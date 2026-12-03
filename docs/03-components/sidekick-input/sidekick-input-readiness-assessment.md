@@ -175,3 +175,7 @@ SpeechRecognition and working Web Audio capture are both required. The acceptanc
 plan now includes stream lifecycle and waveform state checks. Automated implementation
 evidence is recorded with the corresponding code change; real microphone/browser,
 keyboard/screenreader, reduced-motion and final designer checks remain outstanding.
+
+## Bodywork refresh, 2026-12-03
+
+READY for the user-confirmed motion update to oneLine and twoLine. The current KI & Sidekick section, `resizeSkField` and `.sk-input`, action, menu and Reduced Motion rules establish intrinsic surface height and spring translation, including interruption. Token mapping is in the shared SideKick visual contract. Core/MessageComposer:ReversibleExpansion and StableActionTransitions exercise the shared interaction. Business/SideKickInput:OneLine and Default show the public layouts. The earlier capture-specific manual checks remain outstanding.

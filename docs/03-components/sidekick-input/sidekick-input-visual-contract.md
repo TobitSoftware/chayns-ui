@@ -137,14 +137,8 @@ claiming release readiness. Do not extend this exception to other components or 
   selector names have short forms; unconstrained content never shrinks local fonts.
   Attachments/snippets wrap; menus clamp and scroll. Verify at 320 CSS px and 400%
   browser zoom plus 200% text size and WCAG text-spacing overrides.
-- Preserve ordinary action entry .22s cubic-bezier(.22,.61,.36,1) and exit .14s
-  cubic-bezier(.4,0,.7,.2) for opacity/transform; hidden controls become inert
-  immediately. Focus border/shadow .18s ease, border-radius .15s ease, hover .12s
-  ease, chevron/plus rotation .2s cubic-bezier(.22,.61,.36,1), matching source.
-- The source's multiline height transition is an allowed documented exception to
-  transform/opacity, not a new global animation rule. Entry .22s and exit .14s use
-  the source curves; no height animation during each provisional dictation result.
-  Menus reuse Popup's documented .18s opacity/transform behavior.
+- Current Bodywork (2026-12-03) uses `--dur-short` / `--ease-enter` for entry opacity, `--dur-spring` / `--spring-default` for transforms, and micro duration with the exit curve for the disappearing actions. Closed/open add and selector glyphs use the same spring. Surface focus and hover use the micro duration and enter curve.
+- The surface takes its new intrinsic height immediately. On expansion or reversal the attachment, editor and action controls translate from their previous rendered positions using the spring. Menu entry starts at the originating bottom corner with the documented small shift and scale-in tokens. These rules supersede the October height-animation exception at the user's request.
 - Reduced Motion disables all decorative transitions/rotations/height animation
   and smooth scrolling. A necessary pending Spinner follows its existing contract.
   Functional-first states add no new motion. No animated blur/width/font properties.
