@@ -11,9 +11,12 @@ const packages = [
   {
     directory: 'packages/core',
     expected: [
+      'package/dist/usage/button.md',
       'package/dist/index.js',
       'package/dist/index.d.ts',
       'package/dist/button.css',
+      'package/dist/data-table.css',
+      'package/dist/message-box.css',
       'package/dist/card.css',
       'package/dist/avatar.css',
       'package/dist/list.css',
@@ -31,6 +34,7 @@ const packages = [
   {
     directory: 'packages/layout',
     expected: [
+      'package/dist/usage/app-layout.md',
       'package/dist/index.js',
       'package/dist/index.d.ts',
       'package/dist/components/app-layout/AppLayout.js',
@@ -43,6 +47,7 @@ const packages = [
   {
     directory: 'packages/business',
     expected: [
+      'package/dist/usage/sidekick-input.md',
       'package/dist/index.js',
       'package/dist/index.d.ts',
       'package/dist/components/sidekick-input/SideKickInput.js',
@@ -53,6 +58,7 @@ const packages = [
     directory: 'packages/tokens',
     expected: [
       'package/dist/baseline.css',
+      'package/dist/fonts.css',
       'package/dist/patch.css',
       'package/dist/index.js',
       'package/dist/index.d.ts',

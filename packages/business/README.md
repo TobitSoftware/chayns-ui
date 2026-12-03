@@ -1,42 +1,14 @@
 # @chayns-ui/business
 
+The installed package includes checked examples for coding agents and developers in `dist/usage/<component-name>.md`. Load the global token baseline once at the application entry point and the public component styles shown in the example. React web applications supply matching React and React DOM versions (18 or 19).
+
 Business components compose Core UI with application-controlled product data and actions. Core and React are peers; React 18 and 19 are supported.
 
 ## TeamTalkInput
 
-```tsx
-import { useState } from 'react';
-import { TeamTalkInput } from '@chayns-ui/business';
-import '@chayns-ui/tokens/baseline.css';
-import '@chayns-ui/tokens/patch.css';
-import '@chayns-ui/core/styles.css';
-import '@chayns-ui/business/styles.css';
+Load the token baseline once, then import Core and Business styles. Supply the controlled draft, members, search query, search results and localized labels. The component calls `onAddPeople` when the user confirms the temporary selection. `onSend` distinguishes a message from an explicit agreement. The consumer controls membership, transport and draft clearing. The complete checked example ships in `dist/usage/team-talk-input.md`.
 
-const labels = {
-  input: 'Kommentar schreiben',
-  placeholder: 'Stimme zu',
-  agree: 'Zustimmen',
-  send: 'Senden',
-  addPerson: 'Personen hinzufügen',
-  leave: 'TeamTalk verlassen',
-  participants: (names: readonly string[]) => `Im TeamTalk: ${names.join(', ')}`,
-};
-
-function TeamCommentInput() {
-  const [value, setValue] = useState('');
-  return <TeamTalkInput
-    labels={labels}
-    members={[{ id: 'ada', name: 'Ada Lovelace', avatarSrc: '/ada.png' }]}
-    value={value}
-    onValueChange={setValue}
-    onSend={(payload) => console.log(payload)}
-    allowAgree
-    onLeave={() => console.log('Leave requested')}
-  />;
-}
-```
-
-The current scope renders participants, the controlled composer, optional Leave and a visible disabled Add button. The person-add overlay is deferred. `onSend` receives `{ type: 'message', text }` for non-empty text or `{ type: 'agree', text: '' }` when agree is enabled and the draft is empty. The consumer owns draft clearing.
+## SideKickInput
 
 ```tsx
 import { useState } from 'react';

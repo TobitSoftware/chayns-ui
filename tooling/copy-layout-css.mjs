@@ -1,5 +1,6 @@
 import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { basename, resolve } from 'node:path';
+import { copyUsageGuides } from './copy-usage-guides.mjs';
 
 const packageDirectory = resolve(import.meta.dirname, '..', 'packages/layout');
 const outputDirectory = resolve(packageDirectory, 'dist');
@@ -20,4 +21,5 @@ const copyTasks = imports.map((importPath) => {
 await Promise.all([
   writeFile(resolve(outputDirectory, 'styles.css'), flattenedCss, 'utf8'),
   ...copyTasks,
+  copyUsageGuides(packageDirectory),
 ]);

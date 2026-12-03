@@ -36,7 +36,7 @@ eine dokumentierte Specification und Readiness-Bewertung unter `docs/`.
 ## In einem Projekt verwenden
 
 ```sh
-pnpm add @chayns-ui/core @chayns-ui/tokens react
+pnpm add @chayns-ui/core @chayns-ui/tokens react react-dom
 ```
 
 ```tsx

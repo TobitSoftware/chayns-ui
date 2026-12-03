@@ -1,5 +1,7 @@
 # @chayns-ui/core
 
+The installed package includes checked examples for coding agents and developers in `dist/usage/<component-name>.md`. Load the global token baseline once at the application entry point and the public component styles shown in the example. React web applications supply matching React and React DOM versions (18 or 19).
+
 Barrierefreie React-Core-Komponenten für chayns UI. ESM-only, ohne
 Business-Logik, ohne Laufzeit-CSS-Injektion. Komponenten- und Token-CSS werden
 ausdrücklich importiert, damit Tree-Shaking nur das Genutzte ins Bundle nimmt.
@@ -10,7 +12,7 @@ ausdrücklich importiert, damit Tree-Shaking nur das Genutzte ins Bundle nimmt.
 ## Installation
 
 ```sh
-pnpm add @chayns-ui/core @chayns-ui/tokens react
+pnpm add @chayns-ui/core @chayns-ui/tokens react react-dom
 ```
 
 `react >=18 <20` ist eine Peer Dependency. `@chayns-ui/tokens` liefert die

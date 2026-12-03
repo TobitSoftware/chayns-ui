@@ -1,11 +1,13 @@
 # @chayns-ui/layout
 
+The installed package includes checked examples for coding agents and developers in `dist/usage/<component-name>.md`. Load the global token baseline once at the application entry point and the public component styles shown in the example. React web applications supply matching React and React DOM versions (18 or 19).
+
 Accessible layout components for chayns UI.
 
 ## Installation
 
 ```sh
-pnpm add @chayns-ui/layout @chayns-ui/core @chayns-ui/tokens react
+pnpm add @chayns-ui/layout @chayns-ui/core @chayns-ui/tokens react react-dom
 ```
 
 Load the resolved token stylesheet, Core stylesheet required by the host

@@ -1,11 +1,8 @@
 # Packages
 
-## `@chayns-ui/core`
-
-Enthält sichtbare, generische React-Core-UI ohne Business-Logik oder direkte chayns-API-Abhängigkeit. Das Paket ist ESM-only, hat React als einzigen Peer und exportiert JavaScript/Typen getrennt von explizit importierbarem CSS. Milestone 1 stellt Root- und `./button`-Exports sowie `./button.css` und `./styles.css` bereit.
-
-## `@chayns-ui/tokens`
-
-Enthält bestätigte, aufgelöste Foundation-Werte als generierte `./baseline.css` und `./patch.css`. Es besitzt keine JavaScript-Runtime und implementiert keinen Theme Resolver. Der Patch bleibt in Milestone 1 deklarationsfrei.
-
-Neue Pakete oder Komponenten benötigen eine bestätigte Architekturentscheidung beziehungsweise eine READY-Bewertung; diese beiden Pakete sind keine pauschale Implementierungsfreigabe.
+| Paket | Verwendung |
+| --- | --- |
+| [Core](core/README.md) | Generische, zugängliche Controls und Patterns. Styles pro Komponente oder als Bundle importieren. |
+| [Layout](layout/README.md) | AppLayout und Tabs mit ihren Compound Parts. |
+| [Business](business/README.md) | SideKickInput, TeamTalkInput und MarkdownEditor mit Consumer-gesteuerten Daten und Aktionen. |
+| [Tokens](tokens/README.md) | Globale Schriftversorgung, Dichte, Motion, Farben und SSR-fähiger Accent-Resolver. |
