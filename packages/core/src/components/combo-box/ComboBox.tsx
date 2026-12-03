@@ -432,7 +432,12 @@ const ComboBoxRoot = forwardRef<HTMLButtonElement, ComboBoxProps>(
                   inert={!open && popupClosing}
                   onKeyDown={handleListboxKeyDown}
                   onTransitionEnd={(event) => {
-                    if (popupClosing && event.propertyName === 'opacity') {
+                    if (
+                      !open &&
+                      popupClosing &&
+                      event.target === event.currentTarget &&
+                      event.propertyName === 'opacity'
+                    ) {
                       setPopupMounted(false);
                       setPopupClosing(false);
                     }

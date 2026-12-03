@@ -46,7 +46,7 @@ Alternatives: Spinner, Progress.
 - Component Category: Core
 - Specification Status: READY FOR IMPLEMENTATION
 - Owner / Responsible Area: chayns UI Core
-- Design Reference: Bodywork Design System `Fortschritt`, checked 2026-09-23
+- Design Reference: Bodywork Design System `Fortschritt`, checked 2026-12-03
 - Related Components: Spinner, Progress bar
 - Last Reviewed: 2026-09-23
 
@@ -116,24 +116,10 @@ region is responsible for communicating loading status when necessary.
 
 ## Styling and Motion Contract
 
-The Bodywork placeholder surface uses the following confirmed pattern:
-
-```css
-background: linear-gradient(
-  90deg,
-  var(--surface-alt) 25%,
-  var(--border-soft) 37%,
-  var(--surface-alt) 63%
-);
-background-size: 800px 100%;
-animation: dsShimmer 1.4s ease infinite;
-```
-
-`dsShimmer` moves `background-position` from `-400px 0` to `400px 0`. This is
-an explicit Bodywork component-specific motion reference and therefore an
-allowed exception to the general `transform`/`opacity` motion-property policy.
-It intentionally supersedes the earlier preliminary `grey-003` color request:
-the Bodywork gradient is the binding component color contract.
+Bodywork `.skel` and `.skel::after` were checked on 2026-12-03. The
+base is `--surface-alt`. A clipped pseudo-element uses a 90° transparent
+gradient with `--border-soft` at 50%. It moves from `translateX(-100%)`
+to `translateX(100%)` over 1.4s with `--ease-linear` and repeats indefinitely.
 
 When `prefers-reduced-motion: reduce` is active, Skeleton remains visible but
 the shimmer animation is disabled. It has no other interaction, disabled,
@@ -146,18 +132,10 @@ native `className`, `style`, `data-*`, and event forwarding, forced decorative
 semantics, lack of a focus target, and server rendering. Type tests must reject
 children, `role`, `tabIndex`, and consumer `aria-hidden`.
 
-Visual verification must cover the Bodywork gradient, 800px background size,
+Visual verification must cover the static fill, clipped Bodywork gradient,
 1.4-second shimmer range, all three radii, externally supplied dimensions,
 Light/Dark theme token resolution, and static rendering with reduced motion.
 
 ## Open Decisions
 
 No blocking open decisions remain.
-
-
-## Reference change awaiting a decision, 2026-12-03
-
-Bodywork now moves a clipped pseudo-element with a 1.4s linear transform. SKEL-005
-specifically confirms the previous background-position animation. Replacing it
-requires an amendment to that decision. The three public shapes are available
-independently in Storybook. Reduced motion keeps the placeholder static.

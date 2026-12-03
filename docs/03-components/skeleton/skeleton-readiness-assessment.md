@@ -29,7 +29,7 @@
 | 11 | Local Size Variants vs Density | PASS | No local sizing API; consumer supplies geometry. |
 | 16 | Token Availability | PASS | Bodywork confirms `--surface-alt` and `--border-soft`. |
 | 20 | Accessibility | PASS | Decorative semantics and reduced-motion behavior are specified. |
-| 24 | Motion | PASS | Bodywork confirms the 1.4s shimmer and its documented property exception. |
+| 24 | Motion | PASS | Bodywork `.skel::after` checked 2026-12-03. Linear 1.4s transform shimmer, static on reduced motion. Core/Skeleton covers all three shapes. |
 | 31 | Test Contract | PASS | Behavior, types, SSR, and reduced-motion verification are defined. |
 | 32 | Visual Verification Contract | PASS | Gradient, motion, geometry, themes, and reduced motion are defined. |
 | 34 | Open Decisions | PASS | No blocking open decisions remain. |

@@ -13,3 +13,11 @@ applied to owned action/information glyphs. Existing internal wrappers and nativ
 owners determine Regular/Solid; API, token mapping, focus, events and geometry stay
 unchanged. Bodywork/global source checked 2026-10-06; states and findings are in the
 [icon rule review](../icon-rule-review-2026-10-06.md). No new design-review gap.
+
+
+## Motion recheck, 2026-12-03
+
+Bodywork `#inputs`, `.dialog-in` and `.dialog-out` define the entry,
+exit and reduced-motion states for the popup. COMBO-011 confirms the updated
+motion and existing portal geometry. Core/ComboBox SingleSelect and MultiSelect
+cover opening, selection, dismissal and focus.
