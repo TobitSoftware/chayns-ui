@@ -656,3 +656,10 @@ Stepper now have bounded READY assessments. Manual release evidence remains sepa
 - Button supports public pill, md and sm radii. Action and SideKick motion follow the current Bodywork timings, including immediate composer height changes and spring translation of the controls.
 - MessageBox supports neutral, admin and warning notices, a semantic heading, decorative icon and action. Static notices use note semantics. Only an explicitly urgent dynamic warning uses alert.
 - Product patterns are Business components with typed consumer adapters for data, permissions and mutations. Dialog and Drawer specification and implementation are deferred by the user.
+
+## Bodywork component implementation, 2026-12-03
+
+The [confirmed scope decisions](../03-components/bodywork-implementation-decisions-2026-12-03.md)
+record the user's approval of the remaining Core and Business product choices.
+Read each component's current specification and readiness assessment before editing
+its public API or implementation.
