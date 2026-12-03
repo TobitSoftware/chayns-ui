@@ -26,8 +26,11 @@
   "stories": [
     "Business/SideKickInput:Default",
     "Business/SideKickInput:OneLine",
+    "Business/SideKickInput:OneLineFilled",
+    "Business/SideKickInput:TwoLineFilled",
+    "Business/SideKickInput:TwoLineFocused",
+    "Business/SideKickInput:OneLineExpanded",
     "Business/SideKickInput:Attachments",
-
     "Business/SideKickInput:ControlledSend",
     "Business/SideKickInput:OptimisticFailureAndRetry"
   ]
@@ -195,10 +198,10 @@ engine state, generic props bag or replacement of Core-owned button/menu structu
 
 The [acceptance plan](sidekick-input-acceptance-plan.md) specifies adapter,
 real-browser editing/IME, keyboard/focus, capture races, optimistic send, SSR/package,
-TypeScript, token/contrast, visual and manual screenreader cases. Planned stories
-are explicitly separate from executed evidence. No new component story exists yet.
-Existing Core reuse evidence is listed in the visual contract and proves only those
-existing contracts. Completion requires actual new stories and test/manual evidence.
+TypeScript, token/contrast, visual and manual screenreader cases. Business/SideKickInput shows both layouts empty and filled, two-line focus and
+one-line expansion. DefaultInteractions exercises actions and agent selection.
+Core/MessageComposer also exercises reversible expansion, overflow and capture.
+Manual assistive-technology and real-device acceptance remain separate.
 
 ## AI Usage Contract
 

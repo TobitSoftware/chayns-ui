@@ -34,7 +34,7 @@ function SideKickDemo({
   withAttachment = false,
   ...props
 }: Partial<SideKickInputProps> & { withAttachment?: boolean }) {
-  const [value, setValue] = useState<RichTextDocument>({ version: 1, content: [] });
+  const [value, setValue] = useState<RichTextDocument>(props.value ?? { version: 1, content: [] });
   const [selection, setSelection] = useState<SideKickSelection>({ kind: 'automatic' });
   const [attachments, setAttachments] = useState<readonly ComposerAttachment[]>(
     withAttachment

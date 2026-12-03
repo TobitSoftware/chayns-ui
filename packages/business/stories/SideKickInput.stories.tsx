@@ -87,6 +87,41 @@ export const OneLine: Story = {
   args: { ...Default.args, layout: 'oneLine' },
 };
 
+const filled: RichTextDocument = {
+  version: 1,
+  content: [{ type: 'text', text: 'Bitte fasse den Verlauf zusammen.' }],
+};
+export const OneLineFilled: Story = {
+  ...OneLine,
+  args: { ...OneLine.args, value: filled },
+};
+export const TwoLineFilled: Story = {
+  ...Default,
+  args: { ...Default.args, value: filled },
+};
+export const TwoLineFocused: Story = {
+  ...Default,
+  play: async ({ canvasElement }) => {
+    const field = within(canvasElement).getByRole('textbox');
+    await userEvent.click(field);
+    await expect(field).toHaveFocus();
+  },
+};
+export const OneLineExpanded: Story = {
+  ...OneLine,
+  args: {
+    ...OneLine.args,
+    value: {
+      version: 1,
+      content: [
+        { type: 'text', text: 'Erster Absatz' },
+        { type: 'lineBreak' },
+        { type: 'text', text: 'Zweiter Absatz' },
+      ],
+    },
+  },
+};
+
 export const Attachments: Story = {
   args: { ...Default.args },
   render: (args) => <SideKickDemo {...args} withAttachment />,

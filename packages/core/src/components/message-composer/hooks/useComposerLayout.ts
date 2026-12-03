@@ -79,11 +79,16 @@ export function useComposerLayout(
       schedule();
     });
     mutation.observe(field, { childList: true, subtree: true, characterData: true });
-    document.fonts.addEventListener('loadingdone', schedule);
+    function remeasureFont() {
+      // Loaded webfonts can change wrapping while the computed font and row width stay equal.
+      previousWidth = -1;
+      schedule();
+    }
+    document.fonts.addEventListener('loadingdone', remeasureFont);
     return () => {
       resize.disconnect();
       mutation.disconnect();
-      document.fonts.removeEventListener('loadingdone', schedule);
+      document.fonts.removeEventListener('loadingdone', remeasureFont);
       if (frame !== undefined) cancelAnimationFrame(frame);
       probe.remove();
     };
