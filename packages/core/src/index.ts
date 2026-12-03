@@ -180,3 +180,15 @@ export type {
   ComposerCaptureError,
   ComposerLabels,
 } from './components/message-composer/MessageComposer.types.js';
+
+export { default as DataTable } from './components/data-table/DataTable.js';
+export { DataTableColumnPriorities } from './components/data-table/DataTable.types.js';
+export type {
+  DataTableProps,
+  DataTableColumn,
+  DataTableColumnPriority,
+  DataTablePagination,
+  DataTableRow,
+  DataTableSelection,
+  DataTableSort,
+} from './components/data-table/DataTable.types.js';

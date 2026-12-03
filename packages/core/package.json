@@ -30,6 +30,7 @@
     "./banner.css": "./dist/banner.css",
     "./combo-box.css": "./dist/combo-box.css",
     "./search-box.css": "./dist/search-box.css",
+    "./data-table.css": "./dist/data-table.css",
     "./card.css": "./dist/card.css",
     "./avatar.css": "./dist/avatar.css",
     "./list.css": "./dist/list.css",

@@ -216,6 +216,12 @@ Diese bestätigten Teilentscheidungen ersetzen keine komponentenspezifische READ
 | LAYOUT-035 | LAYOUT | `AppLayout.Navigation.Item` markiert den aktiven Eintrag über ein eigenes `isActive`-Boolean; bei einem Link ergänzt AppLayout `aria-current="page"`. | CONFIRMED | User decision, 2026-09-17 | Visual- und Disclosure-Vertrag spezifizieren. |
 | LAYOUT-036 | LAYOUT | Die stabilen Werte von Tabs sind ausschließlich Strings. | CONFIRMED | User decision, 2026-09-17 | |
 
+## Native data tables
+
+| ID | Area | Decision | Status | Source | Scope |
+|---|---|---|---|---|---|
+| TABLE-001 | CORE | Native reading table with application-controlled column/row descriptors, sorting, selection and pagination. Column widths come from the application. The Bodywork sample uses the source grid. Sorting stays available above compact records at 520px and below. | CONFIRMED | User, 2026-12-03, Bodywork data section | DataTable specification and readiness assessment. |
+
 ## Design Tokens
 
 | ID | Category | Decision | Status | Source | Follow-up |

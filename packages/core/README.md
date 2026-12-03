@@ -46,6 +46,7 @@ Die Anwendung setzt auf `html` einen Farbmodus (`theme-light`, `theme-dark` oder
 | `Banner` | `@chayns-ui/core/banner.css` |
 | `ComboBox` | `@chayns-ui/core/combo-box.css` |
 | `SearchBox` | `@chayns-ui/core/search-box.css` |
+| `DataTable` | `@chayns-ui/core/data-table.css` |
 | `Card` | `@chayns-ui/core/card.css` |
 | `Avatar`, `AvatarGroup` | `@chayns-ui/core/avatar.css` |
 | `List` | `@chayns-ui/core/list.css` |

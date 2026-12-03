@@ -1,0 +1,42 @@
+## Einsatz
+
+Mehrere Eigenschaften gleichartiger Datensätze vergleichen. Die Anwendung liefert die aktuell geladene Seite und die bereits sortierte Reihenfolge.
+
+## Nicht geeignet
+
+Für einfache Einträge mit nur einer Eigenschaft reicht eine Liste. Eine Tabellenkalkulation mit Zellbearbeitung benötigt ein eigenes Interaktionsmodell.
+
+## Alternativen
+
+[List](?path=/docs/core-list--docs) eignet sich für navigierbare Einträge. [Card](?path=/docs/core-card--docs) gruppiert eigenständige Inhalte.
+
+## Gut kombinierbar
+
+Avatar und Badge können Identität und Status in den Zellen darstellen. Aktionen, die bei jeder Breite erreichbar sein müssen, stehen in der primären Zelle oder in der nachgestellten Zeilenaktion.
+
+## Verwendung
+
+Die erste Datenspalte trägt die Priorität primary, höchstens eine weitere Spalte status. Jede Spalte erhält eine ID, eine Beschriftung und die Breite einer einzelnen CSS-Grid-Spur für breite Container. Jede Zeile hat eine stabile ID, Zellen mit denselben Spalten-IDs und eine lokalisierte Zusammenfassung für schmale Container. Dieses Beispiel zeigt eine lesende Tabelle.
+
+```tsx
+import '@chayns-ui/core/data-table.css';
+import { DataTable } from '@chayns-ui/core';
+
+<DataTable
+  caption="Teammitglieder"
+  columns={[
+    { id: 'name', label: 'Name', priority: 'primary', width: 'minmax(180px, 1.7fr)' },
+    { id: 'role', label: 'Rolle', priority: 'secondary', width: 'minmax(90px, .8fr)' },
+    { id: 'status', label: 'Status', priority: 'status', width: 'minmax(100px, .9fr)' },
+  ]}
+  rows={[{
+    id: 'ada',
+    cells: { name: 'Ada', role: 'Redaktion', status: 'Aktiv' },
+    detail: 'Redaktion · Aktiv',
+  }]}
+/>;
+```
+
+## Besonderheiten
+
+Sortierung und Auswahl sind kontrolliert. Beim Sortierwechsel setzt die Anwendung die Seite zurück. Die Kopfcheckbox ändert nur IDs der geladenen Seite. Die Anwendung liefert Seitentext, Navigation und Texte für alle Controls. Eine fehlende Seitennavigation deaktiviert den jeweiligen Button. Der Tabellen-Ref und kompatible native Props erreichen das table-Element. [Interaktives Beispiel](?path=/story/core-datatable--team-members).
