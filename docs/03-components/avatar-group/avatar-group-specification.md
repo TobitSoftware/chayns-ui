@@ -17,7 +17,7 @@
     "https://tappqa.tobit.com/Bodywork/DesignSystem/",
     "../avatar/avatar-specification.md"
   ],
-  "checkedOn": "2026-10-06",
+  "checkedOn": "2026-12-03",
   "stories": [
     "Core/AvatarGroup:Default",
     "Core/AvatarGroup:Small"

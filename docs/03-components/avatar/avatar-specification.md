@@ -16,9 +16,11 @@
   "sourceReferences": [
     "https://tappqa.tobit.com/Bodywork/DesignSystem/"
   ],
-  "checkedOn": "2026-10-06",
+  "checkedOn": "2026-12-03",
   "stories": [
     "Core/Avatar:Initials",
+    "Core/Avatar:DarkInitials",
+    "Core/Avatar:Large",
     "Core/Avatar:Small",
     "Core/Avatar:WithImage",
     "Core/Avatar:WithBadge"
@@ -75,7 +77,7 @@ of business data.
 - Geometry: `size="small"`, `size="default"` and `size="large"` use the
   Bodywork 36, 44 and 52 px geometry tokens respectively.
 - Group: `AvatarGroup` accepts Avatar children, overlaps them, and renders a
-  final `+N` overflow tile when `max` is exceeded.
+  final `+N` overflow tile when `max` is exceeded. In the Bodywork group, default tiles and overflow are `--ctrl-h` square including their 2px border, overlap by 10px and use fs-meta / fs-caption. Standalone default uses k44 and fs-bodyl. See the 2026-12-03 reference comparison.
 - Optional bottom badge slot: consumer-provided content overlaid at the lower
   edge.
 

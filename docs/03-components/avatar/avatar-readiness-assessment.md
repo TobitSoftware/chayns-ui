@@ -9,7 +9,7 @@
 - Relevant Decision IDs: AVATAR-001-003, AVATAR-006-007, A11Y-001-007,
   DENSITY-005-006
 - Foundation Dependencies: `--k36`, `--k44`, `--k52`, `--on-accent`,
-  `.chayns-theme--dark`
+  `--ctrl-h`, `.theme-dark`, `.theme-auto`
 - Related Components: ListItem
 - Gate Date: 2026-09-21
 - Gate Result: READY
@@ -39,3 +39,10 @@
 
 The Avatar specification authorizes implementation within the documented
 contract.
+
+## Bodywork recheck, 2026-12-03
+
+The Medien examples distinguish individual k36/k44/k52 tiles from default group
+tiles sized to ctrl-h with a 10px overlap. Core/Avatar and Core/AvatarGroup show
+the size, theme and overflow cases. The S/M/L reference check measures the
+outer width and height including the group's surface border.

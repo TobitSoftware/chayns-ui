@@ -24,6 +24,15 @@ export const Initials: Story = {
   },
 };
 
+export const DarkInitials: Story = {
+  args: { name: 'Peter Schmidt' },
+  globals: { colorMode: 'dark' },
+};
+
+export const Large: Story = {
+  args: { name: 'Peter Schmidt', size: 'large' },
+};
+
 export const Small: Story = {
   args: {
     name: 'Peter Schmidt',
