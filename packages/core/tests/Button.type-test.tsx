@@ -71,8 +71,8 @@ export const iconButtonWithChildren = (
   </IconButton>
 );
 
-// @ts-expect-error only documented radius values are supported
 export const invalidRadius = (
+  // @ts-expect-error only documented radius values are supported
   <Button radius="round" variant="primary">
     Create
   </Button>
