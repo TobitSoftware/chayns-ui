@@ -1,0 +1,39 @@
+.chayns-story-table-person {
+  display: flex;
+  align-items: center;
+  gap: var(--k12);
+  min-width: 0;
+}
+
+.chayns-story-table-person .chayns-avatar {
+  width: var(--k38);
+  height: var(--k38);
+  font-size: var(--fs-meta);
+}
+
+.chayns-story-table-person small {
+  display: block;
+  color: var(--text-3);
+  font-size: var(--fs-meta);
+}
+
+.chayns-story-table-status {
+  padding: var(--k3) var(--k11);
+  border-radius: 999px;
+  color: var(--on-success);
+  background: var(--success-bg);
+  font-size: var(--fs-caption);
+  font-weight: 500;
+}
+
+.chayns-story-table-status[data-pending] {
+  color: var(--on-warning);
+  background: var(--warning-bg);
+}
+
+.chayns-story-table-action {
+  width: var(--k30);
+  height: var(--k30);
+  border-radius: 8px;
+  font-size: var(--fs-body);
+}

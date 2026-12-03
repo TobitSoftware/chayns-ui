@@ -1,7 +1,16 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, userEvent, within } from 'storybook/test';
-import { DataTable, type DataTableColumn, type DataTableSort } from '@chayns-ui/core';
+import { expect, fn, userEvent, within } from 'storybook/test';
+import {
+  Avatar,
+  Button,
+  IconButton,
+  PopupList,
+  DataTable,
+  type DataTableColumn,
+  type DataTableSort,
+} from '@chayns-ui/core';
+import './DataTable.stories.css';
 import usage from '../../../docs/03-components/data-table/data-table-usage.md?raw';
 
 const columns: DataTableColumn[] = [
@@ -32,9 +41,46 @@ function TeamTable() {
     <DataTable
       caption="Teammitglieder"
       columns={columns}
+      toolbar={
+        <Button variant="outline" icon="fa-plus" onClick={fn()}>
+          Einladen
+        </Button>
+      }
       rows={loaded.map((member) => ({
         id: member.name,
-        cells: member,
+        cells: {
+          ...member,
+          name: (
+            <div className="chayns-story-table-person">
+              <Avatar aria-hidden="true" name={member.name} />
+              <span>
+                {member.name}
+                <small>{member.name.toLowerCase()}@example.org</small>
+              </span>
+            </div>
+          ),
+          status: (
+            <span
+              className="chayns-story-table-status"
+              data-pending={member.status === 'Eingeladen' || undefined}
+            >
+              {member.status}
+            </span>
+          ),
+        },
+        action: (
+          <PopupList
+            trigger={
+              <IconButton
+                className="chayns-story-table-action"
+                aria-label={`Aktionen für ${member.name}`}
+                icon="fa-ellipsis"
+                variant="ghost"
+              />
+            }
+            items={[{ icon: 'fa-user', text: 'Person anzeigen', onClick: fn() }]}
+          />
+        ),
         detail: `${member.role} · ${member.status} · hinzugefügt am ${member.date}`,
       }))}
       sorting={{
@@ -75,6 +121,8 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+export const Wide: Story = {};
+
 export const TeamMembers: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -92,10 +140,30 @@ export const TeamMembers: Story = {
       'aria-sort',
       'descending',
     );
-    await expect(canvas.getByRole('rowheader', { name: 'Thea' })).toBeVisible();
+    await expect(canvas.getByRole('rowheader', { name: /^Thea/ })).toBeVisible();
     await userEvent.click(canvas.getByRole('button', { name: 'Sortierung zurücksetzen' }));
-    await expect(canvas.getByRole('rowheader', { name: 'Ada' })).toBeVisible();
+    await expect(canvas.getByRole('rowheader', { name: /^Ada/ })).toBeVisible();
   },
+};
+
+export const Medium: Story = {
+  decorators: [
+    (Story) => (
+      <div style={{ maxWidth: 640 }}>
+        <Story />
+      </div>
+    ),
+  ],
+};
+export const Empty: Story = {
+  render: () => (
+    <DataTable
+      caption="Teammitglieder"
+      columns={columns}
+      rows={[]}
+      emptyContent={<p>Keine Teammitglieder gefunden.</p>}
+    />
+  ),
 };
 
 export const Compact: Story = {
@@ -108,6 +176,9 @@ export const Compact: Story = {
   ],
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
+    const selectAll = canvas.getByRole('checkbox', { name: 'Geladene auswählen' });
+    await userEvent.click(selectAll);
+    await expect(selectAll).toBeChecked();
     await userEvent.click(canvas.getByRole('button', { name: 'Name, aufsteigend sortiert' }));
     await expect(canvas.getByText('Redaktion · Aktiv · hinzugefügt am 18. Mai')).toBeVisible();
     await expect(canvas.getByRole('table', { name: 'Teammitglieder' })).toBeVisible();

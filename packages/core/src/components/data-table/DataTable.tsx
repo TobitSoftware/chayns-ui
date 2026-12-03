@@ -77,11 +77,24 @@ const DataTable = forwardRef<HTMLTableElement, DataTableProps>(function DataTabl
     );
   }
 
+  const pageSelection = selection && (
+    <DataTableSelectionBox
+      label={selection.allLabel}
+      checked={rows.length > 0 && selectedCount === rows.length}
+      mixed={selectedCount > 0 && selectedCount < rows.length}
+      disabled={rows.length === 0}
+      onChange={(checked) => select(loadedIds, checked)}
+    />
+  );
+
   return (
     <div className="chayns-data-table" style={style}>
       <div className="chayns-data-table__toolbar">
         <span id={titleId}>{caption}</span>
         {toolbar}
+        {pageSelection && (
+          <span className="chayns-data-table__compact-selection">{pageSelection}</span>
+        )}
         {sorting &&
           columns
             .filter((column) => column.sortable)
@@ -110,13 +123,7 @@ const DataTable = forwardRef<HTMLTableElement, DataTableProps>(function DataTabl
           <tr>
             {selection && (
               <th scope="col" className="chayns-data-table__select-cell">
-                <DataTableSelectionBox
-                  label={selection.allLabel}
-                  checked={rows.length > 0 && selectedCount === rows.length}
-                  mixed={selectedCount > 0 && selectedCount < rows.length}
-                  disabled={rows.length === 0}
-                  onChange={(checked) => select(loadedIds, checked)}
-                />
+                {pageSelection}
               </th>
             )}
             {columns.map((column) => {
