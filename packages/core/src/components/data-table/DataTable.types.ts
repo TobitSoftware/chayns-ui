@@ -6,7 +6,7 @@ export enum DataTableColumnPriorities {
   Status = 'status',
   Secondary = 'secondary',
 }
-export type DataTableColumnPriority = `${DataTableColumnPriorities}`;
+export type DataTableColumnPriority = 'primary' | 'status' | 'secondary';
 
 /** One track in the wide layout. Use a single CSS grid track for width. */
 export interface DataTableColumn {
