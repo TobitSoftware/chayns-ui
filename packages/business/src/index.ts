@@ -94,3 +94,11 @@ export type {
   AvailabilitySlot,
   ScheduledEvent,
 } from './components/schedule-planner/SchedulePlanner.js';
+
+export { default as KnowledgeNotes } from './components/knowledge-notes/KnowledgeNotes.js';
+export type {
+  KnowledgeNotesProps,
+  KnowledgeNotesAdapter,
+  LinkedNote,
+  KnowledgeDocument,
+} from './components/knowledge-notes/KnowledgeNotes.js';

@@ -330,3 +330,6 @@ export type {
   AgendaEventKind,
   AgendaSourceTone,
 } from './components/day-agenda/DayAgenda.types.js';
+
+export { default as NoteCard } from './components/note-card/NoteCard.js';
+export type { NoteCardProps } from './components/note-card/NoteCard.js';

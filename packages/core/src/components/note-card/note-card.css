@@ -1,0 +1,48 @@
+@layer chayns.components {
+  .chayns-note-card {
+    display: flex;
+    overflow: hidden;
+    flex-direction: column;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+  }
+
+  .chayns-note-card__header {
+    padding: var(--k18) var(--k22) var(--k10);
+  }
+
+  .chayns-note-card__header > h3 {
+    margin: 0 0 var(--k6);
+    color: var(--text);
+    font-size: var(--fs-bodyl);
+    font-weight: 700;
+  }
+
+  .chayns-note-card__context,
+  .chayns-note-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--k6);
+  }
+
+  .chayns-note-card__body {
+    flex: 1;
+    padding: var(--k4) var(--k22) var(--k18);
+    color: var(--text-2);
+    font-size: var(--fs-body);
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+  }
+
+  .chayns-note-card__actions {
+    gap: var(--k10);
+    padding: var(--k12) var(--k22);
+    border-block-start: 1px solid var(--border-soft);
+  }
+
+  .chayns-note-card__context a {
+    color: inherit;
+  }
+}

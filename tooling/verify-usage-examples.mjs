@@ -27,6 +27,7 @@ const applicationBindings = {
 
 // Shared stylesheets are published once for these component families.
 const sharedStyles = {
+  'knowledge-notes': ['@chayns-ui/core/styles.css'],
   'schedule-planner': ['@chayns-ui/core/styles.css'],
   'contact-dossier': ['@chayns-ui/core/styles.css'],
   'relationship-trend': ['@chayns-ui/core/contact-profile.css'],
