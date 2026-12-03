@@ -77,6 +77,8 @@ alternativ steht gebündelt `styles.css` zur Verfügung.
 
 Der Anwendungseinstieg setzt Farbmodus und Dichte gemeinsam auf dem Dokumentelement, zum Beispiel `<html class="theme-light theme-density-m">`. Die Baseline enthält Skala, Motion und Farben. Die Komponentenbeispiele in Storybook zeigen ihre öffentlichen CSS-Imports. Die [Core-Paketdokumentation](./packages/core/README.md) enthält die vollständige Zuordnung sowie die Diagnose bei abweichender Button-Höhe.
 
+Der [Bodywork-Abgleich vom 03.12.2026](./docs/03-components/bodywork-audit-2026-12-03.md) dokumentiert die Browsermessungen und offenen Designentscheidungen. Die [Business-Spezifikationen](./docs/03-components/business-pattern-specifications.md) beschreiben die acht Produktmuster und ihre Consumer-Adapter.
+
 ## Lokal entwickeln
 
 Voraussetzungen: Node 24.19.0 und das über `packageManager` gepinnte pnpm 11.22.0.
