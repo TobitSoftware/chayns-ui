@@ -1,6 +1,6 @@
 # Bodywork month grid for date selection
 
-Status: DESIGN REVIEW. PICKER-009 confirms the additional presentation.
+Status: DESIGN REVIEW. PICKER-013 confirms the additional presentation.
 The existing DateTimePicker retains its documented wheel contract.
 
 ## Authoritative reference

@@ -31,6 +31,10 @@
 ---
 # DateTimePicker — Component Specification
 
+The additional Bodywork month grid is covered by PICKER-013 and the
+[month grid design review](month-grid-design-review.md). This specification
+covers the wheel-based control.
+
 ## Selection guide
 
 Use when: Select a controlled local date or time using the confirmed wheel control.
