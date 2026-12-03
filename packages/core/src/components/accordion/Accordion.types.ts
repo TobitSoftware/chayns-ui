@@ -116,8 +116,20 @@ export interface AccordionGroupProps extends Omit<ComponentPropsWithRef<'div'>, 
   className?: string;
 }
 
+/** Native input props for the separately focusable, controlled header search. */
+export interface AccordionHeadSearchProps extends Omit<
+  ComponentPropsWithRef<'input'>,
+  'type' | 'defaultValue' | 'value' | 'onChange'
+> {
+  'aria-label': string;
+  value: string;
+  onChange: NonNullable<ComponentPropsWithRef<'input'>['onChange']>;
+}
+
 export interface AccordionHeadProps extends Omit<ComponentPropsWithRef<'button'>, 'children'> {
   children?: ReactNode;
+  /** Optionally search the open panel using a consumer-controlled value. */
+  search?: AccordionHeadSearchProps;
 }
 
 export interface AccordionHeadContentProps extends Omit<

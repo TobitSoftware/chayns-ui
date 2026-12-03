@@ -375,7 +375,7 @@ Diese bestätigten Teilentscheidungen ersetzen keine komponentenspezifische READ
 | ACC-002 | ACC | Grouped Accordions schließen innerhalb der Gruppe gegenseitig. | CONFIRMED | AGENTS.md | |
 | ACC-003 | ACC | Standalone Accordions beeinflussen andere nicht. | CONFIRMED | AGENTS.md | |
 | ACC-004 | ACC | Verschachtelung ändert Gruppenverhalten nicht automatisch. | SUPERSEDED | AGENTS.md | Superseded by ACC-008 (Wrapped wird automatisch aus Verschachtelung erkannt). |
-| ACC-005 | ACC | Öffnen und Schließen verwendet die `grid-template-rows`-Motion. | CONFIRMED | AGENTS.md | |
+| ACC-005 | ACC | Accordion verwendet den aktuellen Bodywork-Disclosure-Effekt. Das Layout rastet ein, der sichtbare Inhalt und verschobene Nachbarn federn über `transform`. Beim Schließen bleibt die Panelhöhe bis zum Ende der Bewegung bestehen. Reduced Motion rastet sofort ein. | CONFIRMED | User decision, 2026-12-03; Bodywork | |
 | ACC-006 | ACC | Das DesignSystem beschreibt Grouped vs. Standalone eindeutig. | SUPERSEDED | User decision, 2026-09-21 | Superseded by ACC-007/008: three independent Standalone, Grouped and Wrapped representations. |
 | ACC-007 | ACC | Es existieren drei Darstellungen: Standalone (Radius 12), Grouped (gemeinsame Fläche Radius 12, Trennlinien, exklusiv) und Wrapped (Radius 10, kompakter, eingerückt). Quelle ist die korrigierte DesignSystem-Fassung. | CONFIRMED | DesignSystem (korrigiert), User decision | |
 | ACC-008 | ACC | Wrapped ist keine eigene Komponente und keine explizite Prop; ein Accordion erkennt per React-Context automatisch, dass es innerhalb eines anderen Accordion liegt, und stellt sich dann als Wrapped dar. Gruppierung (Exklusivität) und Wrapped (Verschachtelung) sind unabhängige Mechanismen. | CONFIRMED | User decision | |
@@ -383,6 +383,7 @@ Diese bestätigten Teilentscheidungen ersetzen keine komponentenspezifische READ
 | ACC-010 | ACC | AccordionGroup besitzt den exklusiven Open-Zustand (controlled `openId` / uncontrolled `defaultOpenId`); ein Standalone-/verschachteltes Accordion besitzt seinen Zustand selbst (controlled `open` / uncontrolled `defaultOpen`). | CONFIRMED | Accordion Specification | |
 | ACC-011 | ACC | Der initiale Renderzustand eines Accordion muss ohne sichtbaren Zwischenzustand exakt dem tatsächlichen Open/Closed-State entsprechen; es darf beim ersten Rendering keine kurze visuelle Öffnung mit anschließend animierter Schließung auftreten (kein Motion-FOUC). ACC-010 bleibt unverändert; betroffen ist ausschließlich die technische Erstdarstellung/Transition-Aktivierung. | CONFIRMED | Motion Foundation ("State before animation"), Designer feedback (clarified) | Konkrete technische Umsetzung (z. B. Transition erst nach Mount aktivieren) ist Teil der Implementierung, sobald Accordion im Implementation-Gate freigegeben ist. |
 
+| ACC-012 | ACC | Eine optionale, kontrollierte Suche sitzt im Accordion-Kopf als Geschwisterelement des Disclosure-Buttons. Sie gilt nur für den geöffneten Eintrag. Der Consumer filtert und behält den Suchwert beim Schließen. | CONFIRMED | User decision, 2026-12-03; Bodywork Accordions | |
 ## Dialogs
 
 | ID | Category | Decision | Status | Source | Follow-up |

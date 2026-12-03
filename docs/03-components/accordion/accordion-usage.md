@@ -34,3 +34,5 @@ Ausnahme: Verschachtelte Accordions, AccordionGroups und Listen direkt einsetzen
 ## Besonderheiten
 
 In einer AccordionGroup besitzt die Gruppe den Öffnungszustand. Verschachtelung im Inhalt erzeugt automatisch die kompakte Wrapped-Darstellung, ohne eigene Prop; Gruppierung und Verschachtelung sind unabhängig. `appearance={AccordionAppearances.List}` ergänzt die List-Darstellung. Der Header ist per Enter und Leertaste bedienbar. Eigene Header-Slots enthalten keine zusätzlichen Buttons oder Links.
+
+`Accordion.Head` unterstützt ein kontrolliertes Suchfeld neben dem Disclosure-Button. Übergib in `search` einen lokalisierten zugänglichen Namen, `value` und `onChange`. Die Anwendung filtert den Inhalt. Der Suchtext bleibt beim Zuklappen erhalten. [Beispiel mit Tastatur- und Interaktionsprüfung](?path=/story/core-accordion--with-search).

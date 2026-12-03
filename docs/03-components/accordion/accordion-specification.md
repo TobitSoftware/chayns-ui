@@ -21,6 +21,7 @@
   "checkedOn": "2026-10-07",
   "stories": [
     "Core/Accordion:Standalone",
+    "Core/Accordion:WithSearch",
     "Core/Accordion:DefaultOpen",
     "Core/Accordion:Grouped",
     "Core/Accordion:Wrapped",
@@ -186,9 +187,47 @@ Native button semantics: Tab/Shift+Tab move to/from the header; Enter and Space 
 
 Header uses `:focus-visible` with the softened-accent `box-shadow` ring. No programmatic focus management; toggling does not move focus.
 
+## Controlled header search
+
+ACC-012 confirms the Bodywork search example. The optional
+`Accordion.Head.search` prop accepts explicitly labelled native input props
+with a string `value` and an `onChange` handler. It targets the input, including
+its ref and native keyboard events. The component fixes `type="search"` and
+owns its disabled state while the panel is closed. Consumers may also disable
+the input. The consumer provides the localized name, owns the value and
+filtering, and can render matching results in the panel. Collapsing the panel
+does not write or clear the value or fire a change event. The field is a sibling
+of the native disclosure button and cannot toggle it by click or keyboard.
+When visible, the field follows the trigger in tab order and shows a focus ring.
+Closing while the input has focus restores focus to the trigger. Otherwise it
+does not move focus. The decorative search icon stays out of the accessible name.
+
+Bodywork `#accordions`, search example, checked 2026-12-03. Reference: 44%
+field width, k10/k16 header insets, k12 header gap, k6/k12 search insets, k8
+search gap, 1.5px input-border, pill and fs-meta. The fixed percentage lets
+the title wrap and the input shrink at zoom or in a narrow layout. Opacity
+uses dur-short/ease-enter. The k8 exit translation uses the disclosure spring.
+Reduced motion snaps the search to its final state. The closed field is inert
+and hidden from assistive technology even while it fades. Storybook
+`Core/Accordion:WithSearch` verifies keyboard and pointer isolation, hiding,
+and value retention.
+
 ## Motion Contract — Required
 
-Disclosure animates via `grid-template-rows` (0fr → 1fr, 0.25s ease) — the explicitly permitted layout-height exception — plus the chevron `transform: rotate` (0.2s ease) and header `background`. The inner wrapper toggles `visibility` with a transition delay so content hides only after collapse completes. Under `prefers-reduced-motion`, chevron, panel and visibility transitions are disabled. No other animated layout properties are used.
+Bodywork `#accordions` and `TDSMotion.disclose` were checked on 2026-12-03.
+The panel snaps to its intrinsic open height. Its clipped contents enter from
+above and displaced accordion items follow using transform only. A closing
+panel keeps its previous block size while its contents exit upward and
+following items move to their final positions. At completion the panel
+collapses. A repeated toggle starts from the current visual positions.
+The panel is inert and hidden from assistive technology as soon as it closes.
+Use `--dur-spring` and `--spring-default` for the disclosure and chevron.
+Header hover uses the Bodywork micro transition. Reduced motion skips the
+spring and collapses immediately. Initial open and closed states paint
+directly at their requested geometry. AccordionGroup owns motion within its
+own items. An independent Accordion owns its panel and does not animate
+unrelated application DOM.
+
 
 ## Internationalization and Content Contract — Conditional
 

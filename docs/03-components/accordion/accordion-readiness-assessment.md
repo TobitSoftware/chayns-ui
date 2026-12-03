@@ -39,7 +39,7 @@
 | 20 | Accessibility | PASS | `aria-expanded`/`aria-controls`/labelled region; collapsed content removed from AT/tab; visible focus. |
 | 21 | Keyboard | PASS | Native Tab/Enter/Space toggle; collapsed panel not tab-reachable; disabled skipped. |
 | 22 | Focus | PASS | `:focus-visible` softened-accent `box-shadow` ring; no focus stealing on toggle. |
-| 23 | Motion | PASS | `grid-template-rows` (permitted exception) + chevron transform + visibility delay; reduced-motion disables. |
+| 23 | Motion | PASS | Bodywork `TDSMotion.disclose` checked 2026-12-03. Snap layout, clipped spring motion, immediate inert on close, reduced-motion bypass. |
 | 24 | Internationalization and Content | PASS | Consumer-resolved localizable title/content; no fragments; no local font shrinking. |
 | 25 | Responsive and Layout | PASS | Fills inline size; title shrinks, chevron keeps size; content reflows. |
 | 26 | Container Interaction | PASS | Container owns standalone stacking; group joins items; wrapped sits in content padding. |
@@ -104,3 +104,13 @@ existing density/token mapping, single native region/ref ownership, mixed siblin
 placement, unchanged keyboard/Reduced Motion and acceptance evidence. Static
 List.Item APIs are unchanged. Direct ordinary children now need Accordion.Content
 to retain their old padding; this visual migration is documented before release.
+
+
+## Controlled search scope — READY, 2026-12-03
+
+ACC-012 confirms the consumer-controlled input and retains the native
+disclosure. The Bodywork search example fixes placement, 44% width, spacing,
+pill, colors and entrance tokens. The specification covers the compatible
+native input props and ref, naming, focus, closed state and reduced motion.
+Core/Accordion WithSearch exercises this contract. No unresolved design item
+blocks this bounded update.

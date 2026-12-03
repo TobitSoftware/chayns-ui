@@ -50,7 +50,7 @@
   .chayns-accordion--list > .chayns-accordion__header {
     gap: var(--k12);
     padding: var(--k12) var(--k16);
-    transition: background 0.16s ease;
+    transition: background var(--dur-micro) var(--ease-enter);
   }
 
   .chayns-accordion--wrapped > .chayns-accordion__header {
@@ -69,7 +69,7 @@
     inline-size: var(--k16);
     font-size: var(--icon);
     color: var(--accent);
-    transition: transform 0.2s ease;
+    transition: transform var(--dur-spring) var(--spring-default);
   }
 
   .chayns-accordion--wrapped > .chayns-accordion__header > .chayns-accordion__chevron {
@@ -134,23 +134,21 @@
 
   .chayns-accordion__panel {
     display: grid;
-    grid-template-rows: 0fr;
-    transition: grid-template-rows 0.25s ease;
+    overflow: hidden;
   }
 
-  .chayns-accordion--open > .chayns-accordion__panel {
-    grid-template-rows: 1fr;
+  .chayns-accordion__panel[data-motion-closing] {
+    display: block;
+    block-size: var(--chayns-accordion-exit-height);
   }
 
   .chayns-accordion__inner {
     overflow: hidden;
-    visibility: hidden;
-    transition: visibility 0s linear 0.25s;
   }
 
-  .chayns-accordion--open > .chayns-accordion__panel > .chayns-accordion__inner {
-    visibility: visible;
-    transition: visibility 0s linear 0s;
+  .chayns-accordion__panel[aria-hidden='true']:not([data-motion-closing])
+    > .chayns-accordion__inner {
+    visibility: hidden;
   }
 
   .chayns-accordion__content {
@@ -205,9 +203,98 @@
 
   @media (prefers-reduced-motion: reduce) {
     .chayns-accordion__chevron,
-    .chayns-accordion__panel,
-    .chayns-accordion__inner {
+    .chayns-accordion--list > .chayns-accordion__header {
       transition: none;
+    }
+  }
+}
+
+@layer chayns.components {
+  .chayns-accordion__search-header {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 44%;
+    gap: var(--k12);
+    align-items: center;
+    padding: var(--k10) var(--k16);
+    transition: background-color var(--dur-micro) var(--ease-enter);
+  }
+
+  .chayns-accordion__search-header .chayns-accordion__header {
+    min-block-size: 100%;
+    padding: 0;
+  }
+
+  .chayns-accordion__search-header .chayns-accordion__chevron {
+    text-align: center;
+  }
+
+  .chayns-accordion--open > .chayns-accordion__search-header .chayns-accordion__chevron {
+    transform: rotate(90deg);
+  }
+
+  .chayns-accordion--open > .chayns-accordion__search-header .chayns-accordion__title {
+    font-weight: 500;
+  }
+
+  .chayns-accordion__search {
+    display: flex;
+    min-inline-size: 0;
+    align-items: center;
+    gap: var(--k8);
+    padding: var(--k6) var(--k12);
+    border: 1.5px solid var(--input-border);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text-3);
+    font-size: var(--fs-meta);
+    transition:
+      opacity var(--dur-short) var(--ease-enter),
+      transform var(--dur-spring) var(--spring-default);
+  }
+
+  .chayns-accordion__search[aria-hidden='true'] {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(var(--k8));
+  }
+
+  .chayns-accordion__search:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 var(--focus-ring-size)
+      rgb(var(--focus-ring-rgb), var(--focus-ring-alpha-strong));
+  }
+
+  .chayns-accordion__search input {
+    inline-size: 100%;
+    min-inline-size: 0;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    outline: none;
+  }
+
+  @media (hover: hover) {
+    .chayns-accordion__search-header:has(.chayns-accordion__header:not(:disabled)):hover {
+      background: var(--hover);
+    }
+
+    .chayns-accordion__search-header .chayns-accordion__header:not(:disabled):hover {
+      background: transparent;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .chayns-accordion__search-header,
+    .chayns-accordion__search {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .chayns-accordion__search:focus-within {
+      outline: var(--focus-ring-size) solid Highlight;
     }
   }
 }

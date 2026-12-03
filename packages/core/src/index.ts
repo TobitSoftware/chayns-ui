@@ -126,6 +126,7 @@ export type {
   AccordionContentProps,
   AccordionHeadContentProps,
   AccordionHeadProps,
+  AccordionHeadSearchProps,
   AccordionProps,
   AccordionGroupProps,
   AccordionPartProps,

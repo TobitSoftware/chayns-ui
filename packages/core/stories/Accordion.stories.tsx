@@ -1,3 +1,4 @@
+import SearchExample from './examples/AccordionSearch.js';
 import { AccordionGroupRoot } from './docs/AccordionGroupRoot.js';
 import { AccordionHead } from './docs/AccordionHead.js';
 import { AccordionHeadContent } from './docs/AccordionHeadContent.js';
@@ -208,5 +209,33 @@ export const NestedGroup: Story = {
       'aria-expanded',
       'true',
     );
+  },
+};
+
+export const WithSearch: Story = {
+  decorators: [
+    (Story) => (
+      <div className="chayns-storybook-example-accordion">
+        <Story />
+      </div>
+    ),
+  ],
+  render: () => <SearchExample />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const trigger = canvas.getByRole('button', { name: 'Teammitglieder' });
+    await expect(canvas.queryByRole('searchbox')).toBeNull();
+    await userEvent.click(trigger);
+    await userEvent.tab();
+    const search = canvas.getByRole('searchbox', { name: 'Teammitglieder durchsuchen' });
+    await expect(search).toHaveFocus();
+    await userEvent.type(search, 'Eva');
+    await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+    await expect(canvas.getByText('Eva Fischer')).toBeVisible();
+    await expect(canvas.queryByText('Peter Schmidt')).toBeNull();
+    await userEvent.click(trigger);
+    await expect(canvas.queryByRole('searchbox')).toBeNull();
+    await userEvent.click(trigger);
+    await expect(canvas.getByRole('searchbox')).toHaveValue('Eva');
   },
 };

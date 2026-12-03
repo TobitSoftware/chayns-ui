@@ -1,5 +1,6 @@
 import { forwardRef, useCallback, useMemo, useState } from 'react';
 
+import { useAccordionMotion } from '../accordion/hooks/useAccordionMotion.js';
 import { AccordionGroupContext } from '../accordion/AccordionContext.js';
 import type { AccordionGroupContextValue } from '../accordion/AccordionContext.js';
 import type { AccordionGroupProps } from '../accordion/Accordion.types.js';
@@ -8,6 +9,7 @@ const AccordionGroup = forwardRef<HTMLDivElement, AccordionGroupProps>(function 
   { children, className, defaultOpenId = null, onOpenChange, openId, ...rootProps },
   ref,
 ) {
+  const motionRef = useAccordionMotion(true, ref, true);
   const [uncontrolledOpenId, setUncontrolledOpenId] = useState<string | null>(defaultOpenId);
 
   const isControlled = openId !== undefined;
@@ -33,7 +35,7 @@ const AccordionGroup = forwardRef<HTMLDivElement, AccordionGroupProps>(function 
 
   return (
     <AccordionGroupContext.Provider value={contextValue}>
-      <div {...rootProps} className={rootClassName} ref={ref}>
+      <div {...rootProps} className={rootClassName} ref={motionRef}>
         {children}
       </div>
     </AccordionGroupContext.Provider>
