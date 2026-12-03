@@ -11,7 +11,7 @@
     "Do not use for free text, timezone selection or calendar navigation."
   ],
   "alternatives": [
-    "calendar picker (not implemented)"
+    "CalendarDatePicker"
   ],
   "sourceReferences": [
     "date-time-picker-specification.md#metadata",
@@ -41,7 +41,7 @@ Use when: Select a controlled local date or time using the confirmed wheel contr
 
 Do not use when: Do not use for free text, combined date/time, timezone selection or calendar navigation.
 
-Alternatives: calendar picker (not implemented).
+Alternatives: CalendarDatePicker.
 
 ## Metadata
 

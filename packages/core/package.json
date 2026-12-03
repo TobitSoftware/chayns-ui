@@ -45,6 +45,7 @@
     "./switch.css": "./dist/switch.css",
     "./radio-group.css": "./dist/radio-group.css",
     "./segmented-control.css": "./dist/segmented-control.css",
+    "./calendar-date-picker.css": "./dist/calendar-date-picker.css",
     "./styles.css": "./dist/styles.css",
     "./breadcrumb.css": "./dist/breadcrumb.css",
     "./pagination.css": "./dist/pagination.css",

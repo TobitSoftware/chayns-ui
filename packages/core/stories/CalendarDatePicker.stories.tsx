@@ -1,0 +1,76 @@
+import { useState } from 'react';
+import usage from '../../../docs/03-components/calendar-date-picker/calendar-date-picker-usage.md?raw';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, userEvent, within } from 'storybook/test';
+
+import CalendarDatePicker from '../src/components/calendar-date-picker/CalendarDatePicker.js';
+import { CalendarWeekdays } from '../src/components/calendar-date-picker/CalendarDatePicker.types.js';
+import type { CalendarDatePickerProps } from '../src/components/calendar-date-picker/CalendarDatePicker.types.js';
+
+const month = new Intl.DateTimeFormat('de-DE', { month: 'long', year: 'numeric' });
+const date = new Intl.DateTimeFormat('de-DE', { dateStyle: 'full' });
+
+function ControlledCalendar(args: CalendarDatePickerProps) {
+  const [value, setValue] = useState(args.value);
+  return (
+    <div style={{ maxInlineSize: 400 }}>
+      <CalendarDatePicker
+        {...args}
+        value={value}
+        onChange={(next) => {
+          setValue(next);
+          args.onChange(next);
+        }}
+      />
+    </div>
+  );
+}
+ControlledCalendar.displayName = 'ControlledCalendar';
+
+const meta = {
+  title: 'Core/CalendarDatePicker',
+  component: CalendarDatePicker,
+  tags: ['autodocs'],
+  parameters: { docs: { description: { component: usage } }, a11y: { test: 'error' } },
+  args: {
+    'aria-label': 'Termin auswählen',
+    firstWeekday: CalendarWeekdays.Monday,
+    today: new Date(2026, 11, 3),
+    value: new Date(2026, 11, 31),
+    onChange: () => undefined,
+    labels: {
+      weekdays: ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'],
+      shortWeekdays: ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'],
+      formatDate: (value) => date.format(value),
+      formatMonth: (value) => month.format(value),
+      nextMonth: 'Nächster Monat',
+      previousMonth: 'Vorheriger Monat',
+      placeholder: 'Kein Datum gewählt',
+    },
+  },
+  render: ControlledCalendar,
+} satisfies Meta<typeof CalendarDatePicker>;
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const DateSelection: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const december = canvas.getByRole('button', { name: /31. Dezember 2026/ });
+    december.focus();
+    await userEvent.keyboard('{ArrowRight}');
+    await expect(canvas.getByText('Januar 2027')).toBeVisible();
+    const january = canvas.getByRole('button', { name: /\b1\. Januar 2027/ });
+    await expect(january).toHaveFocus();
+    await userEvent.keyboard('{Enter}');
+    await expect(january.closest('[role=gridcell]')).toHaveAttribute('aria-selected', 'true');
+  },
+};
+export const SundayFirst: Story = {
+  args: {
+    firstWeekday: CalendarWeekdays.Sunday,
+    minDate: new Date(2026, 11, 2),
+    maxDate: new Date(2026, 11, 8),
+    value: null,
+  },
+};

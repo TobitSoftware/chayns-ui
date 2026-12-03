@@ -1,0 +1,143 @@
+@import url('../button/button.css');
+
+@layer chayns.components {
+  .chayns-calendar-date-picker__summary {
+    display: flex;
+    align-items: center;
+    gap: var(--k10);
+    margin-block-end: var(--k16);
+    padding: var(--input-py) var(--input-px);
+    border: 1.5px solid var(--input-border);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--text);
+    font-size: var(--fs-body);
+  }
+
+  .chayns-calendar-date-picker__summary[data-empty],
+  .chayns-calendar-date-picker__summary .chayns-button-icon {
+    color: var(--text-3);
+  }
+
+  .chayns-calendar-date-picker__panel {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+  }
+
+  .chayns-calendar-date-picker__toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--k16) var(--k14) var(--k10);
+    color: var(--text);
+    font-size: var(--fs-body);
+    font-weight: 600;
+    text-align: center;
+  }
+
+  .chayns-calendar-date-picker button {
+    display: inline-flex;
+    box-sizing: border-box;
+    min-inline-size: 24px;
+    min-block-size: 24px;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    font: inherit;
+    cursor: pointer;
+    transition:
+      background-color var(--dur-micro) var(--ease-enter),
+      color var(--dur-micro) var(--ease-enter),
+      box-shadow var(--dur-micro) var(--ease-enter);
+  }
+
+  .chayns-calendar-date-picker__toolbar button {
+    flex: none;
+    inline-size: var(--k32);
+    block-size: var(--k32);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface-2);
+    color: var(--text-2);
+    font-size: var(--fs-caption);
+  }
+
+  .chayns-calendar-date-picker [role='row'] {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    text-align: center;
+  }
+
+  .chayns-calendar-date-picker__weekdays {
+    padding: var(--k4) var(--k14);
+    color: var(--text-3);
+    font-size: var(--fs-caption);
+    font-weight: 500;
+  }
+
+  .chayns-calendar-date-picker__weekdays > span {
+    padding-block: var(--k5);
+    overflow-wrap: anywhere;
+  }
+
+  .chayns-calendar-date-picker__weeks {
+    padding: 0 var(--k8) var(--k14);
+    color: var(--text);
+    font-size: var(--fs-body);
+  }
+
+  .chayns-calendar-date-picker__weeks [role='gridcell'] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-block: var(--k3);
+  }
+
+  .chayns-calendar-date-picker__weeks button {
+    inline-size: min(100%, var(--k36));
+    block-size: var(--k36);
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--text);
+  }
+
+  .chayns-calendar-date-picker [data-outside],
+  .chayns-calendar-date-picker button:disabled {
+    color: var(--text-3);
+    cursor: default;
+  }
+
+  .chayns-calendar-date-picker button[aria-current='date'] {
+    color: var(--accent);
+    box-shadow: inset 0 0 0 2px var(--accent);
+    font-weight: 600;
+  }
+
+  .chayns-calendar-date-picker button[data-selected] {
+    background: var(--accent);
+    color: var(--on-accent);
+    box-shadow: none;
+    font-weight: 600;
+  }
+
+  @media (hover: hover) {
+    .chayns-calendar-date-picker button:not(:disabled, [data-selected]):hover {
+      background: var(--surface-alt);
+      color: var(--accent);
+    }
+  }
+
+  .chayns-calendar-date-picker button:focus-visible {
+    outline: var(--focus-ring-size) solid var(--focus-ring-color, Highlight);
+    outline-offset: -2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .chayns-calendar-date-picker button {
+      transition: none;
+    }
+  }
+}

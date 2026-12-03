@@ -26,18 +26,9 @@ Home/End and Page Up/Down navigation. AC testing covers month/year boundaries,
 keyboard focus, announcement of the visible month, bounds, wrapped labels,
 200% zoom, reduced motion and retaining the wheel examples.
 
-## Product choices needed for READY
+## Review outcome
 
-- Bodywork displays the chosen date and grid in an inline demo. For the
-  actual control, confirm whether the grid is persistent inline, opens from
-  the date trigger, or supports both as explicit placements. A popup needs a
-  confirmed Escape and dismissal contract. No modal dialog is in scope.
-- Bodywork shows a Monday-first Gregorian grid. Confirm whether Monday is
-  a product rule or the consumer supplies the first day of week. The consumer
-  supplies resolved local text either way.
-
-No product API, modal behavior, locale default or new design tokens are
-inferred from the demo. These two choices block implementation. The grid
-requires its own Storybook examples for the confirmed placement, selected
-date, keyboard navigation, disabled dates and a month boundary before READY
-can be verified in code.
+A1 and A2 are confirmed. The first implementation is inline and accepts
+the first weekday from the consumer. The normative contract, readiness
+assessment and Storybook examples live under
+[CalendarDatePicker](../calendar-date-picker/calendar-date-picker-specification.md).
