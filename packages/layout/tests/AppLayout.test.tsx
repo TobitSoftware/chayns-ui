@@ -84,7 +84,11 @@ describe('AppLayout', () => {
       <AppLayout>
         <AppLayout.Navigation>
           <AppLayout.Navigation.Item icon="fa-house" label="Home" />
-          <AppLayout.Navigation.Item href="/calendar" icon="fa-calendar" label={<span>Calendar</span>} />
+          <AppLayout.Navigation.Item
+            href="/calendar"
+            icon="fa-calendar"
+            label={<span>Calendar</span>}
+          />
         </AppLayout.Navigation>
         <AppLayout.Footer>
           <AppLayout.Footer.Item icon="fa-gear" label="Settings" href="/settings" />
@@ -98,18 +102,25 @@ describe('AppLayout', () => {
     expect(footer).toContainElement(screen.getByRole('link', { name: 'Settings' }));
     expect(screen.getByRole('link', { name: 'Settings' })).toHaveAttribute('title', 'Settings');
     expect(screen.getByRole('link', { name: 'Settings' })).toHaveTextContent('Settings');
-    expect(screen.getByRole('link', { name: 'Settings' }).querySelector('.chayns-app-layout__label')).toHaveClass('chayns-app-layout__label--hidden');
+    expect(
+      screen.getByRole('link', { name: 'Settings' }).querySelector('.chayns-app-layout__label'),
+    ).toHaveClass('chayns-app-layout__label--hidden');
     expect(screen.queryByRole('button', { name: 'Help' })).not.toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Calendar' })).toHaveAttribute('title', 'Calendar');
-    expect(screen.getByRole('link', { name: 'Calendar' }).querySelector('i')).not.toHaveAttribute('title');
+    expect(screen.getByRole('link', { name: 'Calendar' }).querySelector('i')).not.toHaveAttribute(
+      'title',
+    );
     expect(screen.getByRole('button', { name: 'Home' })).toHaveAttribute('title', 'Home');
-    expect(screen.getByRole('button', { name: 'Home' }).querySelector('.chayns-app-layout__icon')).not.toHaveAttribute('title');
+    expect(
+      screen.getByRole('button', { name: 'Home' }).querySelector('.chayns-app-layout__icon'),
+    ).not.toHaveAttribute('title');
     expect(screen.getByRole('link', { name: 'Settings' })).toHaveAttribute('title', 'Settings');
   });
 
   it('places Footer content and CollapseToggle in the sidebar footer', async () => {
     const user = userEvent.setup();
-    render(<Example />);
+    const onCollapsedChange = vi.fn();
+    render(<Example onCollapsedChange={onCollapsedChange} />);
 
     const footer = document.querySelector('.chayns-app-layout__footer');
     expect(footer).not.toBeNull();
@@ -122,6 +133,8 @@ describe('AppLayout', () => {
     await user.click(screen.getByRole('button', { name: 'Ausklappen' }));
     expect(onCollapsedChange).toHaveBeenNthCalledWith(2, false);
     const customFooterChild = document.querySelector('.chayns-app-layout__footer-custom');
-    expect(customFooterChild).toContainElement(screen.getByRole('button', { name: 'Einstellungen' }));
+    expect(customFooterChild).toContainElement(
+      screen.getByRole('button', { name: 'Einstellungen' }),
+    );
   });
 });

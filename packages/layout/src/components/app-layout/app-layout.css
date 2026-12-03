@@ -160,6 +160,9 @@
       transition: opacity var(--dur-micro) var(--ease-exit);
     }
 
+    .chayns-app-layout--collapsed .chayns-app-layout__label--hidden {
+      transition-delay: var(--dur-spring);
+    }
   }
 
   .chayns-app-layout--collapsed {

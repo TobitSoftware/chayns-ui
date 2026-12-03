@@ -25,7 +25,6 @@ import AppLayoutIcon from './app-layout-icon/AppLayoutIcon.js';
 
 interface LayoutState {
   collapsed: boolean;
-  labelsHidden: boolean;
   toggle: () => void;
 }
 interface LayoutMotionSnapshot {
@@ -105,8 +104,10 @@ const NavigationItem = forwardRef<
 ) {
   const placement = useContext(NavigationContext);
   if (placement === null)
-    throw new Error('AppLayout.Navigation.Item must be rendered within AppLayout.Navigation or AppLayout.Footer.');
-  const { collapsed, labelsHidden } = useLayout('Navigation.Item');
+    throw new Error(
+      'AppLayout.Navigation.Item must be rendered within AppLayout.Navigation or AppLayout.Footer.',
+    );
+  const { collapsed } = useLayout('Navigation.Item');
   const [expanded, setExpanded] = useState(false);
   const childrenId = useId();
   const hasChildren = children !== undefined;
@@ -117,15 +118,23 @@ const NavigationItem = forwardRef<
   const content = (
     <span
       id={`${childrenId}-label`}
-      className={`chayns-app-layout__label${labelsHidden || footerItem ? ' chayns-app-layout__label--hidden' : ''}`}
+      className={`chayns-app-layout__label${collapsed || footerItem ? ' chayns-app-layout__label--hidden' : ''}`}
     >
       {label}
     </span>
   );
-  const actionClass = ['chayns-app-layout__action', footerItem && 'chayns-app-layout__footer-item', className].filter(Boolean).join(' ');
+  const actionClass = [
+    'chayns-app-layout__action',
+    footerItem && 'chayns-app-layout__footer-item',
+    className,
+  ]
+    .filter(Boolean)
+    .join(' ');
   const ItemWrapper = footerItem ? 'div' : 'li';
   return (
-    <ItemWrapper className={`chayns-app-layout__item${footerItem ? ' chayns-app-layout__footer-item-wrapper' : ''}${isActive ? ' chayns-app-layout__item--active' : ''}`}>
+    <ItemWrapper
+      className={`chayns-app-layout__item${footerItem ? ' chayns-app-layout__footer-item-wrapper' : ''}${isActive ? ' chayns-app-layout__item--active' : ''}`}
+    >
       <div className="chayns-app-layout__row">
         {href !== undefined ? (
           <a
@@ -142,7 +151,11 @@ const NavigationItem = forwardRef<
         ) : (
           <button
             {...(props as ComponentPropsWithRef<'button'>)}
-            aria-label={footerItem ? (props as ComponentPropsWithRef<'button'>)['aria-label'] ?? labelText : (props as ComponentPropsWithRef<'button'>)['aria-label']}
+            aria-label={
+              footerItem
+                ? ((props as ComponentPropsWithRef<'button'>)['aria-label'] ?? labelText)
+                : (props as ComponentPropsWithRef<'button'>)['aria-label']
+            }
             title={actionTitle}
             ref={ref as Ref<HTMLButtonElement>}
             className={actionClass}
@@ -226,34 +239,46 @@ const Footer = forwardRef<HTMLElement, AppLayoutFooterProps>(function Footer(
   );
   return (
     <FooterContext.Provider value>
-    <footer
-      {...props}
-      className={['chayns-app-layout__footer', className].filter(Boolean).join(' ')}
-      ref={ref}
-    >
-      <span
-        aria-hidden="true"
-        className="chayns-app-layout__footer-divider"
-        data-footer-motion-key="divider"
-      />
-      {other.map((child, index) => (
-        <div className="chayns-app-layout__footer-custom" key={isValidElement(child) ? child.key ?? index : index}>
-          {child}
-        </div>
-      ))}
-      <div className="chayns-app-layout__footer-items">
-        {items.map((item, index) => (
-          <div className="chayns-app-layout__footer-motion" data-footer-motion-key={`item-${isValidElement(item) && item.key ? item.key : index}`} key={isValidElement(item) ? item.key ?? index : index}>
-            {item}
+      <footer
+        {...props}
+        className={['chayns-app-layout__footer', className].filter(Boolean).join(' ')}
+        ref={ref}
+      >
+        <span
+          aria-hidden="true"
+          className="chayns-app-layout__footer-divider"
+          data-footer-motion-key="divider"
+        />
+        {other.map((child, index) => (
+          <div
+            className="chayns-app-layout__footer-custom"
+            key={isValidElement(child) ? (child.key ?? index) : index}
+          >
+            {child}
           </div>
         ))}
-      </div>
-      {isValidElement(toggle) ? (
-        <div className="chayns-app-layout__footer-motion chayns-app-layout__footer-toggle" data-footer-motion-key="toggle">
-          {toggle}
+        <div className="chayns-app-layout__footer-items">
+          {items.map((item, index) => (
+            <div
+              className="chayns-app-layout__footer-motion"
+              data-footer-motion-key={`item-${isValidElement(item) && item.key ? item.key : index}`}
+              key={isValidElement(item) ? (item.key ?? index) : index}
+            >
+              {item}
+            </div>
+          ))}
         </div>
-      ) : toggle}
-    </footer>
+        {isValidElement(toggle) ? (
+          <div
+            className="chayns-app-layout__footer-motion chayns-app-layout__footer-toggle"
+            data-footer-motion-key="toggle"
+          >
+            {toggle}
+          </div>
+        ) : (
+          toggle
+        )}
+      </footer>
     </FooterContext.Provider>
   );
 });
@@ -277,7 +302,11 @@ const CollapseToggle = forwardRef<HTMLButtonElement, AppLayoutCollapseToggleProp
         ref={ref}
         type="button"
       >
-        {children ?? <AppLayoutIcon icon={layout.collapsed ? 'fa-arrow-right-to-line' : 'fa-arrow-left-to-line'} />}
+        {children ?? (
+          <AppLayoutIcon
+            icon={layout.collapsed ? 'fa-arrow-right-to-line' : 'fa-arrow-left-to-line'}
+          />
+        )}
       </button>
     );
   },
@@ -287,33 +316,9 @@ const Root = forwardRef<HTMLDivElement, AppLayoutProps>(function Root(
   ref,
 ) {
   const [internal, setInternal] = useState(defaultCollapsed);
-  const [labelsHidden, setLabelsHidden] = useState(collapsed ?? defaultCollapsed);
   const rootElement = useRef<HTMLDivElement>(null);
   const motionSnapshot = useRef<LayoutMotionSnapshot | null>(null);
   const isCollapsed = collapsed ?? internal;
-  useLayoutEffect(() => {
-    if (isCollapsed) {
-      const durationValue = window
-        .getComputedStyle(document.documentElement)
-        .getPropertyValue('--dur-spring')
-        .trim();
-      const duration = durationValue.endsWith('ms')
-        ? Number.parseFloat(durationValue)
-        : durationValue.endsWith('s')
-          ? Number.parseFloat(durationValue) * 1000
-          : Number.parseFloat(durationValue) || 450;
-      const reduceMotion =
-        typeof window.matchMedia === 'function' &&
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (reduceMotion) setLabelsHidden(true);
-      else {
-        const timeout = window.setTimeout(() => setLabelsHidden(true), duration);
-        return () => window.clearTimeout(timeout);
-      }
-    } else {
-      setLabelsHidden(false);
-    }
-  }, [isCollapsed]);
   const toggle = () => {
     const root = rootElement.current;
     const rects = new Map<string, DOMRect>();
@@ -348,8 +353,10 @@ const Root = forwardRef<HTMLDivElement, AppLayoutProps>(function Root(
         ? Number.parseFloat(durationValue) * 1000
         : Number.parseFloat(durationValue) || 450;
     const easing =
-      window.getComputedStyle(document.documentElement).getPropertyValue('--spring-default').trim() ||
-      'ease-out';
+      window
+        .getComputedStyle(document.documentElement)
+        .getPropertyValue('--spring-default')
+        .trim() || 'ease-out';
     if (snapshot.columns) {
       root.animate(
         [
@@ -368,10 +375,7 @@ const Root = forwardRef<HTMLDivElement, AppLayoutProps>(function Root(
       const y = previous.top - rect.top;
       if (x || y) {
         node.animate(
-          [
-            { transform: `translate3d(${x}px, ${y}px, 0)` },
-            { transform: 'translate3d(0, 0, 0)' },
-          ],
+          [{ transform: `translate3d(${x}px, ${y}px, 0)` }, { transform: 'translate3d(0, 0, 0)' }],
           { duration, easing },
         );
       }
@@ -386,7 +390,7 @@ const Root = forwardRef<HTMLDivElement, AppLayoutProps>(function Root(
   const sidebarPartSet = new Set(sidebarParts);
   const firstSidebar = childParts.find((child) => sidebarPartSet.has(child));
   return (
-    <LayoutContext.Provider value={{ collapsed: isCollapsed, labelsHidden, toggle }}>
+    <LayoutContext.Provider value={{ collapsed: isCollapsed, toggle }}>
       <div
         {...props}
         className={['chayns-app-layout', isCollapsed && 'chayns-app-layout--collapsed', className]

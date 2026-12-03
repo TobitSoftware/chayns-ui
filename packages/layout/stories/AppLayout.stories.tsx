@@ -113,10 +113,20 @@ export const FooterNavigation: Story = {
       <AppLayout.Footer>
         <AppLayout.Footer.Item icon="fa-gear" label="Settings" href="#settings" />
         <AppLayout.Footer.Item icon="fa-circle-question" label="Help" href="#help" />
-        <AppLayout.CollapseToggle collapseLabel="Collapse navigation" expandLabel="Expand navigation" />
+        <AppLayout.CollapseToggle
+          collapseLabel="Collapse navigation"
+          expandLabel="Expand navigation"
+        />
       </AppLayout.Footer>
       <AppLayout.Content>
-        <div style={{ blockSize: '100%', padding: 'var(--sp-6)', backgroundColor: 'var(--page)', color: 'var(--text)' }}>
+        <div
+          style={{
+            blockSize: '100%',
+            padding: 'var(--sp-6)',
+            backgroundColor: 'var(--page)',
+            color: 'var(--text)',
+          }}
+        >
           <h1 style={{ marginBlockStart: 0 }}>Footer navigation items</h1>
           <p>Toggle the navigation to see footer actions move from inline to stacked layout.</p>
         </div>
@@ -129,9 +139,15 @@ export const FooterNavigation: Story = {
     await expect(settings).toHaveAttribute('title', 'Settings');
     const toggle = canvas.getByRole('button', { name: 'Collapse navigation', expanded: true });
     await userEvent.click(toggle);
-    await expect(canvas.getByRole('button', { name: 'Expand navigation', expanded: false })).toBeInTheDocument();
-    await userEvent.click(canvas.getByRole('button', { name: 'Expand navigation', expanded: false }));
-    await expect(canvas.getByRole('button', { name: 'Collapse navigation', expanded: true })).toBeInTheDocument();
+    await expect(
+      canvas.getByRole('button', { name: 'Expand navigation', expanded: false }),
+    ).toBeInTheDocument();
+    await userEvent.click(
+      canvas.getByRole('button', { name: 'Expand navigation', expanded: false }),
+    );
+    await expect(
+      canvas.getByRole('button', { name: 'Collapse navigation', expanded: true }),
+    ).toBeInTheDocument();
   },
 };
 
