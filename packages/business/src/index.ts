@@ -53,3 +53,12 @@ export type {
   TaskProposal,
   TaskFollowUp,
 } from './components/task-board/TaskBoard.js';
+
+export { default as TeamTalkThread } from './components/team-talk-thread/TeamTalkThread.js';
+export type {
+  TeamTalkThreadProps,
+  TeamTalkThreadAdapter,
+  ThreadEntry,
+  ThreadReaction,
+  ThreadReactionRequest,
+} from './components/team-talk-thread/TeamTalkThread.js';

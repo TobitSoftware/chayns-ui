@@ -27,6 +27,7 @@ const applicationBindings = {
 
 // Shared stylesheets are published once for these component families.
 const sharedStyles = {
+  'team-talk-thread': ['@chayns-ui/core/styles.css'],
   'task-board': ['@chayns-ui/core/styles.css'],
   'priority-inbox': ['@chayns-ui/core/styles.css'],
   'ai-approval': ['@chayns-ui/core/styles.css'],

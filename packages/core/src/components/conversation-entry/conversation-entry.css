@@ -1,0 +1,39 @@
+@import url('../avatar/avatar.css');
+@import url('../list/list.css');
+@import url('../tag/tag.css');
+
+@layer chayns.components {
+  .chayns-list-item.chayns-conversation-entry {
+    display: flex;
+    flex-direction: column;
+    gap: var(--k8);
+  }
+
+  .chayns-conversation-entry__header,
+  .chayns-conversation-entry__reactions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--k8);
+  }
+
+  .chayns-conversation-entry__header strong {
+    color: var(--text);
+    font-size: var(--fs-body);
+    font-weight: 500;
+  }
+
+  .chayns-conversation-entry__header time {
+    color: var(--text-3);
+    font-size: var(--fs-caption);
+  }
+
+  .chayns-conversation-entry__body {
+    padding: var(--k12) var(--k14);
+    border-radius: 10px;
+    background: var(--surface-alt);
+    color: var(--text-2);
+    font-size: var(--fs-body);
+    overflow-wrap: anywhere;
+  }
+}

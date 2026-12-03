@@ -300,3 +300,6 @@ export type { Priority, PriorityRowProps } from './components/priority-row/Prior
 
 export { default as TaskRow } from './components/task-row/TaskRow.js';
 export type { TaskRowProps } from './components/task-row/TaskRow.js';
+
+export { default as ConversationEntry } from './components/conversation-entry/ConversationEntry.js';
+export type { ConversationEntryProps } from './components/conversation-entry/ConversationEntry.js';
