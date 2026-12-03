@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { extname, resolve, sep } from 'node:path';
 import { chromium, webkit } from 'playwright';
+import { verifyNativeControls } from './verify-storybook-native-controls.mjs';
 import { verifyStoryTypography } from './verify-storybook-typography.mjs';
 
 const directory = resolve(import.meta.dirname, '../storybook-static');
@@ -109,13 +110,22 @@ try {
         await page.goto(`${origin}/iframe.html?id=${encodeURIComponent(story.id)}&viewMode=story`, {
           waitUntil: 'domcontentloaded',
         });
-        await page.locator('body.sb-show-main #storybook-root > *').first().waitFor();
-        await page.locator('body:not(.sb-preparing-story)').waitFor();
+        try {
+          await page
+            .locator('body.sb-show-main #storybook-root > *, .sb-errordisplay')
+            .first()
+            .waitFor({ state: 'attached' });
+          await page.locator('body:not(.sb-preparing-story)').waitFor();
+        } catch (error) {
+          const details = errors.length ? `\n${errors.join('\n')}` : '';
+          throw new Error(`${name}: ${story.id} did not render.${details}`, { cause: error });
+        }
         if (await page.locator('.sb-errordisplay').isVisible())
           errors.push(await page.locator('.sb-errordisplay').innerText());
         await verifyStoryTypography(page, story.id);
         if (errors.length) throw new Error(`${name}: ${story.id}\n${errors.join('\n')}`);
       }
+      await verifyNativeControls(page, origin);
       await page.close();
       console.log(
         `${name} ${browser.version()}: rendered all ${stories.length} static stories without module errors.`,

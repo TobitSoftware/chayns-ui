@@ -1,6 +1,6 @@
 import { createElement } from 'react';
 import { renderToString } from 'react-dom/server';
-import { SideKickInput } from '@chayns-ui/business';
+import { SideKickInput, TaskBoard } from '@chayns-ui/business';
 import { Button, IconButton, RichTextEditor } from '@chayns-ui/core';
 
 console.log(
@@ -20,6 +20,17 @@ console.log(
         value: { version: 1, content: [] },
         onValueChange() {},
         onSend() {},
+      }),
+      createElement(TaskBoard, {
+        adapter: { tasks: [] },
+        labels: {
+          title: 'Packed task board',
+          empty: 'No tasks',
+          proposals: 'Proposals',
+          followUps: 'Deadlines',
+          accept: 'Accept',
+          reject: 'Reject',
+        },
       }),
       createElement(Button, { variant: 'primary' }, 'Packed consumer'),
       createElement(IconButton, {

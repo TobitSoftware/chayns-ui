@@ -48,6 +48,9 @@ const packages = [
     directory: 'packages/business',
     expected: [
       'package/dist/usage/sidekick-input.md',
+      'package/dist/usage/ai-approval.md',
+      'package/dist/usage/multi-channel-composer.md',
+      'package/dist/usage/task-board.md',
       'package/dist/index.js',
       'package/dist/index.d.ts',
       'package/dist/components/sidekick-input/SideKickInput.js',
@@ -72,13 +75,19 @@ let layoutTarball;
 let businessTarball;
 
 for (const packageDefinition of packages) {
+  const manifest = JSON.parse(
+    readFileSync(`${repositoryRoot}/${packageDefinition.directory}/package.json`, 'utf8'),
+  );
+  const publishedStyles = Object.entries(manifest.exports)
+    .filter(([name]) => name.endsWith('.css'))
+    .map(([, target]) => `package/${target.slice(2)}`);
   const tarball = packPackage(packageDefinition.directory, temporaryDirectory);
   if (packageDefinition.directory === 'packages/core') coreTarball = tarball;
   if (packageDefinition.directory === 'packages/layout') layoutTarball = tarball;
   if (packageDefinition.directory === 'packages/business') businessTarball = tarball;
   const entries = execFileSync('tar', ['-tzf', tarball], { encoding: 'utf8' }).trim().split('\n');
 
-  for (const expected of packageDefinition.expected) {
+  for (const expected of new Set([...packageDefinition.expected, ...publishedStyles])) {
     if (!entries.includes(expected)) throw new Error(`${basename(tarball)} misses ${expected}`);
   }
 

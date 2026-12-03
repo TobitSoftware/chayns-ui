@@ -18,6 +18,7 @@ if (
   !rendered.includes('<button') ||
   !rendered.includes('Packed consumer') ||
   !rendered.includes('Packed Sidekick') ||
+  !rendered.includes('Packed task board') ||
   !rendered.includes('Packed rich text')
 ) {
   throw new Error('Packed packages did not render expected native buttons on the server');
@@ -90,6 +91,6 @@ run('corepack', ['pnpm', 'install', '--ignore-workspace', '--no-frozen-lockfile'
 run('corepack', ['pnpm', 'typecheck'], { cwd: consumerDirectory });
 run('corepack', ['pnpm', 'build'], { cwd: consumerDirectory });
 const rendered18 = run('node', ['src/ssr.mjs'], { cwd: consumerDirectory, capture: true });
-if (!rendered18.includes('Packed Sidekick'))
-  throw new Error('React 18 packed SideKickInput SSR failed');
+if (!rendered18.includes('Packed Sidekick') || !rendered18.includes('Packed task board'))
+  throw new Error('React 18 packed business SSR failed');
 console.log('Packed consumer also passed with React 18.3.1.');

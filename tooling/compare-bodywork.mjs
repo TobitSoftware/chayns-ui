@@ -17,6 +17,55 @@ const text = 'fontSize fontWeight lineHeight';
 const box = 'width height borderTopLeftRadius';
 const pairs = [
   [
+    'core-calendardatepicker--sunday-first',
+    '.chayns-calendar-date-picker__toolbar button',
+    '#picker button:has(.fa-chevron-left)',
+    box + ' fontSize borderTopWidth',
+  ],
+  [
+    'core-textfield--with-unit',
+    '.chayns-text-field__input',
+    '#inputs input[inputmode="decimal"]',
+    'paddingRight borderTopWidth fontSize',
+  ],
+  [
+    'core-textfield--with-unit',
+    '.chayns-text-field__unit',
+    '#inputs .ff-suffix',
+    'right fontSize lineHeight',
+  ],
+  [
+    'core-fileupload--upload-states',
+    '.chayns-file-upload__zone',
+    '#picker [style*="2px dashed"][style*="--k26"]',
+    'paddingTop paddingRight borderTopLeftRadius borderTopStyle transitionDuration',
+  ],
+  [
+    'core-fileupload--upload-states',
+    '.chayns-file-upload__choose',
+    '#picker button:has(.fa-folder-open)',
+    surfaces + ' ' + text,
+  ],
+  [
+    'core-timeline--activity',
+    '.chayns-timeline__icon',
+    '#karten [style*="width:var(--k32)"][style*="border:2px solid var(--surface)"]',
+    'borderRadius borderTopWidth fontSize',
+  ],
+  [
+    'core-sectionstate--states',
+    '.chayns-section-state[data-state="empty"]',
+    '#status [style*="1px dashed"][style*="--k26"]',
+    'paddingTop paddingRight borderTopLeftRadius borderTopWidth borderTopStyle',
+  ],
+  [
+    'core-verificationbadge--verified-identity',
+    '.chayns-verification-badge',
+    '#status .badge-verify',
+    'width height fontSize borderRadius',
+  ],
+
+  [
     'core-banner--success',
     '.chayns-banner',
     '#status sc-for[as="b"] > div[style*="gap:var(--k13)"]',
@@ -235,7 +284,11 @@ for (const engine of [chromium, webkit]) {
     // The design document contains custom-element templates. Use their actual example
     // markup and inline styles without running its application, APIs or image requests.
     const sections = [...html.matchAll(/<section id="[^"]+"[\s\S]*?<\/section>/g)].map(
-      ([section]) => section.replace(/\s(?:src|srcset|on[a-z]+)="[^"]*"/gi, ''),
+      ([section]) =>
+        section
+          .replace(/\s(?:src|srcset|on[a-z]+)="[^"]*"/gi, '')
+          // The live Bodywork file example supplies this token for idle drop zones.
+          .replaceAll('{{ uploadBorderColor }}', 'var(--input-border)'),
     );
     await reference.setContent(sections.join('\n'));
     // The static variant cards substitute a span for the live editable field.
