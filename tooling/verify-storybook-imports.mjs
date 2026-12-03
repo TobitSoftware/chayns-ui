@@ -91,40 +91,41 @@ try {
     ['WebKit', webkit],
   ]) {
     const browser = await engine.launch();
+    const context = await browser.newContext();
     try {
+      const page = await context.newPage();
+      const errors = [];
+      page.on('pageerror', (error) => errors.push(error.message));
+      page.on('requestfailed', (request) => {
+        if (request.url().startsWith(origin) && new URL(request.url()).pathname.endsWith('.js'))
+          errors.push(`${request.url()}: ${request.failure()?.errorText}`);
+      });
+      page.on('response', (response) => {
+        if (response.url().startsWith(origin) && response.status() >= 400)
+          errors.push(`${response.status()} ${response.url()}`);
+      });
       for (const story of stories) {
-        const page = await browser.newPage();
-        try {
-          const errors = [];
-          page.on('pageerror', (error) => errors.push(error.message));
-          page.on('requestfailed', (request) => {
-            if (request.url().startsWith(origin) && new URL(request.url()).pathname.endsWith('.js'))
-              errors.push(`${request.url()}: ${request.failure()?.errorText}`);
-          });
-          page.on('response', (response) => {
-            if (response.url().startsWith(origin) && response.status() >= 400)
-              errors.push(`${response.status()} ${response.url()}`);
-          });
-          await page.goto(
-            `${origin}/iframe.html?id=${encodeURIComponent(story.id)}&viewMode=story`,
-          );
-          await page.locator('body.sb-show-main #storybook-root > *').first().waitFor();
-          await page.locator('body:not(.sb-preparing-story)').waitFor();
-          if (await page.locator('.sb-errordisplay').isVisible())
-            errors.push(await page.locator('.sb-errordisplay').innerText());
-          await verifyStoryTypography(page, story.id);
-          if (errors.length) throw new Error(`${name}: ${story.id}\n${errors.join('\n')}`);
-        } finally {
-          await page.close();
-        }
+        errors.length = 0;
+        await page.goto(`${origin}/iframe.html?id=${encodeURIComponent(story.id)}&viewMode=story`, {
+          waitUntil: 'domcontentloaded',
+        });
+        await page.locator('body.sb-show-main #storybook-root > *').first().waitFor();
+        await page.locator('body:not(.sb-preparing-story)').waitFor();
+        if (await page.locator('.sb-errordisplay').isVisible())
+          errors.push(await page.locator('.sb-errordisplay').innerText());
+        await verifyStoryTypography(page, story.id);
+        if (errors.length) throw new Error(`${name}: ${story.id}\n${errors.join('\n')}`);
       }
+      await page.close();
       console.log(
         `${name} ${browser.version()}: rendered all ${stories.length} static stories without module errors.`,
       );
-      const docsPage = await browser.newPage();
+      const docsPage = await context.newPage();
       try {
         for (const [id, parts] of Object.entries(compoundDocs)) {
-          await docsPage.goto(`${origin}/iframe.html?id=${id}--docs&viewMode=docs`);
+          await docsPage.goto(`${origin}/iframe.html?id=${id}--docs&viewMode=docs`, {
+            waitUntil: 'domcontentloaded',
+          });
           for (const [part, props] of Object.entries(parts)) {
             await docsPage.getByRole('tab', { name: part, exact: true }).click();
             for (const prop of props) {
