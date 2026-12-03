@@ -55,6 +55,12 @@ Spezifikationen, Readiness-Bewertungen und Storybook-Verweise unter
 `docs/03-components/`. Die [Business-Spezifikationen](business-pattern-specifications.md)
 verlinken alle acht Adapter und ihre jeweiligen UI-Verträge.
 
+Der erweiterte Vergleich misst 42 Referenzpaare bei drei Dichten in Chromium
+und WebKit. Alle 252 Vergleiche der dokumentierten CSS-Eigenschaften stimmen
+überein. Dazu gehören die Schaltfläche für die Dateiauswahl und der numerische
+Suffix. Der historische 34-Paare-Lauf oben bezieht sich auf den vorherigen
+Arbeitsstand. Der vollständige statische Storybook-Lauf enthält 223 Stories.
+
 Der eigenständig gestaltete Medienviewer hat in Bodywork keine belegte
 Detailfläche. ImageGallery löst Auswahl, Anzahl und Navigation auf und
 stellt den Detailinhalt über einen Slot bereit. Die Anwendung liefert

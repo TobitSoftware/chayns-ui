@@ -9,7 +9,7 @@ permissions, persistence and side effects.
 
 ## Version plan
 
-| Package | Published line in the checkout | Next version |
+| Package | npm latest on 2026-12-03 | Next version |
 | --- | --- | --- |
 | @chayns-ui/core | 0.15.0 | 0.16.0 |
 | @chayns-ui/business | 0.1.2 | 0.2.0 |
@@ -24,9 +24,11 @@ versions until that workflow applies the changesets.
 
 ## Evidence and limits
 
-The release verification covers unit and Storybook tests, Chromium and WebKit
-runtime, native browser input/focus, computed reference styles, CSS files in
-the tarballs, and React 18/19 consumers. The app supplies the image detail
+The release verification covers 278 unit tests, 223 Storybook cases,
+Chromium and WebKit runtime and native control behavior, CSS files in the
+tarballs, and React 18/19 consumers. In the separate reference run all
+configured computed properties matched for 42 Bodywork/Storybook pairs,
+three densities and both browser engines. The app supplies the image detail
 markup through the controlled ImageGallery slot. The generic Dialog and Drawer
 remain outside this release. The browser checks certify the measured states
 and semantics. Full visual equivalence of every state and manual assistive
