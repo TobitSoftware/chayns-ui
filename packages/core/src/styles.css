@@ -29,17 +29,16 @@
 @import url('./components/data-table/data-table.css');
 @import url('./components/message-box/message-box.css');
 @import url('./components/calendar-date-picker/calendar-date-picker.css');
-@import url('./components/range-slider/range-slider.css');
-@import url('./components/animated-number/animated-number.css');
 @import url('./components/expandable-content/expandable-content.css');
 @import url('./components/timeline/timeline.css');
 @import url('./components/file-upload/file-upload.css');
+@import url('./components/range-slider/range-slider.css');
+@import url('./components/animated-number/animated-number.css');
+@import url('./components/image-gallery/image-gallery.css');
 @import url('./components/tag/tag.css');
 @import url('./components/reaction-chip/reaction-chip.css');
 @import url('./components/verification-badge/verification-badge.css');
-@import url('./components/image-gallery/image-gallery.css');
 @import url('./components/setup-assistant/setup-assistant.css');
-@import url('./components/command-palette/command-palette.css');
 @import url('./components/section-state/section-state.css');
 @import url('./components/toast-queue/toast-queue.css');
 @import url('./components/context-menu/context-menu.css');
@@ -51,3 +50,4 @@
 @import url('./components/contact-profile/contact-profile.css');
 @import url('./components/day-agenda/day-agenda.css');
 @import url('./components/note-card/note-card.css');
+@import url('./components/command-palette/command-palette.css');

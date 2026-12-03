@@ -35,7 +35,6 @@ export type {
   AiApprovalRequest,
   AiApprovalAdapter,
 } from './components/ai-approval/AiApproval.js';
-
 export { default as PriorityInbox } from './components/priority-inbox/PriorityInbox.js';
 export type {
   PriorityInboxProps,
@@ -44,7 +43,6 @@ export type {
   PriorityMessage,
   PriorityPage,
 } from './components/priority-inbox/PriorityInbox.js';
-
 export { default as TaskBoard } from './components/task-board/TaskBoard.js';
 export type {
   TaskBoardProps,
@@ -53,7 +51,6 @@ export type {
   TaskProposal,
   TaskFollowUp,
 } from './components/task-board/TaskBoard.js';
-
 export { default as TeamTalkThread } from './components/team-talk-thread/TeamTalkThread.js';
 export type {
   TeamTalkThreadProps,
@@ -62,7 +59,6 @@ export type {
   ThreadReaction,
   ThreadReactionRequest,
 } from './components/team-talk-thread/TeamTalkThread.js';
-
 export { default as MultiChannelComposer } from './components/multi-channel-composer/MultiChannelComposer.js';
 export {
   DeliveryStates,
@@ -78,14 +74,12 @@ export type {
   DeliveryRequest,
   DeliveryState,
 } from './components/multi-channel-composer/MultiChannelComposer.types.js';
-
 export { default as ContactDossier } from './components/contact-dossier/ContactDossier.js';
 export type {
   ContactDossierAdapter,
   ContactDossierProps,
   ContactField,
 } from './components/contact-dossier/ContactDossier.js';
-
 export { default as SchedulePlanner } from './components/schedule-planner/SchedulePlanner.js';
 export type {
   SchedulePlannerAdapter,
@@ -94,7 +88,6 @@ export type {
   AvailabilitySlot,
   ScheduledEvent,
 } from './components/schedule-planner/SchedulePlanner.js';
-
 export { default as KnowledgeNotes } from './components/knowledge-notes/KnowledgeNotes.js';
 export type {
   KnowledgeNotesProps,

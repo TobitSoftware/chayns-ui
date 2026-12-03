@@ -70,6 +70,29 @@ Die Anwendung setzt auf `html` einen Farbmodus (`theme-light`, `theme-dark` oder
 | `Tooltip` | `@chayns-ui/core/tooltip.css` |
 | `RichTextEditor` | `@chayns-ui/core/rich-text-editor.css` |
 | `MessageComposer` | `@chayns-ui/core/message-composer.css` |
+| `CalendarDatePicker` | `@chayns-ui/core/calendar-date-picker.css` |
+| `RangeSlider` | `@chayns-ui/core/range-slider.css` |
+| `AnimatedNumber` | `@chayns-ui/core/animated-number.css` |
+| `FileUpload` | `@chayns-ui/core/file-upload.css` |
+| `ExpandableContent` | `@chayns-ui/core/expandable-content.css` |
+| `Timeline` | `@chayns-ui/core/timeline.css` |
+| `ImageGallery` | `@chayns-ui/core/image-gallery.css` |
+| `SetupAssistant` | `@chayns-ui/core/setup-assistant.css` |
+| `CommandPalette` | `@chayns-ui/core/command-palette.css` |
+| `Tag` | `@chayns-ui/core/tag.css` |
+| `ReactionChip` | `@chayns-ui/core/reaction-chip.css` |
+| `VerificationBadge` | `@chayns-ui/core/verification-badge.css` |
+| `SectionState` | `@chayns-ui/core/section-state.css` |
+| `ToastQueue` | `@chayns-ui/core/toast-queue.css` |
+| `ContextMenu` | `@chayns-ui/core/context-menu.css` |
+| `ApprovalCard` | `@chayns-ui/core/approval-card.css` |
+| `PriorityRow` | `@chayns-ui/core/priority-row.css` |
+| `TaskRow` | `@chayns-ui/core/task-row.css` |
+| `ConversationEntry` | `@chayns-ui/core/conversation-entry.css` |
+| `ComposerFrame` | `@chayns-ui/core/composer-frame.css` |
+| `ContactProfile`, `RelationshipTrend` | `@chayns-ui/core/contact-profile.css` |
+| `DayAgenda` | `@chayns-ui/core/day-agenda.css` |
+| `NoteCard` | `@chayns-ui/core/note-card.css` |
 
 Alternativ lädt `@chayns-ui/core/styles.css` das gebündelte CSS aller Komponenten.
 

@@ -212,14 +212,6 @@ export type {
   CalendarDatePickerLabels,
 } from './components/calendar-date-picker/CalendarDatePicker.types.js';
 
-export { default as RangeSlider } from './components/range-slider/RangeSlider.js';
-export type {
-  RangeSliderProps,
-  RangeSliderValue,
-} from './components/range-slider/RangeSlider.types.js';
-export { default as AnimatedNumber } from './components/animated-number/AnimatedNumber.js';
-export type { AnimatedNumberProps } from './components/animated-number/AnimatedNumber.js';
-
 export { default as ExpandableContent } from './components/expandable-content/ExpandableContent.js';
 export type { ExpandableContentProps } from './components/expandable-content/ExpandableContent.js';
 export { default as Timeline } from './components/timeline/Timeline.js';
@@ -237,14 +229,13 @@ export type {
   FileUploadItem,
   FileUploadState,
 } from './components/file-upload/FileUpload.types.js';
-
-export { default as Tag } from './components/tag/Tag.js';
-export type { TagProps } from './components/tag/Tag.js';
-export { default as ReactionChip } from './components/reaction-chip/ReactionChip.js';
-export type { ReactionChipProps } from './components/reaction-chip/ReactionChip.js';
-export { default as VerificationBadge } from './components/verification-badge/VerificationBadge.js';
-export type { VerificationBadgeProps } from './components/verification-badge/VerificationBadge.js';
-
+export { default as RangeSlider } from './components/range-slider/RangeSlider.js';
+export type {
+  RangeSliderProps,
+  RangeSliderValue,
+} from './components/range-slider/RangeSlider.types.js';
+export { default as AnimatedNumber } from './components/animated-number/AnimatedNumber.js';
+export type { AnimatedNumberProps } from './components/animated-number/AnimatedNumber.js';
 export { default as ImageGallery } from './components/image-gallery/ImageGallery.js';
 export {
   ImageGalleryLayouts,
@@ -256,18 +247,17 @@ export type {
   ImageGalleryLayout,
   ImageGalleryProps,
 } from './components/image-gallery/ImageGallery.types.js';
-
+export { default as Tag } from './components/tag/Tag.js';
+export type { TagProps } from './components/tag/Tag.js';
+export { default as ReactionChip } from './components/reaction-chip/ReactionChip.js';
+export type { ReactionChipProps } from './components/reaction-chip/ReactionChip.js';
+export { default as VerificationBadge } from './components/verification-badge/VerificationBadge.js';
+export type { VerificationBadgeProps } from './components/verification-badge/VerificationBadge.js';
 export { default as SetupAssistant } from './components/setup-assistant/SetupAssistant.js';
 export type {
   SetupAssistantProps,
   SetupStep,
 } from './components/setup-assistant/SetupAssistant.js';
-export { default as CommandPalette } from './components/command-palette/CommandPalette.js';
-export type {
-  CommandPaletteProps,
-  PaletteCommand,
-} from './components/command-palette/CommandPalette.types.js';
-
 export { default as SectionState } from './components/section-state/SectionState.js';
 export { SectionStates, SECTION_STATES } from './components/section-state/SectionState.types.js';
 export type {
@@ -286,27 +276,21 @@ export type {
   ContextMenuProps,
   ContextMenuItem,
 } from './components/context-menu/ContextMenu.types.js';
-
 export { default as ApprovalCard } from './components/approval-card/ApprovalCard.js';
 export { ApprovalStates, APPROVAL_STATES } from './components/approval-card/ApprovalCard.types.js';
 export type {
   ApprovalCardProps,
   ApprovalState,
 } from './components/approval-card/ApprovalCard.types.js';
-
 export { default as PriorityRow } from './components/priority-row/PriorityRow.js';
 export { Priorities, PRIORITIES } from './components/priority-row/PriorityRow.types.js';
 export type { Priority, PriorityRowProps } from './components/priority-row/PriorityRow.types.js';
-
 export { default as TaskRow } from './components/task-row/TaskRow.js';
 export type { TaskRowProps } from './components/task-row/TaskRow.js';
-
 export { default as ConversationEntry } from './components/conversation-entry/ConversationEntry.js';
 export type { ConversationEntryProps } from './components/conversation-entry/ConversationEntry.js';
-
 export { default as ComposerFrame } from './components/composer-frame/ComposerFrame.js';
 export type { ComposerFrameProps } from './components/composer-frame/ComposerFrame.js';
-
 export { default as ContactProfile } from './components/contact-profile/ContactProfile.js';
 export { default as RelationshipTrend } from './components/contact-profile/RelationshipTrend.js';
 export type {
@@ -315,7 +299,6 @@ export type {
   ContactChannel,
   RelationshipTrendProps,
 } from './components/contact-profile/ContactProfile.types.js';
-
 export { default as DayAgenda } from './components/day-agenda/DayAgenda.js';
 export {
   AgendaEventKinds,
@@ -330,6 +313,10 @@ export type {
   AgendaEventKind,
   AgendaSourceTone,
 } from './components/day-agenda/DayAgenda.types.js';
-
 export { default as NoteCard } from './components/note-card/NoteCard.js';
 export type { NoteCardProps } from './components/note-card/NoteCard.js';
+export { default as CommandPalette } from './components/command-palette/CommandPalette.js';
+export type {
+  CommandPaletteProps,
+  PaletteCommand,
+} from './components/command-palette/CommandPalette.types.js';

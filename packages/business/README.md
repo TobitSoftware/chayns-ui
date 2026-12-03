@@ -34,3 +34,13 @@ Resolve all visible/accessibility labels in the application. `onSend` receives a
 Actions, attachments, prompt chips, insertion snippets, recents and agent/model identities are supplied by the consumer. Prompt actions are separate from draft submission. Dictation is enabled by default when supported. Use dictation.disabled to hide it; an optional language overrides inherited HTML lang / browser language. Voice is shown only when voice.onStream is provided; state and onEnd are optional. Voice capture emits a live MediaStream; the component owns microphone tracks/mute/end while the application owns connection and transport.
 
 The implementation follows the accepted functional-first design scope. Real-device, screenreader and final design acceptance are still required before release.
+
+
+## Produktmuster
+
+PriorityInbox, MultiChannelComposer, AiApproval, TeamTalkThread, ContactDossier,
+SchedulePlanner, TaskBoard und KnowledgeNotes erwarten typisierte, von der
+Anwendung kontrollierte Adapter. Diese Muster komponieren Core-Komponenten.
+Importiere `@chayns-ui/core/styles.css` sowie die globale Token-Baseline am
+Anwendungseinstieg. Die einzelnen Beispiele liegen im installierten Paket
+unter `dist/usage`.

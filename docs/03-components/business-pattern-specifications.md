@@ -1,10 +1,10 @@
 # Business-Komponenten aus Bodywork
 
-Stand 03.12.2026. **Spezifikationsentwürfe, noch keine öffentlichen Exports.** Grundlage sind die acht Produktabschnitte im [DesignSystem](https://tappqa.tobit.com/Bodywork/DesignSystem/). Bestehende Eingabekomponenten decken jeweils einen Teil des zugehörigen Produkts ab. Die folgenden Grenzen gelten zusätzlich zu deren READY-Scope.
+Stand 03.12.2026. Die acht Muster sind über dokumentierte öffentliche Exports verfügbar. Grundlage sind die acht Produktabschnitte im [DesignSystem](https://tappqa.tobit.com/Bodywork/DesignSystem/). Bestehende Eingabekomponenten decken jeweils einen Teil des zugehörigen Produkts ab. Die folgenden Grenzen gelten zusätzlich zu deren READY-Scope.
 
 ## Gemeinsamer Vertrag
 
-Die Anwendung liefert Daten, Berechtigungen und Mutationen über typisierte Consumer-Adapter. Der Adapter liefert fachlich stabile Objekt-IDs, aktuell erlaubte Aktionen, aufgelöste Texte und die Ergebnisse von Benutzeraktionen. Er kennt Konto, Dienst und Persistenz. Business verbindet diese Informationen mit Core-Komponenten. Ein Vorschlag der KI allein darf weder eine Mutation auslösen noch eine Freigabe simulieren. Für jedes Muster werden die konkret benötigten Daten und Vorgänge unten beschrieben. Signaturen mit ungeklärter Ownership bleiben offen.
+Die Anwendung liefert Daten, Berechtigungen und Mutationen über typisierte Consumer-Adapter. Der Adapter liefert fachlich stabile Objekt-IDs, aktuell erlaubte Aktionen, aufgelöste Texte und die Ergebnisse von Benutzeraktionen. Er kennt Konto, Dienst und Persistenz. Business verbindet diese Informationen mit Core-Komponenten. Ein Vorschlag der KI allein darf weder eine Mutation auslösen noch eine Freigabe simulieren. Für jedes Muster werden die konkret benötigten Daten und Vorgänge unten beschrieben. Die einzelnen Spezifikationen beschreiben die Adapter und die geladenen Zustände.
 
 Die Anwendung liefert Sprache, Zeitdarstellung, Fehlertexte und zugängliche Namen. Die UI erhält fachliche Herkunft, Status und Berechtigungen auch für die Darstellung nach einem Reload. Interaktive Beispiele müssen Aktionen mit Tastatur auslösen können, Fokus nach Listenänderungen erhalten und die Ausgänge eines asynchronen Vorgangs verständlich vorlesen. Die Bodywork-Beispiele enthalten einzelne feste Namen, Daten und Anzahlen. Diese sind Fixture-Daten. Dialoge und Drawer sind auf Nutzerwunsch zurückgestellt.
 
@@ -14,7 +14,7 @@ Die Anwendung liefert Sprache, Zeitdarstellung, Fehlertexte und zugängliche Nam
 
 **Adapter.** Liefert Nachricht, Ursprungskonto und -kanal, Priorität samt Urheber, Lesestatus, Vorschau und erlaubte Navigation bzw. manuelle Neueinstufung. Gruppen können nur die vom Adapter geladenen Nachrichten zählen. Core List, Accordion und Badge sind die bestehenden Bausteine. Die Kanalindikatoren verwenden die `--ch-*`-Farben ausschließlich am Icon und dessen Fläche.
 
-**Abnahme und offene Grenze.** Stories für alle drei Prioritäten, Kennzeichnung der beiden Urheber, aufgeklappte Info-Gruppe und gescheiterte Umstufung. Gruppentitel als Überschriften, Kanal als zugänglicher Text. Produktentscheidung zur Sortierung innerhalb der Gruppen und zur Paginierung über Gruppengrenzen fehlt.
+**Abnahme und offene Grenze.** Stories für alle drei Prioritäten, Kennzeichnung der beiden Urheber, aufgeklappte Info-Gruppe und gescheiterte Umstufung. Gruppentitel als Überschriften, Kanal als zugänglicher Text. Jede Gruppe sortiert neueste zuerst und lädt eigenständig nach. [PriorityInbox](priority-inbox/priority-inbox-specification.md)
 
 ## Mehrkanal-Nachrichten verfassen · #composer
 
@@ -22,7 +22,7 @@ Die Anwendung liefert Sprache, Zeitdarstellung, Fehlertexte und zugängliche Nam
 
 **Adapter.** Sucht adressierbare Empfänger, liefert erlaubte Versandkanäle, Anhänge, Entwurfsidentität, Speicherstand und Freigaben. Separate Vorgänge für Entwurf sichern, Vorschlag annehmen, verwerfen und versenden. Core SearchBox, TextField, RichTextEditor und Button bilden die Eingabe ab. Die App liefert die Bestätigung für das Verwerfen, solange der Dialog-Scope zurückgestellt ist.
 
-**Abnahme und offene Grenze.** Varianten für E-Mail, Chat, gemischte Empfänger, ausstehende Bestätigung, speichernd, gesichert und fehlgeschlagen. Entwurf bei Fehler erhalten. Label und Fokus des Betrefffelds beim Entfernen des letzten E-Mail-Empfängers prüfen. Offen sind Konflikte zwischen Autosave und externen Änderungen sowie das Ergebnis eines nur teilweise erfolgreichen Mehrkanalversands.
+**Abnahme und offene Grenze.** Varianten für E-Mail, Chat, gemischte Empfänger, ausstehende Bestätigung, speichernd, gesichert und fehlgeschlagen. Entwurf bei Fehler erhalten. Label und Fokus des Betrefffelds beim Entfernen des letzten E-Mail-Empfängers prüfen. Bei einem Autosave-Konflikt bleiben die lokalen Eingaben erhalten. Versandstatus wird je Kanal geliefert. Retry enthält die fehlgeschlagenen Kanäle. [MultiChannelComposer](multi-channel-composer/multi-channel-composer-specification.md)
 
 ## KI-Zusammenfassungen und Freigaben · #ki-sidekick
 
@@ -30,7 +30,7 @@ Die Anwendung liefert Sprache, Zeitdarstellung, Fehlertexte und zugängliche Nam
 
 **Adapter.** Liefert Objekt-, Vorschlags- und Ausführungsidentität, strukturierten Inhalt, Status, Rechte, bestätigtes Ergebnis und Protokollreferenz. Meldet Freigabe, Ablehnung oder Retry als getrennte Absichten. Core Card, Badge, Button, Banner, Spinner und MessageBox bilden die Zustände ab. Rahmen und Fläche entsprechen im Erfolgsfall `--success` und `--success-bg`, bei Fehler `--danger` und `--danger-bg`.
 
-**Abnahme und offene Grenze.** Stories für alle fünf Zustände, Doppelklick während des laufenden Vorgangs, eröffneten Volltext und neu generierten Entwurf. Textstatus und sichtbares Protokoll auch mit Reduced Motion. Offen sind die dienstübergreifende Idempotenzkennung und die Ownership des Protokolleintrags bei unterbrochener Bestätigung.
+**Abnahme und offene Grenze.** Stories für alle fünf Zustände, Doppelklick während des laufenden Vorgangs, eröffneten Volltext und neu generierten Entwurf. Textstatus und sichtbares Protokoll auch mit Reduced Motion. Der Dienst des Adapters sichert eine Ausführung und einen nachvollziehbaren TeamTalk-Eintrag pro Vorgang, auch nach einem Verbindungsabbruch. [AiApproval](ai-approval/ai-approval-specification.md)
 
 ## TeamTalk am Objekt · #teamtalk
 
@@ -38,7 +38,7 @@ Die Anwendung liefert Sprache, Zeitdarstellung, Fehlertexte und zugängliche Nam
 
 **Adapter.** Liefert Objekt-ID, sortierte Einträge, Personen, eigene Reaktionen, Zähler und erlaubte Aktionen. Meldet Kommentar, Erwähnung und Reaktionswechsel. Für Mention-Suche und weitere Beiträge benötigt der Adapter unterscheidbare Abfragekontexte. Der Consumer lokalisiert Reaktionsname und Anzahl.
 
-**Abnahme und offene Grenze.** Varianten für Mensch, KI, Mention-Treffer, eigenen Reaktionszustand und ausbleibende Bestätigung. Neue Kommentare dürfen den Fokus beim Lesen älterer Einträge nicht versetzen. Offen sind das Zusammenführen eintreffender Beiträge mit Paging und der Umgang mit widerrufenen Beiträgen.
+**Abnahme und offene Grenze.** Varianten für Mensch, KI, Mention-Treffer, eigenen Reaktionszustand und ausbleibende Bestätigung. Neue Kommentare dürfen den Fokus beim Lesen älterer Einträge nicht versetzen. Neue Beiträge werden angekündigt und auf Wunsch übernommen. Widerrufene Beiträge behalten ihren Platz als gekennzeichnete Einträge. [TeamTalkThread](team-talk-thread/team-talk-thread-specification.md)
 
 ## Kontaktakte · #kontakte
 
@@ -46,7 +46,7 @@ Die Anwendung liefert Sprache, Zeitdarstellung, Fehlertexte und zugängliche Nam
 
 **Adapter.** Liefert Kontakt, erlaubte Kanalziele, Verlaufsereignisse mit Zeitpunkt und Zielobjekt, geordnete Radardaten samt verständlichem Trendtext sowie Feldwert und Provenienz. Öffnen eines Kanals oder Quellobjekts ist eine vom Consumer bereitgestellte Aktion. Core Avatar, Card, List und Badge bilden die belegten Teile ab.
 
-**Abnahme und offene Grenze.** Ein- und Mehrkanalkontakt, Leerzustand, steigender/fallender Trend, teilweise angereicherte Akte. Der Trend benötigt einen gleichwertigen Textwert. Offen sind Bedeutung und Skalierung des Radars, die fachliche Auflösung zusammengeführter Identitäten und die Bearbeitungsrechte für ergänzte Felder.
+**Abnahme und offene Grenze.** Ein- und Mehrkanalkontakt, Leerzustand, steigender/fallender Trend, teilweise angereicherte Akte. Der Trend benötigt einen gleichwertigen Textwert. Der Adapter liefert Werte, Skala, Trendtext, zusammengeführte Identität und Rechte je Feld. [ContactDossier](contact-dossier/contact-dossier-specification.md)
 
 ## Kalender und Terminfindung · #kalender
 
@@ -54,7 +54,7 @@ Die Anwendung liefert Sprache, Zeitdarstellung, Fehlertexte und zugängliche Nam
 
 **Adapter.** Liefert dargestellten Tag, Zeitzone, Quelle und Zeitbereich der Einträge, Teilnehmerverfügbarkeit je Vorschlag und Rechte auf Einladung oder Aufgabenerstellung. Ein vorgeschlagener Termin bleibt bis zur Bestätigung ein Vorschlag. Das Datenmodell muss lokale Tagesgrenzen und mehrdeutige Uhrzeiten unterscheiden können.
 
-**Abnahme und offene Grenze.** Stories mit mehreren Quellen, Fokuszeit, belegtem/freiem Slot, Einladungsergebnis und Nachbereitung. Je Eintrag müssen Quelle und Zeitpunkt textlich erkennbar sein. Offen sind Kollisionslayout für parallele Termine, ganztägige/mehrtägige Ereignisse und die Zuständigkeit für eine geänderte Verfügbarkeit kurz vor dem Versand.
+**Abnahme und offene Grenze.** Stories mit mehreren Quellen, Fokuszeit, belegtem/freiem Slot, Einladungsergebnis und Nachbereitung. Je Eintrag müssen Quelle und Zeitpunkt textlich erkennbar sein. Zeitlich überlappende Termine teilen eine Zeile. Ganztägige und mehrtägige Ereignisse stehen darüber. Der Adapter prüft vor dem Einladen die Verfügbarkeit und ersetzt bei einem Konflikt die Vorschläge. [SchedulePlanner](schedule-planner/schedule-planner-specification.md)
 
 ## Aufgaben und Fristen · #aufgaben
 
@@ -62,7 +62,7 @@ Die Anwendung liefert Sprache, Zeitdarstellung, Fehlertexte und zugängliche Nam
 
 **Adapter.** Liefert Aufgaben, Verantwortliche, Quelle, absolute Frist samt lokalisierter Anzeige, Status und zulässige Mutationen. Rückmeldungen zu Abschluss, Extraktionsfreigabe und Follow-up werden getrennt verarbeitet. Core Checkbox, Avatar, List, Badge, Card und Button sind hierfür vorhanden.
 
-**Abnahme und offene Grenze.** Offene, fällige, erledigte und vorgeschlagene Aufgaben, Vertragsfrist, ausstehende Antwort, gescheiterter Abschluss. Eine per Tastatur umgeschaltete Aufgabe behält eine verständliche Position bzw. Statusmeldung. Offen sind Rücknahme eines Abschlusses und die fachliche Berechnung/Eskalation von Fristen.
+**Abnahme und offene Grenze.** Offene, fällige, erledigte und vorgeschlagene Aufgaben, Vertragsfrist, ausstehende Antwort, gescheiterter Abschluss. Eine per Tastatur umgeschaltete Aufgabe behält eine verständliche Position bzw. Statusmeldung. Mit entsprechender Berechtigung lassen sich Aufgaben wieder öffnen. Fristen und Eskalation kommen aus dem Adapter. [TaskBoard](task-board/task-board-specification.md)
 
 ## Notizen und Wissen · #notizen
 
@@ -70,8 +70,11 @@ Die Anwendung liefert Sprache, Zeitdarstellung, Fehlertexte und zugängliche Nam
 
 **Adapter.** Liefert Notiz-ID und Revision, Kontextlinks, Anhänge, Suchtreffer und Rechte. Meldet Speichern, explizite Übernahme und Suchwunsch. Der vorhandene MarkdownEditor bietet die Markdown-Bearbeitung. Diktat und RichTextEditor haben eigene bestätigte Dokumentverträge.
 
-**Abnahme und offene Grenze.** Verknüpfte Notiz, Diktat ohne Berechtigung, Zusammenfassung vor und nach Freigabe, leere Suche und Speicherkonflikt. Natürliche Sprache einschließlich Trefferzahl kommt aus der Anwendung. Offen sind das kanonische Speicherformat, Revisionskonflikte und die Freigabe eines generierten Dokuments für weitere Personen.
+**Abnahme und offene Grenze.** Verknüpfte Notiz, Diktat ohne Berechtigung, Zusammenfassung vor und nach Freigabe, leere Suche und Speicherkonflikt. Natürliche Sprache einschließlich Trefferzahl kommt aus der Anwendung. Die erste Version speichert Markdown. Bei einem Konflikt bleibt der lokale Entwurf erhalten. Teilen erfordert die separate Freigabe des übernommenen Dokuments. [KnowledgeNotes](knowledge-notes/knowledge-notes-specification.md)
 
 ## Readiness
 
-Für diese acht Muster liegen fachliche Grenzen und überprüfbare Szenarien vor. Es gibt noch keine acht eigenständigen Produkt-Stories oder finalisierten Komponenten-APIs. Für die READY-Bewertung fehlen die oben benannten fachlichen Entscheidungen, komponentenspezifische DOM-/Fokusverträge und die projektweit geforderte Abnahme der dazugehörigen Core-Bausteine. Das App-Layout ist separat im Layout-Paket spezifiziert.
+Die [bestätigten Entscheidungen C1–C8](bodywork-implementation-decisions-2026-12-03.md)
+und die verlinkten Readiness-Bewertungen definieren den implementierten
+Umfang. Die Anwendung liefert jeweils Daten, Berechtigungen, Texte,
+Persistenz und Dienstaktionen. Jeder Export hat eigene Storybook-Beispiele.

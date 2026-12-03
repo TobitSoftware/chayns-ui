@@ -31,7 +31,7 @@ eine dokumentierte Specification und Readiness-Bewertung unter `docs/`.
 | [`@chayns-ui/core`](./packages/core) | React-Core-Komponenten (ESM-only, explizite CSS-Exports) |
 | [`@chayns-ui/tokens`](./packages/tokens) | generierte Token-Stylesheets und optionaler Accent-Resolver |
 | [`@chayns-ui/layout`](./packages/layout) | AppLayout und Tabs |
-| [`@chayns-ui/business`](./packages/business) | SideKickInput, TeamTalkInput und MarkdownEditor |
+| [`@chayns-ui/business`](./packages/business) | SideKickInput, TeamTalkInput, MarkdownEditor und acht Adapter-basierte Produktmuster |
 
 ## In einem Projekt verwenden
 
@@ -78,6 +78,8 @@ alternativ steht gebündelt `styles.css` zur Verfügung.
 Der Anwendungseinstieg setzt Farbmodus und Dichte gemeinsam auf dem Dokumentelement, zum Beispiel `<html class="theme-light theme-density-m">`. Die Baseline enthält Skala, Motion und Farben. Die Komponentenbeispiele in Storybook zeigen ihre öffentlichen CSS-Imports. Die [Core-Paketdokumentation](./packages/core/README.md) enthält die vollständige Zuordnung sowie die Diagnose bei abweichender Button-Höhe.
 
 Der [Bodywork-Abgleich vom 03.12.2026](./docs/03-components/bodywork-audit-2026-12-03.md) dokumentiert die Browsermessungen und offenen Designentscheidungen. Die [Business-Spezifikationen](./docs/03-components/business-pattern-specifications.md) beschreiben die acht Produktmuster und ihre Consumer-Adapter.
+
+Die [Business-Beispiele](./docs/03-components/business-pattern-specifications.md) umfassen Prioritäts-Postfach, Mehrkanal-Composer, KI-Freigaben, TeamTalk, Kontaktakte, Kalender, Aufgaben und Notizen.
 
 ## Lokal entwickeln
 
