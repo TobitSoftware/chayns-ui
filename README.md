@@ -68,9 +68,7 @@ export function Example() {
 }
 ```
 
-Komponenten- und Token-CSS werden **ausdrücklich** importiert. Die Bibliothek lädt
-keine Fonts, injiziert kein CSS und kalibriert keine Accent-Farbe zur Laufzeit.
-Dadurch landet nur das im Bundle, was tatsächlich genutzt wird.
+Der globale Import von `@chayns-ui/tokens/baseline.css` (Alias `@chayns-ui/tokens/token.css`) lädt Roboto und Font Awesome 7 vom chayns-CDN. Er setzt auf `html` die vererbbare Basisgröße aus `--fs-body`: S 12,6 px, M 14 px und L 15,75 px. Komponentenspezifische Textrollen verwenden weiterhin ihre eigenen Tokens. Importiere zusätzlich das CSS der verwendeten Komponenten.
 
 Verfügbare CSS-Exports von `@chayns-ui/core` umfassen `button.css`, `card.css`,
 `avatar.css`, `list.css`, `accordion.css`, `badge.css`, `banner.css`,

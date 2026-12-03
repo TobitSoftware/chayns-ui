@@ -2,7 +2,7 @@ import type { StorybookConfig } from '@storybook/react-vite';
 
 const config: StorybookConfig = {
   stories: ['../packages/*/stories/**/*.stories.@(ts|tsx)'],
-  staticDirs: ['./public'],
+  staticDirs: ['./public', { from: '../packages/tokens/dist', to: '/theme' }],
   addons: ['@storybook/addon-docs', '@storybook/addon-a11y', '@storybook/addon-vitest'],
   typescript: {
     reactDocgen: 'react-docgen-typescript',

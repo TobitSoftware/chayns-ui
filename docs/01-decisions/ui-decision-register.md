@@ -647,3 +647,10 @@ Stepper now have bounded READY assessments. Manual release evidence remains sepa
   existing viewport fallback, constrained-width wrapping and native trigger prop/ref
   mapping. precision defaults to 0. Tooltip and Stepper have bounded READY assessments.
 - Git access will be supplied by the user before transferring the prepared release MR.
+
+## Confirmed on 2026-12-03
+
+- The global token stylesheet provisions Roboto and Font Awesome 7 from the chayns CDN. Root text uses the density-dependent Bodywork body role. Per-component stylesheet imports and typography roles remain part of the public integration contract.
+- Button supports public pill, md and sm radii. Action and SideKick motion follow the current Bodywork timings, including immediate composer height changes and spring translation of the controls.
+- MessageBox supports neutral, admin and warning notices, a semantic heading, decorative icon and action. Static notices use note semantics. Only an explicitly urgent dynamic warning uses alert.
+- Product patterns are Business components with typed consumer adapters for data, permissions and mutations. Dialog and Drawer specification and implementation are deferred by the user.

@@ -163,7 +163,7 @@ Core-Komponenten besitzen grundsätzlich **keine lokale S/M/L-size-Prop**. Eine 
 * Standard-CSS oder Build-Time-CSS mit normalem CSS-Output,
 * Komponenten verwenden Design Tokens und CSS Custom Properties,
 * keine frei erfundenen Styling-Werte in Komponenten,
-* Fonts werden nicht durch die Komponenten geladen oder global gesetzt.
+* Die globale Token-Baseline lädt Roboto und Font Awesome 7 vom chayns-CDN und setzt auf dem Dokumentelement Roboto und die dichteabhängige Basisgröße `--fs-body`. Komponenten erben die Schriftfamilie und nutzen ihre spezifizierten Textrollen.
 
 Für jede implementierte Komponente ist Bodywork die verbindliche visuelle und interaktive Referenz, soweit Bodywork den jeweiligen Zustand beschreibt. Geometrie, Tokens, Zustände, Responsivität und Übergänge werden dort exakt nachvollzogen; eine bloß ähnliche Umsetzung ist nicht ausreichend. Native HTML bestimmt nur Verhalten, das Bodywork nicht gestaltet oder anders festlegt. Abweichungen benötigen eine ausdrückliche, dokumentierte chayns-UI-Entscheidung. Die Specification hält die geprüften Bodywork-Zustände und die zugehörige Reduced-Motion-Behandlung fest.
 

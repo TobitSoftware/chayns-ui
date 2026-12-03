@@ -1,0 +1,33 @@
+@import url('https://api.chayns-static.space/font-awesome/v7/css/all.min.css');
+
+@font-face {
+  font-family: Roboto;
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url('https://api.chayns-static.space/font/Roboto/Regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: Roboto;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('https://api.chayns-static.space/font/Roboto%20Regular/Regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: Roboto;
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('https://api.chayns-static.space/font/Roboto%20Medium/Regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: Roboto;
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('https://api.chayns-static.space/font/Roboto/Bold.woff2') format('woff2');
+}

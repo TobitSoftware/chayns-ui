@@ -22,6 +22,8 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
+    "./token.css": "./dist/baseline.css",
+    "./fonts.css": "./dist/fonts.css",
     "./baseline.css": "./dist/baseline.css",
     "./color.css": "./dist/color.css",
     "./scale.css": "./dist/scale.css",

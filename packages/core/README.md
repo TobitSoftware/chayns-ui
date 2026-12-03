@@ -32,7 +32,7 @@ import '@chayns-ui/core/button.css';
 <IconButton aria-label="Optionen" icon="fa-ellipsis" variant="ghost" />;
 ```
 
-Die Anwendung setzt auf `html` einen Farbmodus (`theme-light`, `theme-dark` oder `theme-auto`) und genau eine Dichteklasse (`theme-density-s`, `theme-density-m` oder `theme-density-l`). M ist der Standard. Die Baseline enthält bereits Skala, Motion und Farben. Der Host stellt seine Schrift und für Icons die vereinbarten FontAwesome-Gewichte bereit.
+Die Anwendung setzt auf `html` einen Farbmodus (`theme-light`, `theme-dark` oder `theme-auto`) und genau eine Dichteklasse (`theme-density-s`, `theme-density-m` oder `theme-density-l`). M ist der Standard. Die Baseline enthält bereits Skala, Motion und Farben. Die Baseline lädt Roboto und Font Awesome 7 vom chayns-CDN und setzt die Basisgröße auf `html` über `--fs-body` (S 12,6 px, M 14 px, L 15,75 px).
 
 ## Enthaltene Komponenten
 
