@@ -85,3 +85,12 @@ export type {
   ContactDossierProps,
   ContactField,
 } from './components/contact-dossier/ContactDossier.js';
+
+export { default as SchedulePlanner } from './components/schedule-planner/SchedulePlanner.js';
+export type {
+  SchedulePlannerAdapter,
+  SchedulePlannerProps,
+  CalendarProposal,
+  AvailabilitySlot,
+  ScheduledEvent,
+} from './components/schedule-planner/SchedulePlanner.js';

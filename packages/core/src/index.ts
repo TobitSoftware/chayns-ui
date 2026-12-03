@@ -315,3 +315,18 @@ export type {
   ContactChannel,
   RelationshipTrendProps,
 } from './components/contact-profile/ContactProfile.types.js';
+
+export { default as DayAgenda } from './components/day-agenda/DayAgenda.js';
+export {
+  AgendaEventKinds,
+  AGENDA_EVENT_KINDS,
+  AgendaSourceTones,
+  AGENDA_SOURCE_TONES,
+} from './components/day-agenda/DayAgenda.types.js';
+export type {
+  DayAgendaProps,
+  AgendaEvent,
+  AgendaGroup,
+  AgendaEventKind,
+  AgendaSourceTone,
+} from './components/day-agenda/DayAgenda.types.js';

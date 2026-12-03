@@ -1,0 +1,30 @@
+## Einsatz
+
+Show controlled calendar rows, overlapping events and all-day items.
+
+## Nicht geeignet
+
+Für die Eingabe eines einzelnen Datums.
+
+## Alternativen
+
+CalendarDatePicker für eine Datumsauswahl.
+
+## Gut kombinierbar
+
+Neben dem Terminvorschlag einer Kalenderansicht.
+
+## Verwendung
+
+Importiere das zum Baustein gehörige CSS am Verwendungsort.
+
+```tsx
+import '@chayns-ui/core/day-agenda.css';
+import { DayAgenda } from '@chayns-ui/core';
+
+<DayAgenda dayLabel="Donnerstag, 3. Dezember" groups={[]} />;
+```
+
+## Besonderheiten
+
+Die Anwendung liefert Zeiten, Quellen und lokalisierte Beschriftungen.

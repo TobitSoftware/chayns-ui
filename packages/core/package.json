@@ -66,6 +66,7 @@
     "./conversation-entry.css": "./dist/conversation-entry.css",
     "./composer-frame.css": "./dist/composer-frame.css",
     "./contact-profile.css": "./dist/contact-profile.css",
+    "./day-agenda.css": "./dist/day-agenda.css",
     "./styles.css": "./dist/styles.css",
     "./breadcrumb.css": "./dist/breadcrumb.css",
     "./pagination.css": "./dist/pagination.css",

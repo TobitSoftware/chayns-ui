@@ -1,0 +1,130 @@
+@import url('../button/button.css');
+
+@layer chayns.components {
+  .chayns-day-agenda {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+  }
+
+  .chayns-day-agenda__header,
+  .chayns-day-agenda__sources {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--k14);
+    padding: var(--k16) var(--k20);
+    border-block-end: 1px solid var(--border-soft);
+    color: var(--text);
+    font-size: var(--fs-body);
+    font-weight: 700;
+  }
+
+  .chayns-day-agenda__navigation {
+    display: flex;
+    align-items: center;
+    gap: var(--k14);
+  }
+
+  .chayns-day-agenda__sources {
+    justify-content: flex-start;
+    padding: var(--k10) var(--k20);
+    color: var(--text-3);
+    font-size: var(--fs-caption);
+    font-weight: 400;
+  }
+
+  .chayns-day-agenda__sources > span {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--k5);
+  }
+
+  .chayns-day-agenda__sources > span::before {
+    inline-size: 8px;
+    block-size: 8px;
+    border-radius: 50%;
+    background: var(--chayns-agenda-source, var(--accent));
+    content: '';
+  }
+
+  .chayns-day-agenda [data-tone='team'] {
+    --chayns-agenda-source: var(--accent-700);
+  }
+
+  .chayns-day-agenda [data-tone='subscription'] {
+    --chayns-agenda-source: #c98a3a;
+  }
+
+  .chayns-day-agenda__groups {
+    display: flex;
+    flex-direction: column;
+    gap: var(--k10);
+    padding: var(--k14) var(--k20);
+  }
+
+  .chayns-day-agenda__group {
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr);
+    gap: var(--k14);
+  }
+
+  .chayns-day-agenda__time {
+    padding-block-start: 2px;
+    color: var(--text-3);
+    font-size: var(--fs-caption);
+    overflow-wrap: anywhere;
+  }
+
+  .chayns-day-agenda__group ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--k10);
+    margin: 0;
+    padding: 0;
+  }
+
+  .chayns-day-agenda__event {
+    display: flex;
+    min-inline-size: min(100%, 12ch);
+    flex: 1;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--k10);
+    padding: var(--k10) var(--k14);
+    border-inline-start: 3px solid var(--chayns-agenda-source, var(--accent));
+    border-start-end-radius: 10px;
+    border-end-end-radius: 10px;
+    background: var(--surface-2);
+    color: var(--text);
+    overflow-wrap: anywhere;
+  }
+
+  .chayns-day-agenda__event[data-kind='focus'] {
+    border-inline-start-color: var(--accent);
+    background: var(--tint);
+    color: var(--accent);
+  }
+
+  .chayns-day-agenda__event[data-kind='suggestion'] {
+    border: 1.5px dashed var(--accent);
+    border-radius: 10px;
+    background: transparent;
+  }
+
+  .chayns-day-agenda__event-title {
+    font-size: var(--fs-body);
+    font-weight: 600;
+  }
+
+  .chayns-day-agenda__event-title a {
+    color: inherit;
+  }
+
+  .chayns-day-agenda__event-details {
+    color: var(--text-3);
+    font-size: var(--fs-caption);
+  }
+}
