@@ -33,13 +33,13 @@ Die Browser-Schriftprüfung lädt alle vier Roboto-Schnitte und die Regular-/Sol
 | Buttons und Aktionen | Button, IconButton, SplitButton | Primär, Outline, Ghost, Danger, Disabled und Loading sind dargestellt. Pill/MD/SM gelten für Button. Bei M misst ein textbasierter Primary 37,390625 px und Outline 39,390625 px bei DPR 1. Der IconButton ist 42 × 42 px. Separater SplitButton-Import bringt das Popup mit. Die Menü-Hälfte übernimmt die Button-Typografie. |
 | Ansichtswahl | SegmentedControl, Tabs | Schieber nutzt die Bodywork-Feder. Tabs behalten die bestätigten Layout-Varianten einschließlich Underline. Semantik und Tastaturvertrag der beiden Controls sind getrennt. |
 | Freie Eingabe | TextField, TextArea | Ruhe, Fokus, Wert, Readonly, Fehler, Disabled und Hilfe/Zähler. Label-Position folgt dem Feldpadding, die beiden Hälften des schwebenden Labels können unterschiedliche Oberflächenfarben haben. Die Mindesthöhe des TextArea beträgt konstante 84 px. Einheiten-Suffix und laufende Feldvalidierung haben noch keinen bestätigten Slot-/Statusvertrag. |
-| Personensuche und Auswahl | SearchBox, ComboBox | Die ComboBox-Spezifikation bestätigt für das Popup ausdrücklich 180 ms. Ein Wechsel auf das neue Bodywork-Timing braucht eine Entscheidung. Externe Treffer, Einzelauswahl und Mehrfachauswahl mit vorhandenen Stories. Kleine Hilfs- und Vorschlagstexte brauchen lesbaren Kontrast auch auf der aktiven Zeile. Bodyworks reine Suchpille und der Empfänger-Chip-Container haben unterschiedliche Anatomie. |
-| Datum/Zeit | DateTimePicker | Der bestehende Wheel-Picker folgt PICKER-008. Bodyworks Monatsraster hat zusätzlich Tagesnavigation und andere Fokusziele. Es fehlt eine Entscheidung zum Nebeneinander der beiden Picker. |
+| Personensuche und Auswahl | SearchBox, ComboBox | Die ComboBox übernimmt die aktuellen Bodywork-Timings für Eintritt und Austritt (COMBO-011). Externe Treffer, Einzelauswahl und Mehrfachauswahl mit vorhandenen Stories. Kleine Hilfs- und Vorschlagstexte brauchen lesbaren Kontrast auch auf der aktiven Zeile. Bodyworks reine Suchpille und der Empfänger-Chip-Container haben unterschiedliche Anatomie. |
+| Datum/Zeit | DateTimePicker | Der bestehende Wheel-Picker folgt PICKER-008. Bodyworks Monatsraster hat zusätzlich Tagesnavigation und andere Fokusziele. PICKER-009 bestätigt das zusätzliche Monatsraster. Die Einbettung und der Wochenbeginn stehen im [Design Review](date-time-picker/month-grid-design-review.md). |
 | Form-Controls | Checkbox, RadioGroup, Switch, Slider, Stepper | Checkbox-Markierung und Radiopunkt folgen Micro-Motion; Radio-Ring k20, Punkt k10. Switch-Track 42 × 24 px, Knopf k18, Verschiebung 18 px. Slider-Thumb folgt der neuen Hover-Skalierung. Der öffentliche Slider hat einen Griff. Zwei Griffe und das rollende Zahlenwerk sind zusätzliche Verträge. |
 | Listen und Flächen | Card, List | Vorhanden sind Card-Header und kompositionelle Listeneinträge mit Aktion, Beschreibung, Status oder Avatar. Lift, Icon und Hover verwenden die Referenz-Timings. Eine klickbare Card ist durch CARD-003 als eigenständige Variante ausgeschlossen. Weitere Muster sind begrenzter Inhalt mit Aufklappen und die Objekt-Timeline. |
 | Medien | Avatar, AvatarGroup | Bild/Initialen, Größenvarianten, optionale Kennzeichnung, gestapelte Gruppe und Überlauf. Bildraster mit bis zu vier Kacheln, Masonry und Detailbetrachtung sind zusätzliche Muster. |
-| Daten | DataTable, Progress, Spinner, Skeleton | Neue native Tabelle mit appgesteuerter Sortierung, Auswahl der geladenen Seite, Pagination und Detailansichten bei 760/520 px. Fortschritt, unbestimmtes Laden und Layout-Platzhalter haben eigene Semantik. SKEL-005 bestätigt die ältere Hintergrundanimation. Bodywork bewegt inzwischen eine Ebene linear per Transform. Der Wechsel ist als Designentscheidung offen. Die Bewegung einer Kennzahl bleibt eigenständig. |
-| Disclosures | Accordion, AccordionGroup | Standalone, Grouped, Wrapped, Liste und verschachtelte Gruppe sind als Stories vorhanden. Suche im aktiven Kopf benötigt einen unabhängigen Eingabeknoten neben dem Trigger. Bodyworks neuer Disclosure-Effekt und die ausdrücklich bestätigte Höhenanimation im Repository sind unterschiedliche Verträge. |
+| Daten | DataTable, Progress, Spinner, Skeleton | Neue native Tabelle mit appgesteuerter Sortierung, Auswahl der geladenen Seite, Pagination und Detailansichten bei 760/520 px. Fortschritt, unbestimmtes Laden und Layout-Platzhalter haben eigene Semantik. Der Skeleton-Shimmer bewegt eine Ebene linear per Transform (SKEL-005). Die Bewegung einer Kennzahl bleibt eigenständig. |
+| Disclosures | Accordion, AccordionGroup | Standalone, Grouped, Wrapped, Liste und verschachtelte Gruppe sind als Stories vorhanden. Die kontrollierte Suche sitzt im aktiven Kopf als Geschwisterelement des nativen Triggers. Der Consumer behält den Wert. Der aktualisierte Disclosure-Effekt nutzt eine Feder auf der sichtbaren Bewegung (ACC-005). |
 | Navigation | Breadcrumb, Pagination | Breadcrumb für Hierarchie und Pagination für seitenweises Laden. Bereichs-/Seitengrößenbeschriftung liegt bei DataTable. Setup-Assistent und Command Palette sind eigene Interaktionsmuster. |
 | Status | Badge, Banner, MessageBox | Statisches Badge, persistentes Banner und drei MessageBox-Töne. Statische MessageBox hat Hinweis-Semantik; ein explizit dringender dynamischer Hinweis darf ein Alert sein. Entfernbare Tags, Reaktionen und Verifizierungskennzeichen haben andere Bedeutung. |
 | Overlays und Feedback | Popup, PopupList, Tooltip | Popup und Dropdown sind benutzbar. Tooltip ergänzt die Referenz um bestätigte Fokus-/Touch-Bedienung. Context Menu und Toast-Warteschlange benötigen eigene Fokus- und Lebenszyklusverträge. Dialoge und Drawer wurden vom Nutzer zurückgestellt. |
@@ -55,10 +55,31 @@ Die Browser-Schriftprüfung lädt alle vier Roboto-Schnitte und die Regular-/Sol
 | Datei-Upload | Auswahlbutton plus Drop-Zone; je Datei Name, Größe und Zustand | Kontrollierte Dateiidentität, Prüfung, Abbruch, Retry und Zuständigkeit für Transport |
 | Expandable Content, Timeline | Ghost-Auslöser, Ereignis mit Akteur und Zeitpunkt | Kürzungsgrenze und Fokus beim Schließen; Link-/Actor-Vertrag eines Eintrags |
 | Bildraster, Masonry, Bilddetail | Raster bis vier Bilder; Masonry für freie Bildreihenfolge | Accessible Names, Zählweise verdeckter Bilder und Navigation im Detail |
-| Accordion mit Suche | Suche gilt nur für den geöffneten Eintrag, Kopf hat getrennte Fokusziele | Suchwert beim Schließen sowie interne/externe Filterung |
 | Setup-Assistent, Command Palette | Feste Schrittfolge; globaler Schnellzugriff mit sichtbaren Alternativen | Rücksprung zu abgeschlossenen Schritten; Ownership von Tastenkürzel, Befehlen und Navigation |
 | Status- und Reaktionschips | Verifikation bei bestätigter Identität; Tags mit Entfernen; Reaktion mit Zähler | Änderungsvorschläge, Identitätsnachweis und zugängliche Namen der einzelnen Aktionen |
 | Bereichszustände, Toast, Context Menu | Empty/Loading/Error/Partial/Offline; drei sichtbare Toasts, Pause bei Hover/Fokus/inaktivem Fenster; destruktive Menüaktion zuletzt | Öffentliche Zusammensetzung und Retry-Vertrag; Timer-/Ankündigungsregeln; Kontextauslöser und Fokus-Rückgabe |
 | Produktmuster | Acht Spezifikationsentwürfe mit typisierten Consumer-Adaptern | Fachliche Entscheidungen und komponentenspezifische Abnahme gemäß [Business-Spezifikationen](business-pattern-specifications.md) |
 
 Die Build- und Browserprüfungen decken die ausführbaren Stories ab. Für eine allgemeine Paritätsfreigabe fehlen unter anderem die offenen Muster, ein vollständiger Vergleich aller visuellen Zustände bei identischen Daten und Themen sowie manuelle Screenreader- und Geräteabnahmen.
+
+## Ableitbare Technik und fachliche Entscheidungen
+
+- **Bereichsslider.** Zwei separat benannte Griffe mit konstanter Tab-Reihenfolge
+  lassen sich aus dem zugänglichen Slider-Muster ableiten. Einfache Pointer-Bedienung
+  muss auch ohne Ziehen möglich sein. Die fachliche Wahl zwischen begrenzten,
+  überkreuzbaren oder getauschten Griffen bestimmt den Wertevertrag.
+  [WAI-ARIA Slider mit mehreren Griffen](https://www.w3.org/WAI/ARIA/apg/patterns/slider-multithumb/)
+  · [WCAG 2.2 zu Ziehbewegungen](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html)
+- **Dateiauswahl.** Ein zugänglich beschriftetes natives Dateifeld mit sichtbarem
+  Auswahlknopf bietet denselben Einstieg wie die Drop-Zone. Das Produkt entscheidet,
+  wann übertragen wird, welche Daten geprüft werden und wer Fehler, Abbruch oder
+  Wiederholung verantwortet. Die bestätigten Consumer-Adapter sind der Ausgangspunkt
+  für die Vertragsentwürfe.
+- **Rollende Zahl.** Bodywork bestimmt Ziffernfolge, Bewegungsrichtung und Timing.
+  Das bestehende Lokalisierungsprinzip legt nahe, formatierten Text vom Consumer
+  zu erhalten und den identischen Endwert zugänglich auszugeben. Der Umfang der
+  Animation für Vorzeichen, Gruppen und Zahlensysteme bleibt im Design Review.
+- **Business-Muster.** Bodywork bestimmt sichtbare Zustände und ihre Anordnung.
+  Native Semantik, Fokus, Texte und technische Adapter sind im Rahmen der
+  bestätigten Regeln spezifizierbar. Versand, Rollen, Freigaben, Fristen und
+  Konfliktauflösung brauchen fachlich bestätigte Zustandswechsel.
