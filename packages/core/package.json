@@ -54,6 +54,7 @@
     "./tag.css": "./dist/tag.css",
     "./reaction-chip.css": "./dist/reaction-chip.css",
     "./verification-badge.css": "./dist/verification-badge.css",
+    "./image-gallery.css": "./dist/image-gallery.css",
     "./styles.css": "./dist/styles.css",
     "./breadcrumb.css": "./dist/breadcrumb.css",
     "./pagination.css": "./dist/pagination.css",

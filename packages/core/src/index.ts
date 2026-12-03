@@ -244,3 +244,15 @@ export { default as ReactionChip } from './components/reaction-chip/ReactionChip
 export type { ReactionChipProps } from './components/reaction-chip/ReactionChip.js';
 export { default as VerificationBadge } from './components/verification-badge/VerificationBadge.js';
 export type { VerificationBadgeProps } from './components/verification-badge/VerificationBadge.js';
+
+export { default as ImageGallery } from './components/image-gallery/ImageGallery.js';
+export {
+  ImageGalleryLayouts,
+  IMAGE_GALLERY_LAYOUTS,
+} from './components/image-gallery/ImageGallery.types.js';
+export type {
+  GalleryImage,
+  GalleryDetail,
+  ImageGalleryLayout,
+  ImageGalleryProps,
+} from './components/image-gallery/ImageGallery.types.js';
