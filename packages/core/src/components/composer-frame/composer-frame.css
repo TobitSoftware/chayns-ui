@@ -1,0 +1,65 @@
+@import url('../button/button.css');
+
+@layer chayns.components {
+  .chayns-composer-frame {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+  }
+
+  .chayns-composer-frame__header,
+  .chayns-composer-frame__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--k10);
+    padding: var(--k14) var(--k20);
+  }
+
+  .chayns-composer-frame__header {
+    border-block-end: 1px solid var(--border);
+  }
+
+  .chayns-composer-frame__heading {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--k10);
+    color: var(--text);
+    font-size: var(--fs-body);
+    font-weight: 600;
+  }
+
+  .chayns-composer-frame__heading > .chayns-button-icon {
+    color: var(--accent);
+  }
+
+  .chayns-composer-frame__status {
+    color: var(--text-3);
+    font-size: var(--fs-caption);
+  }
+
+  .chayns-composer-frame__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--k12);
+    padding: var(--k18) var(--k20);
+  }
+
+  .chayns-composer-frame__body .chayns-text-area__input {
+    min-block-size: calc(120 * var(--u));
+  }
+
+  .chayns-composer-frame__footer {
+    border-block-start: 1px solid var(--border);
+    background: var(--surface-2);
+  }
+
+  .chayns-composer-frame__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--k10);
+    margin-inline-start: auto;
+  }
+}

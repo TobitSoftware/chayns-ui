@@ -303,3 +303,6 @@ export type { TaskRowProps } from './components/task-row/TaskRow.js';
 
 export { default as ConversationEntry } from './components/conversation-entry/ConversationEntry.js';
 export type { ConversationEntryProps } from './components/conversation-entry/ConversationEntry.js';
+
+export { default as ComposerFrame } from './components/composer-frame/ComposerFrame.js';
+export type { ComposerFrameProps } from './components/composer-frame/ComposerFrame.js';

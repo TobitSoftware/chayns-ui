@@ -62,3 +62,19 @@ export type {
   ThreadReaction,
   ThreadReactionRequest,
 } from './components/team-talk-thread/TeamTalkThread.js';
+
+export { default as MultiChannelComposer } from './components/multi-channel-composer/MultiChannelComposer.js';
+export {
+  DeliveryStates,
+  DELIVERY_STATES,
+} from './components/multi-channel-composer/MultiChannelComposer.types.js';
+export type {
+  MultiChannelComposerAdapter,
+  MultiChannelComposerProps,
+  MultiChannelComposerLabels,
+  MessageRecipient,
+  MultiChannelDraft,
+  ChannelDelivery,
+  DeliveryRequest,
+  DeliveryState,
+} from './components/multi-channel-composer/MultiChannelComposer.types.js';
