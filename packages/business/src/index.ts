@@ -27,3 +27,11 @@ export type {
   SideKickAgentSelector,
   SideKickInputProps,
 } from './components/sidekick-input/SideKickInput.types.js';
+
+export { default as AiApproval } from './components/ai-approval/AiApproval.js';
+export type {
+  AiApprovalProps,
+  AiApprovalRecord,
+  AiApprovalRequest,
+  AiApprovalAdapter,
+} from './components/ai-approval/AiApproval.js';

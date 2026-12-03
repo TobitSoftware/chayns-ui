@@ -286,3 +286,10 @@ export type {
   ContextMenuProps,
   ContextMenuItem,
 } from './components/context-menu/ContextMenu.types.js';
+
+export { default as ApprovalCard } from './components/approval-card/ApprovalCard.js';
+export { ApprovalStates, APPROVAL_STATES } from './components/approval-card/ApprovalCard.types.js';
+export type {
+  ApprovalCardProps,
+  ApprovalState,
+} from './components/approval-card/ApprovalCard.types.js';

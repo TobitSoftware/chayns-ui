@@ -1,0 +1,91 @@
+@import url('../button/button.css');
+@import url('../spinner/spinner.css');
+
+@layer chayns.components {
+  .chayns-approval-card {
+    padding: var(--k14) var(--k16);
+    border: 1.5px solid var(--accent);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--text);
+    transition:
+      border-color var(--dur-micro) var(--ease-enter),
+      background-color var(--dur-micro) var(--ease-enter);
+  }
+
+  .chayns-approval-card[data-state='success'] {
+    border-color: var(--success);
+    background: var(--success-bg);
+  }
+
+  .chayns-approval-card[data-state='error'] {
+    border-color: var(--danger);
+    background: var(--danger-bg);
+  }
+
+  .chayns-approval-card[data-state='rejected'] {
+    border-color: var(--border);
+    background: var(--surface-2);
+  }
+
+  .chayns-approval-card__header,
+  .chayns-approval-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--k10);
+  }
+
+  .chayns-approval-card__actions {
+    gap: var(--k8);
+  }
+
+  .chayns-approval-card__icon {
+    display: inline-flex;
+    inline-size: var(--k36);
+    block-size: var(--k36);
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: var(--surface-alt);
+    color: var(--accent);
+    font-size: var(--fs-bodyl);
+  }
+
+  .chayns-approval-card__title {
+    font-size: var(--fs-body);
+    font-weight: 600;
+  }
+
+  .chayns-approval-card__origin {
+    color: var(--text-3);
+    font-size: var(--fs-caption);
+  }
+
+  .chayns-approval-card__status {
+    margin-inline-start: auto;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: var(--surface-alt);
+    color: var(--text-2);
+    font-size: var(--fs-micro);
+    font-weight: 600;
+  }
+
+  .chayns-approval-card__details {
+    margin: var(--k10) 0 var(--k12);
+    padding: var(--k10) var(--k12);
+    border-radius: 8px;
+    background: var(--surface-alt);
+    color: var(--text-2);
+    font-size: var(--fs-body);
+    overflow-wrap: anywhere;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .chayns-approval-card {
+      transition: none;
+    }
+  }
+}

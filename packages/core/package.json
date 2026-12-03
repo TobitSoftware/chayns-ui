@@ -60,6 +60,7 @@
     "./section-state.css": "./dist/section-state.css",
     "./toast-queue.css": "./dist/toast-queue.css",
     "./context-menu.css": "./dist/context-menu.css",
+    "./approval-card.css": "./dist/approval-card.css",
     "./styles.css": "./dist/styles.css",
     "./breadcrumb.css": "./dist/breadcrumb.css",
     "./pagination.css": "./dist/pagination.css",
