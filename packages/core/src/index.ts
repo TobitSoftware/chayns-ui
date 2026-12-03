@@ -306,3 +306,12 @@ export type { ConversationEntryProps } from './components/conversation-entry/Con
 
 export { default as ComposerFrame } from './components/composer-frame/ComposerFrame.js';
 export type { ComposerFrameProps } from './components/composer-frame/ComposerFrame.js';
+
+export { default as ContactProfile } from './components/contact-profile/ContactProfile.js';
+export { default as RelationshipTrend } from './components/contact-profile/RelationshipTrend.js';
+export type {
+  ContactProfileProps,
+  ContactHistoryEvent,
+  ContactChannel,
+  RelationshipTrendProps,
+} from './components/contact-profile/ContactProfile.types.js';

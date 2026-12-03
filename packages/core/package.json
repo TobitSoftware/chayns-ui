@@ -65,6 +65,7 @@
     "./task-row.css": "./dist/task-row.css",
     "./conversation-entry.css": "./dist/conversation-entry.css",
     "./composer-frame.css": "./dist/composer-frame.css",
+    "./contact-profile.css": "./dist/contact-profile.css",
     "./styles.css": "./dist/styles.css",
     "./breadcrumb.css": "./dist/breadcrumb.css",
     "./pagination.css": "./dist/pagination.css",

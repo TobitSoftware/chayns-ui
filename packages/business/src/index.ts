@@ -78,3 +78,10 @@ export type {
   DeliveryRequest,
   DeliveryState,
 } from './components/multi-channel-composer/MultiChannelComposer.types.js';
+
+export { default as ContactDossier } from './components/contact-dossier/ContactDossier.js';
+export type {
+  ContactDossierAdapter,
+  ContactDossierProps,
+  ContactField,
+} from './components/contact-dossier/ContactDossier.js';
