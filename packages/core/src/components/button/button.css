@@ -15,19 +15,19 @@
     color: var(--text);
     cursor: pointer;
     transition:
-      background 0.2s ease,
-      color 0.2s ease,
-      border-color 0.2s ease,
-      box-shadow 0.2s ease,
-      transform 0.15s ease,
-      filter 0.2s ease;
+      background var(--dur-micro) var(--ease-enter),
+      color var(--dur-micro) var(--ease-enter),
+      border-color var(--dur-micro) var(--ease-enter),
+      box-shadow var(--dur-micro) var(--ease-enter),
+      transform var(--dur-micro) var(--ease-enter),
+      filter var(--dur-micro) var(--ease-enter);
   }
 
   .chayns-button {
     transition:
-      transform 0.14s ease,
-      box-shadow 0.18s ease,
-      filter 0.18s ease;
+      transform var(--dur-micro) var(--ease-enter),
+      box-shadow var(--dur-micro) var(--ease-enter),
+      filter var(--dur-micro) var(--ease-enter);
     gap: var(--sp-2);
     padding-block: var(--btn-py);
     padding-inline: var(--btn-px);
@@ -164,20 +164,20 @@
   @media (hover: hover) {
     .chayns-button:hover:not(:disabled) {
       filter: brightness(1.06);
-      transform: translateY(-1px);
+      transform: translateY(calc(-1 * var(--motion-lift-s)));
     }
 
     :where(.chayns-button--primary, .chayns-icon-button--primary):hover:not(:disabled) {
       background: var(--accent-hover);
       box-shadow: var(--shadow-btn-hover);
-      transform: translateY(-1px);
+      transform: translateY(calc(-1 * var(--motion-lift-s)));
     }
 
     :where(.chayns-button--outline, .chayns-icon-button--outline):hover:not(:disabled) {
       background: var(--accent);
       color: var(--on-accent);
       box-shadow: var(--shadow-btn-hover);
-      transform: translateY(-1px);
+      transform: translateY(calc(-1 * var(--motion-lift-s)));
     }
 
     :where(.chayns-button--ghost, .chayns-icon-button--ghost):hover:not(:disabled) {
@@ -187,11 +187,11 @@
 
     :where(.chayns-button--danger, .chayns-icon-button--danger):hover:not(:disabled) {
       background: var(--danger-bg-hover);
-      transform: translateY(-1px);
+      transform: translateY(calc(-1 * var(--motion-lift-s)));
     }
 
     .chayns-icon-button:hover:not(:disabled) {
-      transform: translateY(-2px);
+      transform: translateY(calc(-1 * var(--motion-lift-m)));
       box-shadow: 0 7px 16px -6px rgb(var(--accent-rgb), 0.55);
     }
 
@@ -231,11 +231,11 @@
   }
 
   :is(.chayns-button, .chayns-icon-button):active:not(:disabled) {
-    transform: translateY(0) scale(0.97);
+    transform: translateY(0) scale(var(--motion-scale-press));
   }
 
   .chayns-icon-button:active:not(:disabled) {
-    transform: translateY(0) scale(0.9);
+    transform: translateY(0) scale(var(--motion-scale-press-s));
   }
 
   :where(.chayns-button--primary, .chayns-icon-button--primary):active:not(:disabled) {

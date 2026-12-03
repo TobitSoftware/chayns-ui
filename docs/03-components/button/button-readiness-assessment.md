@@ -86,3 +86,5 @@ dependencies or tokens are added, and no open design review blocks this correcti
 ## Button radius, 2026-12-03
 
 READY for BUTTON-018. Bodywork Buttons, radius examples and the user-confirmed API establish Pill 999px, MD 10px and SM 6px across densities and interaction states. Core/Button:Radii displays all three via the public prop. Verify computed corners at S/M/L and equal bounds for equal content. Existing Reduced Motion, forced-colors, native semantics, target and keyboard contracts apply. Open design-review items for this change: none.
+
+READY for BUTTON-019. On 2026-12-03 the current Bodywork `.btn-anim` and `.tr` timings were checked against the released motion tokens (140ms and the enter curve). Existing Button/IconButton state stories cover hover/press, focus, disabled and Reduced Motion.

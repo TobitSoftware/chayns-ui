@@ -196,16 +196,15 @@ No programmatic focus or restoration. The native button receives focus. `:focus-
 
 ## Motion Contract — Required
 
-User-confirmed Bodywork motion correction, checked 2026-10-06 (BUTTON-017).
+User-confirmed Bodywork motion correction, rechecked 2026-12-03 (BUTTON-019).
 Button follows `#motion` / `.btn-anim`: enabled hover lifts `-1px` and applies
 `brightness(1.06)`; press resets vertical translation and uses `scale(.97)`.
-Transitions are `transform 140ms ease`, `box-shadow 180ms ease`, and `filter 180ms ease`.
+Transitions are `transform`, `box-shadow` and `filter`, each using `--dur-micro` and `--ease-enter`.
 Existing variant colors and native disabled/loading behavior are retained.
 
 IconButton follows its separate `.icon-btn` / `.tr` evidence: hover lifts `-2px`
 with `0 7px 16px -6px rgba(var(--accent-rgb),.55)` shadow, press resets translation
-and uses `scale(.9)`. Existing `.tr` transitions remain: transform 150ms ease,
-background/color/border/shadow/filter 200ms ease. These literal shadow values and
+and uses `scale(.9)`. Existing `.tr` transitions remain: transform, background, color, border-color, box-shadow and filter all use `--dur-micro` and `--ease-enter`. These literal shadow values and
 non-transform transitions are checked Bodywork property evidence, not new tokens.
 Press rules take precedence over simultaneous hover for both components. Focus-visible
 rings retain priority over hover shadows so pointer hover cannot hide keyboard focus.
