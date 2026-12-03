@@ -1,0 +1,114 @@
+@import url('../button/button.css');
+
+@layer chayns.components {
+  .chayns-file-upload__zone {
+    margin-block-end: var(--k14);
+    padding: var(--k26) var(--k20);
+    border: 2px dashed var(--input-border);
+    border-radius: 12px;
+    background: var(--surface-2);
+    text-align: center;
+    transition:
+      border-color var(--dur-micro) var(--ease-enter),
+      background-color var(--dur-micro) var(--ease-enter);
+  }
+
+  .chayns-file-upload__zone[data-dragging] {
+    border-color: var(--accent);
+    background: rgb(var(--accent-rgb) / 5%);
+  }
+
+  .chayns-file-upload__illustration {
+    display: flex;
+    inline-size: var(--k44);
+    block-size: var(--k44);
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto var(--k12);
+    border-radius: 12px;
+    background: var(--surface-alt);
+    color: var(--accent);
+    font-size: var(--fs-bodyl);
+  }
+
+  .chayns-file-upload__heading {
+    margin-block-end: var(--k10);
+    color: var(--text);
+    font-size: var(--fs-body);
+    font-weight: 500;
+  }
+
+  .chayns-file-upload__requirements {
+    margin-block-start: var(--k10);
+    color: var(--text-3);
+    font-size: var(--fs-caption);
+  }
+
+  .chayns-file-upload__files {
+    display: grid;
+    gap: var(--k8);
+    margin: 0;
+    padding: 0;
+    list-style-position: outside;
+  }
+
+  .chayns-file-upload__file {
+    display: flex;
+    min-inline-size: 0;
+    align-items: center;
+    gap: var(--k12);
+    padding: var(--k10) var(--k12);
+    border: 1px solid var(--border-soft);
+    border-radius: 10px;
+    background: var(--surface-2);
+    color: var(--accent);
+  }
+
+  .chayns-file-upload__file::marker {
+    content: '';
+  }
+
+  .chayns-file-upload__file[data-state='error'] {
+    border-color: var(--danger);
+    background: var(--danger-bg);
+    color: var(--danger);
+  }
+
+  .chayns-file-upload__file[data-state='interrupted'] {
+    color: var(--warning);
+  }
+
+  .chayns-file-upload__file-text {
+    min-inline-size: 0;
+    flex: 1;
+    color: var(--text);
+    font-size: var(--fs-body);
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+
+  .chayns-file-upload__description {
+    color: var(--text-3);
+    font-size: var(--fs-caption);
+    font-weight: 400;
+  }
+
+  .chayns-file-upload__file[data-state='error'] .chayns-file-upload__description {
+    color: var(--on-danger);
+  }
+
+  .chayns-file-upload__live {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .chayns-file-upload__zone {
+      transition: none;
+    }
+  }
+}

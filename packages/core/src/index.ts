@@ -229,3 +229,11 @@ export type {
   TimelineItem,
   TimelineTone,
 } from './components/timeline/Timeline.types.js';
+
+export { default as FileUpload } from './components/file-upload/FileUpload.js';
+export { FileUploadStates, FILE_UPLOAD_STATES } from './components/file-upload/FileUpload.types.js';
+export type {
+  FileUploadProps,
+  FileUploadItem,
+  FileUploadState,
+} from './components/file-upload/FileUpload.types.js';

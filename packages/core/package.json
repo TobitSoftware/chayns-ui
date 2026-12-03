@@ -50,6 +50,7 @@
     "./animated-number.css": "./dist/animated-number.css",
     "./expandable-content.css": "./dist/expandable-content.css",
     "./timeline.css": "./dist/timeline.css",
+    "./file-upload.css": "./dist/file-upload.css",
     "./styles.css": "./dist/styles.css",
     "./breadcrumb.css": "./dist/breadcrumb.css",
     "./pagination.css": "./dist/pagination.css",
