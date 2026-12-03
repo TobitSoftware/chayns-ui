@@ -19,6 +19,7 @@ Keine Auswahl verwenden, deren Wirkung erst nach Speichern eines Formulars eintr
 Die Einstellung als sichtbare `children` beschriften. Im kontrollierten Beispiel stammen `enabled` und `setEnabled` aus der Anwendung; der Handler übernimmt `event.target.checked`.
 
 ```tsx
+import '@chayns-ui/core/switch.css';
 import { Switch } from '@chayns-ui/core';
 
 <Switch checked={enabled} onChange={(event) => setEnabled(event.target.checked)}>

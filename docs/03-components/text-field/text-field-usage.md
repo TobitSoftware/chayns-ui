@@ -19,6 +19,7 @@ Für bekannte Antwortmöglichkeiten, mehrzeiligen Inhalt oder gezielte Datumsaus
 `placeholder` liefert die Floating-Beschriftung, nicht eine neue `label`-Prop. Den passenden nativen `type` und Formularattribute wie `name` oder `autoComplete` übergeben.
 
 ```tsx
+import '@chayns-ui/core/text-field.css';
 import { TextField } from '@chayns-ui/core';
 
 <TextField

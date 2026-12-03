@@ -19,6 +19,7 @@ Für exakt zu treffende Mengen ist ein Slider zu unpräzise. Freier Text und ein
 `label`, `min`, `max` und den Startwert setzen. `formatValue` liefert die sichtbare Ausgabe inklusive gewünschter Einheit und den zugänglichen Werttext.
 
 ```tsx
+import '@chayns-ui/core/slider.css';
 import { Slider } from '@chayns-ui/core';
 
 <Slider

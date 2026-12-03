@@ -19,6 +19,7 @@ Für mehrere gleichzeitig vergleichbare Eigenschaften ist eine Tabelle geeignete
 `List.Item` unter List und die Inhalts-Parts unter dem jeweiligen Item einsetzen. `List.Item.Action` mit `href` ist ein Link; ohne `href` ein Button für einen Handler.
 
 ```tsx
+import '@chayns-ui/core/list.css';
 import { List } from '@chayns-ui/core';
 
 <List>

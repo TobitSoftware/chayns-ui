@@ -19,6 +19,7 @@ Keine Datenauswahl oder modale Entscheidung als Aktionsmenü darstellen. Pflicht
 `items` mit lokalisierten Aktionsnamen, Icons und Handlern bereitstellen. `trigger` kann eine Beschriftung für den erzeugten Button oder ein passendes natives Button-Element enthalten. `copy` im Beispiel gehört zur Anwendung.
 
 ```tsx
+import '@chayns-ui/core/popup.css';
 import { PopupList } from '@chayns-ui/core';
 
 <PopupList

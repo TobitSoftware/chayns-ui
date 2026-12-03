@@ -26,7 +26,7 @@ const applicationBindings = {
 };
 
 /** Validate imports and syntax without pretending a proposed public API already exists. */
-export function parseUsageExample(name, code, target = ts.ScriptTarget.Latest) {
+export function parseUsageExample(name, code, target = ts.ScriptTarget.Latest, styles = new Set()) {
   const parsed = ts.createSourceFile('example.tsx', code, target, true, ts.ScriptKind.TSX);
   const imports = parsed.statements.filter(ts.isImportDeclaration);
   if (
@@ -35,6 +35,7 @@ export function parseUsageExample(name, code, target = ts.ScriptTarget.Latest) {
     throw new Error(`${name}: usage examples must import public components.`);
   for (const node of imports) {
     if (
+      !(styles.has(node.moduleSpecifier.text) && !node.importClause) &&
       !['@chayns-ui/core', '@chayns-ui/layout', '@chayns-ui/business', 'react'].includes(
         node.moduleSpecifier.text,
       )
@@ -60,12 +61,26 @@ export async function verifyUsageExamples(root, guides) {
       '@chayns-ui/business': [resolve(root, 'packages/business/src/index.ts')],
     },
   };
+  if (!guides.length) return 0;
+  const styles = new Set();
+  for (const name of ['core', 'layout', 'business']) {
+    const manifest = JSON.parse(
+      await readFile(resolve(root, 'packages', name, 'package.json'), 'utf8'),
+    );
+    for (const path of Object.keys(manifest.exports).filter((key) => key.endsWith('.css'))) {
+      styles.add(manifest.name + path.slice(1));
+    }
+  }
   const sources = new Map();
+  const styleTypes = resolve(root, 'docs/03-components/usage-style-exports.d.ts');
+  sources.set(styleTypes, Array.from(styles, (name) => `declare module '${name}' {}`).join('\n'));
   for (const guide of guides) {
     const examples = [...guide.source.matchAll(/```tsx\n([\s\S]*?)\n```/g)];
     for (const [index, example] of examples.entries()) {
       const code = example[1];
-      parseUsageExample(guide.name, code, options.target);
+      parseUsageExample(guide.name, code, options.target, styles);
+      if (!/import\s+['"]@chayns-ui\/[^'"]+\.css['"]/.test(code))
+        throw new Error(`${guide.name}: usage example needs its public component stylesheet.`);
       const bindings = Object.entries(applicationBindings)
         .filter(([name]) => new RegExp(`\\b${name}\\b`).test(code))
         .map(([name, type]) => `declare const ${name}: ${type};`)
@@ -95,5 +110,5 @@ export async function verifyUsageExamples(root, guides) {
       }),
     );
   }
-  return sources.size;
+  return sources.size - 1;
 }

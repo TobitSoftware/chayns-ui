@@ -19,6 +19,7 @@ Die Grafik allein erklärt weder den Vorgang noch dessen Ergebnis. Bei bekanntem
 Spinner als dekorative Grafik in den Ladebereich setzen und den Vorgang zusätzlich benennen. Die Anwendung zeigt ihn nur solange die zugehörige Aktivität läuft.
 
 ```tsx
+import '@chayns-ui/core/spinner.css';
 import { Spinner } from '@chayns-ui/core';
 
 <section aria-label="Ergebnisse" aria-busy="true">

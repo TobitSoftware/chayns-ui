@@ -19,6 +19,7 @@ Ein [Button](?path=/docs/core-button--docs) „Mehr laden“ ergänzt einen Feed
 `page` wird ab 1 gezählt; `pageCount` beschreibt die verfügbare Seitenzahl. `setPage` im Beispiel bestätigt den Änderungswunsch und kann die passenden Daten laden.
 
 ```tsx
+import '@chayns-ui/core/pagination.css';
 import { Pagination } from '@chayns-ui/core';
 
 <Pagination

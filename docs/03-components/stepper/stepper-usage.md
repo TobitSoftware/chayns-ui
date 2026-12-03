@@ -19,6 +19,7 @@ Keine ungefähre Einstellung oder freie Texteingabe damit abbilden. Große Sprü
 `value`, Grenzen, Schrittweite und `onValueChange` kontrolliert bereitstellen. `count` und `setCount` sind im Beispiel Anwendungszustand; `formatValue` formatiert den bereits numerischen Wert.
 
 ```tsx
+import '@chayns-ui/core/stepper.css';
 import { Stepper } from '@chayns-ui/core';
 
 <Stepper

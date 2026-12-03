@@ -19,6 +19,8 @@ Sichtbarer Hilfetext erklärt notwendige Informationen direkt. [Banner](?path=/d
 Genau ein aktiviertes, fokussierbares Trigger-Element als Kind einsetzen und die Erklärung über `content` liefern. Der Trigger muss native Props und Ref weiterreichen. `copy` im Beispiel bleibt seine ursprüngliche Anwendungsaktion.
 
 ```tsx
+import '@chayns-ui/core/button.css';
+import '@chayns-ui/core/tooltip.css';
 import { ButtonVariants, IconButton, Tooltip } from '@chayns-ui/core';
 
 <Tooltip content="Kopiert den Link in die Zwischenablage.">

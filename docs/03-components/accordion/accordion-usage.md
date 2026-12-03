@@ -19,6 +19,7 @@ Informationen, die jeder unmittelbar sehen muss, gehören nicht hinter einen Auf
 Den Abschnitt mit `title` benennen und normale Inhalte in genau ein direktes `Accordion.Content` setzen. Dieser Part stellt die passenden Innenabstände und die Typografie bereit; das gilt auch für `AccordionAppearances.List`. `defaultOpen` öffnet ihn anfangs; für extern gesteuertes Öffnen gemeinsam `open` und `onOpenChange` verwenden.
 
 ```tsx
+import '@chayns-ui/core/accordion.css';
 import { Accordion } from '@chayns-ui/core';
 
 <Accordion title="Details" defaultOpen>

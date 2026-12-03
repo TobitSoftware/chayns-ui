@@ -19,6 +19,7 @@ Wenn eine Identitätsgrafik keinen zusätzlichen Nutzen bietet, genügt der sich
 Den vollständigen `name` angeben und, falls vorhanden, `src` übergeben. Ohne Bild zeigt die Komponente ihre Initialen-Fallback-Darstellung. Lokale Größen über das exportierte Enum wählen.
 
 ```tsx
+import '@chayns-ui/core/avatar.css';
 import { Avatar, AvatarSizes } from '@chayns-ui/core';
 
 <Avatar name="Ada Lovelace" src="/avatars/ada.webp" size={AvatarSizes.Default} />;

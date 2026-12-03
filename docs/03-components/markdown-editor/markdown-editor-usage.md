@@ -33,6 +33,8 @@ Der Consumer-Wrapper setzt Hintergrund, Rahmen, Farben und Abstände. MarkdownEd
 MarkdownEditor ist controlled. Die Anwendung verwaltet `value` und übernimmt `onValueChange`. Eine zugängliche Beschriftung über `aria-label` oder `aria-labelledby` ist erforderlich.
 
 ```tsx
+import '@chayns-ui/core/styles.css';
+import '@chayns-ui/business/styles.css';
 import { useRef, useState } from 'react';
 import { MarkdownEditor } from '@chayns-ui/business';
 import type { MarkdownEditorRef } from '@chayns-ui/business';

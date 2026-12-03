@@ -29,7 +29,9 @@ eine dokumentierte Specification und Readiness-Bewertung unter `docs/`.
 | Paket | Inhalt |
 |---|---|
 | [`@chayns-ui/core`](./packages/core) | React-Core-Komponenten (ESM-only, explizite CSS-Exports) |
-| [`@chayns-ui/tokens`](./packages/tokens) | generierte Baseline- und Patch-CSS ohne JS-Runtime |
+| [`@chayns-ui/tokens`](./packages/tokens) | generierte Token-Stylesheets und optionaler Accent-Resolver |
+| [`@chayns-ui/layout`](./packages/layout) | AppLayout und Tabs |
+| [`@chayns-ui/business`](./packages/business) | SideKickInput, TeamTalkInput und MarkdownEditor |
 
 ## In einem Projekt verwenden
 
@@ -46,6 +48,7 @@ import '@chayns-ui/tokens/patch.css';
 
 // Pro genutzter Komponente das zugehörige CSS importieren:
 import '@chayns-ui/core/button.css';
+import '@chayns-ui/core/split-button.css';
 
 export function Example() {
   return (
@@ -73,6 +76,8 @@ Verfügbare CSS-Exports von `@chayns-ui/core` umfassen `button.css`, `card.css`,
 `avatar.css`, `list.css`, `accordion.css`, `badge.css`, `banner.css`,
 `combo-box.css`, `popup.css`, `split-button.css` und die Form-Control-Dateien;
 alternativ steht gebündelt `styles.css` zur Verfügung.
+
+Der Anwendungseinstieg setzt Farbmodus und Dichte gemeinsam auf dem Dokumentelement, zum Beispiel `<html class="theme-light theme-density-m">`. Die Baseline enthält Skala, Motion und Farben. Die Komponentenbeispiele in Storybook zeigen ihre öffentlichen CSS-Imports. Die [Core-Paketdokumentation](./packages/core/README.md) enthält die vollständige Zuordnung sowie die Diagnose bei abweichender Button-Höhe.
 
 ## Lokal entwickeln
 

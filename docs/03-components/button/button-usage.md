@@ -19,6 +19,7 @@ Keine Navigation oder dauerhafte Auswahl als Button-Aktion verkleiden. Die Besch
 `variant` ausdrücklich wählen und die sichtbare Beschriftung über `children` setzen. Der Handler `save` im Beispiel übernimmt die Anwendung; Button beschafft oder speichert selbst keine Daten.
 
 ```tsx
+import '@chayns-ui/core/button.css';
 import { Button, ButtonVariants } from '@chayns-ui/core';
 
 <Button variant={ButtonVariants.Primary} onClick={save}>

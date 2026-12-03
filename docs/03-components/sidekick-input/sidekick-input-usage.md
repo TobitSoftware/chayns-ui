@@ -25,6 +25,7 @@ zugängliche Beschriftung. Anwendungsbeispiele ersetzen die Texte später durch 
 aufgelösten Textstrings. `composerLabels` enthält alle bereits aufgelösten vollständigen Texte des Labels-Vertrags. `saveDraftForRetry` und `sendSavedDraft` sind Consumer-Funktionen. Die erste sichert den gesamten Snapshot; die zweite behandelt ihre asynchronen Fehler selbst.
 
 ```tsx
+import '@chayns-ui/core/message-composer.css';
 import { useState } from 'react';
 import { MessageComposerLayouts, type RichTextDocument } from '@chayns-ui/core';
 import { SideKickInput, type SideKickDraft } from '@chayns-ui/business';

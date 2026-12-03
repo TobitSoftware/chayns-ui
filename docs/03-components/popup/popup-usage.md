@@ -19,6 +19,7 @@ Keine modale Bestätigung oder komplexen eigenständigen Workflow darin versteck
 `Popup.Trigger` und `Popup.Content` unter demselben Popup zusammensetzen. Der Trigger öffnet die Fläche; `open`/`onOpenChange` kann den Zustand extern steuern, `defaultOpen` setzt den Anfang.
 
 ```tsx
+import '@chayns-ui/core/popup.css';
 import { Popup } from '@chayns-ui/core';
 
 <Popup>

@@ -19,6 +19,7 @@ Feldbezogene Fehler gehören direkt an das jeweilige Control. Kurze Rückmeldung
 Den Hinweis als `children` formulieren und über `tone` einordnen. Standard ist ein nicht schließbarer Hinweis. Für eine Schließen-Aktion `onClose` und `closeLabel` gemeinsam bereitstellen.
 
 ```tsx
+import '@chayns-ui/core/banner.css';
 import { Banner, BannerTones } from '@chayns-ui/core';
 
 <Banner tone={BannerTones.Warning}>Die Verbindung ist unterbrochen.</Banner>;

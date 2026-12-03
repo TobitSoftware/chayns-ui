@@ -19,6 +19,7 @@ Keine Mehrfachfilter, umfangreiche Optionsmenge oder eigene Tab-Panels damit abb
 Segmente mit eindeutigen Werten unter `SegmentedControl` setzen und die Gruppe über `label` benennen. `defaultValue` gibt eine Anfangsauswahl vor; `value`/`onValueChange` steuert sie kontrolliert.
 
 ```tsx
+import '@chayns-ui/core/segmented-control.css';
 import { SegmentedControl } from '@chayns-ui/core';
 
 <SegmentedControl label="Ansicht" defaultValue="list">

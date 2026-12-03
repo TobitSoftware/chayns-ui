@@ -19,6 +19,7 @@ Keine unabhängige Mehrfachauswahl, lange Optionsliste oder sofortige Ein/Aus-Ei
 `RadioGroup.Radio` mit eindeutigen Werten unter der Gruppe verwenden. `name` verbindet die nativen Radios für Auswahl und Formularübermittlung; `label` erzeugt eine sichtbare Gruppenlegende.
 
 ```tsx
+import '@chayns-ui/core/radio-group.css';
 import { RadioGroup } from '@chayns-ui/core';
 
 <RadioGroup name="delivery" label="Versand" defaultValue="standard">

@@ -25,6 +25,7 @@ zugängliche Beschriftung. Anwendungsbeispiele ersetzen die Texte später durch 
 aufgelösten Textstrings. `composerLabels` enthält alle bereits aufgelösten vollständigen Texte des Labels-Vertrags. `consumeDraft` ist eine Anwendungsaktion; dieser generische Core-Baustein leert den Entwurf nicht selbst.
 
 ```tsx
+import '@chayns-ui/core/message-composer.css';
 import { useState } from 'react';
 import {
   MessageComposer,

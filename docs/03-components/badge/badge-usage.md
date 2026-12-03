@@ -19,6 +19,7 @@ Keine frei stehenden Hinweise, Buttons oder entfernbare/wählbare Tags daraus ba
 Eine verständliche Beschriftung als `children` setzen und einen zur Bedeutung passenden `tone` wählen. Die Größen `sm` und `md` sind bestätigte lokale Varianten, keine Nutzerdichten.
 
 ```tsx
+import '@chayns-ui/core/badge.css';
 import { Badge, BadgeTones } from '@chayns-ui/core';
 
 <Badge tone={BadgeTones.Success}>Freigegeben</Badge>;
@@ -33,6 +34,7 @@ die dekorative Hover-Behandlung. Das Badge bleibt dabei weiterhin ein
 nicht-interaktiver Statusindikator.
 
 ```tsx
+import '@chayns-ui/core/badge.css';
 import { Badge } from '@chayns-ui/core';
 
 <Badge disableHover>Freigegeben</Badge>

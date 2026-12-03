@@ -3,8 +3,6 @@ import type { Preview } from '@storybook/react-vite';
 
 import { resolveThemeColors } from '../packages/tokens/src';
 import '../packages/tokens/dist/baseline.css';
-import '../packages/tokens/dist/color.css';
-import '../packages/tokens/dist/scale.css';
 import '../packages/tokens/dist/patch.css';
 import '../packages/core/src/styles.css';
 import '../packages/layout/src/styles.css';

@@ -19,6 +19,7 @@ Native Links navigieren zu Routen. [SegmentedControl](?path=/docs/core-segmented
 List benennen und Tab-/Panel-Paare über stabile String-Werte verbinden. `appearance` über `TabsAppearances` wählen; Attached ist Standard. `defaultValue` setzt den Anfang, `value`/`onValueChange` steuert die Auswahl extern.
 
 ```tsx
+import '@chayns-ui/layout/tabs.css';
 import { Tabs, TabsAppearances } from '@chayns-ui/layout';
 
 <Tabs appearance={TabsAppearances.Underline} defaultValue="details">

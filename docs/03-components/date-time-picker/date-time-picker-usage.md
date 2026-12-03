@@ -19,6 +19,7 @@ Für Kalendernavigation gibt es derzeit keinen gleichwertigen Library-Ersatz. Di
 `value` als `Date` oder `null` kontrolliert übergeben; `onChange` liefert ein `Date`. `mode` wählt Datum, Zeit oder die kombinierte Auswahl. `inline` rendert ausschließlich die Wheel-Inhalte ohne Trigger und Dialog. `date`, `setDate`, `locale` und die lokalisierten `wheelLabels` stammen im Beispiel aus der Anwendung.
 
 ```tsx
+import '@chayns-ui/core/date-time-picker.css';
 import { DateTimePicker, DateTimePickerModes } from '@chayns-ui/core';
 
 <DateTimePicker
@@ -35,6 +36,7 @@ import { DateTimePicker, DateTimePickerModes } from '@chayns-ui/core';
 Für einen eingebetteten Termin-Picker werden Datum, Uhrzeit und das Minutenintervall kombiniert:
 
 ```tsx
+import '@chayns-ui/core/date-time-picker.css';
 import { DateTimePicker, DateTimePickerModes } from '@chayns-ui/core';
 
 <DateTimePicker

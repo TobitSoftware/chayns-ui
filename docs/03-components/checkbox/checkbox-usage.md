@@ -19,6 +19,7 @@ Keine exklusive Auswahl oder sofort wirksame Einstellung als Checkbox-Liste dars
 Die Bedeutung über sichtbare `children` beschriften. `description` erklärt zusätzliche Folgen. Für Formularübermittlung einen passenden `name` und bei Bedarf `value` angeben.
 
 ```tsx
+import '@chayns-ui/core/checkbox.css';
 import { Checkbox } from '@chayns-ui/core';
 
 <Checkbox name="newsletter" description="Einmal im Monat">

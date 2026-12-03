@@ -19,6 +19,7 @@ Für kurze einzeilige Werte ist die zusätzliche Höhe unnötig. Bekannte endlic
 `placeholder` liefert die sichtbare Floating-Beschriftung. Native `rows` bestimmt die anfängliche Zeilenzahl. `helpText` erklärt, welche Informationen erwartet werden.
 
 ```tsx
+import '@chayns-ui/core/text-area.css';
 import { TextArea } from '@chayns-ui/core';
 
 <TextArea placeholder="Nachricht" rows={4} helpText="Beschreibe Dein Anliegen." />;

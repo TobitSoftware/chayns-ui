@@ -19,6 +19,7 @@ SearchBox akzeptiert keinen Freitext als Auswahl. Für freie Texte eignet sich [
 `selectedItems`, `suggestions` und `inputValue` werden vollständig von der Anwendung kontrolliert. `placeholder` steht dauerhaft vor allen Badges. `aria-label` oder `aria-labelledby` ist erforderlich; beide Slot-Renderfunktionen erhalten nur die fachlichen `item`-Werte.
 
 ```tsx
+import '@chayns-ui/core/search-box.css';
 import { SearchBox, type SearchBoxItem } from '@chayns-ui/core';
 import { useState } from 'react';
 

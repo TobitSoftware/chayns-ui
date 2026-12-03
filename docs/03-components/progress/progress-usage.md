@@ -19,6 +19,7 @@ Bei unbekannter Dauer keinen erfundenen Prozentwert anzeigen. Progress reservier
 Den bereits berechneten `value` und einen sichtbaren lokalisierten `label` übergeben. Die Komponente zeigt daraus den Balken und die zugehörige Prozentzahl.
 
 ```tsx
+import '@chayns-ui/core/progress.css';
 import { Progress } from '@chayns-ui/core';
 
 <Progress label="Upload" value={65} />;

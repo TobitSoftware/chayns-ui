@@ -19,6 +19,7 @@ Keine vollständige Mitgliederliste oder Personen-Auswahl ersetzen. Wenn Nutzer 
 Avatar-Kinder in der gewünschten Reihenfolge einsetzen. `max` begrenzt die sichtbaren Plätze; bei mehr Einträgen reserviert die Gruppe den letzten Platz für die Überlaufanzahl.
 
 ```tsx
+import '@chayns-ui/core/avatar.css';
 import { Avatar, AvatarGroup } from '@chayns-ui/core';
 
 <AvatarGroup max={3}>

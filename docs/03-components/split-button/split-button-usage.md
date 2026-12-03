@@ -19,6 +19,7 @@ Separate [Buttons](?path=/docs/core-button--docs) mit Outline-Variante zeigen gl
 Die sichtbare Hauptaktion über `children` und `onClick` angeben. `items` enthält die Varianten mit Icon, lokalisiertem Text und Handler. `send` und `schedule` im Beispiel gehören zur Anwendung.
 
 ```tsx
+import '@chayns-ui/core/split-button.css';
 import { ButtonVariants, SplitButton } from '@chayns-ui/core';
 
 <SplitButton

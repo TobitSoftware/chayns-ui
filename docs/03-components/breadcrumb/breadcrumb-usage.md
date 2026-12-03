@@ -19,6 +19,7 @@ Native Navigationslinks reichen für flache Ziele. [Tabs](?path=/docs/layout-tab
 Einträge von der obersten Ebene bis zur aktuellen Seite übergeben. Vorfahren benötigen `href`; der letzte Eintrag hat kein Ziel und kennzeichnet die aktuelle Seite. Die Navigation mit `aria-label` benennen.
 
 ```tsx
+import '@chayns-ui/core/breadcrumb.css';
 import { Breadcrumb } from '@chayns-ui/core';
 
 <Breadcrumb

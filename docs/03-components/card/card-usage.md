@@ -19,6 +19,7 @@ Die Fläche selbst nicht als Ersatz für einen Link oder Button anklickbar mache
 Inhalt direkt als `children` einsetzen. `Card.Header` ist ein optionaler semantischer Header mit optionalem führenden Icon. Die Card übernimmt Standardabstände innen; der umgebende Container bestimmt ihre Platzierung.
 
 ```tsx
+import '@chayns-ui/core/card.css';
 import { Card } from '@chayns-ui/core';
 
 <Card>
@@ -34,6 +35,7 @@ Card bleibt eine nicht-interaktive Oberfläche. Aktionen und Navigation gehören
 Wenn eine Card visuell inline bleiben muss, unterdrückt `disableHover` ausschließlich diese dekorative Behandlung. Die Card bleibt dabei weiterhin eine nicht-interaktive Oberfläche.
 
 ```tsx
+import '@chayns-ui/core/card.css';
 import { Card } from '@chayns-ui/core';
 
 <Card disableHover>

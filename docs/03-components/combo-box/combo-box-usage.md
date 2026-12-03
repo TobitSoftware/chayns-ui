@@ -19,6 +19,7 @@ Wenige unabhängige Optionen nicht unnötig verstecken. ComboBox ist kein Freite
 Optionen als `ComboBox.Option` mit stabilen `value`-Werten und sichtbaren Labels einsetzen. Ein Platzhalter liefert die Floating-Beschriftung; ohne sichtbare Beschriftung einen zugänglichen Namen bereitstellen.
 
 ```tsx
+import '@chayns-ui/core/combo-box.css';
 import { ComboBox } from '@chayns-ui/core';
 
 <ComboBox aria-label="Kategorie" placeholder="Kategorie" defaultValue="design">

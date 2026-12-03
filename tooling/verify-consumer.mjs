@@ -1,5 +1,8 @@
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import assert from 'node:assert/strict';
+import { chromium } from 'playwright';
+import { preview } from 'vite';
 
 import { prepareConsumer, run } from './package-utils.mjs';
 
@@ -27,6 +30,47 @@ const bundle = readdirSync(assetsDirectory)
   .join('\n');
 if (/Button\.test|\.stories\.tsx|style-dictionary|storybook/iu.test(bundle)) {
   throw new Error('Consumer bundle contains development-only implementation');
+}
+
+const server = await preview({
+  root: consumerDirectory,
+  configFile: false,
+  preview: { host: '127.0.0.1', port: 0 },
+});
+try {
+  const browser = await chromium.launch();
+  try {
+    const page = await browser.newPage({ deviceScaleFactor: 1 });
+    await page.goto(server.resolvedUrls.local[0]);
+    const button = page.getByRole('button', { name: 'Packed consumer', exact: true });
+    const icon = page.getByRole('button', { name: 'Consumer icon action' });
+    for (const [density, textHeight, iconHeight] of [
+      ['m', 37.4, 42],
+      ['s', 33.66, 37.8],
+      ['l', 42.075, 47.25],
+    ]) {
+      if (density !== 'm') {
+        await page.locator('html').evaluate((root, next) => {
+          root.classList.remove('theme-density-m', 'theme-density-s', 'theme-density-l');
+          root.classList.add(`theme-density-${next}`);
+        }, density);
+      }
+      for (const [control, expected] of [
+        [button, textHeight],
+        [icon, iconHeight],
+      ]) {
+        const height = await control.evaluate((element) => element.getBoundingClientRect().height);
+        assert.ok(
+          Math.abs(height - expected) < 0.05,
+          `Density ${density}: expected ${expected}px, got ${height}px`,
+        );
+      }
+    }
+  } finally {
+    await browser.close();
+  }
+} finally {
+  await server.close();
 }
 
 console.log('Packed consumer typecheck, production build and SSR render succeeded.');

@@ -25,6 +25,7 @@ zugängliche Beschriftung. Anwendungsbeispiele ersetzen die Texte später durch 
 aufgelösten Textstrings.
 
 ```tsx
+import '@chayns-ui/core/rich-text-editor.css';
 import { useState } from 'react';
 import { RichTextEditor, type RichTextDocument } from '@chayns-ui/core';
 

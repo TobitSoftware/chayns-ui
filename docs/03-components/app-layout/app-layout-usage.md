@@ -19,6 +19,7 @@ Für eine einfache Seite ohne wiederkehrende Navigation reicht eine native Seite
 Die Header-, Navigation- und Content-Parts unter AppLayout zusammensetzen. Navigation benennen und Einträge mit sichtbarem `label` versehen; `href` erzeugt einen nativen Link.
 
 ```tsx
+import '@chayns-ui/layout/app-layout.css';
 import { AppLayout } from '@chayns-ui/layout';
 
 <AppLayout>

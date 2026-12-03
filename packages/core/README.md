@@ -32,18 +32,38 @@ import '@chayns-ui/core/button.css';
 <IconButton aria-label="Optionen" icon="fa-ellipsis" variant="ghost" />;
 ```
 
+Die Anwendung setzt auf `html` einen Farbmodus (`theme-light`, `theme-dark` oder `theme-auto`) und genau eine Dichteklasse (`theme-density-s`, `theme-density-m` oder `theme-density-l`). M ist der Standard. Die Baseline enthält bereits Skala, Motion und Farben. Der Host stellt seine Schrift und für Icons die vereinbarten FontAwesome-Gewichte bereit.
+
 ## Enthaltene Komponenten
 
 | Import | CSS-Export |
 |---|---|
-| `Button`, `IconButton`, `SplitButton` | `@chayns-ui/core/button.css`, `@chayns-ui/core/split-button.css` |
+| `Button`, `IconButton` | `@chayns-ui/core/button.css` |
+| `Badge` | `@chayns-ui/core/badge.css` |
+| `Skeleton` | `@chayns-ui/core/skeleton.css` |
+| `Spinner` | `@chayns-ui/core/spinner.css` |
+| `Progress` | `@chayns-ui/core/progress.css` |
+| `Banner` | `@chayns-ui/core/banner.css` |
+| `ComboBox` | `@chayns-ui/core/combo-box.css` |
+| `SearchBox` | `@chayns-ui/core/search-box.css` |
 | `Card` | `@chayns-ui/core/card.css` |
-| `Avatar`, `AvatarGroup`, `Badge`, `Banner` | matching CSS exports |
+| `Avatar`, `AvatarGroup` | `@chayns-ui/core/avatar.css` |
 | `List` | `@chayns-ui/core/list.css` |
-| `TextField`, `TextArea`, `Checkbox`, `Switch`, `RadioGroup`, `SegmentedControl`, `Banner`, `ComboBox` | matching CSS exports |
 | `Accordion`, `AccordionGroup` | `@chayns-ui/core/accordion.css` |
 | `Popup`, `PopupList` | `@chayns-ui/core/popup.css` |
 | `SplitButton` | `@chayns-ui/core/split-button.css` |
+| `TextField` | `@chayns-ui/core/text-field.css` |
+| `DateTimePicker` | `@chayns-ui/core/date-time-picker.css` |
+| `TextArea` | `@chayns-ui/core/text-area.css` |
+| `Checkbox` | `@chayns-ui/core/checkbox.css` |
+| `Switch` | `@chayns-ui/core/switch.css` |
+| `RadioGroup` | `@chayns-ui/core/radio-group.css` |
+| `SegmentedControl` | `@chayns-ui/core/segmented-control.css` |
+| `Breadcrumb` | `@chayns-ui/core/breadcrumb.css` |
+| `Pagination` | `@chayns-ui/core/pagination.css` |
+| `Slider` | `@chayns-ui/core/slider.css` |
+| `Stepper` | `@chayns-ui/core/stepper.css` |
+| `Tooltip` | `@chayns-ui/core/tooltip.css` |
 | `RichTextEditor` | `@chayns-ui/core/rich-text-editor.css` |
 | `MessageComposer` | `@chayns-ui/core/message-composer.css` |
 
@@ -57,6 +77,31 @@ Alternativ lädt `@chayns-ui/core/styles.css` das gebündelte CSS aller Komponen
 einschließlich `type="password"`; eine Sichtbarkeitsumschaltung ist kein Teil
 des Core-Vertrags. `Badge` ist ein statischer Statusindikator, während
 `Banner` ein optional schließbares Statusmuster ist.
+
+## Button-Höhe im Host prüfen
+
+Bei einem einzeiligen Primary-Button in Dichte M ergeben 14 px Schriftgröße × 1,1 Zeilenhöhe plus 2 × 11 px Padding ohne Rahmen rund 37,4 CSS-Pixel. Outline hat zusätzlich einen Rahmen von 1,5 CSS-Pixeln je Seite, dessen verwendete Breite von der Pixeldichte abhängt. IconButton ist bei M 42 × 42 CSS-Pixel groß.
+
+Den betroffenen Button in DevTools auswählen und im Kontext seines Dokuments ausführen:
+
+```js
+const button = $0.closest('button');
+const css = getComputedStyle(button);
+console.table({
+  root: button.ownerDocument.documentElement.className,
+  classes: button.className,
+  density: css.getPropertyValue('--sf'),
+  height: button.getBoundingClientRect().height,
+  font: css.fontSize,
+  line: css.lineHeight,
+  padding: [css.paddingTop, css.paddingBottom].join(' / '),
+  border: [css.borderTopWidth, css.borderBottomWidth].join(' / '),
+  minHeight: css.minHeight,
+  sizing: css.boxSizing,
+});
+```
+
+Für abweichende Werte im Bereich „Computed“ die gewinnende Deklaration aufklappen. Normale, ungeschichtete Host-Regeln haben Vorrang vor Regeln in `@layer chayns.components`, unabhängig von der Importreihenfolge. Stimmen die Box-Werte, auch Kindhöhen, Zeilenumbruch, Streckung durch den Container und aktive Transforms prüfen. Bei iframes benötigt das innere Dokument die Stylesheets und Theme-Klassen.
 
 ## Hinweise
 

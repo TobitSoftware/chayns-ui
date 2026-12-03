@@ -6,14 +6,13 @@ artifacts are compiled with Dart Sass during the package build.
 ```ts
 import { cssVar, resolveThemeColors } from '@chayns-ui/tokens';
 import '@chayns-ui/tokens/baseline.css';
-import '@chayns-ui/tokens/color.css';
-import '@chayns-ui/tokens/scale.css';
-import '@chayns-ui/tokens/motion.css';
 import '@chayns-ui/tokens/patch.css';
 
 const themeColors = resolveThemeColors('#005eb8');
 const buttonPadding = cssVar('--btn-py');
 ```
+
+`baseline.css` includes the scale, motion and color stylesheets. Their individual exports are available for selective use. Load component CSS separately.
 
 The application sets the returned CSS variables and one of `.theme-light`, `.theme-dark`, or
 `.theme-auto` on `html`. `.theme-auto` uses `prefers-color-scheme` to select Light or Dark mode.
