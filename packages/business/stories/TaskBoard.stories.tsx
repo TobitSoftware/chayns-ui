@@ -79,3 +79,20 @@ export const Completion: Story = {
     await expect(checkbox).not.toBeChecked();
   },
 };
+
+export const CompletedReadOnly: Story = {
+  args: {
+    adapter: {
+      tasks: [
+        {
+          id: 'one',
+          title: 'Rechnung an die Kanzlei',
+          completionLabel: 'Abschluss der Rechnung',
+          completed: true,
+          priority: 'info',
+          priorityLabel: 'Info',
+        },
+      ],
+    },
+  },
+};

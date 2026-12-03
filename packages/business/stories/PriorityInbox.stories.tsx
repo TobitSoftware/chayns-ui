@@ -67,3 +67,17 @@ export const GroupedMessages: Story = {
     await expect(loadUrgent).not.toHaveBeenCalled();
   },
 };
+
+export const PageError: Story = {
+  args: {
+    adapter: {
+      ...meta.args.adapter,
+      pages: {
+        urgent: {
+          error: 'Weitere dringende Nachrichten konnten nicht geladen werden.',
+          loadMore: loadUrgent,
+        },
+      },
+    },
+  },
+};

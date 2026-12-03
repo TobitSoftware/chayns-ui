@@ -18,7 +18,8 @@
   ],
   "checkedOn": "2026-12-03",
   "stories": [
-    "Business/TaskBoard:Completion"
+    "Business/TaskBoard:Completion",
+    "Business/TaskBoard:CompletedReadOnly"
   ]
 }
 ---

@@ -18,7 +18,9 @@
   ],
   "checkedOn": "2026-12-03",
   "stories": [
-    "Business/AiApproval:Approval"
+    "Business/AiApproval:Approval",
+    "Business/AiApproval:FailedRetry",
+    "Business/AiApproval:ReadOnlyProposal"
   ]
 }
 ---

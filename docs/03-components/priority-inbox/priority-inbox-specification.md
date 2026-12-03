@@ -18,7 +18,8 @@
   ],
   "checkedOn": "2026-12-03",
   "stories": [
-    "Business/PriorityInbox:GroupedMessages"
+    "Business/PriorityInbox:GroupedMessages",
+    "Business/PriorityInbox:PageError"
   ]
 }
 ---

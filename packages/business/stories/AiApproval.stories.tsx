@@ -68,3 +68,16 @@ export const Approval: Story = {
     await expect(canvas.getByRole('status')).toHaveTextContent('Termin eingetragen');
   },
 };
+
+export const FailedRetry: Story = {
+  args: {
+    adapter: {
+      record: { ...proposed, state: 'error', status: 'Der Termin konnte nicht gespeichert werden' },
+      retry: () => Promise.resolve(),
+    },
+  },
+};
+
+export const ReadOnlyProposal: Story = {
+  args: { adapter: { record: proposed } },
+};
