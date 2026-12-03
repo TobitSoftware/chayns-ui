@@ -43,7 +43,7 @@ The consumer localizes the chooser and instructions.
 Bodywork #picker File Upload, checked 2026-12-03. 2px dashed input-border,
 12px radius, k26/k20 padding, k14 separation, k44 icon on surface-alt and
 k12 gap below, heading fs-body/500, text-3 conditions at fs-caption, outline
-choose action. Drag-active changes border and background using the Bodywork
+choose action with Regular folder icon, k8 gap, k9/k18 padding and 1.5px border. The localized optional separator uses fs-meta and k14 bottom spacing. Drag-active changes border and background using the Bodywork
 accent and tint, dur-micro/ease-enter. Rows use k8 gap, k12 internal gap,
 k10/k12 padding and radius 10. Standard rows use surface-2/border-soft,
 error uses danger-bg/danger and on-danger for readable description text. Interrupted, error and uploading icons match

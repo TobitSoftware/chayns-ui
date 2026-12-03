@@ -18,6 +18,7 @@ const FileUpload = forwardRef<HTMLInputElement, FileUploadProps>(function FileUp
   {
     heading,
     chooseLabel,
+    separator,
     requirements,
     disabled,
     multiple,
@@ -72,6 +73,7 @@ const FileUpload = forwardRef<HTMLInputElement, FileUploadProps>(function FileUp
           <ButtonIcon icon="fa-cloud-arrow-up" />
         </span>
         <div className="chayns-file-upload__heading">{heading}</div>
+        {separator ? <div className="chayns-file-upload__separator">{separator}</div> : null}
         <input
           {...inputProps}
           type="file"
@@ -89,6 +91,8 @@ const FileUpload = forwardRef<HTMLInputElement, FileUploadProps>(function FileUp
           aria-describedby={requirementsId}
           disabled={disabled}
           variant="outline"
+          icon="fa-folder-open"
+          className="chayns-file-upload__choose"
           onClick={() => inputRef.current?.click()}
         >
           {chooseLabel}

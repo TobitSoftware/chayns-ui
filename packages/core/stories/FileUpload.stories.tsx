@@ -12,6 +12,7 @@ const meta = {
   args: {
     heading: 'Dateien hier ablegen',
     chooseLabel: 'Dateien auswählen',
+    separator: 'oder',
     requirements: 'PDF, DOCX, PNG · max. 20 MB',
     multiple: true,
     accept: '.pdf,.docx,.png',

@@ -32,6 +32,8 @@ export interface FileUploadProps extends Omit<
 > {
   heading: string;
   chooseLabel: string;
+  /** Optional localized text between the drop prompt and the chooser. */
+  separator?: string;
   requirements: string;
   files?: readonly FileUploadItem[];
   statusMessage?: string;

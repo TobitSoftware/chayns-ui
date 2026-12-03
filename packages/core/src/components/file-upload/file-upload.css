@@ -32,9 +32,23 @@
   }
 
   .chayns-file-upload__heading {
-    margin-block-end: var(--k10);
+    margin-block-end: 5px;
     color: var(--text);
     font-size: var(--fs-body);
+    font-weight: 500;
+  }
+
+  .chayns-file-upload__separator {
+    margin-block-end: var(--k14);
+    color: var(--text-3);
+    font-size: var(--fs-meta);
+  }
+
+  .chayns-button.chayns-file-upload__choose {
+    gap: var(--k8);
+    padding: var(--k9) var(--k18);
+    border-width: 1.5px;
+    background: var(--surface);
     font-weight: 500;
   }
 
