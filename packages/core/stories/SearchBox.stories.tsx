@@ -78,7 +78,11 @@ const RecipientSearchBox = () => {
         <>
           <Avatar name={recipient.name} size="small" />
           <span>{recipient.name}</span>
-          <i aria-label={recipient.channelLabel} className={`far ${recipient.channelIcon}`} />
+          <i
+            role="img"
+            aria-label={recipient.channelLabel}
+            className={`far ${recipient.channelIcon}`}
+          />
         </>
       )}
       renderSuggestion={(recipient) => (
@@ -88,7 +92,11 @@ const RecipientSearchBox = () => {
             <strong>{recipient.name}</strong>
             <span>{recipient.detail}</span>
           </span>
-          <i aria-label={recipient.channelLabel} className={`far ${recipient.channelIcon}`} />
+          <i
+            role="img"
+            aria-label={recipient.channelLabel}
+            className={`far ${recipient.channelIcon}`}
+          />
         </>
       )}
       selectedItems={selectedItems}

@@ -46,3 +46,11 @@
 ## Gate decision
 
 The expanded scope was assessed READY and is implemented: composer, participant display, optional Leave, consumer-controlled search and the checkbox-based Add overlay. Search error, conversation history and @ mentions remain out of scope.
+
+## Recipient selection contrast review, 2026-12-03
+
+Browser checks against the light theme found secondary candidate text below the
+4.5:1 normal-text threshold with `--muted`. Use the existing accessible secondary
+text token `--text-3` for these labels, including on the highlighted option.
+The visible person name labels the option. Decorative duplicates are hidden
+from assistive technology; a distinct channel indicator has its own image name.

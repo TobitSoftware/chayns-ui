@@ -144,6 +144,7 @@ const TeamTalkInput = forwardRef<HTMLDivElement, TeamTalkInputProps>(function Te
         <span className="chayns-team-talk-input__person">
           <Avatar
             alt=""
+            aria-hidden="true"
             className="chayns-team-talk-input__person-avatar"
             name={person.name}
             {...(person.avatarSrc === undefined ? {} : { src: person.avatarSrc })}

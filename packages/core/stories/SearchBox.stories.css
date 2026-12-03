@@ -13,6 +13,6 @@
 }
 
 .search-box-story__suggestion > span {
-  color: var(--muted);
+  color: var(--text-3);
   font-size: var(--fs-caption);
 }

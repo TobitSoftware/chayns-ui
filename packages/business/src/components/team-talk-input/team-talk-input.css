@@ -58,7 +58,7 @@
   .chayns-team-talk-input__composer:focus-within {
     border-color: var(--accent);
     box-shadow: 0 0 0 var(--focus-ring-size)
-      rgb(var(--focus-ring-rgb) / var(--focus-ring-alpha-soft));
+      rgb(var(--focus-ring-rgb), var(--focus-ring-alpha-soft));
   }
 
   .chayns-team-talk-input__composer:hover {
@@ -83,7 +83,7 @@
   }
 
   .chayns-team-talk-input__field::placeholder {
-    color: var(--muted);
+    color: var(--text-3);
     opacity: 1;
   }
 
@@ -143,7 +143,7 @@
   .chayns-team-talk-input__people-search:focus-within {
     border-color: var(--accent);
     box-shadow: 0 0 0 var(--focus-ring-size)
-      rgb(var(--focus-ring-rgb) / var(--focus-ring-alpha-soft));
+      rgb(var(--focus-ring-rgb), var(--focus-ring-alpha-soft));
   }
 
   .chayns-team-talk-input__people-search:hover {
@@ -162,7 +162,7 @@
   }
 
   .chayns-team-talk-input__people-search input::placeholder {
-    color: var(--muted);
+    color: var(--text-3);
   }
 
   .chayns-team-talk-input__people-list {
@@ -187,7 +187,7 @@
   }
 
   .chayns-checkbox:has(> .chayns-team-talk-input__person-checkbox:focus-visible) {
-    outline: var(--focus-ring-size) solid rgb(var(--focus-ring-rgb) / var(--focus-ring-alpha-soft));
+    outline: var(--focus-ring-size) solid rgb(var(--focus-ring-rgb), var(--focus-ring-alpha-soft));
     outline-offset: -2px;
   }
 
@@ -233,7 +233,7 @@
 
   .chayns-team-talk-input__person-description {
     overflow: hidden;
-    color: var(--muted);
+    color: var(--text-3);
     font-size: var(--fs-caption);
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -241,7 +241,7 @@
 
   .chayns-team-talk-input__people-status {
     padding: var(--k10) var(--k12);
-    color: var(--muted);
+    color: var(--text-3);
     font-size: var(--fs-meta);
   }
 
@@ -256,7 +256,7 @@
   }
 
   .chayns-team-talk-input__people-count {
-    color: var(--muted);
+    color: var(--text-3);
     font-size: var(--fs-caption);
   }
 

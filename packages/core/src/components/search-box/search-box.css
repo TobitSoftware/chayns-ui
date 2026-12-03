@@ -129,7 +129,7 @@
 
   .chayns-search-box__suggestions-label {
     padding: var(--k6) var(--k12);
-    color: var(--muted);
+    color: var(--text-3);
     font-size: var(--fs-micro);
     font-weight: 700;
     letter-spacing: 1.4px;
