@@ -256,3 +256,14 @@ export type {
   ImageGalleryLayout,
   ImageGalleryProps,
 } from './components/image-gallery/ImageGallery.types.js';
+
+export { default as SetupAssistant } from './components/setup-assistant/SetupAssistant.js';
+export type {
+  SetupAssistantProps,
+  SetupStep,
+} from './components/setup-assistant/SetupAssistant.js';
+export { default as CommandPalette } from './components/command-palette/CommandPalette.js';
+export type {
+  CommandPaletteProps,
+  PaletteCommand,
+} from './components/command-palette/CommandPalette.types.js';

@@ -1,0 +1,125 @@
+@import url('../button/button.css');
+
+@layer chayns.components {
+  .chayns-setup-assistant {
+    padding: var(--k24);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+  }
+
+  .chayns-setup-assistant__steps {
+    display: flex;
+    flex-wrap: wrap;
+    row-gap: var(--k10);
+    margin: 0 0 24px;
+    padding: 0;
+  }
+
+  .chayns-setup-assistant__steps li {
+    display: flex;
+    flex: auto;
+    align-items: center;
+  }
+
+  .chayns-setup-assistant__steps li:last-child {
+    flex-grow: 0;
+  }
+
+  .chayns-setup-assistant__steps li:not(:last-child)::after {
+    flex: 1;
+    block-size: 2px;
+    margin-inline: var(--k10);
+    background: var(--border);
+    content: '';
+    transition: background-color var(--dur-micro) var(--ease-enter);
+  }
+
+  .chayns-setup-assistant__steps li[data-state='completed']::after {
+    background: var(--accent);
+  }
+
+  .chayns-setup-assistant__step {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--k9);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--text-3);
+    font: inherit;
+    font-size: var(--fs-meta);
+    font-weight: 500;
+    text-align: start;
+  }
+
+  button.chayns-setup-assistant__step {
+    cursor: pointer;
+  }
+
+  .chayns-setup-assistant__marker {
+    display: inline-flex;
+    box-sizing: border-box;
+    inline-size: var(--k30);
+    block-size: var(--k30);
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--input-border);
+    border-radius: 50%;
+    font-size: var(--fs-caption);
+    font-weight: 600;
+    transition:
+      background-color var(--dur-micro) var(--ease-enter),
+      border-color var(--dur-micro) var(--ease-enter),
+      color var(--dur-micro) var(--ease-enter);
+  }
+
+  [data-state='current'] > .chayns-setup-assistant__step {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  [data-state='completed'] > .chayns-setup-assistant__step {
+    color: var(--text);
+  }
+
+  [data-state='current'] .chayns-setup-assistant__marker {
+    border-color: var(--accent);
+    background: var(--surface);
+    color: var(--accent);
+  }
+
+  [data-state='completed'] .chayns-setup-assistant__marker {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  .chayns-setup-assistant__heading {
+    margin: 0 0 var(--k8);
+    color: var(--text);
+    font-size: var(--fs-bodyl);
+    font-weight: 600;
+  }
+
+  .chayns-setup-assistant__content {
+    color: var(--text-2);
+    font-size: var(--fs-body);
+    line-height: 1.5;
+  }
+
+  .chayns-setup-assistant__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--k8);
+    margin-block-start: var(--k18);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .chayns-setup-assistant__marker,
+    .chayns-setup-assistant__steps li:not(:last-child)::after {
+      transition: none;
+    }
+  }
+}

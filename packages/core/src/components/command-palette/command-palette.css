@@ -1,0 +1,174 @@
+@import url('../button/button.css');
+
+@layer chayns.components {
+  .chayns-command-palette {
+    position: fixed;
+    inset-block: 15vh auto;
+    inline-size: min(600px, calc(100vw - 40px));
+    max-block-size: calc(85vh - var(--k20));
+    margin-block: 0;
+    padding: 0;
+    overflow: auto;
+    border: 0;
+    border-radius: 16px;
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 24px 60px -12px rgb(14 23 27 / 45%);
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity var(--dur-short) var(--ease-enter),
+      transform var(--dur-spring) var(--spring-default);
+  }
+
+  .chayns-command-palette::backdrop {
+    background: var(--backdrop-dialog);
+    opacity: 1;
+    transition: opacity var(--dur-medium) var(--ease-enter);
+  }
+
+  .chayns-command-palette[data-closing] {
+    opacity: 0;
+    transform: translateY(var(--motion-shift-m)) scale(var(--motion-scale-in));
+    transition:
+      opacity var(--dur-short-out) var(--ease-exit),
+      transform var(--dur-short-out) var(--ease-exit);
+  }
+
+  .chayns-command-palette[data-closing]::backdrop {
+    opacity: 0;
+    transition: opacity var(--dur-medium-out) var(--ease-exit);
+  }
+
+  @starting-style {
+    .chayns-command-palette[open] {
+      opacity: 0;
+      transform: translateY(var(--motion-shift-m)) scale(var(--motion-scale-in));
+    }
+
+    .chayns-command-palette[open]::backdrop {
+      opacity: 0;
+    }
+  }
+
+  .chayns-command-palette__search {
+    display: flex;
+    align-items: center;
+    gap: var(--k12);
+    padding: var(--k16) var(--k20);
+    border-block-end: 1px solid var(--border);
+    color: var(--text-3);
+    font-size: var(--icon-lg);
+  }
+
+  .chayns-command-palette__search input {
+    min-inline-size: 0;
+    min-block-size: 24px;
+    flex: 1;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-size: var(--fs-body);
+  }
+
+  .chayns-command-palette__close,
+  .chayns-command-palette__command kbd {
+    flex: none;
+    padding: 2px 6px;
+    border: 0;
+    border-radius: 4px;
+    background: var(--surface-alt);
+    color: var(--text-3);
+    font: inherit;
+    font-size: var(--fs-micro);
+  }
+
+  .chayns-command-palette__close {
+    min-inline-size: 24px;
+    min-block-size: 24px;
+    padding-inline: 7px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  .chayns-command-palette__results {
+    max-block-size: min(380px, 60vh);
+    overflow: auto;
+  }
+
+  .chayns-command-palette__command {
+    display: flex;
+    inline-size: 100%;
+    align-items: center;
+    gap: var(--k12);
+    padding: var(--k10) var(--k18);
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-size: var(--fs-body);
+    font-weight: 500;
+    text-align: start;
+    cursor: pointer;
+  }
+
+  .chayns-command-palette__command:focus-visible,
+  .chayns-command-palette__command:hover {
+    background: var(--hover);
+  }
+
+  .chayns-command-palette__command:focus-visible {
+    outline: var(--focus-ring-size) solid var(--accent);
+    outline-offset: -2px;
+  }
+
+  .chayns-command-palette__icon {
+    display: inline-flex;
+    inline-size: var(--k32);
+    block-size: var(--k32);
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: var(--surface-alt);
+    color: var(--accent);
+    font-size: var(--icon);
+  }
+
+  .chayns-command-palette__label {
+    display: flex;
+    min-inline-size: 0;
+    flex: 1;
+    flex-direction: column;
+    overflow-wrap: anywhere;
+  }
+
+  .chayns-command-palette__category {
+    color: var(--text-3);
+    font-size: var(--fs-caption);
+    font-weight: 400;
+  }
+
+  .chayns-command-palette__empty {
+    margin: 0;
+    padding: var(--k32) var(--k20);
+    color: var(--text-3);
+    font-size: var(--fs-meta);
+    text-align: center;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .chayns-command-palette,
+    .chayns-command-palette[data-closing] {
+      transform: none;
+      transition-property: opacity;
+    }
+
+    @starting-style {
+      .chayns-command-palette[open] {
+        transform: none;
+      }
+    }
+  }
+}

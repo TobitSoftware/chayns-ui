@@ -55,6 +55,8 @@
     "./reaction-chip.css": "./dist/reaction-chip.css",
     "./verification-badge.css": "./dist/verification-badge.css",
     "./image-gallery.css": "./dist/image-gallery.css",
+    "./setup-assistant.css": "./dist/setup-assistant.css",
+    "./command-palette.css": "./dist/command-palette.css",
     "./styles.css": "./dist/styles.css",
     "./breadcrumb.css": "./dist/breadcrumb.css",
     "./pagination.css": "./dist/pagination.css",
