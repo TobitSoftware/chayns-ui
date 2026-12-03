@@ -1,4 +1,4 @@
-@import url('../button/button.css');
+@import url('../popup/popup.css');
 
 @layer chayns.components {
   .chayns-split-button {
