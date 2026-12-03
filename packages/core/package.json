@@ -27,6 +27,7 @@
     "./skeleton.css": "./dist/skeleton.css",
     "./spinner.css": "./dist/spinner.css",
     "./progress.css": "./dist/progress.css",
+    "./message-box.css": "./dist/message-box.css",
     "./banner.css": "./dist/banner.css",
     "./combo-box.css": "./dist/combo-box.css",
     "./search-box.css": "./dist/search-box.css",

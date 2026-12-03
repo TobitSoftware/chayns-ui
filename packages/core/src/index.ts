@@ -192,3 +192,10 @@ export type {
   DataTableSelection,
   DataTableSort,
 } from './components/data-table/DataTable.types.js';
+
+export { default as MessageBox } from './components/message-box/MessageBox.js';
+export {
+  MessageBoxHeadingLevels,
+  MessageBoxTones,
+} from './components/message-box/MessageBox.types.js';
+export type { MessageBoxProps, MessageBoxTone } from './components/message-box/MessageBox.types.js';

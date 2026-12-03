@@ -43,6 +43,7 @@ Die Anwendung setzt auf `html` einen Farbmodus (`theme-light`, `theme-dark` oder
 | `Skeleton` | `@chayns-ui/core/skeleton.css` |
 | `Spinner` | `@chayns-ui/core/spinner.css` |
 | `Progress` | `@chayns-ui/core/progress.css` |
+| `MessageBox` | `@chayns-ui/core/message-box.css` |
 | `Banner` | `@chayns-ui/core/banner.css` |
 | `ComboBox` | `@chayns-ui/core/combo-box.css` |
 | `SearchBox` | `@chayns-ui/core/search-box.css` |

@@ -1,0 +1,72 @@
+@layer chayns.components {
+  .chayns-message-box {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--k12);
+    padding: var(--k16);
+    border: 1px solid var(--input-border);
+    border-radius: 12px;
+    background: var(--surface-2);
+    color: var(--text);
+  }
+
+  .chayns-message-box--admin {
+    background: var(--tint);
+    border-color: var(--accent-300);
+  }
+
+  .chayns-message-box--warning {
+    background: var(--warning-bg);
+    border-color: var(--warning);
+  }
+
+  .chayns-message-box__icon {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: var(--k32);
+    height: var(--k32);
+    border-radius: 10px;
+    font-size: var(--icon);
+  }
+
+  .chayns-message-box--admin .chayns-message-box__icon {
+    background: var(--surface);
+    color: var(--accent);
+  }
+
+  .chayns-message-box--warning .chayns-message-box__icon {
+    background: var(--surface);
+    color: var(--warning);
+  }
+
+  .chayns-message-box__content {
+    min-width: 0;
+    flex: 1;
+    overflow-wrap: anywhere;
+  }
+
+  .chayns-message-box__heading {
+    margin: 0 0 var(--k4);
+    color: var(--text);
+    font-size: var(--fs-body);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .chayns-message-box__text {
+    margin: 0;
+    color: var(--text-2);
+    font-size: var(--fs-meta);
+    line-height: 1.55;
+  }
+
+  .chayns-message-box__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--k8);
+    margin-top: var(--k12);
+  }
+}
