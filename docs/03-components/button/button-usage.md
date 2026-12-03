@@ -27,6 +27,8 @@ import { Button, ButtonVariants } from '@chayns-ui/core';
 </Button>;
 ```
 
+`radius` bestimmt die Ecken. Standard ist `pill` (999 px), für kompakte Dialog-/Formularaktionen gibt es `md` (10 px) und für Tabellen oder Toolbars `sm` (6 px). Alle drei Formen folgen derselben globalen Dichte. [Formen vergleichen](?path=/story/core-button--radii).
+
 ## Besonderheiten
 
 Standard ist `type="button"`; zum Absenden eines Formulars `type="submit"` setzen. `loading` erhält die Beschriftung und deaktiviert die Aktion. Native Props und Ref adressieren den Button.

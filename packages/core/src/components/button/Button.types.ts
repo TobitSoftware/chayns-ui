@@ -27,6 +27,15 @@ export const BUTTON_VARIANTS = [
   'danger',
 ] as const satisfies readonly ButtonVariant[];
 
+/** Density-independent surface radii for a text button. */
+export enum ButtonRadii {
+  Pill = 'pill',
+  Md = 'md',
+  Sm = 'sm',
+}
+export const BUTTON_RADII = ['pill', 'md', 'sm'] as const;
+export type ButtonRadius = (typeof BUTTON_RADII)[number];
+
 /**
  * @description A FontAwesome Classic icon name (e.g. `fa-plus`) or a
  * FontAwesome Brands icon including its style prefix (e.g. `fab fa-github`).
@@ -56,6 +65,9 @@ export interface ButtonProps extends Omit<ComponentPropsWithRef<'button'>, 'chil
    * accordion content).
    */
   variant: ButtonVariant;
+
+  /** Surface radius. Defaults to pill. */
+  radius?: ButtonRadius;
 
   /**
    * @description Optional leading FontAwesome Classic or Brands icon name.

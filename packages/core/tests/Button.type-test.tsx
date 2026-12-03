@@ -4,7 +4,7 @@ import Button from '../src/components/button/Button.js';
 import IconButton from '../src/components/icon-button/IconButton.js';
 
 export const validButton = (
-  <Button icon="fa-plus" variant="primary">
+  <Button icon="fa-plus" radius="md" variant="primary">
     Create
   </Button>
 );
@@ -69,4 +69,11 @@ export const iconButtonWithChildren = (
   <IconButton aria-label="Settings" icon="fa-gear" variant="ghost">
     Settings
   </IconButton>
+);
+
+// @ts-expect-error only documented radius values are supported
+export const invalidRadius = (
+  <Button radius="round" variant="primary">
+    Create
+  </Button>
 );

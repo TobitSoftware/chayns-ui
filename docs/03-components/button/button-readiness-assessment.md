@@ -82,3 +82,7 @@ are recorded in the normative Motion Contract. Rest, hover, overlapping press,
 release, disabled and Reduced Motion are checked through the existing Button and
 IconButton stories, with native keyboard activation retained. No props, variants,
 dependencies or tokens are added, and no open design review blocks this correction.
+
+## Button radius, 2026-12-03
+
+READY for BUTTON-018. Bodywork Buttons, radius examples and the user-confirmed API establish Pill 999px, MD 10px and SM 6px across densities and interaction states. Core/Button:Radii displays all three via the public prop. Verify computed corners at S/M/L and equal bounds for equal content. Existing Reduced Motion, forced-colors, native semantics, target and keyboard contracts apply. Open design-review items for this change: none.

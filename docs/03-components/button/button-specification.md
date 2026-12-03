@@ -17,10 +17,11 @@
   "sourceReferences": [
     "https://tappqa.tobit.com/Bodywork/DesignSystem/"
   ],
-  "checkedOn": "2026-10-06",
+  "checkedOn": "2026-12-03",
   "stories": [
     "Core/Button:Primary",
     "Core/Button:Outline",
+    "Core/Button:Radii",
     "Core/Button:Ghost",
     "Core/Button:Danger",
     "Core/Button:Disabled",
@@ -121,10 +122,12 @@ Loading is an explicit state: the native button is disabled, `aria-busy="true"` 
 
 ```ts
 type ButtonVariant = 'primary' | 'outline' | 'ghost' | 'danger';
+type ButtonRadius = 'pill' | 'md' | 'sm';
 type ButtonIcon = `fa-${string}` | `fab fa-${string}`;
 
 interface ButtonProps extends Omit<React.ComponentPropsWithRef<'button'>, 'children'> {
   variant: ButtonVariant;
+  radius?: ButtonRadius;
   children: React.ReactNode;
   icon?: ButtonIcon;
 }
@@ -159,11 +162,13 @@ No React Context dependency. Resolved CSS custom properties arrive through norma
 
 ## State Ownership — Required
 
+BUTTON-018 (2026-12-03) exposes the documented radius scale on Button across all four variants and states. The named public values are ButtonRadii. Select MD for compact form/dialog contexts and SM for table/toolbar actions. Padding, keyboard operation and the native focus target follow the existing contract.
+
 No React state. Hover, active, focus and disabled are native/CSS states. Business/application code owns action results and availability.
 
 ## Design Tokens — Conditional
 
-Shared: `--fs-body`, `--sp-2`, `--btn-py`, `--focus-ring-size`, `--focus-ring-rgb`, semantic variant colors and disabled roles. Button uses `--btn-px`; Ghost uses `--sp-4`; IconButton uses `--ctrl-h`. Primary uses `--shadow-btn` and `--shadow-btn-hover`. Outline border width `1.5px`, Pill radius `999px`, IconButton `50%`, weight `500`, line-height `1.1`, Button active scale `.97`, IconButton active scale `.9` and a `1em` icon box are confirmed component property evidence.
+Shared: `--fs-body`, `--sp-2`, `--btn-py`, `--focus-ring-size`, `--focus-ring-rgb`, semantic variant colors and disabled roles. Button uses `--btn-px`; Ghost uses `--sp-4`; IconButton uses `--ctrl-h`. Primary uses `--shadow-btn` and `--shadow-btn-hover`. Outline border width `1.5px`, Button radius `pill` (default, 999px), `md` (10px), `sm` (6px), IconButton `50%`, weight `500`, line-height `1.1`, Button active scale `.97`, IconButton active scale `.9` and a `1em` icon box are confirmed component property evidence.
 
 ## Density Contract — Conditional
 

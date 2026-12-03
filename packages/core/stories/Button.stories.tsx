@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 
 import Button from '../src/components/button/Button.js';
-import { BUTTON_VARIANTS } from '../src/components/button/Button.types.js';
+import { BUTTON_RADII, BUTTON_VARIANTS } from '../src/components/button/Button.types.js';
 
 const meta = {
   title: 'Core/Button',
@@ -14,6 +14,7 @@ const meta = {
     variant: 'primary',
   },
   argTypes: {
+    radius: { control: 'select', options: BUTTON_RADII },
     children: {
       control: 'text',
       description: 'Visible, non-empty content that labels the native button.',
@@ -69,7 +70,7 @@ const meta = {
   parameters: {
     docs: { description: { component: usage } },
     a11y: { test: 'error' },
-    controls: { include: ['variant', 'icon', 'children', 'type', 'disabled', 'loading'] },
+    controls: { include: ['variant', 'radius', 'icon', 'children', 'type', 'disabled', 'loading'] },
   },
 } satisfies Meta<typeof Button>;
 
@@ -98,6 +99,18 @@ export const Primary: Story = {
     await expect(args.onClick).toHaveBeenCalledTimes(2);
   },
 };
+export const Radii: Story = {
+  render: (args) => (
+    <div className="chayns-storybook-example-row">
+      {BUTTON_RADII.map((radius) => (
+        <Button {...args} key={radius} radius={radius}>
+          {radius}
+        </Button>
+      ))}
+    </div>
+  ),
+};
+
 export const Outline: Story = {
   args: { children: 'Antworten', icon: 'fa-reply-all', variant: 'outline' },
 };

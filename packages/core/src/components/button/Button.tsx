@@ -11,6 +11,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
     disabled,
     icon,
     loading = false,
+    radius = 'pill',
     type = 'button',
     variant,
     ...buttonProps
@@ -20,6 +21,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
   const resolvedClassName = [
     'chayns-button',
     `chayns-button--${variant}`,
+    radius !== 'pill' && `chayns-button--radius-${radius}`,
     loading ? 'chayns-button--loading' : '',
     className,
   ]

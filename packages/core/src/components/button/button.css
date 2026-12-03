@@ -34,6 +34,14 @@
     border-radius: 999px;
   }
 
+  .chayns-button--radius-md {
+    border-radius: 10px;
+  }
+
+  .chayns-button--radius-sm {
+    border-radius: 6px;
+  }
+
   .chayns-button--ghost {
     padding-inline: var(--sp-4);
   }

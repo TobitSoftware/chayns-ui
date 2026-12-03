@@ -4,9 +4,15 @@ export type {
   ButtonContent,
   ButtonIcon,
   ButtonProps,
+  ButtonRadius,
   ButtonVariant,
 } from './components/button/Button.types.js';
-export { BUTTON_VARIANTS, ButtonVariants } from './components/button/Button.types.js';
+export {
+  BUTTON_RADII,
+  BUTTON_VARIANTS,
+  ButtonRadii,
+  ButtonVariants,
+} from './components/button/Button.types.js';
 export type {
   IconButtonBaseProps,
   IconButtonProps,
