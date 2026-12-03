@@ -20,6 +20,9 @@
   ],
   "checkedOn": "2026-12-03",
   "stories": [
+    "Core/TextField:WithUnit",
+    "Core/TextField:Validating",
+    "Core/TextField:ErrorOverridesValidation",
     "Core/TextField:Default",
     "Core/TextField:ReadOnly",
     "Core/TextField:HelpAndCounter",
@@ -96,3 +99,19 @@ Runtime tests cover label/description wiring, error ownership, native props/ref,
 ## AI usage contract
 
 Use TextField only for a labelled one-line native input. Put native input attributes on TextField and supply its visible floating label through `placeholder`. Do not import internal markup, add children, add a separate label prop, or invent slots and variants.
+
+## Numeric unit and pending verification
+
+B1 confirms the optional `unit` pair `{ symbol, label }` and a localized
+`validationPending` string on TextField. The visual symbol is decorative
+and the spoken unit joins the input's generated description. The input
+retains its native value/type/inputMode/ref. A pending message replaces help
+and sets aria-busy while there is no error. When both are supplied, error and
+normal help win and no busy state is exposed. The counter occupies its
+existing slot. A status region announces the pending text politely while
+leaving focus on the input. Supply a short symbol and an expanded localized
+unit label. The layout uses the Bodywork k36 trailing reservation, 14px inset
+and value-baseline position. The suffix never intercepts the pointer.
+Bodywork #inputs and .ff-suffix were checked on 2026-12-03. Core/TextField
+WithUnit, Validating and ErrorOverridesValidation cover density geometry,
+description, pending and error precedence. The suffix itself has no motion.

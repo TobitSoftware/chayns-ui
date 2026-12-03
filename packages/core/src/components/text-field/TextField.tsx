@@ -3,21 +3,30 @@ import { forwardRef, useId } from 'react';
 import type { TextFieldProps } from './TextField.types.js';
 
 const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function TextField(
-  { className, counter, error, helpText, id, placeholder, ...inputProps },
+  { className, counter, error, helpText, id, placeholder, unit, validationPending, ...inputProps },
   ref,
 ) {
   const generatedId = useId();
   const inputId = id ?? generatedId;
   const hasError = error !== undefined;
-  const helpId = helpText !== undefined ? `${inputId}-help` : undefined;
+  const isPending = validationPending !== undefined && !hasError;
+  const helpId = helpText !== undefined && !isPending ? `${inputId}-help` : undefined;
   const errorId = hasError ? `${inputId}-error` : undefined;
-  const describedBy = [helpId, errorId].filter(Boolean).join(' ') || undefined;
+  const pendingId = `${inputId}-validation`;
+  const unitId = unit ? `${inputId}-unit` : undefined;
+  const describedBy =
+    [helpId, errorId, isPending ? pendingId : undefined, unitId].filter(Boolean).join(' ') ||
+    undefined;
   const inputClassName = ['chayns-text-field__input', className].filter(Boolean).join(' ');
 
   return (
-    <div className={`chayns-text-field${hasError ? ' chayns-text-field--error' : ''}`}>
+    <div
+      className={`chayns-text-field${hasError ? ' chayns-text-field--error' : ''}`}
+      data-unit={!!unit || undefined}
+    >
       <input
         {...inputProps}
+        aria-busy={isPending || inputProps['aria-busy']}
         aria-describedby={describedBy}
         aria-invalid={hasError || undefined}
         className={inputClassName}
@@ -30,10 +39,21 @@ const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function TextFiel
           {placeholder}
         </label>
       ) : null}
-      {helpText !== undefined || hasError || counter !== undefined ? (
+      {unit ? (
+        <>
+          <span aria-hidden="true" className="chayns-text-field__unit">
+            {unit.symbol}
+          </span>
+          <span id={unitId} hidden>
+            {unit.label}
+          </span>
+        </>
+      ) : null}
+      {helpText !== undefined || hasError || isPending || counter !== undefined ? (
         <div className="chayns-text-field__help">
           <div>
-            {helpText !== undefined ? <div id={helpId}>{helpText}</div> : null}
+            {helpId ? <div id={helpId}>{helpText}</div> : null}
+            {isPending ? <div id={pendingId}>{validationPending}</div> : null}
             {hasError ? (
               <div className="chayns-text-field__error" id={errorId}>
                 {error}
@@ -43,6 +63,9 @@ const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function TextFiel
           {counter !== undefined ? <div>{counter}</div> : null}
         </div>
       ) : null}
+      <span className="chayns-text-field__validation-live" role="status">
+        {isPending ? validationPending : undefined}
+      </span>
     </div>
   );
 });

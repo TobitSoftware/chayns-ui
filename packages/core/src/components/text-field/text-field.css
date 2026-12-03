@@ -21,6 +21,21 @@
       box-shadow var(--dur-micro) var(--ease-enter);
   }
 
+  :where(.chayns-text-field[data-unit]) .chayns-text-field__input {
+    padding-inline-end: var(--k36);
+  }
+
+  .chayns-text-field__unit {
+    position: absolute;
+    inset-inline-end: 14px;
+    inset-block-start: calc(1.5px + var(--input-pt, var(--input-py)) + 0.6em);
+    color: var(--text-3);
+    font-size: var(--fs-body);
+    line-height: 1.2;
+    pointer-events: none;
+    transform: translateY(-50%);
+  }
+
   .chayns-text-field__label {
     position: absolute;
     inset-block-start: 0;
@@ -135,6 +150,15 @@
 
   .chayns-text-field__error {
     color: var(--danger);
+  }
+
+  .chayns-text-field__validation-live {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
   @media (forced-colors: active) {

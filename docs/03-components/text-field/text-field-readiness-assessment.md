@@ -26,3 +26,10 @@ TextField is READY for only the linked contract.
 ## Bodywork review, 2026-12-03
 
 Checked #inputs .ff; input-pt/pb, label inset and spring float, micro focus transition and split label background. The component stories listed in the specification are the runtime examples. The [December audit](../bodywork-audit-2026-12-03.md) distinguishes property comparisons from manual acceptance.
+
+## Unit and pending verification — READY, 2026-12-03
+
+B1 and Bodywork #inputs resolve the suffix and pending status variants.
+The TextField specification fixes token placement, native input ownership,
+localized name/description, announcement priority, reduced motion and
+the Storybook acceptance cases. No dependency or new component is needed.

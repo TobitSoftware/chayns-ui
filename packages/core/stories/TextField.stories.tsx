@@ -47,3 +47,30 @@ export const Password: Story = {
 };
 
 export const ReadOnly: Story = { args: { readOnly: true, value: 'name@example.com' } };
+
+export const WithUnit: Story = {
+  args: {
+    placeholder: 'Betrag',
+    type: 'text',
+    inputMode: 'decimal',
+    defaultValue: '1.250,00',
+    unit: { symbol: '€', label: 'Euro' },
+  },
+};
+
+export const Validating: Story = {
+  args: {
+    defaultValue: 'eva@example.com',
+    validationPending: 'Verfügbarkeit wird geprüft …',
+    counter: '15/60',
+  },
+};
+
+export const ErrorOverridesValidation: Story = {
+  args: {
+    defaultValue: 'eva@example.com',
+    validationPending: 'Verfügbarkeit wird geprüft …',
+    error: 'Diese Adresse ist bereits vergeben.',
+    counter: '15/60',
+  },
+};

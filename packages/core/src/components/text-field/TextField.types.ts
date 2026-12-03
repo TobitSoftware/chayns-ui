@@ -11,6 +11,10 @@ export interface TextFieldProps extends Omit<
   error?: ReactNode;
   /** Visible, consumer-provided counter content. */
   counter?: ReactNode;
+  /** A short displayed symbol and its localized spoken description. */
+  unit?: { symbol: string; label: string };
+  /** Localized status while validation is pending. An error takes precedence. */
+  validationPending?: string;
 
   /** Description IDs are generated from the documented help/error slots. */
   'aria-describedby'?: never;
