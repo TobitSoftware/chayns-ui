@@ -1,5 +1,48 @@
 # @chayns-ui/core
 
+## 0.16.0
+
+### Minor Changes
+
+- 9a5c79b: Support a controlled search input beside the Accordion disclosure button. The owner supplies the query, localization and filtering and can retain the value across closes.
+
+  The Accordion disclosure also follows the current Bodywork spring motion with reduced-motion support.
+
+- f0abfeb: Add expandable previews and an accessible timeline for chronological activity, with optional links to original records.
+- a93135e: Add approval cards and a typed AI approval adapter for explicit decisions, idempotency keys, results, errors and audit links.
+- db1efd0: Add a formatted numeric display with interruptible digit rolling, native text semantics and a static reduced-motion presentation.
+- ccec0e5: Support the Bodywork pill, medium and small button radii through the optional radius prop.
+- adfc46b: Add an inline Gregorian month picker with a consumer-defined week start, localized labels, bounded keyboard navigation and a controlled date selection.
+- ddfbf76: Add a controlled command palette with native modal focus, localized results and application-owned shortcuts and actions.
+- 9cfb257: Add a contact dossier with channel links, chronological history, an accessible relationship trend, field provenance and consumer-owned edit permissions.
+- c1c8b18: Add a visible, keyboard-accessible context menu with an optional secondary-click target and separated destructive actions.
+- 2e2098d: Add neutral, administrative and warning message boxes with semantic headings and optional follow-up actions.
+- 52b5bbb: Add a keyboard-accessible file chooser and drop zone with app-controlled upload states, copy and actions.
+- 25b8d1d: Add selectable attachment and Masonry grids with accessible tile names and a controlled overflow count.
+- c173aef: Add removable tags, controlled reaction chips and a named verification mark for confirmed identities.
+- 7193bbd: Add a note card and Markdown knowledge workspace with context links, revision-aware saves, controlled search, and explicit document acceptance and sharing.
+- c221341: Add a multi-channel draft composer with conditional email subjects, app-controlled autosave and delivery states, and retry for failed channels only.
+- b8a8358: Add a responsive native data table with controlled sorting, loaded-page selection and pagination.
+- 7650627: Add priority rows and an adapter-backed inbox with independent group pagination, newest-first ordering and manual priority changes.
+- db1efd0: Add a controlled range slider with non-crossing native thumbs and a shared Bodywork track.
+- 44c0f80: Add a day agenda and schedule planner with source labels, all-day and overlapping events, focus blocks, and invitation requests tied to availability revisions.
+- c1c8b18: Add empty, loading, error, partial and offline section states with localized copy and an optional application action.
+- ddfbf76: Add a controlled setup sequence with revisitable completed steps, locked future steps and localized navigation.
+- 55998c3: Add task rows and an adapter-backed board with permission-aware completion, extraction proposals and follow-up deadlines.
+- d71555c: Add the embedded TeamTalk conversation and its adapter for controlled reactions, paging, pending new entries and revoked records.
+- 35e5540: Support a numeric unit with a spoken description and a pending validation message with error precedence in TextField.
+- c1c8b18: Add a controlled three-item notification queue with pausable expiry, persistent actions and Bodywork entry and exit motion.
+
+### Patch Changes
+
+- 539451f: Match the default grouped avatar and overflow dimensions to Bodywork and resolve the documented initials contrast in dark and automatic themes.
+- 6a06b82: Adopt Bodywork's current ComboBox popup transitions and transform-based Skeleton shimmer. Respect reduced motion for both transitions.
+- 41c5792: Include popup and button styles when a consumer imports the standalone split button stylesheet.
+- b9ecfc4: Match current Bodywork composer motion in both SideKick layouts. Multiline expansion uses intrinsic height and interruptible control translation.
+- 39dc986: Align floating labels, textarea minimum height, selection marks, switch geometry and common control feedback with the Bodywork reference. Expose its independent top and bottom input-padding aliases.
+- 0933004: Ship the checked component usage guides with the installed packages so projects and coding agents can find the matching stylesheet imports and examples locally.
+- 2b2dd09: Improve secondary text contrast in recipient selection and restore the TeamTalk focus ring.
+
 ## 0.15.0
 
 ### Minor Changes

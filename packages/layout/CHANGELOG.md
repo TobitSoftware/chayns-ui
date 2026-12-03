@@ -1,5 +1,44 @@
 # @chayns-ui/layout
 
+## 0.10.4
+
+### Patch Changes
+
+- 0933004: Ship the checked component usage guides with the installed packages so projects and coding agents can find the matching stylesheet imports and examples locally.
+- Updated dependencies [9a5c79b]
+- Updated dependencies [f0abfeb]
+- Updated dependencies [a93135e]
+- Updated dependencies [db1efd0]
+- Updated dependencies [539451f]
+- Updated dependencies [6a06b82]
+- Updated dependencies [ccec0e5]
+- Updated dependencies [adfc46b]
+- Updated dependencies [ddfbf76]
+- Updated dependencies [41c5792]
+- Updated dependencies [b9ecfc4]
+- Updated dependencies [9cfb257]
+- Updated dependencies [c1c8b18]
+- Updated dependencies [2e2098d]
+- Updated dependencies [52b5bbb]
+- Updated dependencies [39dc986]
+- Updated dependencies [25b8d1d]
+- Updated dependencies [c173aef]
+- Updated dependencies [7193bbd]
+- Updated dependencies [c221341]
+- Updated dependencies [b8a8358]
+- Updated dependencies [0933004]
+- Updated dependencies [7650627]
+- Updated dependencies [db1efd0]
+- Updated dependencies [2b2dd09]
+- Updated dependencies [44c0f80]
+- Updated dependencies [c1c8b18]
+- Updated dependencies [ddfbf76]
+- Updated dependencies [55998c3]
+- Updated dependencies [d71555c]
+- Updated dependencies [35e5540]
+- Updated dependencies [c1c8b18]
+  - @chayns-ui/core@0.16.0
+
 ## 0.10.3
 
 ### Patch Changes

@@ -1,5 +1,12 @@
 # @chayns-ui/tokens
 
+## 0.11.0
+
+### Minor Changes
+
+- 39dc986: Align floating labels, textarea minimum height, selection marks, switch geometry and common control feedback with the Bodywork reference. Expose its independent top and bottom input-padding aliases.
+- 58443e9: Load Roboto and Font Awesome from the chayns CDN and apply the density-scaled body text size at the document root. Import the global stylesheet through baseline.css or its token.css alias.
+
 ## 0.10.0
 
 ### Minor Changes
