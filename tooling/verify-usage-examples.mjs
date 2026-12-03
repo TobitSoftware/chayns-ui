@@ -27,6 +27,7 @@ const applicationBindings = {
 
 // Shared stylesheets are published once for these component families.
 const sharedStyles = {
+  'priority-inbox': ['@chayns-ui/core/styles.css'],
   'ai-approval': ['@chayns-ui/core/styles.css'],
   'accordion-group': ['@chayns-ui/core/accordion.css'],
   'avatar-group': ['@chayns-ui/core/avatar.css'],

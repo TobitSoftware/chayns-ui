@@ -293,3 +293,7 @@ export type {
   ApprovalCardProps,
   ApprovalState,
 } from './components/approval-card/ApprovalCard.types.js';
+
+export { default as PriorityRow } from './components/priority-row/PriorityRow.js';
+export { Priorities, PRIORITIES } from './components/priority-row/PriorityRow.types.js';
+export type { Priority, PriorityRowProps } from './components/priority-row/PriorityRow.types.js';

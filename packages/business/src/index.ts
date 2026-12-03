@@ -35,3 +35,12 @@ export type {
   AiApprovalRequest,
   AiApprovalAdapter,
 } from './components/ai-approval/AiApproval.js';
+
+export { default as PriorityInbox } from './components/priority-inbox/PriorityInbox.js';
+export type {
+  PriorityInboxProps,
+  PriorityInboxAdapter,
+  PriorityInboxLabels,
+  PriorityMessage,
+  PriorityPage,
+} from './components/priority-inbox/PriorityInbox.js';

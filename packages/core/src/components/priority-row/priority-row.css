@@ -1,0 +1,41 @@
+@import url('../badge/badge.css');
+@import url('../button/button.css');
+@import url('../list/list.css');
+
+@layer chayns.components {
+  .chayns-list-item.chayns-priority-row {
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--k12);
+    padding: var(--k12) var(--k14);
+    border-inline-start: 3px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--text);
+  }
+
+  .chayns-list-item.chayns-priority-row[data-priority='urgent'] {
+    border-inline-start-color: #d92d20;
+    background: var(--surface-alt);
+  }
+
+  .chayns-list-item.chayns-priority-row[data-priority='important'] {
+    border-inline-start-color: #dc6803;
+  }
+
+  .chayns-priority-row__subject {
+    min-inline-size: 0;
+    flex: 1;
+    overflow-wrap: anywhere;
+  }
+
+  .chayns-priority-row__subject a {
+    color: var(--text);
+  }
+
+  .chayns-priority-row time,
+  .chayns-priority-row__manual {
+    color: var(--text-3);
+    font-size: var(--fs-caption);
+  }
+}
