@@ -1,0 +1,16 @@
+@import url('../button/button.css');
+
+@layer chayns.components {
+  .chayns-verification-badge {
+    display: inline-flex;
+    inline-size: var(--k16);
+    block-size: var(--k16);
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-size: calc(var(--fs-micro) * 0.85);
+  }
+}

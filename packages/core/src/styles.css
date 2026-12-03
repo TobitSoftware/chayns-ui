@@ -34,3 +34,6 @@
 @import url('./components/expandable-content/expandable-content.css');
 @import url('./components/timeline/timeline.css');
 @import url('./components/file-upload/file-upload.css');
+@import url('./components/tag/tag.css');
+@import url('./components/reaction-chip/reaction-chip.css');
+@import url('./components/verification-badge/verification-badge.css');

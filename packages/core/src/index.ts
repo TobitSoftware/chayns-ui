@@ -237,3 +237,10 @@ export type {
   FileUploadItem,
   FileUploadState,
 } from './components/file-upload/FileUpload.types.js';
+
+export { default as Tag } from './components/tag/Tag.js';
+export type { TagProps } from './components/tag/Tag.js';
+export { default as ReactionChip } from './components/reaction-chip/ReactionChip.js';
+export type { ReactionChipProps } from './components/reaction-chip/ReactionChip.js';
+export { default as VerificationBadge } from './components/verification-badge/VerificationBadge.js';
+export type { VerificationBadgeProps } from './components/verification-badge/VerificationBadge.js';
