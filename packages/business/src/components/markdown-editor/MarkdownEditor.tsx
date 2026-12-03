@@ -105,6 +105,8 @@ function ToolbarIcon({ icon, solid }: ToolbarIconProps) {
   );
 }
 
+ToolbarIcon.displayName = 'ToolbarIcon';
+
 function matchesShortcut(event: KeyboardEvent, shortcut: MarkdownEditorShortcut) {
   return (
     event.key.toLowerCase() === shortcut.key.toLowerCase() &&
@@ -116,7 +118,7 @@ function matchesShortcut(event: KeyboardEvent, shortcut: MarkdownEditorShortcut)
 }
 
 function findLinkRange(editor: Editor, from: number, to: number, href: string) {
-  const ranges: Array<{ from: number; to: number }> = [];
+  const ranges: { from: number; to: number }[] = [];
   editor.state.doc.descendants((node, position) => {
     if (
       !node.isText ||
@@ -152,6 +154,7 @@ function findLinkRange(editor: Editor, from: number, to: number, href: string) {
 }
 
 function isUnsafeHref(href: string) {
+  // eslint-disable-next-line no-control-regex -- Strip ASCII controls before checking the URL scheme.
   const normalizedScheme = href.replace(/[\u0000-\u0020\u007f]/g, '');
   return /^(?:javascript|data):/i.test(normalizedScheme);
 }
@@ -315,6 +318,8 @@ function LinkToolbarAction({
     </Popup>
   );
 }
+
+LinkToolbarAction.displayName = 'LinkToolbarAction';
 
 const MarkdownEditor = forwardRef<MarkdownEditorRef, MarkdownEditorProps>(function MarkdownEditor(
   {
