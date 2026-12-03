@@ -211,3 +211,11 @@ export type {
   CalendarDatePickerProps,
   CalendarDatePickerLabels,
 } from './components/calendar-date-picker/CalendarDatePicker.types.js';
+
+export { default as RangeSlider } from './components/range-slider/RangeSlider.js';
+export type {
+  RangeSliderProps,
+  RangeSliderValue,
+} from './components/range-slider/RangeSlider.types.js';
+export { default as AnimatedNumber } from './components/animated-number/AnimatedNumber.js';
+export type { AnimatedNumberProps } from './components/animated-number/AnimatedNumber.js';

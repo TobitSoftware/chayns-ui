@@ -1,0 +1,49 @@
+@layer chayns.components {
+  .chayns-animated-number {
+    position: relative;
+    display: inline-block;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .chayns-animated-number[data-rolling] > .chayns-animated-number__value {
+    color: transparent;
+  }
+
+  .chayns-animated-number__overlay {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    white-space: inherit;
+    pointer-events: none;
+  }
+
+  .chayns-animated-number__cell {
+    position: relative;
+    display: inline-block;
+    vertical-align: baseline;
+  }
+
+  .chayns-animated-number__placeholder {
+    visibility: hidden;
+  }
+
+  .chayns-animated-number__strip {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  @media (prefers-reduced-motion: reduce), (forced-colors: active) {
+    .chayns-animated-number[data-rolling] > .chayns-animated-number__value {
+      color: inherit;
+    }
+
+    .chayns-animated-number__overlay {
+      display: none;
+    }
+  }
+}
