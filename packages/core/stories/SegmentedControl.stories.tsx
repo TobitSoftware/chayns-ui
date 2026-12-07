@@ -1,6 +1,7 @@
 import { Segment } from './docs/Segment.js';
 import usage from '../../../docs/03-components/segmented-control/segmented-control-usage.md?raw';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
 
 import SegmentedControl from '../src/components/segmented-control/SegmentedControl.js';
 
@@ -42,4 +43,85 @@ export const Selected: Story = {
 
 export const AutomaticSelection: Story = {
   args: { children: null, label: 'Zeitraum' },
+};
+
+export const ActiveLabelOnly: Story = {
+  args: { children: null, activeLabelOnly: true, defaultValue: 'week', label: 'Zeitraum' },
+  render: (args) => (
+    <SegmentedControl {...args}>
+      <SegmentedControl.Segment value="week" icon="fa-calendar-week">
+        Kurz
+      </SegmentedControl.Segment>
+      <SegmentedControl.Segment value="month" icon="fa-calendar-days">
+        Sehr viel längerer Monat
+      </SegmentedControl.Segment>
+      <SegmentedControl.Segment value="year" icon="fa-calendar">
+        Jahr
+      </SegmentedControl.Segment>
+    </SegmentedControl>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const control = canvasElement.querySelector<HTMLElement>('.chayns-segmented-control__segments');
+    if (!control) throw new Error('SegmentedControl is missing.');
+    const initialWidth = control.getBoundingClientRect().width;
+    const month = canvas.getByRole('radio', { name: 'Sehr viel längerer Monat' });
+    await userEvent.hover(month);
+    await waitFor(async () => {
+      const tooltip = document.body.querySelector('.chayns-tooltip--open');
+      await expect(tooltip).toHaveTextContent('Sehr viel längerer Monat');
+    });
+    await userEvent.click(month);
+    await expect(month).toHaveAttribute('aria-checked', 'true');
+    await expect(Math.abs(control.getBoundingClientRect().width - initialWidth)).toBeLessThan(1);
+    await waitFor(async () => {
+      await expect(document.body.querySelector('.chayns-tooltip--open')).toBeNull();
+    });
+    await userEvent.click(canvas.getByRole('radio', { name: 'Jahr' }));
+    await expect(Math.abs(control.getBoundingClientRect().width - initialWidth)).toBeLessThan(1);
+  },
+};
+
+export const ActiveLabelOnlyConstrained: Story = {
+  args: { children: null, activeLabelOnly: true, defaultValue: 'week', label: 'Zeitraum' },
+  decorators: [
+    (Story) => (
+      <div style={{ width: 220 }}>
+        <Story />
+      </div>
+    ),
+  ],
+  render: (args) => (
+    <SegmentedControl {...args}>
+      <SegmentedControl.Segment value="week" icon="fa-calendar-week">
+        Ein sehr langer Zeitraum
+      </SegmentedControl.Segment>
+      <SegmentedControl.Segment value="month" icon="fa-calendar-days">
+        Monat
+      </SegmentedControl.Segment>
+      <SegmentedControl.Segment value="year" icon="fa-calendar">
+        Jahr
+      </SegmentedControl.Segment>
+    </SegmentedControl>
+  ),
+  play: async ({ canvasElement }) => {
+    const button = within(canvasElement).getByRole('radio', { name: 'Ein sehr langer Zeitraum' });
+    const label = button.querySelector<HTMLElement>('.chayns-segmented-control__segment-label');
+    if (!label) throw new Error('Segment label is missing.');
+    await waitFor(async () => await expect(label.scrollWidth).toBeGreaterThan(label.clientWidth));
+    button.focus();
+    await waitFor(
+      async () =>
+        await expect(document.body.querySelector('.chayns-tooltip--open')).toHaveTextContent(
+          'Ein sehr langer Zeitraum',
+        ),
+    );
+    const root = canvasElement.querySelector<HTMLElement>('.chayns-segmented-control');
+    const control = canvasElement.querySelector<HTMLElement>('.chayns-segmented-control__segments');
+    if (!root?.parentElement || !control) throw new Error('SegmentedControl is missing.');
+    root.parentElement.style.width = '80px';
+    await waitFor(
+      async () => await expect(control.scrollWidth).toBeGreaterThan(control.clientWidth),
+    );
+  },
 };

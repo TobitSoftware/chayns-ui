@@ -1,6 +1,7 @@
 import { createContext, useContext } from 'react';
 
 interface SegmentedControlContextValue {
+  activeLabelOnly: boolean;
   entryValue: string | undefined;
   notify: () => void;
   moveFocus: (currentValue: string, key: string) => void;

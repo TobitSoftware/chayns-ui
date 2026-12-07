@@ -27,6 +27,8 @@ export type SegmentedControlProps = Omit<
   (ControlledSelection | UncontrolledSelection) & {
     /** Visible, localized group label. */
     label: Exclude<ReactNode, boolean | null | undefined>;
+    /** Show only the selected segment's label. Every segment must have an icon and text label. */
+    activeLabelOnly?: boolean;
     /** SegmentedControl.Segment children. */
     children: ReactNode;
     /** SegmentedControl owns the radiogroup semantics and label relationship. */

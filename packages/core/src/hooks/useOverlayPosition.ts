@@ -9,6 +9,7 @@ export function useOverlayPosition(
   placement: 'bottom' | 'top' = 'bottom',
   gap = 0,
   matchTriggerWidth = false,
+  followMotion = false,
 ) {
   useEffect(() => {
     const surface = surfaceRef.current;
@@ -49,10 +50,12 @@ export function useOverlayPosition(
       frame = window.requestAnimationFrame(() => {
         frame = undefined;
         update();
+        if (followMotion) scheduleUpdate();
       });
     }
 
     update();
+    if (followMotion) scheduleUpdate();
     const observer =
       typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(scheduleUpdate);
     observer?.observe(surface);
@@ -65,5 +68,5 @@ export function useOverlayPosition(
       window.removeEventListener('resize', scheduleUpdate);
       window.removeEventListener('scroll', scheduleUpdate, true);
     };
-  }, [gap, matchTriggerWidth, open, placement, surfaceRef, trigger]);
+  }, [followMotion, gap, matchTriggerWidth, open, placement, surfaceRef, trigger]);
 }

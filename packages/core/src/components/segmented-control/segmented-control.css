@@ -1,4 +1,5 @@
 @import url('../button/button.css');
+@import url('../tooltip/tooltip.css');
 
 @layer chayns.components {
   .chayns-segmented-control {
@@ -72,6 +73,48 @@
     color: var(--accent);
   }
 
+  .chayns-segmented-control--active-label-only {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .chayns-segmented-control--active-label-only .chayns-segmented-control__segments {
+    display: flex;
+    box-sizing: border-box;
+    overflow: auto hidden;
+  }
+
+  .chayns-segmented-control--active-label-only .chayns-segmented-control__segment {
+    flex: none;
+    min-inline-size: calc(1em + 2 * var(--k18));
+  }
+
+  .chayns-segmented-control--active-label-only .chayns-segmented-control__segment--selected {
+    flex: 0 1 auto;
+  }
+
+  .chayns-segmented-control__segment-label {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    opacity: 1;
+    transition: opacity var(--dur-spring) var(--spring-default);
+  }
+
+  .chayns-segmented-control__segment:not(.chayns-segmented-control__segment--selected)
+    .chayns-segmented-control__segment-label {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .chayns-segmented-control__label-measure {
+    position: absolute;
+    inline-size: max-content;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
   .chayns-segmented-control__segment:focus-visible {
     outline: var(--focus-ring-size) solid rgb(var(--focus-ring-rgb), var(--focus-ring-alpha-strong));
     outline-offset: 2px;
@@ -91,7 +134,8 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .chayns-segmented-control__indicator {
+    .chayns-segmented-control__indicator,
+    .chayns-segmented-control__segment-label {
       transition: none;
     }
   }

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type { RefObject } from 'react';
 
 /** Tracks focus/hover independently, including Escape suppression and outside dismissal. */
@@ -20,17 +20,17 @@ export function useTooltipInteraction(
       return;
     if (!focused.current) setOpen(false);
   }
-  function dismiss() {
+  const dismiss = useCallback(() => {
     setOpen(false);
-  }
-  function focus() {
+  }, []);
+  const focus = useCallback(() => {
     focused.current = true;
-    enter();
-  }
-  function blur() {
+    setOpen(true);
+  }, []);
+  const blur = useCallback(() => {
     focused.current = false;
     setOpen(false);
-  }
+  }, []);
 
   useEffect(() => {
     if (!open) return undefined;

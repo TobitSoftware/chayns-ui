@@ -101,6 +101,77 @@ describe('SegmentedControl', () => {
     expect(ref).toHaveBeenCalledWith(screen.getByRole('radio', { name: 'Week' }));
   });
 
+  it('keeps full accessible names and native disabled behavior in active-label-only mode', async () => {
+    const user = userEvent.setup();
+    const ref = createRef<HTMLButtonElement>();
+    const { container } = render(
+      <SegmentedControl activeLabelOnly defaultValue="week" label="Zeitraum">
+        <SegmentedControl.Segment value="week" icon="fa-calendar-week" ref={ref}>
+          Woche
+        </SegmentedControl.Segment>
+        <SegmentedControl.Segment value="month" icon="fa-calendar-days">
+          Monat
+        </SegmentedControl.Segment>
+        <SegmentedControl.Segment value="year" icon="fa-calendar" disabled>
+          Jahr
+        </SegmentedControl.Segment>
+      </SegmentedControl>,
+    );
+    expect(container.firstElementChild).not.toHaveAttribute('activeLabelOnly');
+    expect(screen.getByRole('radio', { name: 'Woche' })).toBe(ref.current);
+    expect(screen.getByRole('radio', { name: 'Jahr' })).toBeDisabled();
+    await user.click(screen.getByRole('radio', { name: 'Monat' }));
+    expect(screen.getByRole('radio', { name: 'Monat' })).toHaveAttribute('aria-checked', 'true');
+    expect(screen.getByRole('radio', { name: 'Woche' })).toBe(ref.current);
+  });
+
+  it('rejects missing icons and non-text labels in active-label-only mode', () => {
+    expect(() =>
+      render(
+        <SegmentedControl activeLabelOnly label="Range">
+          <SegmentedControl.Segment value="one">One</SegmentedControl.Segment>
+        </SegmentedControl>,
+      ),
+    ).toThrow('requires an icon and non-empty text');
+    expect(() =>
+      render(
+        <SegmentedControl activeLabelOnly label="Range">
+          <SegmentedControl.Segment value="one" icon="fa-calendar">
+            <span>One</span>
+          </SegmentedControl.Segment>
+        </SegmentedControl>,
+      ),
+    ).toThrow('requires an icon and non-empty text');
+  });
+
+  it('supports indirect segments and skips native disabled options', async () => {
+    const user = userEvent.setup();
+    function Options() {
+      return (
+        <>
+          <SegmentedControl.Segment value="one" icon="fa-calendar">
+            One
+          </SegmentedControl.Segment>
+          <SegmentedControl.Segment value="two" icon="fa-calendar" disabled>
+            Two
+          </SegmentedControl.Segment>
+          <SegmentedControl.Segment value="three" icon="fa-calendar">
+            Three
+          </SegmentedControl.Segment>
+        </>
+      );
+    }
+    render(
+      <SegmentedControl activeLabelOnly defaultValue="one" label="Range">
+        <Options />
+      </SegmentedControl>,
+    );
+    screen.getByRole('radio', { name: 'One' }).focus();
+    await user.keyboard('{ArrowRight}');
+    expect(screen.getByRole('radio', { name: 'Three' })).toHaveFocus();
+    expect(screen.getByRole('radio', { name: 'Three' })).toHaveAttribute('aria-checked', 'true');
+  });
+
   it('rejects Segment outside its documented parent', () => {
     expect(() =>
       render(<SegmentedControl.Segment value="week">Woche</SegmentedControl.Segment>),

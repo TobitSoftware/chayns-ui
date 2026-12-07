@@ -31,3 +31,16 @@ import { SegmentedControl } from '@chayns-ui/core';
 ## Besonderheiten
 
 Ohne gültige Auswahl wird die erste aktivierte Option gewählt bzw. kontrolliert einmal vorgeschlagen. Der kontrollierte Consumer muss den Vorschlag bestätigen. Pfeiltasten sowie Home/End ändern die Auswahl; deaktivierte Segmente werden übersprungen. Mengenempfehlungen sind Auswahlhilfe und keine zusätzliche Runtime-Grenze.
+
+Mit `activeLabelOnly` zeigt nur das gewählte Segment sein Label. Jedes Segment benötigt dafür ein Icon und ein nicht leeres Text-Label. Die Breite bleibt beim Wechsel stabil; ausgeblendete und abgeschnittene Labels sind bei aktivierten Segmenten über einen Tooltip lesbar. Reicht der Platz nicht aus, wird das aktive Label mit Ellipsis gekürzt; bei noch weniger Platz ist das Control horizontal scrollbar.
+
+```tsx
+import '@chayns-ui/core/segmented-control.css';
+import { SegmentedControl } from '@chayns-ui/core';
+
+<SegmentedControl activeLabelOnly label="Status" defaultValue="open">
+  <SegmentedControl.Segment value="open" icon="fa-envelope-open">Offen</SegmentedControl.Segment>
+  <SegmentedControl.Segment value="waiting" icon="fa-hourglass">Wartet</SegmentedControl.Segment>
+  <SegmentedControl.Segment value="done" icon="fa-circle-check">Erledigt</SegmentedControl.Segment>
+</SegmentedControl>
+```
