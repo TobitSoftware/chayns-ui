@@ -8,7 +8,7 @@ import { AppLayoutFooterItem } from './docs/AppLayoutFooterItem.js';
 import { AppLayoutCollapseToggle } from './docs/AppLayoutCollapseToggle.js';
 import usage from '../../../docs/03-components/app-layout/app-layout-usage.md?raw';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, userEvent, within } from 'storybook/test';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
 
 import { AppLayout } from '../src/components/app-layout/AppLayout.js';
 
@@ -135,19 +135,33 @@ export const FooterNavigation: Story = {
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
+    const sidebar = canvasElement.querySelector<HTMLElement>('.chayns-app-layout__sidebar');
+    const divider = canvasElement.querySelector<HTMLElement>('.chayns-app-layout__footer-divider');
+    if (!sidebar || !divider) throw new Error('Footer divider or sidebar is missing.');
+    const expectFullWidthDivider = async () => {
+      await waitFor(async () => {
+        const sidebarRect = sidebar.getBoundingClientRect();
+        const dividerRect = divider.getBoundingClientRect();
+        await expect(Math.abs(sidebarRect.left - dividerRect.left)).toBeLessThan(1);
+        await expect(Math.abs(sidebarRect.right - dividerRect.right)).toBeLessThan(1);
+      });
+    };
     const settings = canvas.getByRole('link', { name: 'Settings' });
     await expect(settings).toHaveAttribute('title', 'Settings');
+    await expectFullWidthDivider();
     const toggle = canvas.getByRole('button', { name: 'Collapse navigation', expanded: true });
     await userEvent.click(toggle);
     await expect(
       canvas.getByRole('button', { name: 'Expand navigation', expanded: false }),
     ).toBeInTheDocument();
+    await expectFullWidthDivider();
     await userEvent.click(
       canvas.getByRole('button', { name: 'Expand navigation', expanded: false }),
     );
     await expect(
       canvas.getByRole('button', { name: 'Collapse navigation', expanded: true }),
     ).toBeInTheDocument();
+    await expectFullWidthDivider();
   },
 };
 

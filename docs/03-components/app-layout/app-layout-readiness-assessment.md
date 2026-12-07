@@ -1,5 +1,9 @@
 # AppLayout — Component Implementation Readiness Gate
 
+## Footer divider correction — 2026-12-07
+
+READY extends to the user's full-sidebar-width divider correction in both expanded and collapsed states. The divider extends through the existing `--sp-2` sidebar inset; its color, footer controls, spacing and motion remain unchanged. The Bodywork footer-rail clipping checked 2026-11-26 remains the reference for the other footer states. Storybook evidence: `Layout/AppLayout:FooterNavigation`. No design-review point remains open for this correction.
+
 - Component Specification: `app-layout-specification.md`
 - Gate Result: READY
 
