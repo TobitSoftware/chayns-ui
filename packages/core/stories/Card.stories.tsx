@@ -1,4 +1,6 @@
 import { CardHeader } from './docs/CardHeader.js';
+import { CardContent } from './docs/CardContent.js';
+import { CardFooter } from './docs/CardFooter.js';
 import usage from '../../../docs/03-components/card/card-usage.md?raw';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
@@ -9,6 +11,8 @@ const meta = {
   component: Card,
   subcomponents: {
     'Card.Header': CardHeader as never,
+    'Card.Content': CardContent as never,
+    'Card.Footer': CardFooter as never,
   },
   tags: ['autodocs'],
   argTypes: { children: { control: false, table: { category: 'Content' } } },
@@ -36,6 +40,16 @@ export const HoverDisabled: Story = {
     <Card {...args}>
       <Card.Header icon="fa-chart-line">Q3-Budget freigegeben</Card.Header>
       <p>Die Oberfläche bleibt beim Überfahren flach.</p>
+    </Card>
+  ),
+};
+
+export const Sections: Story = {
+  render: (args) => (
+    <Card {...args}>
+      <Card.Header icon="fa-chart-line">Q3-Budget freigegeben</Card.Header>
+      <Card.Content>Ein in sich geschlossener Inhalt.</Card.Content>
+      <Card.Footer>Stand: Q3</Card.Footer>
     </Card>
   ),
 };

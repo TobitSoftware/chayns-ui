@@ -14,8 +14,8 @@ export interface CardProps extends ComponentPropsWithRef<'div'> {
    */
   disableHover?: boolean;
   /**
-   * @description Content rendered inside the card surface. Card owns the
-   * standard Design System inner spacing around this content.
+   * @description Content rendered inside the card surface. Direct Header,
+   * Content and Footer parts own their padding; other content remains padded.
    */
   children?: ReactNode;
 }
@@ -25,3 +25,6 @@ export interface CardHeaderProps extends ComponentPropsWithRef<'header'> {
   icon?: ButtonIcon;
   children?: ReactNode;
 }
+
+export type CardContentProps = ComponentPropsWithRef<'div'>;
+export type CardFooterProps = ComponentPropsWithRef<'footer'>;

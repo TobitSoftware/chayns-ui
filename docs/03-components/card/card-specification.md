@@ -19,7 +19,8 @@
   ],
   "checkedOn": "2026-12-03",
   "stories": [
-    "Core/Card:Default"
+    "Core/Card:Default",
+    "Core/Card:Sections"
   ],
   "combinations": [
     "Avatar",
@@ -46,10 +47,10 @@ Alternatives: List, Accordion.
 - Specification Status: READY FOR IMPLEMENTATION
 - Owner / Responsible Area: chayns UI Core
 - Design Reference: chayns Design System `.card` surface (canonical `tobit-ds.css`, `.card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; }`), inspected 2026-08-21
-- Relevant Decision IDs: CORE-001–007, CARD-001–004, CARD-006–007, A11Y-001–007, DENSITY-001–005, DIST-012–013
-- Foundation Dependencies: token catalogue transfer (`--surface`, `--surface-alt`, `--border`, `--shadow-hover`, `--accent`, `--on-accent`), density matrix, generated `@chayns-ui/tokens` subset
+- Relevant Decision IDs: CORE-001–007, CARD-001–004, CARD-006–008, A11Y-001–007, DENSITY-001–005, DIST-012–013
+- Foundation Dependencies: token catalogue transfer (`--surface`, `--surface-alt`, `--border`, `--border-soft`, `--shadow-hover`, `--accent`, `--on-accent`), density matrix, generated `@chayns-ui/tokens` subset
 - Related Components: List, Accordion (both compose on top of the card surface)
-- Last Reviewed: 2026-10-07
+- Last Reviewed: 2026-12-07
 
 ## Purpose — Required
 
@@ -65,15 +66,17 @@ Do not use Card as a button, link or otherwise interactive element; it exposes n
 
 ## Related Components and Selection Boundaries — Conditional
 
-List and Accordion reuse the same surface/border/radius language but add their own structure and interaction. Card is the plain surface with no rows, dividers or disclosure behavior.
+List and Accordion reuse the same surface/border/radius language but add their own structure and interaction. Card has no rows or disclosure behavior.
 
 ## Anatomy — Conditional
 
 - Root: one native `<div>` with class `chayns-card`.
 - Optional `Card.Header`: a semantic native `<header>` with an optional leading icon and consumer content.
-- Content: arbitrary consumer `children`.
+- Optional `Card.Content`: a native `<div>` with consumer content.
+- Optional `Card.Footer`: a native `<footer>` with consumer content.
+- Direct consumer content remains supported.
 
-No footer or media subcomponents exist in Milestone 1.
+No media subcomponent exists.
 
 ## Semantic Contract — Conditional
 
@@ -107,21 +110,24 @@ interface CardHeaderProps extends React.ComponentPropsWithRef<'header'> {
   icon?: ButtonIcon;
   children?: React.ReactNode;
 }
+
+type CardContentProps = React.ComponentPropsWithRef<'div'>;
+type CardFooterProps = React.ComponentPropsWithRef<'footer'>;
 ```
 
-All native `div` props, `data-*`, `aria-*`, handlers, `className` and `ref` are forwarded to the root. `disableHover` is consumed by Card and suppresses only its decorative hover treatment; it is not forwarded to the DOM. `Card.Header` forwards compatible native header props and its ref. No `as`, `asChild`, `padding`, `elevated`, `variant` or interactive escape prop exists.
+All native props, `data-*`, `aria-*`, handlers, `className` and `ref` are forwarded to the respective root or part. `disableHover` is consumed by Card and suppresses only its decorative hover treatment; it is not forwarded to the DOM. No `as`, `asChild`, `padding`, `elevated`, `variant` or interactive escape prop exists.
 
 ## Native Props and DOM Contract — Conditional
 
-The root is a native `<div>` and owns compatible `div` props and its ref. `Card.Header` is a native `<header>` and owns compatible header props and its ref.
+The root is a native `<div>` and owns compatible `div` props and its ref. Header, Content and Footer own their respective native `<header>`, `<div>` and `<footer>` elements, props and refs. They add no roles, accessible names, keyboard or focus behavior.
 
 ## Composition — Required
 
-Card composes arbitrary `children` and owns the surface and inner padding. `Card.Header` owns the optional semantic header and leading icon area.
+Card composes arbitrary `children` and owns the surface and inner padding. Header, Content and Footer are optional and must be direct React children of Card, not hidden inside fragments or consumer components. Header owns its leading icon area. With no parts, Card retains its root padding and renders children directly. With any part, Card removes its root padding; each part receives the same `--k16` padding. Header has a bottom divider and Footer a top divider, each `1px solid var(--border-soft)`. Consecutive direct non-part children are wrapped together in a padded `div`, preserving their order and allowing existing Header-plus-direct-content usage; this changes their DOM parent. Parts own their own DOM and refs; the wrapper has no public props or ref.
 
 ## Context Dependencies — Required
 
-No React Context. Resolved CSS custom properties arrive through normal CSS inheritance.
+No React Context or shared state is needed; Card recognizes its direct parts from its children. Resolved CSS custom properties arrive through normal CSS inheritance.
 
 ## State Ownership — Required
 
@@ -129,7 +135,7 @@ No React state. Card is stateless.
 
 ## Design Tokens — Conditional
 
-`--surface` (background), `--border` (1px border color), `--shadow-hover` (hover), `--surface-alt` / `--accent` (resting header icon area), `--accent` / `--on-accent` (hover icon area), `--k16` (inner padding) and `--k32` (header icon area). Radius `16px` is confirmed Design System component evidence.
+`--surface` (background), `--border` (1px border color), `--border-soft` (section dividers), `--shadow-hover` (hover), `--surface-alt` / `--accent` (resting header icon area), `--accent` / `--on-accent` (hover icon area), `--k16` (root or section padding) and `--k32` (header icon area). Radius `16px` is confirmed Design System component evidence.
 
 ## Density Contract — Conditional
 
@@ -201,7 +207,7 @@ Not applicable; Card owns no validation or error presentation.
 
 ## Performance Characteristics — Conditional
 
-Card is a single element with no runtime logic; it adds negligible cost and tree-shakes independently.
+Card inspects direct children to determine whether sections and compatibility wrappers are needed. It tree-shakes independently.
 
 ## Dependencies — Required
 
@@ -209,7 +215,7 @@ React peer only; token/Core CSS for `chayns-card`. No runtime dependencies, no i
 
 ## Non-Goals — Required
 
-No interactivity, no external margin API, no footer/media subcomponents, no color variants and no public elevation prop.
+No interactivity, no external margin API, no media subcomponents, no color variants and no public elevation prop.
 
 ## Escape Hatches and Overrides — Required
 
@@ -230,12 +236,15 @@ Consumers may extend via native props and `className`. They must not repurpose C
 - Renders a `div.chayns-card` with forwarded `children`.
 - `disableHover` adds the hover-suppression class without forwarding a custom DOM attribute.
 - Renders `Card.Header` with native header props, ref and optional icon.
+- Renders optional direct Content and Footer parts with native props and refs.
+- With any part, removes root padding, pads each part and wraps consecutive direct non-part children with the same padding; without parts, preserves direct children and root padding.
+- Header and Footer have full-width bottom and top dividers respectively.
 - Forwards native props and merges `className`.
 - Server-renders without error.
 
 ## Visual Verification Contract — Conditional
 
-Flat, hover and `disableHover` surfaces across light and dark reference modes, including the optional header icon area.
+Flat, hover and `disableHover` surfaces across light and dark reference modes, including the optional header icon area. `Core/Card:Sections` covers the section geometry and dividers. Bodywork `#karten` was checked on 2026-12-07: its existing Card reference does not specify these section parts; CARD-008 explicitly defines the additional geometry and token mapping. Sections introduce no motion; the existing hover and Reduced Motion contract remains unchanged. No unresolved section design review remains.
 
 ## AI Usage Contract — Required
 
@@ -252,11 +261,11 @@ None beyond resolved theme tokens.
 No external padding prop, no interactivity, no additional variants.
 
 ### Related decisions
-CARD-001–004, CARD-006–007.
+CARD-001–004, CARD-006–008.
 
 ## Open Decisions — Required
 
-None blocking. Footer and media slots remain out of scope for Milestone 1.
+None blocking. Media remains out of scope.
 
 ## Readiness Assessment — Required
 

@@ -16,7 +16,7 @@ Die Fläche selbst nicht als Ersatz für einen Link oder Button anklickbar mache
 
 ## Verwendung
 
-Inhalt direkt als `children` einsetzen. `Card.Header` ist ein optionaler semantischer Header mit optionalem führenden Icon. Die Card übernimmt Standardabstände innen; der umgebende Container bestimmt ihre Platzierung.
+Inhalt direkt als `children` einsetzen oder mit den optionalen Bereichen `Card.Header`, `Card.Content` und `Card.Footer` strukturieren. Die Bereiche müssen direkte Children von `Card` sein, nicht innerhalb von Fragmenten oder eigenen Komponenten stehen. Der Header kann ein führendes Icon anzeigen. Header und Footer haben eine durchgehende Trennlinie zum Inhalt; jeder Bereich erhält das übliche Card-Padding.
 
 ```tsx
 import '@chayns-ui/core/card.css';
@@ -24,9 +24,12 @@ import { Card } from '@chayns-ui/core';
 
 <Card>
   <Card.Header>Projekt</Card.Header>
-  <p>Projektbeschreibung</p>
+  <Card.Content>Projektbeschreibung</Card.Content>
+  <Card.Footer>Projektaktionen</Card.Footer>
 </Card>;
 ```
+
+Direkte Inhalte ohne Bereiche behalten das Padding der Card. Bei Verwendung eines Bereichs entfällt das Padding am Card-Root; direkte Inhalte außerhalb der Bereiche werden für ihren Abstand automatisch in ein gemeinsames gepolstertes Element je zusammenhängender Gruppe eingefasst. Dadurch ändert sich ihr DOM-Elternknoten. Beim Hinzufügen des ersten oder Entfernen des letzten Bereichs werden direkte Inhalte neu gemountet; für zustandsbehaftete Inhalte den `Card.Content`-Bereich dauerhaft rendern.
 
 ## Besonderheiten
 

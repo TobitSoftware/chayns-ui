@@ -13,6 +13,10 @@
 - Gate Date: 2026-08-21
 - Gate Result: READY
 
+## Section extension — 2026-12-07
+
+READY extends to CARD-008 and the direct-part, native-element, padding, divider and compatibility contracts in the specification. Bodywork `#karten` was checked on 2026-12-07; it does not define these sections, so the explicit user decision supplies their geometry and `--k16` / `--border-soft` mapping. `Core/Card:Sections` is the Storybook evidence for the new composition; the existing hover and Reduced Motion behavior is unchanged. No section DESIGN REVIEW remains open.
+
 ## Gate Checks
 
 | # | Check | Result | Evidence / Reason |
@@ -22,9 +26,9 @@
 | 03 | Source Decisions | PASS | Design System `.card` rule and repository decisions cited. |
 | 04 | Component Category and Boundary | PASS | Generic visible surface is Core; no business/chayns API behavior. |
 | 05 | Purpose and Selection Boundary | PASS | Presentational surface vs interactive components is explicit. |
-| 06 | Anatomy and Composition | PASS | Single `div` root plus consumer children; no hidden structure. |
+| 06 | Anatomy and Composition | PASS | `div` root, optional direct parts and padded wrappers for consecutive direct content. |
 | 07 | Semantic Contract | PASS | Non-semantic `div`; no imposed role or name. |
-| 08 | Public API Contract | PASS | `CardProps` with intrinsic padding, optional `Card.Header`, and forwarded native div/header props. |
+| 08 | Public API Contract | PASS | Native Card and direct Header, Content and Footer props and refs; existing direct content remains supported. |
 | 09 | DOM Contract | PASS | Exactly one native root; class merge order defined. |
 | 10 | Variants | PASS | `disableHover` is a documented visual opt-out for inline surfaces; it suppresses the complete decorative hover treatment without changing Card semantics. |
 | 11 | Local Size Variants vs Density | PASS | No local S/M/L; geometry density-independent per DS. |
@@ -32,7 +36,7 @@
 | 13 | State Combinations | N/A | No states to combine. |
 | 14 | State Ownership | PASS | Stateless; no React state. |
 | 15 | Context Dependencies | PASS | No Context; CSS inheritance only. |
-| 16 | Token Availability | PASS | `--surface`, `--surface-alt`, `--border`, `--shadow-hover`, `--accent`, `--on-accent` exist in generated baseline CSS. |
+| 16 | Token Availability | PASS | `--surface`, `--surface-alt`, `--border`, `--border-soft`, `--shadow-hover`, `--accent`, `--on-accent` exist in generated baseline CSS. |
 | 17 | Density | PASS | Geometry intentionally density-independent, matching DS. |
 | 18 | Color and Theme | PASS | Only resolved variables; light/dark/high-contrast/color-deficiency covered. |
 | 19 | Typography | N/A | Card sets no typography. |
@@ -47,10 +51,10 @@
 | 28 | Error / Invalid | N/A | Card owns no validation/error state. |
 | 29 | Dependencies | PASS | React peer only; explicit token/Core CSS; no runtime deps. |
 | 30 | Escape Hatches and Overrides | PASS | Native props/className allowed; no interactivity repurposing. |
-| 31 | Test Contract | PASS | Render, header/icon, native forwarding, consumed `disableHover` and SSR cases enumerated and implemented. |
-| 32 | Visual Verification Contract | PASS | Flat, hover, hover-disabled and optional header/icon area across light and dark defined. |
+| 31 | Test Contract | PASS | Render, sections, compatibility wrappers, header/icon, native forwarding, consumed `disableHover` and SSR cases enumerated. |
+| 32 | Visual Verification Contract | PASS | Flat, hover, hover-disabled, header/icon and section dividers defined. |
 | 33 | AI Usage Contract | PASS | Selection, context and forbidden assumptions are explicit. |
-| 34 | Open Decisions | PASS | No blocking OPENs; future slots explicitly out of scope. |
+| 34 | Open Decisions | PASS | No blocking OPENs; media remains out of scope. |
 | 35 | Repository Preconditions | PASS | Workspace, tokens, Core build, tests and Storybook are green. |
 | 36 | Required Reviews / Approvals | PASS | User authorized Milestone-1 Card implementation. |
 | 37 | Implementation Plan Is Decision-Free | PASS | Tasks map directly to the complete specification. |

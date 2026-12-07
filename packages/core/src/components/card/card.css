@@ -17,10 +17,27 @@
     display: flex;
     align-items: center;
     gap: var(--k12);
-    margin-block-end: var(--k12);
     color: var(--text);
     font-size: var(--fs-body);
     font-weight: 600;
+  }
+
+  .chayns-card--sectioned {
+    padding: 0;
+  }
+
+  .chayns-card--sectioned > .chayns-card__header,
+  .chayns-card--sectioned > .chayns-card__content,
+  .chayns-card--sectioned > .chayns-card__footer {
+    padding: var(--k16);
+  }
+
+  .chayns-card--sectioned > .chayns-card__header {
+    border-block-end: 1px solid var(--border-soft);
+  }
+
+  .chayns-card--sectioned > .chayns-card__footer {
+    border-block-start: 1px solid var(--border-soft);
   }
 
   .chayns-card__header-icon {
