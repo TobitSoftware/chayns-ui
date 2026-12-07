@@ -1,6 +1,6 @@
 {
   "name": "@chayns-ui/layout",
-  "version": "0.10.4",
+  "version": "0.10.5",
   "description": "Accessible application layout components for chayns UI",
   "license": "MIT",
   "type": "module",
@@ -28,7 +28,7 @@
     "./package.json": "./package.json"
   },
   "peerDependencies": {
-    "@chayns-ui/core": ">=0.16.0",
+    "@chayns-ui/core": ">=0.17.0",
     "react": ">=19 <20"
   },
   "devDependencies": {

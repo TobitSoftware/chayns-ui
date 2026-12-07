@@ -1,5 +1,13 @@
 # @chayns-ui/layout
 
+## 0.10.5
+
+### Patch Changes
+
+- b838065: Add Card content and footer sections with full-width dividers, and an active-label-only SegmentedControl with stable width and accessible tooltips. Extend the AppLayout footer divider across the full sidebar width.
+- Updated dependencies [b838065]
+  - @chayns-ui/core@0.17.0
+
 ## 0.10.4
 
 ### Patch Changes
