@@ -76,3 +76,9 @@ Shared popup unit cases verify independent callbacks, cancellation, focus
 restoration and unmount cleanup for both List and MessageBubble. Package build,
 type, lint and documentation checks pass; manual screenreader/theme/zoom
 acceptance remains required.
+# Dynamic hover-action background — 2026-12-08
+
+READY for the user-confirmed inheritance of Item's current background color
+through the clipping viewport to the action row. No separate overlay state
+colors or public API are introduced. The viewport remains visually transparent
+while inactive without removing action buttons from keyboard navigation.

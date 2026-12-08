@@ -271,5 +271,26 @@ export const ThreeLineHoverActions: Story = {
     await userEvent.tab();
     await expect(canvas.getByRole('button', { name: 'Zurückstellen' })).toHaveFocus();
     await userEvent.keyboard('{Escape}');
+    const originalBackground = item.style.backgroundColor;
+    try {
+      for (const color of ['var(--accent-102)', 'var(--surface)']) {
+        item.style.backgroundColor = color;
+        await waitFor(async () => {
+          await expect(getComputedStyle(actions).backgroundColor).toBe(
+            getComputedStyle(item).backgroundColor,
+          );
+        });
+      }
+      item.style.removeProperty('background-color');
+      primary.removeAttribute('aria-current');
+      await waitFor(async () => {
+        await expect(getComputedStyle(actions).backgroundColor).toBe(
+          getComputedStyle(item).backgroundColor,
+        );
+      });
+    } finally {
+      item.style.backgroundColor = originalBackground;
+      primary.setAttribute('aria-current', 'true');
+    }
   },
 };

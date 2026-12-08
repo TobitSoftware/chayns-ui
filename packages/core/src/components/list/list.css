@@ -204,6 +204,8 @@
     display: flex;
     max-inline-size: calc(100% - var(--k16) * 2);
     overflow: clip;
+    background-color: inherit;
+    opacity: 0;
     pointer-events: none;
   }
 
@@ -215,7 +217,7 @@
     padding: max(0.25em, var(--focus-ring-size)) var(--focus-ring-size);
     overflow-x: auto;
     scrollbar-width: none;
-    background: var(--hover);
+    background-color: inherit;
     font-size: var(--fs-caption);
     opacity: 0;
     pointer-events: none;
@@ -256,6 +258,15 @@
       :focus-within,
       :has(.chayns-list-item__hover-actions [aria-expanded='true'])
     )
+    .chayns-list-item__hover-actions-viewport {
+    opacity: 1;
+  }
+
+  .chayns-list-item--with-actions:is(
+      :hover,
+      :focus-within,
+      :has(.chayns-list-item__hover-actions [aria-expanded='true'])
+    )
     .chayns-list-item__hover-actions {
     opacity: 1;
     pointer-events: auto;
@@ -270,14 +281,6 @@
       :focus-within,
       :has(.chayns-list-item__hover-actions [aria-expanded='true'])
     ):is([aria-current='true'], :has(.chayns-list-item__action[aria-current='true'])) {
-    background: var(--surface-alt);
-  }
-
-  .chayns-list-item--with-actions:is(
-      [aria-current='true'],
-      :has(.chayns-list-item__action[aria-current='true'])
-    )
-    .chayns-list-item__hover-actions {
     background: var(--surface-alt);
   }
 

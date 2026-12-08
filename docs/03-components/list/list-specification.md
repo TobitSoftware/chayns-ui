@@ -102,8 +102,12 @@ Item owns the action container as a sibling of its children, never inside
 Action or Body. It overlays the first text line at block-start k12 and inline-end
 k8 for three-line (k16 for default), without reserving layout space. Metadata
 and, if needed, sender are covered, not removed from the accessible name.
-The opaque overlay uses the row hover background, or surface-alt for current
-rows. A clipping viewport prevents the translated icons from creating page
+The overlay inherits the current Item background color through its clipping
+viewport, including hover/current states and consumer backgrounds. This
+user-confirmed correction (2026-12-08) is READY and replaces explicit hover
+and surface-alt colors on the overlay only. The viewport is hidden while
+actions are inactive so it never covers resting content.
+A clipping viewport prevents the translated icons from creating page
 overflow; focus-ring padding preserves the icons' end alignment and focus ring.
 The overlay is constrained to the row's padded width; excess actions scroll
 horizontally without a visible scrollbar rather than widening the row or

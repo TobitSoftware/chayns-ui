@@ -69,6 +69,8 @@ Textzeile. Metadaten und bei Bedarf der Absender werden dabei überdeckt.
 Die Buttons sind per Tab erreichbar und werden bei Tastaturfokus eingeblendet;
 sie lösen nicht die primäre Zeilenaktion aus. `title` liefert den lokalisierten
 Tooltip und Accessible Name. Mit Reduced Motion entfällt die Einblendanimation.
+Der Hintergrund der Action-Zeile folgt automatisch der aktuellen
+Hintergrundfarbe des Items, auch bei Consumer-Styling und Zustandswechseln.
 
 Für Popup-Aktionen steht zusätzlich `popup: ({ close }) => ReactNode` bereit:
 
