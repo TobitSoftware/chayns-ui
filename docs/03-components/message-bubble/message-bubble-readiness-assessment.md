@@ -1,0 +1,51 @@
+# MessageBubble readiness
+
+2026-12-08 · **READY**, begrenzt auf die aktuelle Specification.
+
+MBUB-013 löst den bisherigen Kontrastblocker: Uhrzeit mit `--text` und
+hintergrundabhängig reduzierter Opacity bei mindestens 4.5:1. Die
+[Specification](message-bubble-specification.md) legt den technischen
+Messalgorithmus, DOM-/Ref-Owner, Fokus, Event-Komposition und prüfbare Acceptance
+fest. Screenshot und explizite Nutzerentscheidungen ersetzen für diesen Scope
+die nicht erreichbare Bodywork-Referenz. Keine geratenen visuellen Werte.
+Die untenstehende Historie ist durch MBUB-013 überholt; sie erteilt keine
+zusätzlichen Anforderungen. Der initiale READY-Stand verwendete geplante Stories;
+inzwischen sind 17 Unit-Fälle und acht Chromium-Storybook-Fälle einschließlich
+automatisierter Accessibility-Prüfung ausgeführt. ThemeAndWidth prüft Light/Dark,
+Theme-Wechsel, maximale Prozentbreiten, 320px-Container und tatsächliche
+Uhrzeit-Opacity gegen mindestens 4.5:1. HoverActions prüft Tastatur, Callback,
+Tooltip-Escape und Pointer-Wechsel in den Portal-Tooltip. Typen, Package-Build und
+Dokumentationsintegration sind vorhanden. Zusätzlich wurden die vier Typen,
+aufgelöste Uhrzeit-Opacity und deaktivierte Action-Transition bei Reduced Motion
+im gebauten Storybook mit Chromium und WebKit geprüft. Manuelle Accessibility- und
+Zoom-Prüfungen bleiben Release-Evidenz; keine allgemeine Release-Freigabe.
+
+## Historie vor MBUB-013
+
+Der Nutzer hat den API-Typentwurf, ReactNode-Content, vier Nachrichtentypen,
+Ausrichtung und Prozentbreiten, Date mit Pflicht-Locale und Browser-Zeitzone,
+Hover-Callback sowie Keyboard-Einblendung und Reduced Motion bestätigt.
+Touch-spezifisches Verhalten ist zunächst nicht im Scope.
+
+Der [Spezifikationsentwurf](message-bubble-contract-draft.md) dokumentiert den
+Screenshot-Review, die nicht erreichbare Bodywork-Quelle (HTTP 404), die noch
+fehlenden Token-Mappings, Zustände und die lediglich geplante Storybook-Evidenz.
+Die anschließende Klärung vom selben Tag bestätigt Maximalbreiten inklusive
+Avatar auch auf schmalen Ansichten, Avatar-Vertrag, Zeitformat und Fehler,
+Pointer-Event-Komposition, Farben, Geometrie, Typografie sowie Actions anstelle
+der floating Uhrzeit. Details stehen im Entwurf und in MBUB-005–010.
+
+**Weiterhin BLOCKED:** Der ausdrücklich gewünschte kleine Uhrzeittext mit
+`--muted` unterschreitet im Light Mode auf dem Systemhintergrund WCAG AA.
+Die Bitte, ihn vorerst trotzdem zu verwenden, ersetzt keine kontrastsichere
+Lösung und hebt das Accessibility-Implementation-Gate nicht auf.
+
+MBUB-011 bestätigt inzwischen den neutralen div-Root ohne Live-Region,
+consumerseitige Fokusbenennung, komponenteneigenen tabIndex, nach oben umbrechende
+Actions und den Verzicht auf Schatten. Der Root übernimmt die globale
+Button-Focus-Ring-Darstellung nur bei `:focus-visible` (MBUB-012).
+Zugänglicher Reflow bleibt vor READY nachzuweisen.
+
+Erlaubter aktueller Umfang: interner TypeScript-Vertrag und Dokumentation.
+Keine produktive React-Komponente, kein Package-Export, keine geratenen CSS-Werte
+und kein behaupteter visueller oder Accessibility-Nachweis.

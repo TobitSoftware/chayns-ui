@@ -1,0 +1,134 @@
+@import url('../avatar/avatar.css');
+@import url('../button/button.css');
+@import url('../tooltip/tooltip.css');
+
+@layer chayns.components {
+  .chayns-message-bubble {
+    display: flex;
+    inline-size: 100%;
+    min-inline-size: 0;
+  }
+
+  .chayns-message-bubble--own {
+    justify-content: flex-end;
+  }
+
+  .chayns-message-bubble--system {
+    justify-content: center;
+  }
+
+  .chayns-message-bubble__row {
+    box-sizing: border-box;
+    display: flex;
+    align-items: flex-start;
+    gap: var(--sp-2);
+    min-inline-size: 0;
+    max-inline-size: 50%;
+  }
+
+  .chayns-message-bubble--own .chayns-message-bubble__row {
+    flex-direction: row-reverse;
+  }
+
+  :is(.chayns-message-bubble--system, .chayns-message-bubble--ai) .chayns-message-bubble__row {
+    max-inline-size: 80%;
+  }
+
+  .chayns-message-bubble__surface {
+    position: relative;
+    box-sizing: border-box;
+    min-inline-size: 0;
+    padding: var(--k16) var(--k16) var(--k24);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--accent-105);
+    color: var(--text);
+    font-size: var(--fs-body);
+    font-weight: 400;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  .chayns-message-bubble--own .chayns-message-bubble__surface {
+    background: var(--accent-100);
+  }
+
+  .chayns-message-bubble--system .chayns-message-bubble__surface {
+    background: var(--accent-000);
+  }
+
+  .chayns-message-bubble__time,
+  .chayns-message-bubble__actions {
+    position: absolute;
+    right: var(--k16);
+    bottom: var(--k8);
+  }
+
+  .chayns-message-bubble__time {
+    font-size: var(--fs-caption);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .chayns-message-bubble__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--sp-3);
+    padding-block: 0.25em;
+    max-inline-size: calc(100% - var(--k16) * 2);
+    font-size: var(--fs-caption);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateX(var(--k16));
+  }
+
+  .chayns-message-bubble__actions .chayns-icon-button {
+    inline-size: auto;
+    block-size: auto;
+    background: transparent;
+    font-size: var(--fs-caption);
+    transform: none;
+  }
+
+  .chayns-message-bubble__actions .chayns-icon-button:not(:focus-visible) {
+    box-shadow: none;
+  }
+
+  .chayns-message-bubble__actions .chayns-icon-button:is(:hover, :active):not(:disabled) {
+    transform: none;
+  }
+
+  .chayns-message-bubble--with-actions:is([data-hovered], :focus-within)
+    .chayns-message-bubble__time {
+    clip-path: inset(50%);
+  }
+
+  .chayns-message-bubble:is([data-hovered], :focus-within) .chayns-message-bubble__actions {
+    visibility: visible;
+    opacity: 1;
+    transform: translateX(0);
+    transition:
+      opacity var(--dur-micro) var(--ease-enter),
+      transform var(--dur-micro) var(--ease-enter);
+  }
+
+  .chayns-message-bubble:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 var(--focus-ring-size)
+      rgb(var(--focus-ring-rgb), var(--focus-ring-alpha-strong));
+  }
+
+  @media (forced-colors: active) {
+    .chayns-message-bubble:focus-visible {
+      outline: var(--focus-ring-size) solid ButtonText;
+      outline-offset: 1px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .chayns-message-bubble:is([data-hovered], :focus-within) .chayns-message-bubble__actions {
+      transition: none;
+    }
+  }
+}

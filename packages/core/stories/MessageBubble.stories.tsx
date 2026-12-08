@@ -1,0 +1,193 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { useState } from 'react';
+import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
+import { Button, MessageBubble, MessageBubbleTypes, MESSAGE_BUBBLE_TYPES } from '@chayns-ui/core';
+import { timeContrast } from '../src/components/message-bubble/time-contrast.js';
+import usage from '../../../docs/03-components/message-bubble/message-bubble-usage.md?raw';
+
+const meta = {
+  title: 'Core/MessageBubble',
+  component: MessageBubble,
+  tags: ['autodocs'],
+  args: {
+    id: 'message-example',
+    type: MessageBubbleTypes.Other,
+    locale: 'de-DE',
+    time: new Date('2026-12-08T10:05:00Z'),
+    content: 'Anna möchte den Termin mit dir abstimmen.',
+  },
+  parameters: { docs: { description: { component: usage } }, a11y: { test: 'error' } },
+} satisfies Meta<typeof MessageBubble>;
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Other: Story = { args: { userName: 'Anna' } };
+export const Own: Story = { args: { type: MessageBubbleTypes.Own, userName: 'Mario' } };
+export const System: Story = {
+  args: {
+    type: MessageBubbleTypes.System,
+    content: 'Der Termin wurde geändert.',
+  },
+};
+export const Ai: Story = {
+  args: { type: MessageBubbleTypes.Ai, userName: 'Assistent' },
+};
+export const ContentActions: Story = {
+  render: (args) => (
+    <MessageBubble
+      {...args}
+      content={
+        <div style={{ paddingBottom: 'var(--k16)' }}>
+          <strong>Anna will wissen, ob der Go-live hält.</strong>
+          <p>Der Termin kann unter Vorbehalt bestehen bleiben.</p>
+          <Button variant="primary">Unter Vorbehalt halten</Button>
+        </div>
+      }
+    />
+  ),
+};
+export const HoverActions: Story = {
+  args: {
+    'aria-label': 'Nachricht von Anna',
+    hoverActions: [
+      { id: 'reply', icon: 'fa-reply', title: 'Antworten', onClick: fn() },
+      { id: 'copy', icon: 'fa-copy', title: 'Kopieren', onClick: fn() },
+    ],
+  },
+  render: (args) => (
+    <MessageBubble
+      {...args}
+      content={<div style={{ paddingBottom: 'var(--k44)' }}>Anna möchte den Termin abstimmen.</div>}
+    />
+  ),
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    const root = canvas.getByLabelText('Nachricht von Anna');
+    await userEvent.hover(root);
+    await waitFor(() => expect(canvas.getByRole('button', { name: 'Antworten' })).toBeVisible());
+    await userEvent.unhover(root);
+    root.focus();
+    await userEvent.tab();
+    await expect(canvas.getByRole('button', { name: 'Antworten' })).toHaveFocus();
+    await userEvent.keyboard('{Enter}');
+    await expect(args.hoverActions?.[0]?.onClick).toHaveBeenCalledOnce();
+    await expect(within(document.body).getByRole('tooltip', { name: 'Antworten' })).toBeVisible();
+    await userEvent.keyboard('{Escape}');
+    await expect(canvas.getByRole('button', { name: 'Antworten' })).toHaveFocus();
+    await userEvent.tab();
+    await userEvent.tab();
+    await userEvent.hover(root);
+    await userEvent.hover(canvas.getByRole('button', { name: 'Antworten' }));
+    const reply = canvas.getByRole('button', { name: 'Antworten' });
+    await waitFor(async () => {
+      const style = getComputedStyle(reply);
+      await expect(style.backgroundColor).toBe('rgba(0, 0, 0, 0)');
+      await expect(style.fontSize).toBe(getComputedStyle(root.querySelector('time')!).fontSize);
+      await expect(style.transform).toBe('none');
+    });
+    const tooltip = within(document.body).getByRole('tooltip', { name: 'Antworten' });
+    await userEvent.hover(tooltip);
+    await expect(canvas.getByRole('button', { name: 'Antworten' })).toBeVisible();
+    await userEvent.unhover(tooltip);
+  },
+};
+export const LongContent: Story = {
+  args: {
+    content:
+      'EineSehrLangeZusammenhängendeNachrichtOhneLeerzeichenDieAuchInSchmalenAnsichtenUmbrechenMussUndNichtDieNachrichtenbreiteVergrößernDarf',
+  },
+  play: async ({ canvasElement }) => {
+    const root = canvasElement.querySelector<HTMLElement>('.chayns-message-bubble')!;
+    const row = root.querySelector<HTMLElement>('.chayns-message-bubble__row')!;
+    const original = root.style.width;
+    root.style.width = '320px';
+    await expect(row.getBoundingClientRect().width).toBeLessThanOrEqual(160);
+    await expect(root.scrollWidth).toBeLessThanOrEqual(320);
+    root.style.width = original;
+  },
+};
+
+function ThemeExample() {
+  const [dark, setDark] = useState(false);
+  const [narrow, setNarrow] = useState(false);
+  return (
+    <>
+      <Button variant="outline" onClick={() => setDark(!dark)}>
+        Theme wechseln
+      </Button>
+      <Button variant="outline" onClick={() => setNarrow(!narrow)}>
+        Breite wechseln
+      </Button>
+      <div
+        data-testid="messages"
+        className={dark ? 'theme-dark' : 'theme-light'}
+        style={{ width: narrow ? 320 : 800, maxWidth: '100%', display: 'grid', gap: 'var(--sp-4)' }}
+      >
+        {MESSAGE_BUBBLE_TYPES.map((type) => (
+          <MessageBubble
+            id={`theme-${type}`}
+            key={type}
+            type={type}
+            locale="en-US"
+            time={new Date('2026-12-08T10:05:00Z')}
+            content={
+              <div style={{ paddingBottom: 'var(--k16)' }}>
+                Ein längerer Nachrichtentext für die Prüfung aller Typen und ihrer maximalen
+                Breiten.
+              </div>
+            }
+          />
+        ))}
+      </div>
+    </>
+  );
+}
+ThemeExample.displayName = 'ThemeExample';
+
+export const ThemeAndWidth: Story = {
+  render: () => <ThemeExample />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const verify = async () => {
+      for (const type of MESSAGE_BUBBLE_TYPES) {
+        const root = canvasElement.querySelector<HTMLElement>(`#theme-${type}`)!;
+        const row = root.querySelector<HTMLElement>('.chayns-message-bubble__row')!;
+        const surface = root.querySelector<HTMLElement>('.chayns-message-bubble__surface')!;
+        const time = root.querySelector('time')!;
+        const context = document.createElement('canvas').getContext('2d')!;
+        const rgb = (color: string): [number, number, number] => {
+          context.fillStyle = color;
+          context.fillRect(0, 0, 1, 1);
+          const pixel = context.getImageData(0, 0, 1, 1).data;
+          return [pixel[0]!, pixel[1]!, pixel[2]!];
+        };
+        await waitFor(async () => {
+          const style = getComputedStyle(surface);
+          const opacity = Number(getComputedStyle(time).opacity);
+          await expect(opacity).toBeLessThan(1);
+          await expect(
+            timeContrast(rgb(style.color), rgb(style.backgroundColor), opacity),
+          ).toBeGreaterThanOrEqual(4.5);
+        });
+        const rootRect = root.getBoundingClientRect();
+        const rowRect = row.getBoundingClientRect();
+        const maximum = type === 'own' || type === 'other' ? 0.5 : 0.8;
+        await expect(getComputedStyle(row).maxInlineSize).toBe(`${maximum * 100}%`);
+        await expect(rowRect.width).toBeLessThanOrEqual(rootRect.width * maximum + 0.1);
+        await expect(getComputedStyle(surface).borderRadius).toBe('12px');
+        await expect(root.scrollWidth).toBeLessThanOrEqual(Math.ceil(rootRect.width));
+        if (type === 'own') await expect(rowRect.right).toBeCloseTo(rootRect.right, 0);
+        if (type === 'other' || type === 'ai')
+          await expect(rowRect.left).toBeCloseTo(rootRect.left, 0);
+        if (type === 'system') {
+          await expect(rowRect.left - rootRect.left).toBeCloseTo(rootRect.right - rowRect.right, 0);
+        }
+      }
+    };
+    await verify();
+    await userEvent.click(canvas.getByRole('button', { name: 'Theme wechseln' }));
+    await verify();
+    await userEvent.click(canvas.getByRole('button', { name: 'Breite wechseln' }));
+    await verify();
+  },
+};

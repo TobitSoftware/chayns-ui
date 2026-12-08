@@ -1,4 +1,14 @@
 export { default as Button } from './components/button/Button.js';
+export { default as MessageBubble } from './components/message-bubble/MessageBubble.js';
+export {
+  MESSAGE_BUBBLE_TYPES,
+  MessageBubbleTypes,
+} from './components/message-bubble/MessageBubble.types.js';
+export type {
+  MessageBubbleProps,
+  MessageBubbleType,
+  MessageBubbleHoverAction,
+} from './components/message-bubble/MessageBubble.types.js';
 export { default as IconButton } from './components/icon-button/IconButton.js';
 export type {
   ButtonContent,
