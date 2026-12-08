@@ -15,6 +15,18 @@
 
 ## Gate Checks
 
+The user-confirmed 2026-12-08 controlled ghost-toggle extension is READY for
+Button and IconButton within the specification's exact isActive/aria-pressed,
+disabled/loading, icon and styling contract. Existing Bodywork tokens apply;
+no new geometry, motion or selection infrastructure is introduced.
+
+Executed extension evidence: Button and IconButton GhostToggle browser stories
+exercise controlled pointer/keyboard activation and persistent paired-icon state.
+The targeted button unit suite includes controlled rerenders, native
+aria-pressed compatibility, invalid variants and disabled/loading toggles.
+Package build, TypeScript, lint and component-documentation checks pass.
+Manual screenreader, theme and zoom acceptance remain release requirements.
+
 | # | Check | Result | Evidence / Reason |
 |---|---|---|---|
 | 01 | Specification Exists | PASS | Normative Button/IconButton specification exists in this directory. |

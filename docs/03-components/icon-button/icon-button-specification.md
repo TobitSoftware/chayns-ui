@@ -20,6 +20,7 @@
   "checkedOn": "2026-10-06",
   "stories": [
     "Core/IconButton:Attachment",
+    "Core/IconButton:GhostToggle",
     "Core/IconButton:Highlighted",
     "Core/IconButton:Disabled",
     "Core/IconButton:Loading",
@@ -33,6 +34,10 @@
 }
 ---
 # IconButton — Component Specification
+
+The controlled ghost-toggle extension confirmed 2026-12-08 in the shared Button
+specification applies to IconButton too: optional isActive owns aria-pressed,
+persists accent/Solid state and leaves toggling to the consumer onClick handler.
 
 ## Selection guide
 

@@ -31,4 +31,12 @@ import { Button, ButtonVariants } from '@chayns-ui/core';
 
 ## Besonderheiten
 
+Ghost-Buttons können mit `isActive` als kontrollierter Toggle dienen.
+`isActive={true}` hält Accent-Farbe und Solid-Icon aktiv, ohne einen gedrückten
+Transform zu erzwingen. `onClick` aktualisiert den State in der Anwendung;
+`aria-pressed` wird bei gesetztem `isActive` automatisch daraus abgeleitet und
+hat Vorrang vor einem expliziten `aria-pressed`. Ohne `isActive` bleibt die
+native Weitergabe unverändert. Andere Varianten unterstützen diese Prop nicht.
+Die Beschriftung sollte beim Umschalten stabil bleiben.
+
 Standard ist `type="button"`; zum Absenden eines Formulars `type="submit"` setzen. `loading` erhält die Beschriftung und deaktiviert die Aktion. Native Props und Ref adressieren den Button.

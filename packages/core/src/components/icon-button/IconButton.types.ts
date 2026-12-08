@@ -36,6 +36,9 @@ export interface IconButtonBaseProps extends Omit<
    */
   variant: ButtonVariant;
 
+  /** Controlled ghost toggle state; when supplied, owns aria-pressed. */
+  isActive?: boolean;
+
   /**
    * @description Required FontAwesome Classic or Brands icon name. Classic
    * icons render Regular at rest and Solid on hover/active; Brands icons

@@ -1,5 +1,6 @@
 import usage from '../../../docs/03-components/button/button-usage.md?raw';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { useState } from 'react';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 
 import Button from '../src/components/button/Button.js';
@@ -70,12 +71,53 @@ const meta = {
   parameters: {
     docs: { description: { component: usage } },
     a11y: { test: 'error' },
-    controls: { include: ['variant', 'radius', 'icon', 'children', 'type', 'disabled', 'loading'] },
+    controls: {
+      include: ['variant', 'radius', 'icon', 'children', 'type', 'disabled', 'loading', 'isActive'],
+    },
   },
 } satisfies Meta<typeof Button>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
+
+export const GhostToggle: Story = {
+  args: { variant: 'ghost', icon: 'fa-thumbtack', children: 'Anheften', isActive: false },
+  render: function Render(args) {
+    const [active, setActive] = useState(args.isActive ?? false);
+    return (
+      <Button
+        {...args}
+        isActive={active}
+        onClick={(event) => {
+          args.onClick?.(event);
+          if (!event.defaultPrevented) setActive(!active);
+        }}
+      />
+    );
+  },
+  play: async ({ canvasElement }) => {
+    const button = within(canvasElement).getByRole('button', { name: 'Anheften' });
+    await expect(button).toHaveAttribute('aria-pressed', 'false');
+    await userEvent.click(button);
+    await expect(button).toHaveAttribute('aria-pressed', 'true');
+    await userEvent.unhover(button);
+    await waitFor(async () => {
+      await expect(getComputedStyle(button).transform).toBe('none');
+    });
+    await expect(
+      getComputedStyle(button.querySelector('.chayns-button-icon__weight--active')!).display,
+    ).toBe('flex');
+    await expect(
+      getComputedStyle(
+        button.querySelector(
+          '.chayns-button-icon__weight:not(.chayns-button-icon__weight--active)',
+        )!,
+      ).display,
+    ).toBe('none');
+    await userEvent.keyboard(' ');
+    await expect(button).toHaveAttribute('aria-pressed', 'false');
+  },
+};
 
 export const Primary: Story = {
   args: { icon: 'fab fa-google', onClick: fn() },

@@ -9,6 +9,7 @@ const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(function IconB
     className,
     disabled,
     icon,
+    isActive,
     loading = false,
     type = 'button',
     variant,
@@ -16,6 +17,9 @@ const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(function IconB
   },
   ref,
 ) {
+  if (isActive !== undefined && variant !== 'ghost') {
+    throw new Error('IconButton: isActive is only supported for variant="ghost".');
+  }
   const resolvedClassName = [
     'chayns-icon-button',
     `chayns-icon-button--${variant}`,
@@ -29,6 +33,8 @@ const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(function IconB
     <button
       {...buttonProps}
       aria-busy={loading ? true : ariaBusy}
+      aria-pressed={isActive ?? buttonProps['aria-pressed']}
+      data-active={isActive ? true : undefined}
       className={resolvedClassName}
       disabled={loading || disabled}
       ref={ref}

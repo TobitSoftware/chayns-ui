@@ -23,6 +23,7 @@
     "Core/Button:Outline",
     "Core/Button:Radii",
     "Core/Button:Ghost",
+    "Core/Button:GhostToggle",
     "Core/Button:Danger",
     "Core/Button:Disabled",
     "Core/Button:Loading",
@@ -325,3 +326,26 @@ WCAG 2.2 AA. This accessibility correction takes precedence over Bodywork’s or
 low-contrast foreground. Comma-separated RGB input tokens use compatible comma alpha
 notation in button shadows; mixing comma channels with slash alpha invalidated the
 whole shadow, including the primary focus ring. Storybook checks keyboard focus.
+# Controlled ghost toggle — confirmed 2026-12-08
+
+READY extension for Button and IconButton: optional `isActive?: boolean` is
+supported with `variant="ghost"` only; other variants reject a supplied value.
+Omitted preserves native aria-pressed forwarding and existing momentary action
+behavior. Supplied false/true makes a controlled toggle: the component owns
+`aria-pressed` with that value, overriding any consumer aria-pressed; onClick
+remains native and the consumer updates isActive. No internal toggle state.
+The label remains consumer-owned and should remain stable across toggle states.
+
+Active ghost uses the existing surface-alt background and accent text, plus
+Solid instead of Regular for paired Classic icons. This persists at rest and
+does not force :active transforms or shadows. Disabled/loading retain native
+disabled behavior and disabled colors, while aria-pressed retains the controlled
+value; loading retains its spinner. Focus rings and native keyboard semantics
+are unchanged. Reduced Motion follows existing shared button rules.
+
+Reference: existing checked Bodywork ghost state tokens and paired icons, plus
+explicit user approval on 2026-12-08 of the persistent state API for both buttons.
+This is a repository-confirmed extension, not a new screenshot-derived state.
+Storybook GhostToggle examples, unit/type checks and existing state stories
+provide automated evidence; manual screenreader/theme/zoom acceptance remains
+required. No unresolved DESIGN REVIEW point blocks this scope.

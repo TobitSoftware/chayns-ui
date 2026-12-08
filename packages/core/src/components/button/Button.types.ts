@@ -66,6 +66,9 @@ export interface ButtonProps extends Omit<ComponentPropsWithRef<'button'>, 'chil
    */
   variant: ButtonVariant;
 
+  /** Controlled ghost toggle state; when supplied, owns aria-pressed. */
+  isActive?: boolean;
+
   /** Surface radius. Defaults to pill. */
   radius?: ButtonRadius;
 

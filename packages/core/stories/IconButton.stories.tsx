@@ -1,5 +1,7 @@
 import usage from '../../../docs/03-components/icon-button/icon-button-usage.md?raw';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { useState } from 'react';
+import { expect, userEvent, within } from 'storybook/test';
 
 import IconButton from '../src/components/icon-button/IconButton.js';
 import { BUTTON_VARIANTS } from '../src/components/button/Button.types.js';
@@ -74,13 +76,58 @@ const meta = {
     docs: { description: { component: usage } },
     a11y: { test: 'error' },
     controls: {
-      include: ['variant', 'icon', 'aria-label', 'aria-labelledby', 'type', 'disabled', 'loading'],
+      include: [
+        'variant',
+        'icon',
+        'aria-label',
+        'aria-labelledby',
+        'type',
+        'disabled',
+        'loading',
+        'isActive',
+      ],
     },
   },
 } satisfies Meta<typeof IconButton>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
+
+export const GhostToggle: Story = {
+  args: { 'aria-label': 'Anheften', icon: 'fa-thumbtack', isActive: false },
+  render: function Render(args) {
+    const [active, setActive] = useState(args.isActive ?? false);
+    return (
+      <IconButton
+        {...args}
+        isActive={active}
+        onClick={(event) => {
+          args.onClick?.(event);
+          if (!event.defaultPrevented) setActive(!active);
+        }}
+      />
+    );
+  },
+  play: async ({ canvasElement }) => {
+    const button = within(canvasElement).getByRole('button', { name: 'Anheften' });
+    await expect(button).toHaveAttribute('aria-pressed', 'false');
+    await userEvent.click(button);
+    await expect(button).toHaveAttribute('aria-pressed', 'true');
+    await userEvent.unhover(button);
+    await expect(
+      getComputedStyle(button.querySelector('.chayns-button-icon__weight--active')!).display,
+    ).toBe('flex');
+    await expect(
+      getComputedStyle(
+        button.querySelector(
+          '.chayns-button-icon__weight:not(.chayns-button-icon__weight--active)',
+        )!,
+      ).display,
+    ).toBe('none');
+    await userEvent.keyboard(' ');
+    await expect(button).toHaveAttribute('aria-pressed', 'false');
+  },
+};
 
 export const Attachment: Story = {};
 export const Highlighted: Story = {

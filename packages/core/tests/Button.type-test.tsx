@@ -3,6 +3,21 @@ import { createRef } from 'react';
 import Button from '../src/components/button/Button.js';
 import IconButton from '../src/components/icon-button/IconButton.js';
 
+export const controlledGhost = (
+  <Button variant="ghost" isActive={false}>
+    Anheften
+  </Button>
+);
+export const controlledGhostIcon = (
+  <IconButton variant="ghost" isActive icon="fa-thumbtack" aria-label="Anheften" />
+);
+export const invalidToggle = (
+  // @ts-expect-error toggle state is boolean
+  <Button variant="ghost" isActive="true">
+    Anheften
+  </Button>
+);
+
 export const validButton = (
   <Button icon="fa-plus" radius="md" variant="primary">
     Create

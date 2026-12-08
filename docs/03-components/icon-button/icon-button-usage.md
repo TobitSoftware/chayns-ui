@@ -32,4 +32,11 @@ import { ButtonVariants, IconButton } from '@chayns-ui/core';
 
 ## Besonderheiten
 
+Mit `variant="ghost"` und `isActive` wird der IconButton zum kontrollierten
+Toggle: Die Anwendung schaltet den State in `onClick` um, die Komponente setzt
+`aria-pressed` und hält Accent-Farbe und Solid-Icon aktiv. Ohne `isActive` bleibt
+das bisherige Verhalten erhalten. Der Accessible Name sollte stabil bleiben.
+Bei gesetztem `isActive` hat dieser Wert Vorrang vor einem eigenen
+`aria-pressed`; andere Varianten unterstützen `isActive` nicht.
+
 `loading` und native Button-Props funktionieren wie bei Button. IconButton erhält keine sichtbaren `children`.
