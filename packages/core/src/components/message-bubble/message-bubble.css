@@ -34,6 +34,10 @@
     max-inline-size: 80%;
   }
 
+  .chayns-message-bubble--ai .chayns-message-bubble__row {
+    inline-size: 80%;
+  }
+
   .chayns-message-bubble__surface {
     position: relative;
     box-sizing: border-box;
@@ -51,6 +55,10 @@
 
   .chayns-message-bubble--own .chayns-message-bubble__surface {
     background: var(--accent-100);
+  }
+
+  .chayns-message-bubble--ai .chayns-message-bubble__surface {
+    flex: 1;
   }
 
   .chayns-message-bubble--system .chayns-message-bubble__surface {

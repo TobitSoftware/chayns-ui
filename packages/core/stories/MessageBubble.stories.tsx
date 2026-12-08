@@ -30,7 +30,29 @@ export const System: Story = {
   },
 };
 export const Ai: Story = {
-  args: { type: MessageBubbleTypes.Ai, userName: 'Assistent' },
+  args: { type: MessageBubbleTypes.Ai, userName: 'Assistent', content: 'Hallo!' },
+  play: async ({ canvasElement }) => {
+    const root = canvasElement.querySelector<HTMLElement>('.chayns-message-bubble')!;
+    const row = root.querySelector<HTMLElement>('.chayns-message-bubble__row')!;
+    const surface = root.querySelector<HTMLElement>('.chayns-message-bubble__surface')!;
+    const verify = async () => {
+      await expect(row.getBoundingClientRect().width).toBeCloseTo(
+        root.getBoundingClientRect().width * 0.8,
+        0,
+      );
+      await expect(surface.getBoundingClientRect().right).toBeCloseTo(
+        row.getBoundingClientRect().right,
+        0,
+      );
+    };
+    await verify();
+    root.style.width = '320px';
+    try {
+      await verify();
+    } finally {
+      root.style.removeProperty('width');
+    }
+  },
 };
 export const ContentActions: Story = {
   render: (args) => (
@@ -132,8 +154,9 @@ function ThemeExample() {
             time={new Date('2026-12-08T10:05:00Z')}
             content={
               <div style={{ paddingBottom: 'var(--k16)' }}>
-                Ein längerer Nachrichtentext für die Prüfung aller Typen und ihrer maximalen
-                Breiten.
+                {type === 'ai'
+                  ? 'Hallo!'
+                  : 'Ein längerer Nachrichtentext für die Prüfung aller Typen und ihrer maximalen Breiten.'}
               </div>
             }
           />
@@ -174,6 +197,10 @@ export const ThemeAndWidth: Story = {
         const maximum = type === 'own' || type === 'other' ? 0.5 : 0.8;
         await expect(getComputedStyle(row).maxInlineSize).toBe(`${maximum * 100}%`);
         await expect(rowRect.width).toBeLessThanOrEqual(rootRect.width * maximum + 0.1);
+        if (type === 'ai') {
+          await expect(rowRect.width).toBeCloseTo(rootRect.width * 0.8, 0);
+          await expect(surface.getBoundingClientRect().width).toBeCloseTo(rowRect.width, 0);
+        }
         await expect(getComputedStyle(surface).borderRadius).toBe('12px');
         await expect(root.scrollWidth).toBeLessThanOrEqual(Math.ceil(rootRect.width));
         if (type === 'own') await expect(rowRect.right).toBeCloseTo(rootRect.right, 0);

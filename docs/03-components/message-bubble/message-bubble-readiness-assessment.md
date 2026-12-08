@@ -49,3 +49,8 @@ Zugänglicher Reflow bleibt vor READY nachzuweisen.
 Erlaubter aktueller Umfang: interner TypeScript-Vertrag und Dokumentation.
 Keine produktive React-Komponente, kein Package-Export, keine geratenen CSS-Werte
 und kein behaupteter visueller oder Accessibility-Nachweis.
+# AI width correction — 2026-12-08
+
+READY for the user-confirmed correction: AI rows always occupy exactly 80%,
+including optional avatar/gap; the surface fills the remaining space. Other
+message types retain their existing maximum widths and alignment.

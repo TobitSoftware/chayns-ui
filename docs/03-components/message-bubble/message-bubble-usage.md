@@ -43,7 +43,8 @@ import '@chayns-ui/core/message-bubble.css';
 ## Besonderheiten
 
 Eigene und fremde Nachrichten sind inklusive Avatar maximal 50 % breit,
-System- und AI-Nachrichten maximal 80 %, auch auf schmalen Ansichten.
+Systemnachrichten maximal 80 %. AI-Nachrichten belegen immer 80 %, auch bei
+kurzem Inhalt und auf schmalen Ansichten; Avatar und Abstand sind darin enthalten.
 Systemnachrichten haben kein Avatar; ein Bild benötigt einen nichtleeren
 `userName`. Fehlende Bilder verwenden die vorhandenen Avatar-Initialen.
 

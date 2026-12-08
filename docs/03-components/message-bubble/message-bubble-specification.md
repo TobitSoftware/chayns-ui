@@ -61,10 +61,13 @@ clicks bubble normally.
 
 ## Geometry, tokens and states
 
-The inner row shrink-wraps content, maximum 50% for own/other and 80% for system/AI
-of available root width, including avatar and gap. Own aligns right with avatar
+The inner row shrink-wraps content, maximum 50% for own/other and 80% for system.
+AI always occupies exactly 80% of available root width, including avatar and gap;
+its surface fills the remaining row width even for short content. This
+user-confirmed sizing correction (2026-12-08) is READY within the existing API.
+Own aligns right with avatar
 right; other/AI align left with optional avatar left; system centers without
-avatar. These maxima persist at narrow widths. No external message spacing.
+avatar. These widths persist at narrow widths. No external message spacing.
 Content wraps long words and has no implicit fixed width/height.
 
 Bubble background: own `--accent-100`, other/AI `--accent-105`, system

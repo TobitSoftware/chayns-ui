@@ -101,6 +101,7 @@ Das UI Decision Register ist die zentrale, kompakte Übersicht konkreter Entsche
 | MBUB-015 | CORE | Hover actions are background-free icons, including while hovered, with fs-caption glyphs. Hover switches paired Classic icons from Regular to Solid and color to accent. Existing invisible hit areas and focus rings remain; decorative button shadow/movement is removed. | CONFIRMED | User correction and size selection, 2026-12-08 | Scoped override of the Ghost IconButton appearance in MessageBubble only. |
 | MBUB-016 | CORE | MessageBubble action buttons use intrinsic inline/block sizing instead of the fixed IconButton control size. | CONFIRMED | User correction, 2026-12-08 | Supersedes only the retained fixed hit area in MBUB-015; focus rings and icon styling remain. |
 | MBUB-017 | CORE | MessageBubble action icons have sp-3 spacing and stay stationary on hover and active. | CONFIRMED | User correction and spacing selection, 2026-12-08 | Replaces the sp-1 action gap; explicitly overrides shared IconButton hover/active transforms. |
+| MBUB-018 | CORE | AI MessageBubble rows always occupy exactly 80% of the available container width, including optional avatar/gap; the surface fills the remainder even for short content. | CONFIRMED | Explicit user correction, 2026-12-08 | Supersedes only AI maximum sizing in MBUB-005; all other types remain unchanged. |
 
 ## Business Components
 
