@@ -1,6 +1,6 @@
 {
   "name": "@chayns-ui/business",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Business components composed from chayns UI Core",
   "license": "MIT",
   "type": "module",
