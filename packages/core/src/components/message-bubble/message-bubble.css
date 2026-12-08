@@ -1,6 +1,7 @@
 @import url('../avatar/avatar.css');
 @import url('../button/button.css');
 @import url('../tooltip/tooltip.css');
+@import url('../popup/popup.css');
 
 @layer chayns.components {
   .chayns-message-bubble {
@@ -117,12 +118,21 @@
     transform: none;
   }
 
-  .chayns-message-bubble--with-actions:is([data-hovered], :focus-within)
+  .chayns-message-bubble--with-actions:is(
+      [data-hovered],
+      :focus-within,
+      :has(.chayns-message-bubble__actions [aria-expanded='true'])
+    )
     .chayns-message-bubble__time {
     clip-path: inset(50%);
   }
 
-  .chayns-message-bubble:is([data-hovered], :focus-within) .chayns-message-bubble__actions {
+  .chayns-message-bubble:is(
+      [data-hovered],
+      :focus-within,
+      :has(.chayns-message-bubble__actions [aria-expanded='true'])
+    )
+    .chayns-message-bubble__actions {
     visibility: visible;
     opacity: 1;
     transform: translateX(0);
@@ -145,7 +155,12 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .chayns-message-bubble:is([data-hovered], :focus-within) .chayns-message-bubble__actions {
+    .chayns-message-bubble:is(
+        [data-hovered],
+        :focus-within,
+        :has(.chayns-message-bubble__actions [aria-expanded='true'])
+      )
+      .chayns-message-bubble__actions {
       transition: none;
     }
   }

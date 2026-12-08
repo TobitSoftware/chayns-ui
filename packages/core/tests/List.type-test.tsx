@@ -13,6 +13,23 @@ export const hoverAction: ListItemHoverAction = {
 };
 export const withHoverActions = <List.Item appearance="three-line" hoverActions={[hoverAction]} />;
 
+export const withPopup = (
+  <List.Item
+    hoverActions={[
+      {
+        id: 'popup',
+        icon: 'fa-calendar',
+        title: 'Termin',
+        popup: ({ close }) => <button onClick={close}>Übernehmen</button>,
+      },
+    ]}
+  />
+);
+export const withoutAction = (
+  // @ts-expect-error An action requires onClick or popup.
+  <List.Item hoverActions={[{ id: 'empty', icon: 'fa-plus', title: 'Leer' }]} />
+);
+
 export const appearance: ListItemAppearance = ListItemAppearances.ThreeLine;
 export const threeLine = (
   <List.Item appearance="three-line">

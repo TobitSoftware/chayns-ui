@@ -12,7 +12,7 @@ interface WheelOption {
 interface WheelProps {
   ariaLabel: string;
   disabled?: boolean;
-  onEscape: () => void;
+  onEscape: (() => void) | undefined;
   onSelect: (value: number) => void;
   options: readonly WheelOption[];
   selected: number;
@@ -84,7 +84,7 @@ function Wheel({ ariaLabel, disabled = false, onEscape, onSelect, options, selec
 
   function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
     if (disabled) return;
-    if (event.key === 'Escape') {
+    if (event.key === 'Escape' && onEscape) {
       event.preventDefault();
       onEscape();
       return;

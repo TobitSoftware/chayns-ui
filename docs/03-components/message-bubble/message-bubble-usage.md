@@ -42,6 +42,42 @@ import '@chayns-ui/core/message-bubble.css';
 
 ## Besonderheiten
 
+Hover-Aktionen können statt `onClick` ein `popup: ({ close }) => ReactNode`
+bereitstellen. Das gilt genauso für `List.Item.hoverActions`.
+
+```tsx
+import { MessageBubble } from '@chayns-ui/core';
+import '@chayns-ui/core/message-bubble.css';
+
+<MessageBubble
+  id="message-popup"
+  type="other"
+  locale="de-DE"
+  aria-label="Nachricht mit Aktionen"
+  content="Bitte den Termin prüfen."
+  hoverActions={[
+    {
+      id: 'more',
+      icon: 'fa-ellipsis',
+      title: 'Weitere Aktionen',
+      popup: ({ close }) => <button onClick={close}>Fertig</button>,
+    },
+  ]}
+/>;
+```
+
+Der Callback rendert Listen, einen `DateTimePicker` mit `inline` oder eigenen
+Inhalt. Hooks gehören in eine darin gerenderte React-Komponente, nicht direkt
+in den Callback. Die Anwendung entscheidet, wann eine Auswahl mit `close()`
+das Popup schließt. Ein zusätzliches `onClick` läuft vor dem Öffnen/Schließen;
+`preventDefault()` verhindert das Umschalten.
+
+Das nichtmodale Popup erhält `title` als zugänglichen Namen und fokussiert das
+erste bedienbare Element, sonst den Popup-Container. Tab bedient den Inhalt;
+beim Verlassen wird geschlossen. Escape und `close()` setzen den Fokus aufs
+Action-Icon zurück, Außenklick lässt ihn am angeklickten Ziel. Solange das Popup
+offen ist, bleiben die Actions sichtbar; der Tooltip dieser Action ist aus.
+
 Eigene und fremde Nachrichten sind inklusive Avatar maximal 50 % breit,
 Systemnachrichten maximal 80 %. AI-Nachrichten belegen immer 80 %, auch bei
 kurzem Inhalt und auf schmalen Ansichten; Avatar und Abstand sind darin enthalten.

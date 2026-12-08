@@ -14,7 +14,7 @@ export interface PopupTriggerProps extends Omit<
   'children' | 'type' | 'aria-controls' | 'aria-expanded'
 > {
   children: ReactNode;
-  /** Internal composition escape hatch for PopupList's documented trigger element. */
+  /** Internal composition escape hatch for PopupList and hover-action triggers. */
   asChild?: boolean;
   type?: never;
 }

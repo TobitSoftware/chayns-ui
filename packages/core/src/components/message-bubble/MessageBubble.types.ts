@@ -1,6 +1,6 @@
-import type { ComponentPropsWithRef, MouseEventHandler, ReactNode } from 'react';
+import type { ComponentPropsWithRef, ReactNode } from 'react';
 
-import type { ButtonIcon } from '../button/Button.types.js';
+import type { HoverActionDefinition } from '../hover-action/HoverAction.types.js';
 
 export enum MessageBubbleTypes {
   Own = 'own',
@@ -12,13 +12,7 @@ export enum MessageBubbleTypes {
 export const MESSAGE_BUBBLE_TYPES = ['own', 'other', 'system', 'ai'] as const;
 export type MessageBubbleType = (typeof MESSAGE_BUBBLE_TYPES)[number];
 
-export interface MessageBubbleHoverAction {
-  id: string;
-  icon: ButtonIcon;
-  onClick: MouseEventHandler<HTMLButtonElement>;
-  /** Already localized visible hint and accessible name of the action. */
-  title: string;
-}
+export type MessageBubbleHoverAction = HoverActionDefinition;
 
 export interface MessageBubbleBaseProps extends Omit<
   ComponentPropsWithRef<'div'>,

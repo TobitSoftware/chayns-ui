@@ -23,6 +23,7 @@ interface PopupContextValue {
   setOpen: (open: boolean, restore?: boolean) => void;
   setTriggerElement: (element: HTMLButtonElement | null) => void;
   triggerElement: HTMLButtonElement | null;
+  interactiveContent: boolean;
 }
 const PopupContext = createContext<PopupContextValue | null>(null);
 function usePopup(part: string) {
@@ -81,6 +82,34 @@ const Content = forwardRef<HTMLDivElement, PopupContentProps>(function Content(
 
   const setRef = useMemo(() => composeNativeRefs(contentRef, ref), [ref]);
 
+  useEffect(() => {
+    if (!popup.open || !popup.interactiveContent) return;
+    const content = contentRef.current;
+    if (!content) return;
+    const target = Array.from(
+      content.querySelectorAll<HTMLElement>(
+        'button, a[href], input, select, textarea, [tabindex], [contenteditable="true"]',
+      ),
+    ).find((element) => {
+      if (
+        element.tabIndex < 0 ||
+        element.matches(':disabled') ||
+        element.closest('[hidden], [inert]')
+      )
+        return false;
+      for (
+        let ancestor: HTMLElement | null = element;
+        ancestor && content.contains(ancestor);
+        ancestor = ancestor.parentElement
+      ) {
+        const style = getComputedStyle(ancestor);
+        if (style.display === 'none' || style.visibility === 'hidden') return false;
+      }
+      return true;
+    });
+    (target ?? content).focus();
+  }, [popup.open, popup.interactiveContent]);
+
   if (!popup.open || typeof document === 'undefined') return null;
   return createPortal(
     <div
@@ -88,12 +117,16 @@ const Content = forwardRef<HTMLDivElement, PopupContentProps>(function Content(
       className={['chayns-popup', props.className].filter(Boolean).join(' ')}
       id={popup.contentId}
       ref={setRef}
+      {...(popup.interactiveContent ? { role: 'dialog', tabIndex: -1 } : {})}
     >
       {children}
     </div>,
     document.body,
   );
 });
+interface PopupBaseProps extends PopupProps {
+  interactiveContent?: boolean;
+}
 const Root = ({
   children,
   closeOnEscape = true,
@@ -101,7 +134,8 @@ const Root = ({
   defaultOpen = false,
   onOpenChange,
   open,
-}: PopupProps) => {
+  interactiveContent = false,
+}: PopupBaseProps) => {
   const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen);
   const [triggerElement, setTriggerElement] = useState<HTMLButtonElement | null>(null);
   const contentId = useId();
@@ -110,18 +144,32 @@ const Root = ({
     (next: boolean, restore = true) => {
       if (open === undefined) setUncontrolledOpen(next);
       onOpenChange?.(next);
-      if (!next && restore) queueMicrotask(() => triggerElement?.focus());
+      if (!next && restore)
+        queueMicrotask(() => {
+          if (triggerElement?.isConnected) triggerElement.focus();
+        });
     },
     [onOpenChange, open, triggerElement],
   );
   useEffect(() => {
     if (!isOpen) return;
+    let tabCheck: ReturnType<typeof setTimeout> | undefined;
     const key = (event: KeyboardEvent) => {
       if (event.key === 'Escape' && closeOnEscape && !event.defaultPrevented) {
         event.preventDefault();
         setOpen(false);
       }
-      if (event.key === 'Tab') setOpen(false, false);
+      if (event.key === 'Tab' && !interactiveContent) setOpen(false, false);
+      if (event.key === 'Tab' && interactiveContent && !event.defaultPrevented) {
+        clearTimeout(tabCheck);
+        tabCheck = setTimeout(() => {
+          if (
+            !document.getElementById(contentId)?.contains(document.activeElement) &&
+            document.activeElement !== triggerElement
+          )
+            setOpen(false, false);
+        }, 0);
+      }
     };
     const outside = (event: PointerEvent) => {
       const target = event.target;
@@ -134,22 +182,50 @@ const Root = ({
         setOpen(false, false);
     };
     const menuAction = (event: MouseEvent) => {
+      if (interactiveContent) return;
       if (event.defaultPrevented || !(event.target instanceof Element)) return;
       const item = event.target.closest('[role="menuitem"]');
       if (item && document.getElementById(contentId)?.contains(item)) setOpen(false);
     };
+    const focusOutside = (event: FocusEvent) => {
+      if (
+        interactiveContent &&
+        event.target instanceof Node &&
+        !triggerElement?.contains(event.target) &&
+        !document.getElementById(contentId)?.contains(event.target)
+      )
+        setOpen(false, false);
+    };
     document.addEventListener('keydown', key);
     document.addEventListener('pointerdown', outside);
     document.addEventListener('click', menuAction);
+    document.addEventListener('focusin', focusOutside);
     return () => {
+      clearTimeout(tabCheck);
       document.removeEventListener('keydown', key);
       document.removeEventListener('pointerdown', outside);
       document.removeEventListener('click', menuAction);
+      document.removeEventListener('focusin', focusOutside);
     };
-  }, [isOpen, closeOnEscape, closeOnOutsidePress, contentId, setOpen, triggerElement]);
+  }, [
+    isOpen,
+    closeOnEscape,
+    closeOnOutsidePress,
+    contentId,
+    setOpen,
+    triggerElement,
+    interactiveContent,
+  ]);
   return (
     <PopupContext.Provider
-      value={{ contentId, open: isOpen, setOpen, setTriggerElement, triggerElement }}
+      value={{
+        contentId,
+        open: isOpen,
+        setOpen,
+        setTriggerElement,
+        triggerElement,
+        interactiveContent,
+      }}
     >
       {children}
     </PopupContext.Provider>
@@ -159,4 +235,7 @@ Trigger.displayName = 'Popup.Trigger';
 Content.displayName = 'Popup.Content';
 Root.displayName = 'Popup';
 
-export default Object.assign(Root, { Trigger, Content });
+export const PopupBase = Object.assign(Root, { Trigger, Content });
+const Popup = (props: PopupProps) => <Root {...props} />;
+Popup.displayName = 'Popup';
+export default Object.assign(Popup, { Trigger, Content });

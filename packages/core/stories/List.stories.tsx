@@ -12,6 +12,7 @@ import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 import { ListItemAppearances } from '../src/components/list/List.types.js';
 import Avatar from '../src/components/avatar/Avatar.js';
 import List from '../src/components/list/List.js';
+import HoverActionPopups, { exerciseHoverActionPopups } from './examples/HoverActionPopups.js';
 
 const meta = {
   title: 'Core/List',
@@ -34,6 +35,10 @@ const meta = {
 } satisfies Meta<typeof List>;
 export default meta;
 type Story = StoryObj<typeof meta>;
+export const PopupActions: Story = {
+  render: () => <HoverActionPopups owner="list" />,
+  play: async ({ canvasElement }) => exerciseHoverActionPopups(canvasElement),
+};
 export const Default: Story = {
   decorators: [
     (Story) => (

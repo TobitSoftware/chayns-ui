@@ -147,7 +147,7 @@ const DateTimePicker = forwardRef<HTMLButtonElement, DateTimePickerProps>(functi
               ariaLabel={dateLabel(part)}
               disabled={disabled ?? false}
               key={part}
-              onEscape={inline ? () => undefined : close}
+              onEscape={inline ? undefined : close}
               onSelect={(nextValue) => updateDate(part, nextValue)}
               options={dateOptions(part)}
               selected={dateValue(part)}
@@ -162,7 +162,7 @@ const DateTimePicker = forwardRef<HTMLButtonElement, DateTimePickerProps>(functi
           <Wheel
             ariaLabel={wheelLabels.hour}
             disabled={disabled ?? false}
-            onEscape={inline ? () => undefined : close}
+            onEscape={inline ? undefined : close}
             onSelect={(hour) => updateTime('hours', hour)}
             options={hours}
             selected={isTwelveHour ? activeValue.getHours() % 12 || 12 : activeValue.getHours()}
@@ -170,7 +170,7 @@ const DateTimePicker = forwardRef<HTMLButtonElement, DateTimePickerProps>(functi
           <Wheel
             ariaLabel={wheelLabels.minute}
             disabled={disabled ?? false}
-            onEscape={inline ? () => undefined : close}
+            onEscape={inline ? undefined : close}
             onSelect={(minute) => updateTime('minutes', minute)}
             options={minutes}
             selected={activeValue.getMinutes()}
@@ -179,7 +179,7 @@ const DateTimePicker = forwardRef<HTMLButtonElement, DateTimePickerProps>(functi
             <Wheel
               ariaLabel={wheelLabels.dayPeriod}
               disabled={disabled ?? false}
-              onEscape={inline ? () => undefined : close}
+              onEscape={inline ? undefined : close}
               onSelect={updatePeriod}
               options={dayPeriods}
               selected={activeValue.getHours() >= 12 ? 1 : 0}

@@ -62,3 +62,17 @@ within this confirmed scope.
 ## Bodywork review, 2026-12-03
 
 Checked #karten .row-anim; row hover uses the micro duration and enter curve. The component stories listed in the specification are the runtime examples. The [December audit](../bodywork-audit-2026-12-03.md) distinguishes property comparisons from manual acceptance.
+# Hover-action popups — 2026-12-08
+
+READY for the shared popup-action scope defined in List and MessageBubble
+specifications, explicitly confirmed by the user. This scope includes native
+sibling trigger ownership, visible actions during portal interaction and the
+nonmodal content focus/dismissal contract. Existing List geometry is unchanged.
+
+Executed evidence: `Core/List:PopupActions` covers selection-list, inline
+DateTimePicker and custom form content, keyboard entry/traversal/exit, Escape,
+outside dismissal and row visibility while focus is in the body portal.
+Shared popup unit cases verify independent callbacks, cancellation, focus
+restoration and unmount cleanup for both List and MessageBubble. Package build,
+type, lint and documentation checks pass; manual screenreader/theme/zoom
+acceptance remains required.

@@ -130,7 +130,7 @@ The component has no public compound parts, Context, local S/M/L prop, loading s
 
 The trigger calls consumer `onClick` first. If that handler calls `preventDefault()`, the internal toggle does not run. Trigger click toggles the popup. Escape closes the popup from either the trigger or a wheel, then restores focus to the trigger. A pointer press outside closes it and restores focus.
 
-Each wheel supports pointer dragging, mouse-wheel scrolling, click selection, Arrow Up/Down for adjacent values and Home/End for first/last values. Tab follows native order between wheels. The wheel list is repeated and resets away from its physical edges to create a visually unbounded cycle. The central option remains large and opaque; adjacent values are progressively transformed away in perspective. In inline mode, Escape has no close action because there is no popup or trigger to restore.
+Each wheel supports pointer dragging, mouse-wheel scrolling, click selection, Arrow Up/Down for adjacent values and Home/End for first/last values. Tab follows native order between wheels. The wheel list is repeated and resets away from its physical edges to create a visually unbounded cycle. The central option remains large and opaque; adjacent values are progressively transformed away in perspective. In inline mode, Escape has no close action because there is no popup or trigger to restore. It is not consumed, so a containing popup can perform its confirmed Escape dismissal (hover-action popup composition, 2026-12-08).
 
 ## Visual Contract
 

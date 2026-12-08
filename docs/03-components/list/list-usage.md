@@ -70,4 +70,41 @@ Die Buttons sind per Tab erreichbar und werden bei Tastaturfokus eingeblendet;
 sie lösen nicht die primäre Zeilenaktion aus. `title` liefert den lokalisierten
 Tooltip und Accessible Name. Mit Reduced Motion entfällt die Einblendanimation.
 
+Für Popup-Aktionen steht zusätzlich `popup: ({ close }) => ReactNode` bereit:
+
+```tsx
+import { List } from '@chayns-ui/core';
+import '@chayns-ui/core/list.css';
+
+<List>
+  <List.Item
+    appearance="three-line"
+    hoverActions={[
+      {
+        id: 'more',
+        icon: 'fa-ellipsis',
+        title: 'Weitere Aktionen',
+        popup: ({ close }) => <button onClick={close}>Fertig</button>,
+      },
+    ]}
+  >
+    <List.Item.Action>
+      <List.Item.Body sender="Anna">
+        <List.Item.Title>Kundenreport</List.Item.Title>
+      </List.Item.Body>
+    </List.Item.Action>
+  </List.Item>
+</List>;
+```
+
+Listen, ein `DateTimePicker` mit `inline` und eigene Formular-Komponenten sind
+mögliche Inhalte. Hooks gehören in eine gerenderte React-Komponente, nicht in
+den Render-Callback. Ohne Popup bleibt `onClick` erforderlich; mit Popup ist es
+optional und kann das Umschalten per `preventDefault()` verhindern.
+Das Popup fokussiert den ersten Control oder seinen Container. Tab bedient den
+Inhalt, Verlassen schließt es. Escape und `close()` stellen den Trigger-Fokus
+wieder her; Außenklick schließt ohne Fokusverschiebung. Die Actions bleiben
+währenddessen sichtbar. Auswahl und Schließen nach einer Auswahl verantwortet
+die Anwendung.
+
 Eine Zeile besitzt eine primäre Aktion; zusätzliche Buttons oder Links bleiben Geschwister dieser Aktion, keine interaktiven Kinder. `Title` und `Description` strukturieren den Inhalt. Die Slots `sender`, `info` und `status` sind nicht interaktiv und für die dreizeilige Darstellung vorgesehen. Ein Status-Punkt benötigt seine lokalisierte `label`-Beschreibung. `aria-current="true"` kennzeichnet den aktuellen Eintrag, ohne ein eigenes Auswahlmodell einzuführen. Liste und Einträge beschaffen keine Daten oder Router-Zustände selbst.

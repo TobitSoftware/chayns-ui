@@ -63,3 +63,20 @@ Executed Storybook evidence: ShortContent checks one-character own/other/system
 messages with localized time, avatar where permitted, inline clearance and
 zero-height aria-hidden sizing. At 200px it verifies percentage caps and no row
 overflow; all nine MessageBubble stories pass.
+# Hover-action popups — 2026-12-08
+
+READY for the shared MessageBubble/List.Item popup extension confirmed by the
+user. API, native ownership, focus entry/exit, Escape/outside/close dismissal,
+portal persistence and composition of inline pickers/lists/custom content are
+specified. Existing Popup primitives are reused through a private content mode;
+no public Popup contract is changed.
+
+Executed evidence: `Core/MessageBubble:PopupActions` and `Core/List:PopupActions`
+exercise native list selection, an inline date picker, a custom form, first-control
+focus, internal Tab traversal, Shift+Tab exit, Escape and outside dismissal,
+trigger focus restoration and persistent action visibility across the portal.
+The targeted MessageBubble/List/Popup/DateTimePicker unit suite passes 52 cases;
+all 22 targeted browser stories pass. Public action types require onClick or
+popup; package build, type, lint and documentation checks pass. Inline picker
+wheels leave Escape unconsumed for the owner. Manual accessibility/theme/zoom
+acceptance remains release evidence.

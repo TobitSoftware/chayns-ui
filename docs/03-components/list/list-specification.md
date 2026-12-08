@@ -23,7 +23,8 @@
     "Core/List:Default",
     "Core/List:ThreeLine",
     "Core/List:ThreeLineConstrained",
-    "Core/List:ThreeLineHoverActions"
+    "Core/List:ThreeLineHoverActions",
+    "Core/List:PopupActions"
   ],
   "combinations": [
     "Avatar",
@@ -126,6 +127,17 @@ Manual screenreader and theme/zoom acceptance remain required before release.
 No new business behavior, selection model or icon command is inferred.
 
 ## Selection guide
+
+### Hover-action popup extension — confirmed 2026-12-08
+
+READY for the user-confirmed optional `popup: ({ close }) => ReactNode` action
+API. The complete shared popup, focus, native event composition, portal,
+dismissal, Tooltip and visibility contract is normative in
+`../message-bubble/message-bubble-specification.md` under “Hover-action popup
+extension”. Plain actions still require onClick. An action with popup may omit
+onClick; supplied onClick runs first and preventDefault cancels popup toggling.
+Popup content remains outside the primary native Action in both DOM and
+interaction ownership. Native Item handlers still forward normally.
 
 Use when: Show many comparable entries in a vertical sequence, using compact rows or sender, subject and two-line previews; navigation and separate trailing actions retain native semantics.
 

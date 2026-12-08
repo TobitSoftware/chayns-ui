@@ -2,8 +2,7 @@
 import { forwardRef, useRef, useState } from 'react';
 
 import Avatar from '../avatar/Avatar.js';
-import IconButton from '../icon-button/IconButton.js';
-import Tooltip from '../tooltip/Tooltip.js';
+import HoverAction from '../hover-action/HoverAction.js';
 import type { MessageBubbleProps } from './MessageBubble.types.js';
 import { useTimeOpacity } from './useTimeOpacity.js';
 
@@ -109,14 +108,7 @@ const MessageBubble = forwardRef<HTMLDivElement, MessageBubbleProps>(function Me
           {hasActions ? (
             <div className="chayns-message-bubble__actions">
               {hoverActions.map((action) => (
-                <Tooltip key={action.id} content={action.title}>
-                  <IconButton
-                    variant="ghost"
-                    icon={action.icon}
-                    aria-label={action.title}
-                    onClick={action.onClick}
-                  />
-                </Tooltip>
+                <HoverAction key={action.id} action={action} />
               ))}
             </div>
           ) : null}

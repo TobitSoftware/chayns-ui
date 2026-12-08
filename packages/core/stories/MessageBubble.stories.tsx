@@ -4,6 +4,7 @@ import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 import { Button, MessageBubble, MessageBubbleTypes, MESSAGE_BUBBLE_TYPES } from '@chayns-ui/core';
 import { timeContrast } from '../src/components/message-bubble/time-contrast.js';
 import usage from '../../../docs/03-components/message-bubble/message-bubble-usage.md?raw';
+import HoverActionPopups, { exerciseHoverActionPopups } from './examples/HoverActionPopups.js';
 
 const meta = {
   title: 'Core/MessageBubble',
@@ -20,6 +21,11 @@ const meta = {
 } satisfies Meta<typeof MessageBubble>;
 export default meta;
 type Story = StoryObj<typeof meta>;
+
+export const PopupActions: Story = {
+  render: () => <HoverActionPopups owner="message" />,
+  play: async ({ canvasElement }) => exerciseHoverActionPopups(canvasElement),
+};
 
 export const Other: Story = { args: { userName: 'Anna' } };
 export const ShortContent: Story = {

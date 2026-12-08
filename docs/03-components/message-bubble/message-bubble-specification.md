@@ -10,10 +10,42 @@
   "combinations": ["Avatar", "IconButton", "Tooltip", "Button"],
   "sourceReferences": ["message-bubble-contract-draft.md", "message-bubble-readiness-assessment.md"],
   "checkedOn": "2026-12-08",
-  "stories": ["Core/MessageBubble:Own", "Core/MessageBubble:Other", "Core/MessageBubble:System", "Core/MessageBubble:Ai", "Core/MessageBubble:ContentActions", "Core/MessageBubble:HoverActions", "Core/MessageBubble:LongContent", "Core/MessageBubble:ThemeAndWidth", "Core/MessageBubble:ShortContent"]
+  "stories": ["Core/MessageBubble:Own", "Core/MessageBubble:Other", "Core/MessageBubble:System", "Core/MessageBubble:Ai", "Core/MessageBubble:ContentActions", "Core/MessageBubble:HoverActions", "Core/MessageBubble:LongContent", "Core/MessageBubble:ThemeAndWidth", "Core/MessageBubble:ShortContent", "Core/MessageBubble:PopupActions"]
 }
 ---
 # MessageBubble
+
+## Hover-action popup extension — confirmed 2026-12-08
+
+READY user-confirmed extension shared with List.Item: hover actions may provide
+`popup: ({ close }) => ReactNode` instead of, or alongside, onClick. A plain
+action still requires onClick. When both exist, native onClick runs first;
+preventDefault cancels toggling. The icon toggles its popup; the content owns
+selection and calls close when appropriate. No automatic item/date selection,
+formatting or business logic. DateTimePicker is composed inline; lists use
+native buttons/links or confirmed Core composition; arbitrary interactive content
+is supported without imposing menu semantics.
+
+The existing Popup visual/positioning contract applies (body portal, fixed,
+viewport-constrained, bottom with existing 4px gap and flip). A private shared
+HoverAction composes the existing Popup and Tooltip primitives. Its internal
+interactive-content mode does not change public Popup or PopupList behavior.
+The popup is a nonmodal dialog named by the action title; the trigger owns
+aria-haspopup="dialog", aria-expanded and aria-controls. Opening focuses the
+first enabled sequential control, or the dialog when none exists. Native Tab
+and Shift+Tab traverse content without a focus trap; leaving closes without
+stealing focus. Escape and close() close and restore trigger focus. Outside
+pointer press closes without restoring focus. Consumer preventDefault on
+content Escape is respected. No new animations or styling tokens.
+
+The action row stays visible while any trigger has an open popup, even after
+pointer/focus leaves the row for the portal. Tooltip is suppressed while that
+action's popup is open. Popup interaction does not trigger a sibling List.Action.
+Unmount removes content/listeners; no delayed focus onto disconnected triggers.
+Existing non-popup hover-action API, spacing and visibility remain unchanged.
+PopupActions stories for both owners demonstrate selection-list, inline date
+picker and custom form content, keyboard/outside dismissal and row persistence.
+Manual screenreader/theme/zoom acceptance remains required.
 
 ## Scope and source
 
@@ -48,7 +80,7 @@ browser time zone, no seconds/date. Invalid/unsupported locale or invalid Date
 throws an explicit error. No parsing or implicit locale fallback.
 
 Actions have stable unique nonempty string IDs, `ButtonIcon`, native button
-`onClick`, and nonempty localized `title`. That title is both accessible name and
+`onClick` or the documented `popup` callback, and nonempty localized `title`. That title is both accessible name and
 Tooltip content. Content, names and hints are already localized.
 
 The root ref owns the full-width alignment wrapper; an internal row owns width

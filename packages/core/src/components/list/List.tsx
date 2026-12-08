@@ -1,7 +1,6 @@
 import { forwardRef, type Ref } from 'react';
 
-import IconButton from '../icon-button/IconButton.js';
-import Tooltip from '../tooltip/Tooltip.js';
+import HoverAction from '../hover-action/HoverAction.js';
 import { ListContext, ListItemContext, useListContext, useListItemContext } from './ListContext.js';
 import type {
   ListItemActionProps,
@@ -41,14 +40,7 @@ const Item = forwardRef<HTMLLIElement, ListItemProps>(function Item(
           <div className="chayns-list-item__hover-actions-viewport">
             <div className="chayns-list-item__hover-actions">
               {hoverActions.map((action) => (
-                <Tooltip key={action.id} content={action.title}>
-                  <IconButton
-                    variant="ghost"
-                    icon={action.icon}
-                    aria-label={action.title}
-                    onClick={action.onClick}
-                  />
-                </Tooltip>
+                <HoverAction key={action.id} action={action} />
               ))}
             </div>
           </div>

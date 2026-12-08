@@ -4,6 +4,33 @@ import type { MessageBubbleType } from './MessageBubble.types.js';
 
 export const kind: MessageBubbleType = MessageBubbleTypes.Ai;
 export const literal: MessageBubbleType = 'own';
+export const popupAction = (
+  <MessageBubble
+    id="popup"
+    type="other"
+    locale="de-DE"
+    content="Hallo"
+    aria-label="Nachricht"
+    hoverActions={[
+      {
+        id: 'more',
+        icon: 'fa-ellipsis',
+        title: 'Mehr',
+        popup: ({ close }) => <button onClick={close}>Fertig</button>,
+      },
+    ]}
+  />
+);
+export const missingActionBehavior = (
+  <MessageBubble
+    id="empty"
+    type="other"
+    locale="de-DE"
+    content="Hallo"
+    // @ts-expect-error An action requires onClick or popup.
+    hoverActions={[{ id: 'empty', icon: 'fa-plus', title: 'Leer' }]}
+  />
+);
 export const valid = (
   <MessageBubble id="message" type="other" locale="de-DE" content="Hallo" userName="Anna" />
 );
