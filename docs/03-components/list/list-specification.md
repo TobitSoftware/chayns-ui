@@ -22,7 +22,8 @@
   "stories": [
     "Core/List:Default",
     "Core/List:ThreeLine",
-    "Core/List:ThreeLineConstrained"
+    "Core/List:ThreeLineConstrained",
+    "Core/List:ThreeLineHoverActions"
   ],
   "combinations": [
     "Avatar",
@@ -88,6 +89,42 @@ Action callbacks. Browser stories cover tokens, geometry and automated
 accessibility; manual screenreader, focus, density, Light/Dark and zoom review
 remain release evidence. No unresolved design-review point blocks this scope.
 
+## Hover actions — confirmed 2026-12-08
+
+READY extension confirmed by the user from the supplied inbox screenshot and
+the existing MessageBubble action contract. `List.Item.hoverActions` accepts
+readonly actions `{ id, icon, onClick, title }`; `ListItemHoverAction` is exported.
+Ids must be unique and nonempty; titles are localized, nonempty accessible names
+and Tooltip content. Icons use the existing ButtonIcon contract.
+
+Item owns the action container as a sibling of its children, never inside
+Action or Body. It overlays the first text line at block-start k12 and inline-end
+k8 for three-line (k16 for default), without reserving layout space. Metadata
+and, if needed, sender are covered, not removed from the accessible name.
+The opaque overlay uses the row hover background, or surface-alt for current
+rows. A clipping viewport prevents the translated icons from creating page
+overflow; focus-ring padding preserves the icons' end alignment and focus ring.
+The overlay is constrained to the row's padded width; excess actions scroll
+horizontally without a visible scrollbar rather than widening the row or
+wrapping over the subject. Keyboard focus scrolls each action into view.
+
+The MessageBubble appearance applies: caption-size ghost IconButtons, automatic
+inline/block size, sp-3 gap, transparent buttons, no lift/shadow, Regular to Solid
+and accent on hover/active. Reveal on row pointer hover and focus-within uses
+k16 inline translation plus opacity, dur-micro/ease-enter; Reduced Motion
+removes the transition. Buttons retain native Tab order even when visually
+hidden, so focusing an action reveals it without adding a noninteractive root
+Tab stop. The pointer cannot activate invisible actions. Row background remains
+stable when moving from Action onto the overlay. Each Tooltip is accessible
+using the existing focus/hover/Escape contract. Native Item events are unchanged;
+action clicks do not activate the sibling Action.
+
+ThreeLineHoverActions records narrow-width overlay, keyboard, click separation
+and icon geometry evidence. Reduced Motion follows the explicit CSS override.
+Existing stories remain unchanged.
+Manual screenreader and theme/zoom acceptance remain required before release.
+No new business behavior, selection model or icon command is inferred.
+
 ## Selection guide
 
 Use when: Show many comparable entries in a vertical sequence, using compact rows or sender, subject and two-line previews; navigation and separate trailing actions retain native semantics.
@@ -101,7 +138,7 @@ Alternatives: Accordion, native table, Card.
 - Component Category: Core
 - Specification Status: READY FOR IMPLEMENTATION
 - Design Reference: Bodywork compact list-row treatment, retrieved 2026-09-17; three-line list-item treatment, retrieved 2026-12-08
-- Relevant Decisions: CORE-010–012, LIST-006–010, A11Y-001–007, DIST-015
+- Relevant Decisions: CORE-010–012, LIST-006–011, A11Y-001–007, DIST-015
 
 ## Purpose and boundary
 

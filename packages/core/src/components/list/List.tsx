@@ -1,5 +1,7 @@
 import { forwardRef, type Ref } from 'react';
 
+import IconButton from '../icon-button/IconButton.js';
+import Tooltip from '../tooltip/Tooltip.js';
 import { ListContext, ListItemContext, useListContext, useListItemContext } from './ListContext.js';
 import type {
   ListItemActionProps,
@@ -11,13 +13,21 @@ import type {
 } from './List.types.js';
 
 const Item = forwardRef<HTMLLIElement, ListItemProps>(function Item(
-  { children, className, appearance = 'default', ...itemProps },
+  { children, className, appearance = 'default', hoverActions = [], ...itemProps },
   ref,
 ) {
   useListContext();
+  const ids = new Set<string>();
+  for (const action of hoverActions) {
+    if (!action.id.trim() || ids.has(action.id) || !action.title.trim()) {
+      throw new Error('List.Item: hover actions require unique nonempty ids and nonempty titles.');
+    }
+    ids.add(action.id);
+  }
   const resolvedClassName = [
     'chayns-list-item',
     appearance === 'three-line' && 'chayns-list-item--three-line',
+    hoverActions.length > 0 && 'chayns-list-item--with-actions',
     className,
   ]
     .filter(Boolean)
@@ -27,6 +37,22 @@ const Item = forwardRef<HTMLLIElement, ListItemProps>(function Item(
     <ListItemContext.Provider value>
       <li {...itemProps} className={resolvedClassName} ref={ref}>
         {children}
+        {hoverActions.length > 0 ? (
+          <div className="chayns-list-item__hover-actions-viewport">
+            <div className="chayns-list-item__hover-actions">
+              {hoverActions.map((action) => (
+                <Tooltip key={action.id} content={action.title}>
+                  <IconButton
+                    variant="ghost"
+                    icon={action.icon}
+                    aria-label={action.title}
+                    onClick={action.onClick}
+                  />
+                </Tooltip>
+              ))}
+            </div>
+          </div>
+        ) : null}
       </li>
     </ListItemContext.Provider>
   );

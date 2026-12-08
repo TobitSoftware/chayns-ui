@@ -40,7 +40,12 @@ import '@chayns-ui/core/list.css';
 import { List, ListItemAppearances } from '@chayns-ui/core';
 
 <List>
-  <List.Item appearance={ListItemAppearances.ThreeLine}>
+  <List.Item
+    appearance={ListItemAppearances.ThreeLine}
+    hoverActions={[
+      { id: 'complete', icon: 'fa-check', title: 'Erledigen', onClick: () => {} },
+    ]}
+  >
     <List.Item.Action href="/messages/42" aria-current="true">
       <List.Item.Body
         sender="Thomas Dahm"
@@ -58,5 +63,11 @@ import { List, ListItemAppearances } from '@chayns-ui/core';
 ```
 
 ## Besonderheiten
+
+`hoverActions` am Item zeigt Icon-Aktionen animiert rechts über der ersten
+Textzeile. Metadaten und bei Bedarf der Absender werden dabei überdeckt.
+Die Buttons sind per Tab erreichbar und werden bei Tastaturfokus eingeblendet;
+sie lösen nicht die primäre Zeilenaktion aus. `title` liefert den lokalisierten
+Tooltip und Accessible Name. Mit Reduced Motion entfällt die Einblendanimation.
 
 Eine Zeile besitzt eine primäre Aktion; zusätzliche Buttons oder Links bleiben Geschwister dieser Aktion, keine interaktiven Kinder. `Title` und `Description` strukturieren den Inhalt. Die Slots `sender`, `info` und `status` sind nicht interaktiv und für die dreizeilige Darstellung vorgesehen. Ein Status-Punkt benötigt seine lokalisierte `label`-Beschreibung. `aria-current="true"` kennzeichnet den aktuellen Eintrag, ohne ein eigenes Auswahlmodell einzuführen. Liste und Einträge beschaffen keine Daten oder Router-Zustände selbst.

@@ -1,7 +1,17 @@
 import { createRef } from 'react';
 import List from '../src/components/list/List.js';
 import { ListItemAppearances } from '../src/components/list/List.types.js';
-import type { ListItemAppearance } from '../src/components/list/List.types.js';
+import type { ListItemAppearance, ListItemHoverAction } from '../src/components/list/List.types.js';
+
+export const hoverAction: ListItemHoverAction = {
+  id: 'complete',
+  icon: 'fa-check',
+  title: 'Erledigen',
+  onClick: (event) => {
+    event.currentTarget.focus();
+  },
+};
+export const withHoverActions = <List.Item appearance="three-line" hoverActions={[hoverAction]} />;
 
 export const appearance: ListItemAppearance = ListItemAppearances.ThreeLine;
 export const threeLine = (

@@ -127,6 +127,7 @@ export type {
   ListItemActionProps,
   ListItemAppearance,
   ListItemBodyProps,
+  ListItemHoverAction,
   ListItemPartProps,
   ListItemProps,
   ListItemStatusProps,

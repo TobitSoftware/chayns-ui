@@ -8,7 +8,7 @@ import { ListItemTitle } from './docs/ListItemTitle.js';
 import { ListItemTrailing } from './docs/ListItemTrailing.js';
 import usage from '../../../docs/03-components/list/list-usage.md?raw';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, fn, userEvent, within } from 'storybook/test';
+import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 import { ListItemAppearances } from '../src/components/list/List.types.js';
 import Avatar from '../src/components/avatar/Avatar.js';
 import List from '../src/components/list/List.js';
@@ -193,5 +193,78 @@ export const ThreeLineConstrained: Story = {
     await expect(link.scrollWidth).toBeLessThanOrEqual(
       Math.ceil(link.getBoundingClientRect().width),
     );
+  },
+};
+
+const openMessage = fn();
+const completeMessage = fn();
+
+export const ThreeLineHoverActions: Story = {
+  render: () => (
+    <div style={{ width: 320, maxWidth: '100%' }}>
+      <List aria-label="Nachrichten mit Schnellaktionen">
+        <List.Item
+          appearance="three-line"
+          hoverActions={[
+            { id: 'complete', icon: 'fa-check', title: 'Erledigen', onClick: completeMessage },
+            { id: 'wait', icon: 'fa-hourglass', title: 'Zurückstellen', onClick: fn() },
+            { id: 'remind', icon: 'fa-clock', title: 'Erinnern', onClick: fn() },
+            { id: 'delete', icon: 'fa-trash-can', title: 'Löschen', onClick: fn() },
+            { id: 'more', icon: 'fa-ellipsis-vertical', title: 'Weitere Aktionen', onClick: fn() },
+          ]}
+        >
+          <List.Item.Action onClick={openMessage} aria-current="true">
+            <List.Item.Leading>
+              <Avatar name="Anna Müller" />
+            </List.Item.Leading>
+            <List.Item.Body
+              sender="Anna Müller"
+              info={<time dateTime="09:12">09:12</time>}
+              status={<List.Item.Status label="Ungelesen" />}
+            >
+              <List.Item.Title>Re: Kundenreport und aktuelle Planung</List.Item.Title>
+              <List.Item.Description>
+                Anbei findest du den Kundenreport. Lass uns die offenen Punkte gemeinsam durchgehen.
+              </List.Item.Description>
+            </List.Item.Body>
+          </List.Item.Action>
+        </List.Item>
+      </List>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const primary = canvas.getByRole('button', { name: /Anna Müller/ });
+    const complete = canvas.getByRole('button', { name: 'Erledigen' });
+    const actions = complete.parentElement!;
+    await expect(getComputedStyle(actions).opacity).toBe('0');
+    const item = primary.closest('li')!;
+    await expect(item.scrollWidth).toBeLessThanOrEqual(
+      Math.ceil(item.getBoundingClientRect().width),
+    );
+    await expect(primary).not.toContainElement(complete);
+    primary.focus();
+    await userEvent.tab();
+    await expect(complete).toHaveFocus();
+    await waitFor(async () => {
+      await expect(getComputedStyle(actions).opacity).toBe('1');
+    });
+    await expect(getComputedStyle(actions).transform).toBe('matrix(1, 0, 0, 1, 0, 0)');
+    const header = primary.querySelector<HTMLElement>('.chayns-list-item__header')!;
+    await expect(
+      Math.abs(actions.getBoundingClientRect().top - header.getBoundingClientRect().top),
+    ).toBeLessThan(1);
+    await expect(actions.getBoundingClientRect().bottom).toBeLessThanOrEqual(
+      primary.querySelector('.chayns-list-item__title')!.getBoundingClientRect().top + 1,
+    );
+    await expect(getComputedStyle(complete).backgroundColor).toBe('rgba(0, 0, 0, 0)');
+    await expect(getComputedStyle(complete).transform).toBe('none');
+    await expect(getComputedStyle(complete).width).toBe(getComputedStyle(complete).fontSize);
+    await userEvent.keyboard('{Enter}');
+    await expect(completeMessage).toHaveBeenCalledOnce();
+    await expect(openMessage).not.toHaveBeenCalled();
+    await userEvent.tab();
+    await expect(canvas.getByRole('button', { name: 'Zurückstellen' })).toHaveFocus();
+    await userEvent.keyboard('{Escape}');
   },
 };

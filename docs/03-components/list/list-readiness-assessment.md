@@ -4,7 +4,7 @@
 
 - Component Specification: `list-specification.md`
 - Gate Result: READY
-- Evidence: CORE-010–012, LIST-006–010 and Bodywork row treatment.
+- Evidence: CORE-010–012, LIST-006–011 and Bodywork row treatment.
 
 ## Gate Checks
 
@@ -21,6 +21,26 @@
 
 List is READY for only the linked compound contract.
 
+## Hover-action scope — 2026-12-08
+
+READY for the user-confirmed Item hoverActions extension in the specification:
+MessageBubble-shaped actions, first-row overlay, shared icon/Tooltip behavior,
+native sibling buttons, pointer/focus reveal and Reduced Motion. The user
+explicitly permits covering metadata and sender. The specification defines
+native ownership, keyboard discovery and narrow-width overflow. The supplied
+screenshot defines placement; existing confirmed tokens and MessageBubble
+define styling and motion, not screenshot-derived measurements.
+
+Executed evidence: `Core/List:ThreeLineHoverActions` covers first-line overlay
+geometry at 320px, clipped offscreen translation, keyboard reveal/activation,
+independent action callbacks, transparent caption-size buttons and separate
+native control ownership. All four List stories and twelve List unit cases
+pass, as do the package build, type, lint and documentation checks. A live
+Chromium/Storybook pointer check confirms pointer-only reveal, transparent
+stationary icons, Regular/Solid switching and accent on icon hover. Emulated
+Reduced Motion confirms a 0s transition. Manual screenreader, theme and zoom
+acceptance remain release requirements.
+
 ## Three-line scope — 2026-12-08
 
 **READY** for the three-line extension in the current specification. The user
@@ -31,7 +51,7 @@ status and plain examples. Token mapping, native owners, slots, clamping,
 keyboard/focus and Reduced Motion are specified. Stories ThreeLine and
 ThreeLineConstrained provide executed browser evidence for geometry, current
 state, native keyboard focus, separate trailing controls, ellipsis, two-line
-clamping and constrained 320px layout. Eight List unit cases cover native
+clamping and constrained 320px layout. List unit cases cover native
 contracts, callbacks, slots/ref forwarding, appearance values and invalid
 placement. Type checks cover the enum and literal API; package build and
 documentation checks pass. These automated checks do not replace manual

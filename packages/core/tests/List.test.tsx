@@ -7,6 +7,57 @@ import List from '../src/components/list/List.js';
 import { LIST_ITEM_APPEARANCES, ListItemAppearances } from '../src/components/list/List.types.js';
 
 describe('List', () => {
+  it('keeps hover actions outside the primary action and exposes native keyboard buttons', async () => {
+    const primaryClick = vi.fn();
+    const actionClick = vi.fn();
+    render(
+      <List>
+        <List.Item
+          appearance="three-line"
+          hoverActions={[
+            { id: 'done', icon: 'fa-check', title: 'Erledigen', onClick: actionClick },
+          ]}
+        >
+          <List.Item.Action onClick={primaryClick}>Nachricht öffnen</List.Item.Action>
+        </List.Item>
+      </List>,
+    );
+    const primary = screen.getByRole('button', { name: 'Nachricht öffnen' });
+    const action = screen.getByRole('button', { name: 'Erledigen' });
+    expect(primary).not.toContainElement(action);
+    expect(screen.getByRole('listitem')).not.toHaveAttribute('hoverActions');
+    await userEvent.tab();
+    expect(primary).toHaveFocus();
+    await userEvent.tab();
+    expect(action).toHaveFocus();
+    await userEvent.keyboard('{Enter}');
+    expect(actionClick).toHaveBeenCalledOnce();
+    expect(primaryClick).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    [{ id: '', title: 'Aktion' }],
+    [{ id: 'one', title: ' ' }],
+    [
+      { id: 'one', title: 'Aktion' },
+      { id: 'one', title: 'Weitere Aktion' },
+    ],
+  ])('rejects invalid hover action ids and names: %j', (...actions) => {
+    expect(() =>
+      render(
+        <List>
+          <List.Item
+            hoverActions={actions.map((action) => ({
+              ...action,
+              icon: 'fa-check',
+              onClick: vi.fn(),
+            }))}
+          />
+        </List>,
+      ),
+    ).toThrow('List.Item: hover actions require unique nonempty ids and nonempty titles.');
+  });
+
   it('exports compatible appearance values and leaves default rows unchanged', () => {
     expect(LIST_ITEM_APPEARANCES).toEqual(['default', 'three-line']);
     expect(ListItemAppearances.ThreeLine).toBe('three-line');

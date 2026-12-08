@@ -1,4 +1,6 @@
-import type { ComponentPropsWithRef, ReactNode } from 'react';
+import type { ComponentPropsWithRef, MouseEventHandler, ReactNode } from 'react';
+
+import type { ButtonIcon } from '../button/Button.types.js';
 
 export type ListProps = ComponentPropsWithRef<'ul'>;
 
@@ -9,9 +11,19 @@ export enum ListItemAppearances {
 export const LIST_ITEM_APPEARANCES = ['default', 'three-line'] as const;
 export type ListItemAppearance = (typeof LIST_ITEM_APPEARANCES)[number];
 
+export interface ListItemHoverAction {
+  id: string;
+  icon: ButtonIcon;
+  onClick: MouseEventHandler<HTMLButtonElement>;
+  /** Localized Tooltip content and accessible name. */
+  title: string;
+}
+
 export interface ListItemProps extends ComponentPropsWithRef<'li'> {
   /** Three-line shows sender, subject and up to two preview lines. */
   appearance?: ListItemAppearance;
+  /** Icon actions overlaid on the first text line on hover or keyboard focus. */
+  hoverActions?: readonly ListItemHoverAction[];
 }
 
 export interface ListItemBodyProps extends ListItemPartProps {
