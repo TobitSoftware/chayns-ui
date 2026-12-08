@@ -104,6 +104,7 @@ Das UI Decision Register ist die zentrale, kompakte Übersicht konkreter Entsche
 | MBUB-018 | CORE | AI MessageBubble rows always occupy exactly 80% of the available container width, including optional avatar/gap; the surface fills the remainder even for short content. | CONFIRMED | Explicit user correction, 2026-12-08 | Supersedes only AI maximum sizing in MBUB-005; all other types remain unchanged. |
 | MBUB-019 | CORE | Own, other and system bubbles with time have an intrinsic minimum based on the formatted timestamp plus k16 padding on both sides; existing percentage caps take priority in narrow containers. | CONFIRMED | User correction and explicit dynamic sizing selection, 2026-12-08 | No additional minimum without time; AI exact 80% sizing remains unchanged. |
 | MBUB-020 | CORE | MessageBubble and List.Item hover actions support popup: ({ close }) => ReactNode, with optional onClick before cancellable toggling. The nonmodal popup supports lists, inline pickers and custom content; actions stay visible. | CONFIRMED | User API and focus-behavior confirmations, 2026-12-08 | First control/container receives focus; Tab traverses and leaving closes, Escape/close restore trigger focus, outside press does not. Shared specification defines the bounded contract. |
+| MBUB-021 | CORE | Other and AI MessageBubble backgrounds use accent-102. | CONFIRMED | Explicit user correction, 2026-12-08 | Supersedes only other/AI accent-105 in MBUB-007; own/system colors remain unchanged. |
 
 ## Business Components
 

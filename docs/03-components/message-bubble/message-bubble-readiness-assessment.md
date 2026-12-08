@@ -80,3 +80,8 @@ all 22 targeted browser stories pass. Public action types require onClick or
 popup; package build, type, lint and documentation checks pass. Inline picker
 wheels leave Escape unconsumed for the owner. Manual accessibility/theme/zoom
 acceptance remains release evidence.
+# Other/AI background correction — 2026-12-08
+
+READY for the explicitly confirmed `--accent-102` background on other and AI
+bubbles, replacing `--accent-105`. Own/system colors and the existing dynamic
+time-contrast algorithm remain unchanged.

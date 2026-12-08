@@ -229,6 +229,18 @@ export const ThemeAndWidth: Story = {
         const row = root.querySelector<HTMLElement>('.chayns-message-bubble__row')!;
         const surface = root.querySelector<HTMLElement>('.chayns-message-bubble__surface')!;
         const time = root.querySelector('time')!;
+        if (type === 'other' || type === 'ai') {
+          const probe = document.createElement('span');
+          probe.style.backgroundColor = 'var(--accent-102)';
+          surface.append(probe);
+          try {
+            await expect(getComputedStyle(surface).backgroundColor).toBe(
+              getComputedStyle(probe).backgroundColor,
+            );
+          } finally {
+            probe.remove();
+          }
+        }
         const context = document.createElement('canvas').getContext('2d')!;
         const rgb = (color: string): [number, number, number] => {
           context.fillStyle = color;

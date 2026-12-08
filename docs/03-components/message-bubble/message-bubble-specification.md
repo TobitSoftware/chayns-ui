@@ -112,7 +112,7 @@ The existing percentage caps and available space take precedence, so the
 intrinsic minimum may shrink on narrow containers. Without time, no minimum
 is introduced. AI retains its exact 80% row width.
 
-Bubble background: own `--accent-100`, other/AI `--accent-105`, system
+Bubble background: own `--accent-100`, other/AI `--accent-102`, system
 `--accent-000`. Border `1px solid var(--border)`, radius 12px, padding `--k16`
 on top and sides, `--k24` on bottom (user correction, 2026-12-08),
 no shadow. Content `--text`, `--fs-body`, 400, line-height 1.5; consumer content
