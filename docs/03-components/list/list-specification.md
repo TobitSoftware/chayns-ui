@@ -5,7 +5,7 @@
   "category": "Core",
   "status": "implemented",
   "useWhen": [
-    "Show many comparable entries in a vertical sequence, with an optional avatar and one-line preview; navigation and separate trailing actions retain native semantics."
+    "Show many comparable entries in a vertical sequence, with an optional avatar and compact preview, or sender, subject and two-line preview; navigation and separate trailing actions retain native semantics."
   ],
   "doNotUseWhen": [
     "Do not use for tabular multi-property records, disclosure or standalone content that belongs on a Card surface."
@@ -18,9 +18,11 @@
   "sourceReferences": [
     "https://tappqa.tobit.com/Bodywork/DesignSystem/"
   ],
-  "checkedOn": "2026-12-03",
+  "checkedOn": "2026-12-08",
   "stories": [
-    "Core/List:Default"
+    "Core/List:Default",
+    "Core/List:ThreeLine",
+    "Core/List:ThreeLineConstrained"
   ],
   "combinations": [
     "Avatar",
@@ -31,9 +33,64 @@
 ---
 # List — Component Specification
 
+## Three-line extension — confirmed 2026-12-08
+
+Source checked: Bodywork `#karten`, index.html “Karten & Listen /
+Dreizeilig” and `tobit-ds.css` `.list-item*` rules, retrieved 2026-12-08.
+Checked examples: current Thomas Dahm with attachment/time/status and Thea Mau
+without status. Native chayns UI Action semantics replace Bodywork's focusable
+div; existing compact List behavior is unchanged.
+
+User confirmed `List.Item appearance="three-line"` (default `default`), with
+exported `ListItemAppearance`, `ListItemAppearances.Default/ThreeLine` and
+`LIST_ITEM_APPEARANCES`. Appearance is consumed on the li, not forwarded as a
+native attribute. Existing native li props/ref remain unchanged.
+
+`List.Item.Body` additionally accepts optional already-localized, noninteractive
+ReactNode slots `sender`, `info` and `status`. These are consumed, not
+forwarded as native attributes. Body owns their positioning:
+sender upper left, info upper right, existing Title second row left, status
+second row right, existing Description below across the full text width.
+The slots do not introduce new public Compound Parts or Context state.
+Body retains its native span/ref/compatible props and existing children contract.
+Use existing `List.Item.Status label="…"` in status; a consumer-supplied time
+and informative accessible icon can compose info. No automatic formatting,
+attachment semantics, generated labels or translations.
+
+Three-line layout matches Bodywork: top-aligned avatar and content, k12 gap,
+k12/k8 action padding, 10px radius, no border/shadow. Static rows receive the
+same geometry on the li; interactive rows keep padding on the Action.
+Existing default Avatar within Leading is scoped to --avatar square and fs-body.
+Body line-height 1.4, vertical k2 gap and horizontal k4 gap. Sender fs-caption /
+500 / text, title fs-meta / 500 / text, info fs-caption with k6 gap and
+informative icons fs-micro / text-3. Sender/title ellipsize on one line.
+Description uses fs-caption, regular weight and two-line WebKit clamp;
+long words wrap within available width. The full text remains in the DOM and
+accessible name, without extra tooltip/focus or live region. Slots are static;
+interactive trailing controls still stay outside Action.
+
+User explicitly confirms text-3 instead of Bodywork muted for info/preview,
+to avoid the known small-text Light Mode contrast failure. This is the only
+intentional color deviation. Native aria-current="true" on Item or Action
+provides current-state meaning and surface-alt background; hover uses hover,
+disabled Action does not get hover. No aria-selected/listbox/selection API is
+introduced. Existing Action focus/native keyboard/events remain; reduced motion
+removes the micro background transition on the three-line row. The row owns
+this transition because it owns the hover/current background. No new animation
+or density API.
+
+Acceptance: ThreeLine composes current/link and button rows, labeled status,
+informative attachment, time and a sibling trailing action. ThreeLineConstrained
+checks single-line sender/title, two-line preview, clamping, 320px reflow,
+native focus and no nested interactive controls. Verify default styling is
+unchanged, slots/native props/ref do not leak, enum/literal compatibility and
+Action callbacks. Browser stories cover tokens, geometry and automated
+accessibility; manual screenreader, focus, density, Light/Dark and zoom review
+remain release evidence. No unresolved design-review point blocks this scope.
+
 ## Selection guide
 
-Use when: Show many comparable entries in a vertical sequence, with an optional avatar and one-line preview; navigation and separate trailing actions retain native semantics.
+Use when: Show many comparable entries in a vertical sequence, using compact rows or sender, subject and two-line previews; navigation and separate trailing actions retain native semantics.
 
 Do not use when: Do not use for tabular multi-property records, disclosure or standalone content that belongs on a Card surface.
 
@@ -43,8 +100,8 @@ Alternatives: Accordion, native table, Card.
 
 - Component Category: Core
 - Specification Status: READY FOR IMPLEMENTATION
-- Design Reference: Bodywork list-row treatment, retrieved 2026-09-17
-- Relevant Decisions: CORE-010–012, LIST-006–009, A11Y-001–007, DIST-015
+- Design Reference: Bodywork compact list-row treatment, retrieved 2026-09-17; three-line list-item treatment, retrieved 2026-12-08
+- Relevant Decisions: CORE-010–012, LIST-006–010, A11Y-001–007, DIST-015
 
 ## Purpose and boundary
 
@@ -64,9 +121,9 @@ List presents a vertical collection of related rows. `List.Item` is only valid b
 
 ## DOM, interaction and visual contract
 
-List emits `<ul>`, Item emits `<li>`. Item Context validates parts and records no mutable state. An Action emits one native anchor or button. Leading and Body are inside Action when Action is used; without Action consumers may compose static parts directly. Trailing is always a sibling of Action. Status is placed in Leading or Trailing by consumer composition and pairs its visible dot with a visually hidden localised label.
+List emits `<ul>`, Item emits `<li>`. Item Context validates parts and records no mutable state. An Action emits one native anchor or button. Leading and Body are inside Action when Action is used; without Action consumers may compose static parts directly. Trailing is always a sibling of Action. Status is placed in Leading or Trailing, or the documented three-line Body status slot, by consumer composition and pairs its visible dot with a visually hidden localised label.
 
-Bodywork supplies surface, border, `--k12`/`--k16` spacing, `--fs-body` title and `--fs-meta` description treatment. Interactive Action gets native hover, focus and disabled states. It never contains a trailing interactive element. No local density prop, external margin, Context state or artificial visual subparts exist.
+For the default compact appearance, Bodywork supplies surface, border, `--k12`/`--k16` spacing, `--fs-body` title and `--fs-meta` description treatment. The three-line extension above specifies its own verified geometry and text roles. Interactive Action gets native hover, focus and disabled states. It never contains a trailing interactive element. No local density prop, external margin, Context state or artificial public visual subparts exist.
 
 ## Accessibility and keyboard
 

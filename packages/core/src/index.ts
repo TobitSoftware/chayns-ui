@@ -122,8 +122,11 @@ export type { AvatarProps, AvatarSize } from './components/avatar/Avatar.types.j
 export type { AvatarGroupProps } from './components/avatar-group/AvatarGroup.types.js';
 
 export { default as List } from './components/list/List.js';
+export { LIST_ITEM_APPEARANCES, ListItemAppearances } from './components/list/List.types.js';
 export type {
   ListItemActionProps,
+  ListItemAppearance,
+  ListItemBodyProps,
   ListItemPartProps,
   ListItemProps,
   ListItemStatusProps,

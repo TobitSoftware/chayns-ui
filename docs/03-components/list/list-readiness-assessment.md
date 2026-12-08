@@ -4,7 +4,7 @@
 
 - Component Specification: `list-specification.md`
 - Gate Result: READY
-- Evidence: CORE-010–012, LIST-006–009 and Bodywork row treatment.
+- Evidence: CORE-010–012, LIST-006–010 and Bodywork row treatment.
 
 ## Gate Checks
 
@@ -21,6 +21,23 @@
 
 List is READY for only the linked compound contract.
 
+## Three-line scope — 2026-12-08
+
+**READY** for the three-line extension in the current specification. The user
+confirmed the appearance API and sender/info/status slots, plus text-3 instead
+of Bodywork muted for small secondary text. Source: current Bodywork index.html
+“Dreizeilig” and tobit-ds.css list-item rules, including current, attachment,
+status and plain examples. Token mapping, native owners, slots, clamping,
+keyboard/focus and Reduced Motion are specified. Stories ThreeLine and
+ThreeLineConstrained provide executed browser evidence for geometry, current
+state, native keyboard focus, separate trailing controls, ellipsis, two-line
+clamping and constrained 320px layout. Eight List unit cases cover native
+contracts, callbacks, slots/ref forwarding, appearance values and invalid
+placement. Type checks cover the enum and literal API; package build and
+documentation checks pass. These automated checks do not replace manual
+screenreader, density, Light/Dark and zoom acceptance. The compact API and
+visual contract remain unchanged. No unresolved DESIGN REVIEW item remains
+within this confirmed scope.
 
 ## Bodywork review, 2026-12-03
 

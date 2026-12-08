@@ -1,6 +1,6 @@
 ## Einsatz
 
-Viele vergleichbare Einträge in einer vertikalen Folge zeigen, etwa Nachrichten oder Projekte. Titel, optionale Identität und kurze Vorschau helfen beim schnellen Erfassen; eine Zeile kann navigieren oder eine Aktion auslösen.
+Viele vergleichbare Einträge in einer vertikalen Folge zeigen, etwa Nachrichten oder Projekte. Titel, optionale Identität und kurze Vorschau helfen beim schnellen Erfassen; eine Zeile kann navigieren oder eine Aktion auslösen. Die dreizeilige Darstellung passt zu Posteingängen, wenn Absender, Betreff und Vorschau gemeinsam wichtig sind.
 
 ## Nicht geeignet
 
@@ -31,6 +31,32 @@ import { List } from '@chayns-ui/core';
 </List>;
 ```
 
+Für die dreizeilige Darstellung liefert Body die benannten Slots; die Vorschau
+wird nach zwei Zeilen gekürzt. Zeit und Beschriftungen kommen bereits lokalisiert
+von der Anwendung.
+
+```tsx
+import '@chayns-ui/core/list.css';
+import { List, ListItemAppearances } from '@chayns-ui/core';
+
+<List>
+  <List.Item appearance={ListItemAppearances.ThreeLine}>
+    <List.Item.Action href="/messages/42" aria-current="true">
+      <List.Item.Body
+        sender="Thomas Dahm"
+        info={<time dateTime="09:12">09:12</time>}
+        status={<List.Item.Status label="Ungelesen" />}
+      >
+        <List.Item.Title>Anlieferung für den Partnerabend</List.Item.Title>
+        <List.Item.Description>
+          Die Anlieferung ist bestätigt. Sarah braucht noch die finale Gästeliste.
+        </List.Item.Description>
+      </List.Item.Body>
+    </List.Item.Action>
+  </List.Item>
+</List>;
+```
+
 ## Besonderheiten
 
-Eine Zeile besitzt eine primäre Aktion; zusätzliche Buttons oder Links bleiben Geschwister dieser Aktion, keine interaktiven Kinder. `Title` und `Preview` strukturieren den Inhalt. Ein Status-Punkt benötigt seine lokalisierte `label`-Beschreibung. Liste und Einträge beschaffen keine Daten oder Router-Zustände selbst.
+Eine Zeile besitzt eine primäre Aktion; zusätzliche Buttons oder Links bleiben Geschwister dieser Aktion, keine interaktiven Kinder. `Title` und `Description` strukturieren den Inhalt. Die Slots `sender`, `info` und `status` sind nicht interaktiv und für die dreizeilige Darstellung vorgesehen. Ein Status-Punkt benötigt seine lokalisierte `label`-Beschreibung. `aria-current="true"` kennzeichnet den aktuellen Eintrag, ohne ein eigenes Auswahlmodell einzuführen. Liste und Einträge beschaffen keine Daten oder Router-Zustände selbst.

@@ -3,6 +3,7 @@ import { forwardRef, type Ref } from 'react';
 import { ListContext, ListItemContext, useListContext, useListItemContext } from './ListContext.js';
 import type {
   ListItemActionProps,
+  ListItemBodyProps,
   ListItemPartProps,
   ListItemProps,
   ListItemStatusProps,
@@ -10,11 +11,17 @@ import type {
 } from './List.types.js';
 
 const Item = forwardRef<HTMLLIElement, ListItemProps>(function Item(
-  { children, className, ...itemProps },
+  { children, className, appearance = 'default', ...itemProps },
   ref,
 ) {
   useListContext();
-  const resolvedClassName = ['chayns-list-item', className].filter(Boolean).join(' ');
+  const resolvedClassName = [
+    'chayns-list-item',
+    appearance === 'three-line' && 'chayns-list-item--three-line',
+    className,
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   return (
     <ListItemContext.Provider value>
@@ -61,7 +68,37 @@ const Action = forwardRef<HTMLAnchorElement | HTMLButtonElement, ListItemActionP
   },
 );
 
-function createPart(name: 'Leading' | 'Body' | 'Title' | 'Description' | 'Trailing') {
+const Body = forwardRef<HTMLSpanElement, ListItemBodyProps>(function Body(
+  { children, className, sender, info, status, ...spanProps },
+  ref,
+) {
+  useListItemContext('Body');
+  return (
+    <span
+      {...spanProps}
+      className={['chayns-list-item__body', className].filter(Boolean).join(' ')}
+      ref={ref}
+    >
+      {sender != null || info != null ? (
+        <span className="chayns-list-item__header">
+          {sender != null ? <span className="chayns-list-item__sender">{sender}</span> : null}
+          {info != null ? <span className="chayns-list-item__info">{info}</span> : null}
+        </span>
+      ) : null}
+      {status != null ? (
+        <span className="chayns-list-item__body-content">
+          {children}
+          <span className="chayns-list-item__body-status">{status}</span>
+        </span>
+      ) : (
+        children
+      )}
+    </span>
+  );
+});
+Body.displayName = 'List.Item.Body';
+
+function createPart(name: 'Leading' | 'Title' | 'Description' | 'Trailing') {
   const className = `chayns-list-item__${name.toLowerCase()}`;
 
   const ListItemPart = forwardRef<HTMLSpanElement, ListItemPartProps>(function ListItemPart(
@@ -118,7 +155,7 @@ const ListRoot = forwardRef<HTMLUListElement, ListProps>(function List(
 const List = Object.assign(ListRoot, {
   Item: Object.assign(Item, {
     Action,
-    Body: createPart('Body'),
+    Body,
     Description: createPart('Description'),
     Leading: createPart('Leading'),
     Status,

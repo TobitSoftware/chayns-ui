@@ -1,5 +1,19 @@
 import { createRef } from 'react';
 import List from '../src/components/list/List.js';
+import { ListItemAppearances } from '../src/components/list/List.types.js';
+import type { ListItemAppearance } from '../src/components/list/List.types.js';
+
+export const appearance: ListItemAppearance = ListItemAppearances.ThreeLine;
+export const threeLine = (
+  <List.Item appearance="three-line">
+    <List.Item.Body sender="Anna" info="09:12" status={<List.Item.Status label="Neu" />}>
+      <List.Item.Title>Betreff</List.Item.Title>
+      <List.Item.Description>Vorschau</List.Item.Description>
+    </List.Item.Body>
+  </List.Item>
+);
+// @ts-expect-error Only documented appearances exist.
+export const invalidAppearance = <List.Item appearance="large" />;
 
 export const validList = (
   <List ref={createRef<HTMLUListElement>()}>

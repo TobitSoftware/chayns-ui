@@ -4,8 +4,59 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 
 import List from '../src/components/list/List.js';
+import { LIST_ITEM_APPEARANCES, ListItemAppearances } from '../src/components/list/List.types.js';
 
 describe('List', () => {
+  it('exports compatible appearance values and leaves default rows unchanged', () => {
+    expect(LIST_ITEM_APPEARANCES).toEqual(['default', 'three-line']);
+    expect(ListItemAppearances.ThreeLine).toBe('three-line');
+    render(
+      <List>
+        <List.Item appearance="default">Eintrag</List.Item>
+      </List>,
+    );
+    expect(screen.getByRole('listitem')).toHaveClass('chayns-list-item');
+    expect(screen.getByRole('listitem')).not.toHaveClass('chayns-list-item--three-line');
+    expect(screen.getByRole('listitem')).not.toHaveAttribute('appearance');
+  });
+
+  it('composes three-line slots without leaking props or nesting trailing actions', async () => {
+    const ref = createRef<HTMLSpanElement>();
+    const onClick = vi.fn();
+    render(
+      <List>
+        <List.Item appearance={ListItemAppearances.ThreeLine}>
+          <List.Item.Action onClick={onClick}>
+            <List.Item.Body
+              ref={ref}
+              data-testid="body"
+              className="consumer-body"
+              sender="Thomas"
+              info={<time dateTime="09:12">09:12</time>}
+              status={<List.Item.Status label="Ungelesen" />}
+            >
+              <List.Item.Title>Betreff</List.Item.Title>
+              <List.Item.Description>Vorschau</List.Item.Description>
+            </List.Item.Body>
+          </List.Item.Action>
+          <List.Item.Trailing>
+            <button type="button">Mehr</button>
+          </List.Item.Trailing>
+        </List.Item>
+      </List>,
+    );
+    expect(screen.getByRole('listitem')).toHaveClass('chayns-list-item--three-line');
+    const body = screen.getByTestId('body');
+    expect(body).toBe(ref.current);
+    expect(body).toHaveClass('consumer-body');
+    for (const prop of ['sender', 'info', 'status']) expect(body).not.toHaveAttribute(prop);
+    const action = screen.getByRole('button', {
+      name: /Thomas.*09:12.*Betreff.*Vorschau.*Ungelesen/,
+    });
+    expect(action).not.toContainElement(screen.getByRole('button', { name: 'Mehr' }));
+    await userEvent.click(action);
+    expect(onClick).toHaveBeenCalledOnce();
+  });
   it('forwards native list and item props and refs', () => {
     const listRef = createRef<HTMLUListElement>();
     const itemRef = createRef<HTMLLIElement>();
