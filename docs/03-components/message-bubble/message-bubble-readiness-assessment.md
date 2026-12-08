@@ -54,3 +54,12 @@ und kein behaupteter visueller oder Accessibility-Nachweis.
 READY for the user-confirmed correction: AI rows always occupy exactly 80%,
 including optional avatar/gap; the surface fills the remaining space. Other
 message types retain their existing maximum widths and alignment.
+# Short-content width correction — 2026-12-08
+
+READY for the confirmed dynamic time-based minimum on own/other/system:
+formatted time plus existing inline padding, subordinate to percentage caps.
+The specification defines zero-height intrinsic sizing and no-time behavior.
+Executed Storybook evidence: ShortContent checks one-character own/other/system
+messages with localized time, avatar where permitted, inline clearance and
+zero-height aria-hidden sizing. At 200px it verifies percentage caps and no row
+overflow; all nine MessageBubble stories pass.

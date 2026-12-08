@@ -78,6 +78,16 @@
     pointer-events: none;
   }
 
+  .chayns-message-bubble__time-sizer {
+    display: block;
+    inline-size: max-content;
+    max-inline-size: 100%;
+    block-size: 0;
+    overflow: hidden;
+    font-size: var(--fs-caption);
+    white-space: nowrap;
+  }
+
   .chayns-message-bubble__actions {
     display: flex;
     flex-wrap: wrap;

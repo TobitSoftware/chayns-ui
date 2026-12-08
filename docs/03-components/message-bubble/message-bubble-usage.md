@@ -48,6 +48,11 @@ kurzem Inhalt und auf schmalen Ansichten; Avatar und Abstand sind darin enthalte
 Systemnachrichten haben kein Avatar; ein Bild benötigt einen nichtleeren
 `userName`. Fehlende Bilder verwenden die vorhandenen Avatar-Initialen.
 
+Mit Uhrzeit sind Own-, Other- und System-Bubbles auch bei sehr kurzem Inhalt
+mindestens so breit wie die formatierte Uhrzeit plus zweimal `k16` Innenabstand.
+Auf schmalen Ansichten haben die prozentualen Breitenlimits Vorrang.
+Ohne Uhrzeit wird keine zusätzliche Mindestbreite reserviert.
+
 Uhrzeit und Aktionen liegen ohne Platzreservierung unten rechts über dem
 Content. Die Anwendung muss ausreichend freien Raum vorsehen, besonders bei
 mehreren umbrechenden Aktionen. Mit `hoverActions` ist ein lokalisierter

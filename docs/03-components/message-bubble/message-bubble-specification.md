@@ -10,7 +10,7 @@
   "combinations": ["Avatar", "IconButton", "Tooltip", "Button"],
   "sourceReferences": ["message-bubble-contract-draft.md", "message-bubble-readiness-assessment.md"],
   "checkedOn": "2026-12-08",
-  "stories": ["Core/MessageBubble:Own", "Core/MessageBubble:Other", "Core/MessageBubble:System", "Core/MessageBubble:Ai", "Core/MessageBubble:ContentActions", "Core/MessageBubble:HoverActions", "Core/MessageBubble:LongContent", "Core/MessageBubble:ThemeAndWidth"]
+  "stories": ["Core/MessageBubble:Own", "Core/MessageBubble:Other", "Core/MessageBubble:System", "Core/MessageBubble:Ai", "Core/MessageBubble:ContentActions", "Core/MessageBubble:HoverActions", "Core/MessageBubble:LongContent", "Core/MessageBubble:ThemeAndWidth", "Core/MessageBubble:ShortContent"]
 }
 ---
 # MessageBubble
@@ -69,6 +69,16 @@ Own aligns right with avatar
 right; other/AI align left with optional avatar left; system centers without
 avatar. These widths persist at narrow widths. No external message spacing.
 Content wraps long words and has no implicit fixed width/height.
+
+User-confirmed short-content sizing correction (2026-12-08): READY for own,
+other and system bubbles to size to at least the formatted time plus their
+existing k16 inline padding on both sides (and existing borders). An invisible,
+aria-hidden, zero-height copy of the formatted time participates in intrinsic
+width calculation with the exact caption typography. No measurement effect,
+new token or API is needed; font, locale and density changes stay CSS-driven.
+The existing percentage caps and available space take precedence, so the
+intrinsic minimum may shrink on narrow containers. Without time, no minimum
+is introduced. AI retains its exact 80% row width.
 
 Bubble background: own `--accent-100`, other/AI `--accent-105`, system
 `--accent-000`. Border `1px solid var(--border)`, radius 12px, padding `--k16`

@@ -92,6 +92,11 @@ const MessageBubble = forwardRef<HTMLDivElement, MessageBubbleProps>(function Me
         ) : null}
         <div className="chayns-message-bubble__surface" ref={bubble}>
           <div className="chayns-message-bubble__content">{content}</div>
+          {time && type !== 'ai' ? (
+            <span className="chayns-message-bubble__time-sizer" aria-hidden="true">
+              {timeLabel}
+            </span>
+          ) : null}
           {time ? (
             <time
               className="chayns-message-bubble__time"

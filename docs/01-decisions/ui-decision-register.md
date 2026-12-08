@@ -102,6 +102,7 @@ Das UI Decision Register ist die zentrale, kompakte Übersicht konkreter Entsche
 | MBUB-016 | CORE | MessageBubble action buttons use intrinsic inline/block sizing instead of the fixed IconButton control size. | CONFIRMED | User correction, 2026-12-08 | Supersedes only the retained fixed hit area in MBUB-015; focus rings and icon styling remain. |
 | MBUB-017 | CORE | MessageBubble action icons have sp-3 spacing and stay stationary on hover and active. | CONFIRMED | User correction and spacing selection, 2026-12-08 | Replaces the sp-1 action gap; explicitly overrides shared IconButton hover/active transforms. |
 | MBUB-018 | CORE | AI MessageBubble rows always occupy exactly 80% of the available container width, including optional avatar/gap; the surface fills the remainder even for short content. | CONFIRMED | Explicit user correction, 2026-12-08 | Supersedes only AI maximum sizing in MBUB-005; all other types remain unchanged. |
+| MBUB-019 | CORE | Own, other and system bubbles with time have an intrinsic minimum based on the formatted timestamp plus k16 padding on both sides; existing percentage caps take priority in narrow containers. | CONFIRMED | User correction and explicit dynamic sizing selection, 2026-12-08 | No additional minimum without time; AI exact 80% sizing remains unchanged. |
 
 ## Business Components
 

@@ -22,6 +22,52 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Other: Story = { args: { userName: 'Anna' } };
+export const ShortContent: Story = {
+  render: () => (
+    <div style={{ width: 320, maxWidth: '100%', display: 'grid', gap: 'var(--sp-4)' }}>
+      {(['own', 'other', 'system'] as const).map((type) => (
+        <MessageBubble
+          key={type}
+          id={`short-${type}`}
+          locale="en-US"
+          time={new Date('2026-12-08T10:05:00Z')}
+          {...(type !== 'system' ? { type, userName: 'Anna' } : { type })}
+          content="!"
+        />
+      ))}
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    for (const root of canvasElement.querySelectorAll<HTMLElement>('.chayns-message-bubble')) {
+      const surface = root.querySelector<HTMLElement>('.chayns-message-bubble__surface')!;
+      const time = root.querySelector('time')!;
+      const sizer = root.querySelector<HTMLElement>('.chayns-message-bubble__time-sizer')!;
+      const style = getComputedStyle(surface);
+      const minimum =
+        time.getBoundingClientRect().width +
+        Number.parseFloat(style.paddingInlineStart) +
+        Number.parseFloat(style.paddingInlineEnd) +
+        Number.parseFloat(style.borderInlineStartWidth) +
+        Number.parseFloat(style.borderInlineEndWidth);
+      await expect(surface.getBoundingClientRect().width).toBeGreaterThanOrEqual(minimum - 1);
+      await expect(sizer).toHaveAttribute('aria-hidden', 'true');
+      await expect(sizer.getBoundingClientRect().height).toBe(0);
+      await expect(
+        time.getBoundingClientRect().left - surface.getBoundingClientRect().left,
+      ).toBeGreaterThanOrEqual(16);
+      root.style.width = '200px';
+      try {
+        const row = root.querySelector<HTMLElement>('.chayns-message-bubble__row')!;
+        await expect(row.getBoundingClientRect().width).toBeLessThanOrEqual(
+          root.getBoundingClientRect().width * (root.id === 'short-system' ? 0.8 : 0.5) + 1,
+        );
+        await expect(root.scrollWidth).toBeLessThanOrEqual(200);
+      } finally {
+        root.style.removeProperty('width');
+      }
+    }
+  },
+};
 export const Own: Story = { args: { type: MessageBubbleTypes.Own, userName: 'Mario' } };
 export const System: Story = {
   args: {
