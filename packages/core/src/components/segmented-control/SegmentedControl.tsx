@@ -202,9 +202,11 @@ const SegmentedControlRoot = forwardRef<HTMLDivElement, SegmentedControlProps>(
 
     useLayoutEffect(() => {
       const animations = positionAnimations.current;
+      const container = segmentsElement.current;
       return () => {
         animations.forEach((animation) => animation.cancel());
         animations.clear();
+        container?.removeAttribute('data-animating');
       };
     }, [activeLabelOnly]);
 
@@ -298,6 +300,10 @@ const SegmentedControlRoot = forwardRef<HTMLDivElement, SegmentedControlProps>(
       [],
     );
     const animatePositions = useCallback((previous: Map<HTMLButtonElement, DOMRect>) => {
+      const container = segmentsElement.current;
+      positionAnimations.current.forEach((animation) => animation.cancel());
+      positionAnimations.current.clear();
+      container?.removeAttribute('data-animating');
       if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
       const styles = getComputedStyle(document.documentElement);
       const durationText = styles.getPropertyValue('--dur-spring').trim();
@@ -308,7 +314,6 @@ const SegmentedControlRoot = forwardRef<HTMLDivElement, SegmentedControlProps>(
       if (!Number.isFinite(duration) || !easing) return;
       for (const [button, oldRect] of previous) {
         if (!button.isConnected || typeof button.animate !== 'function') continue;
-        positionAnimations.current.get(button)?.cancel();
         const currentRect = button.getBoundingClientRect();
         const x = oldRect.left - currentRect.left;
         if (x) {
@@ -320,10 +325,14 @@ const SegmentedControlRoot = forwardRef<HTMLDivElement, SegmentedControlProps>(
             },
           );
           positionAnimations.current.set(button, animation);
-          animation.onfinish = () => {
+          container?.setAttribute('data-animating', '');
+          const settle = () => {
             if (positionAnimations.current.get(button) === animation)
               positionAnimations.current.delete(button);
+            if (positionAnimations.current.size === 0) container?.removeAttribute('data-animating');
           };
+          animation.onfinish = settle;
+          animation.oncancel = settle;
         }
       }
     }, []);

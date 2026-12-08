@@ -73,6 +73,24 @@ export const ActiveLabelOnly: Story = {
     });
     await userEvent.click(month);
     await expect(month).toHaveAttribute('aria-checked', 'true');
+    const positionAnimations = control
+      .getAnimations({ subtree: true })
+      .filter(
+        (animation) =>
+          animation.effect instanceof KeyframeEffect &&
+          animation.effect.target instanceof HTMLElement &&
+          animation.effect.target.classList.contains('chayns-segmented-control__segment'),
+      );
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      await expect(positionAnimations.length).toBeGreaterThan(0);
+      positionAnimations.forEach((animation) => animation.pause());
+      await expect(control).toHaveAttribute('data-animating');
+      await expect(getComputedStyle(control).overflowX).toBe('hidden');
+      await expect(getComputedStyle(control).overflowY).toBe('hidden');
+      positionAnimations.forEach((animation) => animation.finish());
+      await waitFor(async () => await expect(control).not.toHaveAttribute('data-animating'));
+      await expect(getComputedStyle(control).overflowX).toBe('auto');
+    }
     await expect(Math.abs(control.getBoundingClientRect().width - initialWidth)).toBeLessThan(1);
     await waitFor(async () => {
       await expect(document.body.querySelector('.chayns-tooltip--open')).toBeNull();
@@ -123,5 +141,6 @@ export const ActiveLabelOnlyConstrained: Story = {
     await waitFor(
       async () => await expect(control.scrollWidth).toBeGreaterThan(control.clientWidth),
     );
+    await expect(getComputedStyle(control).overflowX).toBe('auto');
   },
 };

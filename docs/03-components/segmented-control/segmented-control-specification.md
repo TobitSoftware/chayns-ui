@@ -129,6 +129,13 @@ and consumer-content boundaries.
 
 ## Active-label-only extension — pending technical review
 
+User correction, 2026-12-08: while segment position animations run, the segment
+container clips overflow on both axes with no scrollbars. After all animations
+finish or are cancelled, horizontal scrolling for genuine constrained-width
+overflow is restored. Rapid selection changes replace the tracked animations;
+unmount/mode changes clean up the temporary clipping state. Reduced Motion
+does not introduce an animation-only clipping state.
+
 SEGMENT-004 and SEGMENT-006–007 record the confirmed product decisions for an optional `activeLabelOnly` boolean on the root (default `false`, consumed and never forwarded). Its total width remains stable across selection changes, reserving the longest localized label and leaving unused space at the inline end. Every Segment must have an icon and a non-empty string child; invalid content produces a clear error. Consumer components may render Segments indirectly. Native disabled buttons remain excluded from roving focus. When constrained, the active label truncates with an ellipsis; if icons and their existing spacing cannot fit, the control scrolls horizontally. Segment position changes and indicator motion use transforms; labels fade using opacity. These animations use the existing spring, continue from their currently visible position on rapid selection changes, and are disabled for reduced motion. The existing all-labels contract remains unchanged.
 
 SEGMENT-009 supersedes the title-only request: enabled inactive segments and enabled active segments whose labels are truncated have an accessible visual Tooltip with the entire label. It follows the existing Tooltip's hover, focus, touch, Escape, pointer transfer and dismissal rules; the full label remains the segment's accessible name without duplicating it as an accessible description. Disabled segments do not receive a tooltip. Native button props and refs remain forwarded; consumer events precede component behavior and `preventDefault` cancels it. Text, font, segment membership and container size changes update the reserved width and truncation detection. Bodywork's reduced geometry was checked on 2026-12-07; the user explicitly retained the existing segment geometry instead. Acceptance requires browser checks of unequal labels, width stability, constrained width, font/label changes, rapid interaction, tooltip, keyboard and reduced motion. Storybook evidence: `Core/SegmentedControl:ActiveLabelOnly`.

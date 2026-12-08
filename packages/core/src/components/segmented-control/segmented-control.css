@@ -83,6 +83,10 @@
     overflow: auto hidden;
   }
 
+  .chayns-segmented-control--active-label-only .chayns-segmented-control__segments[data-animating] {
+    overflow: hidden;
+  }
+
   .chayns-segmented-control--active-label-only .chayns-segmented-control__segment {
     flex: none;
     min-inline-size: calc(1em + 2 * var(--k18));
