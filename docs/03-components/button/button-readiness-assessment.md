@@ -15,6 +15,15 @@
 
 ## Gate Checks
 
+READY extension confirmed 2026-12-08: disableHoverLift suppresses hover
+translation only for Button/IconButton; the shared specification defines
+default behavior, active priority and unchanged native/accessibility behavior.
+Executed evidence: NoHoverLift stories exist for all three components. A live
+Chromium pointer check covers all four variants, both SplitButton controls,
+no hover translation, persistent Regular/Solid switching and retained press
+scaling. Prop forwarding/removal unit cases, existing button stories, package
+build, types, lint and documentation checks pass.
+
 The user-confirmed 2026-12-08 controlled ghost-toggle extension is READY for
 Button and IconButton within the specification's exact isActive/aria-pressed,
 disabled/loading, icon and styling contract. Existing Bodywork tokens apply;

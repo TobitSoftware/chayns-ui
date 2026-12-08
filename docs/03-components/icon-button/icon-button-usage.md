@@ -32,6 +32,9 @@ import { ButtonVariants, IconButton } from '@chayns-ui/core';
 
 ## Besonderheiten
 
+`disableHoverLift` verhindert nur die Positionsverschiebung beim Hover.
+Farbe, Icon-Wechsel und der Druck-/Klick-Effekt bleiben erhalten.
+
 Mit `variant="ghost"` und `isActive` wird der IconButton zum kontrollierten
 Toggle: Die Anwendung schaltet den State in `onClick` um, die Komponente setzt
 `aria-pressed` und hält Accent-Farbe und Solid-Icon aktiv. Ohne `isActive` bleibt

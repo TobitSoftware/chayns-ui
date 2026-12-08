@@ -14,4 +14,6 @@ export interface SplitButtonProps extends Omit<
   icon?: ButtonIcon;
   onClick?: ComponentPropsWithRef<'button'>['onClick'];
   disabled?: boolean;
+  /** Suppresses hover translation on both controls, preserving press scaling. */
+  disableHoverLift?: boolean;
 }

@@ -21,3 +21,11 @@ live Bodywork Split-Button example's shared Button classes. The specification
 records source/date, timing, token mapping, hover/press precedence, Reduced Motion
 and existing Primary/AllVariants/Disabled Storybook evidence. Joined geometry,
 public API and PopupList ownership remain intact; no open design review applies.
+# Optional hover lift — 2026-12-08
+
+READY for user-confirmed disableHoverLift on both SplitButton native controls.
+The shared Button specification defines the bounded motion override; no popup,
+keyboard, chevron or active-press behavior changes.
+Executed evidence: NoHoverLift renders both controls with the consumed prop;
+live Chromium hover/press checks pass for both controls in all four variants.
+Unit, existing Storybook, build, type, lint and documentation checks pass.

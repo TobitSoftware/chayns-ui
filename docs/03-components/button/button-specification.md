@@ -19,6 +19,7 @@
   ],
   "checkedOn": "2026-12-03",
   "stories": [
+    "Core/Button:NoHoverLift",
     "Core/Button:Primary",
     "Core/Button:Outline",
     "Core/Button:Radii",
@@ -40,6 +41,18 @@
 }
 ---
 # Button and IconButton — Component Specification
+
+## Optional hover lift — confirmed 2026-12-08
+
+READY user-confirmed extension for Button, IconButton and both SplitButton
+controls: `disableHoverLift?: boolean`, default false, suppresses only the
+enabled button's hover translation. Colors, paired-icon switching, filter,
+shadow and transitions remain unchanged; active press scaling retains priority.
+Native props/ref/events, focus, disabled/loading and Reduced Motion retain their
+existing contracts. The prop is consumed, not forwarded as a DOM attribute.
+No new token or motion is introduced. NoHoverLift stories and regression checks
+cover all variants and both SplitButton targets. Manual accessibility release
+requirements remain unchanged.
 
 ## Selection guide
 

@@ -19,6 +19,7 @@
   ],
   "checkedOn": "2026-10-06",
   "stories": [
+    "Core/IconButton:NoHoverLift",
     "Core/IconButton:Attachment",
     "Core/IconButton:GhostToggle",
     "Core/IconButton:Highlighted",
@@ -34,6 +35,10 @@
 }
 ---
 # IconButton — Component Specification
+
+The user-confirmed `disableHoverLift` extension (2026-12-08) in the shared Button
+specification applies: only hover translation is suppressed, not colors, icon
+switching or active press scaling.
 
 The controlled ghost-toggle extension confirmed 2026-12-08 in the shared Button
 specification applies to IconButton too: optional isActive owns aria-pressed,

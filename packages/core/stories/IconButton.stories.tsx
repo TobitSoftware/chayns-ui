@@ -85,6 +85,7 @@ const meta = {
         'disabled',
         'loading',
         'isActive',
+        'disableHoverLift',
       ],
     },
   },
@@ -92,6 +93,10 @@ const meta = {
 
 export default meta;
 type Story = StoryObj<typeof meta>;
+
+export const NoHoverLift: Story = {
+  args: { disableHoverLift: true },
+};
 
 export const GhostToggle: Story = {
   args: { 'aria-label': 'Anheften', icon: 'fa-thumbtack', isActive: false },

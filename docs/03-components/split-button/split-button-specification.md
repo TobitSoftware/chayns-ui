@@ -19,6 +19,7 @@
   ],
   "checkedOn": "2026-10-06",
   "stories": [
+    "Core/SplitButton:NoHoverLift",
     "Core/SplitButton:Primary",
     "Core/SplitButton:AllVariants",
     "Core/SplitButton:Disabled",
@@ -32,6 +33,13 @@
 }
 ---
 # SplitButton — Component Specification
+
+READY user-confirmed extension (2026-12-08): optional `disableHoverLift`, default
+false, applies the shared Button contract to both primary and popup trigger.
+It is consumed on the container and forwarded only as component configuration,
+never a native attribute. Hover colors/icons/shadows remain; active press
+scaling, chevron rotation and popup behavior are unchanged. See the shared
+Button specification's “Optional hover lift” section.
 
 ## Selection guide
 

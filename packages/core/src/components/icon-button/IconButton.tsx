@@ -8,6 +8,7 @@ const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(function IconB
     'aria-busy': ariaBusy,
     className,
     disabled,
+    disableHoverLift = false,
     icon,
     isActive,
     loading = false,
@@ -22,6 +23,7 @@ const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(function IconB
   }
   const resolvedClassName = [
     'chayns-icon-button',
+    disableHoverLift && 'chayns-button--no-hover-lift',
     `chayns-icon-button--${variant}`,
     loading ? 'chayns-icon-button--loading' : '',
     className,

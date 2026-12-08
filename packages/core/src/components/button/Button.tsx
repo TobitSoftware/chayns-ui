@@ -9,6 +9,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
     children,
     className,
     disabled,
+    disableHoverLift = false,
     icon,
     isActive,
     loading = false,
@@ -24,6 +25,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
   }
   const resolvedClassName = [
     'chayns-button',
+    disableHoverLift && 'chayns-button--no-hover-lift',
     `chayns-button--${variant}`,
     radius !== 'pill' && `chayns-button--radius-${radius}`,
     loading ? 'chayns-button--loading' : '',

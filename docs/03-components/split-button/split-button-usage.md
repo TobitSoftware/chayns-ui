@@ -33,4 +33,8 @@ import { ButtonVariants, SplitButton } from '@chayns-ui/core';
 
 ## Besonderheiten
 
+`disableHoverLift` unterbindet die Hover-Positionsverschiebung für beide
+Buttons. Farben, Icon-Wechsel, Chevron-Rotation und Druck-/Klick-Effekt
+bleiben unverändert.
+
 Ein Primary-SplitButton zählt als die Primary-Aktion des Bereichs. Hauptaktion und Menüauslöser sind separate native Buttons mit gemeinsamem Disabled-Zustand. Native Root-Props und Ref gehören zum umgebenden Container; PopupList übernimmt Menübedienung und Fokus-Rückkehr.

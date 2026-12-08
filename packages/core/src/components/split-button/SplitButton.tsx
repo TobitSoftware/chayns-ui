@@ -6,7 +6,17 @@ import PopupList from '../popup/PopupList.js';
 import type { SplitButtonProps } from './SplitButton.types.js';
 
 const SplitButton = forwardRef<HTMLDivElement, SplitButtonProps>(function SplitButton(
-  { children, className, disabled, icon, items, onClick, variant, ...containerProps },
+  {
+    children,
+    className,
+    disabled,
+    disableHoverLift = false,
+    icon,
+    items,
+    onClick,
+    variant,
+    ...containerProps
+  },
   ref,
 ) {
   const labelId = useId();
@@ -21,6 +31,7 @@ const SplitButton = forwardRef<HTMLDivElement, SplitButtonProps>(function SplitB
         aria-labelledby={labelId}
         className="chayns-split-button__primary"
         disabled={disabled}
+        disableHoverLift={disableHoverLift}
         {...(icon ? { icon } : {})}
         onClick={onClick}
         variant={variant}
@@ -33,7 +44,14 @@ const SplitButton = forwardRef<HTMLDivElement, SplitButtonProps>(function SplitB
           <button
             aria-labelledby={labelId}
             aria-haspopup="menu"
-            className={`chayns-button chayns-split-button__trigger chayns-button--${variant}`}
+            className={[
+              'chayns-button',
+              'chayns-split-button__trigger',
+              `chayns-button--${variant}`,
+              disableHoverLift && 'chayns-button--no-hover-lift',
+            ]
+              .filter(Boolean)
+              .join(' ')}
             {...(disabled ? { disabled: true } : {})}
             type="button"
           >

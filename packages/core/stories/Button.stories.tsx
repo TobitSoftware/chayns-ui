@@ -72,13 +72,27 @@ const meta = {
     docs: { description: { component: usage } },
     a11y: { test: 'error' },
     controls: {
-      include: ['variant', 'radius', 'icon', 'children', 'type', 'disabled', 'loading', 'isActive'],
+      include: [
+        'variant',
+        'radius',
+        'icon',
+        'children',
+        'type',
+        'disabled',
+        'loading',
+        'isActive',
+        'disableHoverLift',
+      ],
     },
   },
 } satisfies Meta<typeof Button>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
+
+export const NoHoverLift: Story = {
+  args: { variant: 'outline', icon: 'fa-plus', disableHoverLift: true },
+};
 
 export const GhostToggle: Story = {
   args: { variant: 'ghost', icon: 'fa-thumbtack', children: 'Anheften', isActive: false },

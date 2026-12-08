@@ -36,6 +36,10 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+export const NoHoverLift: Story = {
+  args: { icon: 'fa-paper-plane', disableHoverLift: true },
+};
+
 export const Primary: Story = {
   render: () => (
     <SplitButton items={createItems()} onClick={fn()} variant="primary">

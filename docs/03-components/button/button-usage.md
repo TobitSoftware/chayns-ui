@@ -31,6 +31,10 @@ import { Button, ButtonVariants } from '@chayns-ui/core';
 
 ## Besonderheiten
 
+`disableHoverLift` verhindert nur die Positionsverschiebung beim Hover.
+Farbe, Icon-Wechsel und der Druck-/Klick-Effekt bleiben erhalten.
+Ohne diese Prop gilt das bisherige Hover-Verhalten.
+
 Ghost-Buttons können mit `isActive` als kontrollierter Toggle dienen.
 `isActive={true}` hält Accent-Farbe und Solid-Icon aktiv, ohne einen gedrückten
 Transform zu erzwingen. `onClick` aktualisiert den State in der Anwendung;
