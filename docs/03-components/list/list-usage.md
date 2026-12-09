@@ -64,6 +64,12 @@ import { List, ListItemAppearances } from '@chayns-ui/core';
 
 ## Besonderheiten
 
+`<List.Item active>` hebt den Eintrag mit `var(--accent-201)` hervor, auch
+beim Hover und bei eingeblendeten Hover-Aktionen. Deren Hintergrund folgt dem
+aktiven Eintrag. Ohne `active` bleibt die Darstellung unverändert. Die Prop
+setzt keine ARIA-Auswahl; `aria-current` wird bei Navigation weiterhin passend
+am Item oder an dessen Action gesetzt.
+
 `hoverActions` am Item zeigt Icon-Aktionen animiert rechts über der ersten
 Textzeile. Metadaten und bei Bedarf der Absender werden dabei überdeckt.
 Die Buttons sind per Tab erreichbar und werden bei Tastaturfokus eingeblendet;

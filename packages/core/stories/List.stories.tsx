@@ -35,6 +35,67 @@ const meta = {
 } satisfies Meta<typeof List>;
 export default meta;
 type Story = StoryObj<typeof meta>;
+export const Active: Story = {
+  render: () => (
+    <List>
+      {(['default', 'three-line'] as const).map((appearance) => (
+        <List.Item
+          active
+          appearance={appearance}
+          aria-current="true"
+          hoverActions={[
+            { id: 'complete', icon: 'fa-check', title: 'Erledigen', onClick: fn() },
+          ]}
+          key={appearance}
+        >
+          <List.Item.Action aria-current="true" href={`#active-${appearance}`}>
+            <List.Item.Body {...(appearance === 'three-line' ? { sender: 'Eva Sommer' } : {})}>
+              <List.Item.Title>Aktiver Eintrag: {appearance}</List.Item.Title>
+              <List.Item.Description>Hintergrund bleibt auch beim Hover aktiv.</List.Item.Description>
+            </List.Item.Body>
+          </List.Item.Action>
+        </List.Item>
+      ))}
+    </List>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    for (const item of canvas.getAllByRole('listitem')) {
+      const row = within(item);
+      const primary = row.getByRole('link');
+      const action = row.getByRole('button', { name: 'Erledigen' });
+      const viewport = item.querySelector<HTMLElement>('.chayns-list-item__hover-actions-viewport')!;
+      const actions = item.querySelector<HTMLElement>('.chayns-list-item__hover-actions')!;
+      const probe = document.createElement('span');
+      probe.style.color = 'var(--accent-201)';
+      item.append(probe);
+      try {
+        const checkBackground = async () => {
+          await waitFor(async () => {
+            const expected = getComputedStyle(probe).color;
+            await expect(getComputedStyle(item).backgroundColor).toBe(expected);
+            await expect(getComputedStyle(viewport).backgroundColor).toBe(expected);
+            await expect(getComputedStyle(actions).backgroundColor).toBe(expected);
+          });
+        };
+        await checkBackground();
+        await userEvent.hover(primary);
+        await checkBackground();
+        await userEvent.hover(action);
+        await checkBackground();
+        await expect(getComputedStyle(action).backgroundColor).toBe('rgba(0, 0, 0, 0)');
+        await userEvent.unhover(action);
+        primary.focus();
+        await userEvent.tab();
+        await expect(action).toHaveFocus();
+        await checkBackground();
+        action.blur();
+      } finally {
+        probe.remove();
+      }
+    }
+  },
+};
 export const PopupActions: Story = {
   render: () => <HoverActionPopups owner="list" />,
   play: async ({ canvasElement }) => exerciseHoverActionPopups(canvasElement),

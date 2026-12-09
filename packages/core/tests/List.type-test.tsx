@@ -12,6 +12,9 @@ export const hoverAction: ListItemHoverAction = {
   },
 };
 export const withHoverActions = <List.Item appearance="three-line" hoverActions={[hoverAction]} />;
+export const activeItem = <List.Item active hoverActions={[hoverAction]} />;
+// @ts-expect-error Active is a boolean visual state.
+export const invalidActive = <List.Item active="true" />;
 
 export const withPopup = (
   <List.Item

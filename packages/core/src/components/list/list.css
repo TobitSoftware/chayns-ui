@@ -18,6 +18,10 @@
     border-radius: 12px;
   }
 
+  .chayns-list-item--active {
+    background: var(--accent-201);
+  }
+
   .chayns-list-item__action {
     box-sizing: border-box;
     display: flex;
@@ -192,8 +196,10 @@
     overflow-wrap: anywhere;
   }
 
-  .chayns-list-item--three-line[aria-current='true'],
-  .chayns-list-item--three-line:has(.chayns-list-item__action[aria-current='true']) {
+  .chayns-list-item--three-line:not(.chayns-list-item--active)[aria-current='true'],
+  .chayns-list-item--three-line:not(.chayns-list-item--active):has(
+      .chayns-list-item__action[aria-current='true']
+    ) {
     background: var(--surface-alt);
   }
 
@@ -245,7 +251,7 @@
     transform: none;
   }
 
-  .chayns-list-item--with-actions:is(
+  .chayns-list-item--with-actions:not(.chayns-list-item--active):is(
     :hover,
     :focus-within,
     :has(.chayns-list-item__hover-actions [aria-expanded='true'])
@@ -276,7 +282,7 @@
       transform var(--dur-micro) var(--ease-enter);
   }
 
-  .chayns-list-item--with-actions:is(
+  .chayns-list-item--with-actions:not(.chayns-list-item--active):is(
       :hover,
       :focus-within,
       :has(.chayns-list-item__hover-actions [aria-expanded='true'])
@@ -295,7 +301,9 @@
   }
 
   @media (hover: hover) {
-    .chayns-list-item:has(.chayns-list-item__action:hover:not(:disabled)) {
+    .chayns-list-item:not(.chayns-list-item--active):has(
+        .chayns-list-item__action:hover:not(:disabled)
+      ) {
       background: var(--hover);
     }
 
@@ -303,10 +311,12 @@
       background: transparent;
     }
 
-    .chayns-list-item--three-line[aria-current='true']:has(
+    .chayns-list-item--three-line:not(.chayns-list-item--active)[aria-current='true']:has(
         .chayns-list-item__action:hover:not(:disabled)
       ),
-    .chayns-list-item--three-line:has(.chayns-list-item__action[aria-current='true']:hover) {
+    .chayns-list-item--three-line:not(.chayns-list-item--active):has(
+        .chayns-list-item__action[aria-current='true']:hover
+      ) {
       background: var(--surface-alt);
     }
   }

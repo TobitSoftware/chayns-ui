@@ -14,6 +14,8 @@ export type ListItemAppearance = (typeof LIST_ITEM_APPEARANCES)[number];
 export type ListItemHoverAction = HoverActionDefinition;
 
 export interface ListItemProps extends ComponentPropsWithRef<'li'> {
+  /** Highlights the row with accent-201, taking precedence over hover/current backgrounds. */
+  active?: boolean;
   /** Three-line shows sender, subject and up to two preview lines. */
   appearance?: ListItemAppearance;
   /** Icon actions overlaid on the first text line on hover or keyboard focus. */

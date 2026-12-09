@@ -7,6 +7,37 @@ import List from '../src/components/list/List.js';
 import { LIST_ITEM_APPEARANCES, ListItemAppearances } from '../src/components/list/List.types.js';
 
 describe('List', () => {
+  it.each(['default', 'three-line'] as const)(
+    'controls the active highlight without changing native semantics for %s rows',
+    (appearance) => {
+      const { rerender } = render(
+        <List>
+          <List.Item active appearance={appearance} aria-current="true" data-row="active">
+            Eintrag
+          </List.Item>
+        </List>,
+      );
+      const item = screen.getByRole('listitem');
+      expect(item).toHaveClass('chayns-list-item--active');
+      expect(item).not.toHaveAttribute('active');
+      expect(item).toHaveAttribute('aria-current', 'true');
+      expect(item).toHaveAttribute('data-row', 'active');
+      expect(item).not.toHaveAttribute('aria-selected');
+      expect(item).not.toHaveAttribute('tabindex');
+      for (const active of [false, undefined]) {
+        rerender(
+          <List>
+            <List.Item {...(active === undefined ? {} : { active })} appearance={appearance}>
+              Eintrag
+            </List.Item>
+          </List>,
+        );
+        expect(item).not.toHaveClass('chayns-list-item--active');
+        expect(item).not.toHaveAttribute('active');
+      }
+    },
+  );
+
   it('keeps hover actions outside the primary action and exposes native keyboard buttons', async () => {
     const primaryClick = vi.fn();
     const actionClick = vi.fn();

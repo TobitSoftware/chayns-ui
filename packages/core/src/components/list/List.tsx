@@ -12,7 +12,7 @@ import type {
 } from './List.types.js';
 
 const Item = forwardRef<HTMLLIElement, ListItemProps>(function Item(
-  { children, className, appearance = 'default', hoverActions = [], ...itemProps },
+  { children, className, active = false, appearance = 'default', hoverActions = [], ...itemProps },
   ref,
 ) {
   useListContext();
@@ -25,6 +25,7 @@ const Item = forwardRef<HTMLLIElement, ListItemProps>(function Item(
   }
   const resolvedClassName = [
     'chayns-list-item',
+    active && 'chayns-list-item--active',
     appearance === 'three-line' && 'chayns-list-item--three-line',
     hoverActions.length > 0 && 'chayns-list-item--with-actions',
     className,

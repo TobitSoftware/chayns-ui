@@ -18,9 +18,10 @@
   "sourceReferences": [
     "https://tappqa.tobit.com/Bodywork/DesignSystem/"
   ],
-  "checkedOn": "2026-12-08",
+  "checkedOn": "2026-12-09",
   "stories": [
     "Core/List:Default",
+    "Core/List:Active",
     "Core/List:ThreeLine",
     "Core/List:ThreeLineConstrained",
     "Core/List:ThreeLineHoverActions",
@@ -34,6 +35,24 @@
 }
 ---
 # List — Component Specification
+
+## Active background — confirmed 2026-12-09
+
+LIST-014 authorizes optional `List.Item active?: boolean`, default false, for
+both appearances. Item consumes the prop without forwarding it to the native li.
+The row background is `var(--accent-201)` while active, taking precedence over
+hover, focus-within, open hover-action popups and the existing aria-current
+background. The action viewport and action row inherit that same background;
+the icon buttons remain transparent. Inactive rows retain their existing styles.
+This explicit user decision refines the checked Bodywork treatment; it changes
+no geometry, typography, motion, keyboard behavior or focus ownership.
+
+`active` is a controlled visual highlight, not an inferred selection model.
+Native list semantics and consumer-provided aria-current on Item or Action
+remain unchanged; no aria-selected, aria-pressed or extra focus stop is generated.
+Core/List:Active covers both appearances, hover/focus precedence and inherited
+overlay colors. Unit/type cases cover defaults, updates and native prop handling.
+Manual screenreader, theme/contrast and zoom acceptance remain release obligations.
 
 ## Three-line extension — confirmed 2026-12-08
 

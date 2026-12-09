@@ -21,6 +21,15 @@
 
 List is READY for only the linked compound contract.
 
+## Active background — 2026-12-09
+
+READY within LIST-014 for optional boolean `List.Item.active`, accent-201 row
+background with precedence over hover/current, and inherited hover-action
+background. The user explicitly supplied the state, token and precedence.
+The specification preserves native semantics, keyboard, focus and existing
+inactive behavior; Core/List:Active supplies the corresponding story.
+This is authorization, not a claim of executed browser or manual acceptance.
+
 ## Hover-action scope — 2026-12-08
 
 READY for the user-confirmed Item hoverActions extension in the specification:
