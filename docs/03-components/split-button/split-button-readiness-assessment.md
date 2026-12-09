@@ -2,6 +2,11 @@
 
 - Component Specification: `split-button-specification.md`
 - Gate Result: READY
+
+READY sizing correction 2026-12-09 under BUTTON-022: remove the trigger's
+vertical padding so the text half determines the shared height. Existing
+horizontal geometry, native semantics, popup and motion stay unchanged.
+MatchingControlHeights supplies regression cases, not claimed executed evidence.
 - Evidence: Button contract, Popup compound contract and existing Bodywork join geometry.
 
 The native owners, PopupList delegation, keyboard/focus model, disabled behaviour, visual token mapping and verification matrix are explicit. SplitButton is READY for only this contract.

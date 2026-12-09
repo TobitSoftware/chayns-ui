@@ -48,10 +48,15 @@
 
   :where(.chayns-icon-button) {
     flex: none;
-    inline-size: var(--ctrl-h);
-    block-size: var(--ctrl-h);
+    inline-size: calc(1.1em + 2 * var(--btn-py));
+    block-size: calc(1.1em + 2 * var(--btn-py));
     padding: 0;
     border-radius: 50%;
+  }
+
+  .chayns-icon-button--outline {
+    inline-size: calc(1.1em + 2 * var(--btn-py) + 3px);
+    block-size: calc(1.1em + 2 * var(--btn-py) + 3px);
   }
 
   :where(.chayns-button--primary, .chayns-icon-button--primary) {

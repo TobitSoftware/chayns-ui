@@ -3,6 +3,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, within } from 'storybook/test';
 
 import SplitButton from '../src/components/split-button/SplitButton.js';
+import Button from '../src/components/button/Button.js';
+import IconButton from '../src/components/icon-button/IconButton.js';
 import { BUTTON_VARIANTS } from '../src/components/button/Button.types.js';
 
 const createItems = () => [
@@ -35,6 +37,49 @@ const meta = {
 
 export default meta;
 type Story = StoryObj<typeof meta>;
+
+export const MatchingControlHeights: Story = {
+  render: () => (
+    <>
+      {(['s', 'm', 'l'] as const).map((density) => (
+        <div className={`theme-density-${density}`} key={density}>
+          {BUTTON_VARIANTS.flatMap((variant) =>
+            [false, true].map((disabled) => (
+              <div
+                className="chayns-storybook-example-row"
+                data-height-comparison
+                key={`${variant}-${disabled}`}
+              >
+                <Button disabled={disabled} variant={variant}>
+                  Senden
+                </Button>
+                <IconButton
+                  aria-label="Senden"
+                  disabled={disabled}
+                  icon="fa-paper-plane"
+                  variant={variant}
+                />
+                <SplitButton disabled={disabled} items={createItems()} variant={variant}>
+                  Senden
+                </SplitButton>
+              </div>
+            )),
+          )}
+        </div>
+      ))}
+    </>
+  ),
+  play: async ({ canvasElement }) => {
+    for (const row of canvasElement.querySelectorAll<HTMLElement>('[data-height-comparison]')) {
+      const [text, icon, primary, trigger] = within(row).getAllByRole('button');
+      const expected = text!.getBoundingClientRect().height;
+      for (const control of [icon!, primary!, trigger!]) {
+        await expect(Math.abs(control.getBoundingClientRect().height - expected)).toBeLessThan(0.1);
+      }
+      await expect(Math.abs(icon!.getBoundingClientRect().width - expected)).toBeLessThan(0.1);
+    }
+  },
+};
 
 export const NoHoverLift: Story = {
   args: { icon: 'fa-paper-plane', disableHoverLift: true },

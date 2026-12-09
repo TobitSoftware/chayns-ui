@@ -19,6 +19,7 @@
   ],
   "checkedOn": "2026-10-06",
   "stories": [
+    "Core/SplitButton:MatchingControlHeights",
     "Core/SplitButton:NoHoverLift",
     "Core/SplitButton:Primary",
     "Core/SplitButton:AllVariants",
@@ -33,6 +34,13 @@
 }
 ---
 # SplitButton — Component Specification
+
+READY sizing correction, BUTTON-022 (2026-12-09): the unchanged text Button
+determines the overall height. The menu trigger has zero vertical padding
+and stretches to that height, including when the label wraps. Horizontal
+k14 padding, borders, popup behavior and focus ownership remain unchanged.
+Core/SplitButton:MatchingControlHeights compares Button, IconButton and both
+SplitButton halves across variants, densities and disabled states.
 
 READY user-confirmed extension (2026-12-08): optional `disableHoverLift`, default
 false, applies the shared Button contract to both primary and popup trigger.

@@ -36,6 +36,10 @@
 ---
 # IconButton — Component Specification
 
+The user-confirmed BUTTON-022 sizing correction (2026-12-09) replaces ctrl-h
+with the matching single-line text Button height, including outline borders.
+See the shared Button specification's “Equal control heights” section.
+
 The user-confirmed `disableHoverLift` extension (2026-12-08) in the shared Button
 specification applies: only hover translation is suppressed, not colors, icon
 switching or active press scaling.

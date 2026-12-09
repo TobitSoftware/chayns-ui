@@ -42,6 +42,19 @@
 ---
 # Button and IconButton — Component Specification
 
+## Equal control heights — confirmed 2026-12-09
+
+BUTTON-022 supersedes IconButton's previous ctrl-h dimensions: both square
+dimensions equal `calc(1.1em + 2 * var(--btn-py))`, plus 3px for the outline
+variant's existing two 1.5px borders. This matches the unchanged single-line
+text Button at every density, including disabled/loading states. Multiline
+text Buttons may still grow; IconButton does not measure neighboring content.
+This explicit user refinement overrides the earlier Bodywork control sizing.
+SplitButton's text half sets its height and the trigger stretches without
+vertical padding. No native, focus, motion, icon or API contract changes.
+Core/SplitButton:MatchingControlHeights records all variants and densities;
+manual theme, zoom and pointer-target acceptance remain release obligations.
+
 ## Optional hover lift — confirmed 2026-12-08
 
 READY user-confirmed extension for Button, IconButton and both SplitButton
@@ -182,7 +195,7 @@ No React state. Hover, active, focus and disabled are native/CSS states. Busines
 
 ## Design Tokens — Conditional
 
-Shared: `--fs-body`, `--sp-2`, `--btn-py`, `--focus-ring-size`, `--focus-ring-rgb`, semantic variant colors and disabled roles. Button uses `--btn-px`; Ghost uses `--sp-4`; IconButton uses `--ctrl-h`. Primary uses `--shadow-btn` and `--shadow-btn-hover`. Outline border width `1.5px`, Button radius `pill` (default, 999px), `md` (10px), `sm` (6px), IconButton `50%`, weight `500`, line-height `1.1`, Button active scale `.97`, IconButton active scale `.9` and a `1em` icon box are confirmed component property evidence.
+Shared: `--fs-body`, `--sp-2`, `--btn-py`, `--focus-ring-size`, `--focus-ring-rgb`, semantic variant colors and disabled roles. Button uses `--btn-px`; Ghost uses `--sp-4`; IconButton derives its square dimensions from the single-line Button height under BUTTON-022. Primary uses `--shadow-btn` and `--shadow-btn-hover`. Outline border width `1.5px`, Button radius `pill` (default, 999px), `md` (10px), `sm` (6px), IconButton `50%`, weight `500`, line-height `1.1`, Button active scale `.97`, IconButton active scale `.9` and a `1em` icon box are confirmed component property evidence.
 
 ## Density Contract — Conditional
 

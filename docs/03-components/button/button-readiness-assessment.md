@@ -15,6 +15,12 @@
 
 ## Gate Checks
 
+READY extension 2026-12-09, BUTTON-022: IconButton matches the existing
+single-line Button height per variant/density; SplitButton follows its text
+half. Exact geometry and unchanged semantics are specified in the shared
+specification. MatchingControlHeights provides browser regression cases;
+executed evidence is not implied by this authorization.
+
 READY extension confirmed 2026-12-08: disableHoverLift suppresses hover
 translation only for Button/IconButton; the shared specification defines
 default behavior, active priority and unchanged native/accessibility behavior.
