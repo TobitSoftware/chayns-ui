@@ -28,7 +28,7 @@
     "./package.json": "./package.json"
   },
   "peerDependencies": {
-    "@chayns-ui/core": ">=0.20.1",
+    "@chayns-ui/core": ">=0.21.0",
     "react": ">=19 <20"
   },
   "devDependencies": {
