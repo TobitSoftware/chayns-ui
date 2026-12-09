@@ -1,4 +1,5 @@
 import { forwardRef } from 'react';
+import type { ForwardRefExoticComponent, PropsWithoutRef, RefAttributes } from 'react';
 
 import IconButton from '../icon-button/IconButton.js';
 import Icon from '../icon/Icon.js';
@@ -136,7 +137,9 @@ const formatFileSize = (size: number, locale: string) => {
   return `${formatted} ${units[unitIndex]}`;
 };
 
-const Attachment = forwardRef<HTMLDivElement, AttachmentProps>(function Attachment(
+const Attachment: ForwardRefExoticComponent<
+  PropsWithoutRef<AttachmentProps> & RefAttributes<HTMLDivElement>
+> = forwardRef<HTMLDivElement, AttachmentProps>(function Attachment(
   {
     className,
     disabled = false,
