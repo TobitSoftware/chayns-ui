@@ -15,6 +15,13 @@
 
 ## Gate Checks
 
+READY correction 2026-12-09, BUTTON-024: all variants match Ghost height and
+width for the same content/density. Shared specification defines padding and
+border compensation, including IconButton squares and both SplitButton halves.
+Existing focus, semantics and motion are unchanged; no design-review point is
+open. MatchingControlHeights records the S/M/L and disabled comparison matrix;
+browser execution remains required, not implied by this gate.
+
 READY correction 2026-12-09, BUTTON-023: Ghost Button, IconButton and both
 SplitButton controls never lift on hover or receive decorative shadows.
 Existing focus rings, color/icon feedback and press scaling remain intact.

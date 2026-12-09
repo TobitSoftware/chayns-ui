@@ -44,6 +44,19 @@
 
 ## Equal control heights — confirmed 2026-12-09
 
+BUTTON-024 supersedes the variant-dependent dimensions below: every variant
+matches its corresponding Ghost control in both height and width for identical
+content and density. All text Buttons use sp-4 horizontal padding and btn-py
+vertical padding. Outline subtracts its 1.5px border from each padding edge.
+All IconButtons use the Ghost square `calc(1.1em + 2 * var(--btn-py))`, including
+their borders. SplitButton keeps its joined geometry and k14 trigger padding;
+Outline subtracts its inline borders from trigger padding. No fixed text-control
+height is introduced; wrapping still grows naturally. This bounded correction
+is READY by explicit user confirmation on 2026-12-09. No new Bodywork measurement,
+token, API, motion or accessibility behavior is claimed.
+Core/SplitButton:MatchingControlHeights compares every variant's control and
+SplitButton wrapper dimensions with Ghost at S/M/L, enabled and disabled.
+
 BUTTON-022 supersedes IconButton's previous ctrl-h dimensions: both square
 dimensions equal `calc(1.1em + 2 * var(--btn-py))`, plus 3px for the outline
 variant's existing two 1.5px borders. This matches the unchanged single-line

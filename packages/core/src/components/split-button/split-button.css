@@ -27,6 +27,7 @@
   }
 
   .chayns-split-button__trigger.chayns-button--outline {
+    padding-inline: calc(var(--k14) - 1.5px);
     border: 1.5px solid var(--accent);
   }
 

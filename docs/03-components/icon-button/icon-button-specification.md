@@ -36,6 +36,9 @@
 ---
 # IconButton — Component Specification
 
+BUTTON-024 (2026-12-09) supersedes the Outline size increment below: every
+variant uses the Ghost square outer dimensions, with borders included.
+
 BUTTON-023 (2026-12-09) excludes Ghost from hover lift and decorative shadows,
 independent of `disableHoverLift`. Existing focus ring, colors/icons and press
 scaling remain; see the shared Button specification's Ghost elevation contract.

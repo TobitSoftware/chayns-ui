@@ -3,6 +3,12 @@
 - Component Specification: `split-button-specification.md`
 - Gate Result: READY
 
+READY correction 2026-12-09, BUTTON-024: every variant matches Ghost height
+and width through shared Button padding and Outline border compensation.
+Joined geometry, native owners, focus and popup behavior remain unchanged.
+MatchingControlHeights defines cross-variant dimension checks at S/M/L;
+no new Bodywork measurements or executed evidence are claimed.
+
 READY correction 2026-12-09, BUTTON-023: both Ghost halves exclude hover lift
 and decorative shadows while preserving focus rings, press scaling, icons
 and popup behavior. The shared Button assessment records the user-confirmed

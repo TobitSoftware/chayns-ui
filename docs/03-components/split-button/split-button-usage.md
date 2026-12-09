@@ -33,6 +33,9 @@ import { ButtonVariants, SplitButton } from '@chayns-ui/core';
 
 ## Besonderheiten
 
+Alle Varianten entsprechen bei gleichem Inhalt und gleicher Density der
+Ghost-Größe, einschließlich beider Hälften und der Outline-Ränder.
+
 Ghost hat bei beiden Hälften grundsätzlich keinen Hover-Lift und keinen
 dekorativen Schatten. Farb-/Icon-Feedback, Druckskalierung und Fokusring bleiben.
 

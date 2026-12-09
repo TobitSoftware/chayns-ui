@@ -32,7 +32,7 @@
       filter var(--dur-micro) var(--ease-enter);
     gap: var(--sp-2);
     padding-block: var(--btn-py);
-    padding-inline: var(--btn-px);
+    padding-inline: var(--sp-4);
     border-radius: 999px;
   }
 
@@ -44,8 +44,9 @@
     border-radius: 6px;
   }
 
-  .chayns-button--ghost {
-    padding-inline: var(--sp-4);
+  .chayns-button--outline {
+    padding-block: calc(var(--btn-py) - 1.5px);
+    padding-inline: calc(var(--sp-4) - 1.5px);
   }
 
   :where(.chayns-icon-button) {
@@ -54,11 +55,6 @@
     block-size: calc(1.1em + 2 * var(--btn-py));
     padding: 0;
     border-radius: 50%;
-  }
-
-  .chayns-icon-button--outline {
-    inline-size: calc(1.1em + 2 * var(--btn-py) + 3px);
-    block-size: calc(1.1em + 2 * var(--btn-py) + 3px);
   }
 
   :where(.chayns-button--primary, .chayns-icon-button--primary) {

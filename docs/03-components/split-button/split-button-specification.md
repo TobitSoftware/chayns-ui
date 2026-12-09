@@ -35,6 +35,12 @@
 ---
 # SplitButton — Component Specification
 
+READY correction, BUTTON-024 (2026-12-09): all variants match Ghost outer
+height and width for identical content/density. The text half uses the shared
+Ghost padding; Outline compensates its borders in text and trigger padding.
+The trigger retains k14 outer inline spacing and stretches to the text half.
+MatchingControlHeights compares both halves and wrapper against Ghost.
+
 READY correction, BUTTON-023 (2026-12-09): both Ghost halves have no hover lift
 or decorative shadows, regardless of `disableHoverLift`. Color/icon feedback,
 press scaling, focus ring and popup behavior remain unchanged. The shared

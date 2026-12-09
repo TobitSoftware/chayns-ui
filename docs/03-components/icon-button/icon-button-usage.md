@@ -32,6 +32,9 @@ import { ButtonVariants, IconButton } from '@chayns-ui/core';
 
 ## Besonderheiten
 
+Alle Varianten verwenden dieselben quadratischen Außenmaße wie Ghost,
+einschließlich der Outline-Ränder.
+
 `disableHoverLift` verhindert nur die Positionsverschiebung beim Hover.
 
 Ghost hat unabhängig von dieser Prop nie Hover-Lift oder dekorative Schatten.

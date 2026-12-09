@@ -48,6 +48,8 @@ export const MatchingControlHeights: Story = {
               <div
                 className="chayns-storybook-example-row"
                 data-height-comparison
+                data-disabled={disabled}
+                data-variant={variant}
                 key={`${variant}-${disabled}`}
               >
                 <Button disabled={disabled} variant={variant}>
@@ -77,6 +79,21 @@ export const MatchingControlHeights: Story = {
         await expect(Math.abs(control.getBoundingClientRect().height - expected)).toBeLessThan(0.1);
       }
       await expect(Math.abs(icon!.getBoundingClientRect().width - expected)).toBeLessThan(0.1);
+      const ghostRow = row.parentElement!.querySelector<HTMLElement>(
+        `[data-variant="ghost"][data-disabled="${row.dataset.disabled}"]`,
+      )!;
+      const ghostControls = within(ghostRow).getAllByRole('button');
+      const controls = [text!, icon!, primary!, trigger!];
+      for (const [index, control] of controls.entries()) {
+        const bounds = control.getBoundingClientRect();
+        const ghostBounds = ghostControls[index]!.getBoundingClientRect();
+        await expect(Math.abs(bounds.width - ghostBounds.width)).toBeLessThan(0.1);
+        await expect(Math.abs(bounds.height - ghostBounds.height)).toBeLessThan(0.1);
+      }
+      const split = row.querySelector('.chayns-split-button')!.getBoundingClientRect();
+      const ghostSplit = ghostRow.querySelector('.chayns-split-button')!.getBoundingClientRect();
+      await expect(Math.abs(split.width - ghostSplit.width)).toBeLessThan(0.1);
+      await expect(Math.abs(split.height - ghostSplit.height)).toBeLessThan(0.1);
     }
   },
 };

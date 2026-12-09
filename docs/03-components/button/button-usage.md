@@ -31,6 +31,9 @@ import { Button, ButtonVariants } from '@chayns-ui/core';
 
 ## Besonderheiten
 
+Alle Varianten haben bei gleichem Inhalt und gleicher Density dieselbe Höhe
+und Breite wie Ghost. Outline-Ränder vergrößern die Außenmaße nicht.
+
 `disableHoverLift` verhindert nur die Positionsverschiebung beim Hover.
 Farbe, Icon-Wechsel und der Druck-/Klick-Effekt bleiben erhalten.
 Ohne diese Prop gilt das variantenspezifische Hover-Verhalten. Ghost hat immer
