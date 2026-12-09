@@ -566,6 +566,7 @@ Diese bestätigten Teilentscheidungen ersetzen keine komponentenspezifische READ
 | AVATAR-005 | AVATAR | Avatar unterstützt die Bodywork-Größen `small`, `default` und `large`, gemappt auf 36, 44 und 52 px; dies ist keine globale S/M/L-API. | SUPERSEDED | User decision, 2026-09-21, Bodywork `#medien` | Ersetzt die frühere AVATAR-005-Entscheidung. |
 | AVATAR-006 | AVATAR | `AvatarGroup` komponiert Avatar-Children überlappend, begrenzt mit `max` die sichtbaren Tiles auf `max - 1` Avatare plus eine dekorative `+N`-Restkachel und wendet `size` auf alle Children an. | CONFIRMED | User input 2026-09-14, Avatar specification | |
 | AVATAR-007 | AVATAR | Der Initialen-Fallback leitet den Hue mit einem deterministischen Character-Code-Hash aus dem Namen ab und verwendet HSL mit 65% Sättigung. Er verwendet 25% Helligkeit im Light Mode und 70% im Dark Mode, damit der zentral aufgelöste `--on-accent`-Vordergrund (weiß beziehungsweise nahezu schwarz) WCAG 2.2 AA kontrastiert. | CONFIRMED | User decision, 2026-09-23 | Replaces AVATAR-004. |
+| AVATAR-008 | AVATAR | Avatar unterstützt optional `backgroundColor` als CSS-Farbwert. Die Prop wird nur hinter einem gerenderten Bild angewendet; der Initialen-Fallback behält seine deterministische Farbe. Bei gesetzter Prop hat sie Vorrang vor `style.backgroundColor`. | CONFIRMED | User input 2026-12-09 | |
 
 ## Milestone 1 Token Transfer
 

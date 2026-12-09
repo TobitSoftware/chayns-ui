@@ -25,6 +25,10 @@ import { Avatar, AvatarSizes } from '@chayns-ui/core';
 <Avatar name="Ada Lovelace" src="/avatars/ada.webp" size={AvatarSizes.Default} />;
 ```
 
+Bei transparenten Bildbereichen setzt `backgroundColor` optional die Farbe
+hinter dem gerenderten Bild. Die Prop akzeptiert einen CSS-Farbwert und ändert
+nicht die deterministische Farbe des Initialen-Fallbacks.
+
 ## Besonderheiten
 
 Ein fehlgeschlagenes Bild verwendet ebenfalls den Fallback. `alt` kann den zugänglichen Namen überschreiben. Der optionale `badge`-Inhalt ist dekorativ: Seine Bedeutung muss zusätzlich als Text verfügbar sein. `size` ist eine bestätigte Designvariante und unabhängig von der globalen Nutzerdichte.

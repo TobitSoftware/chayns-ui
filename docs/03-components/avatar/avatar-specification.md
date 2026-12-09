@@ -23,6 +23,7 @@
     "Core/Avatar:Large",
     "Core/Avatar:Small",
     "Core/Avatar:WithImage",
+    "Core/Avatar:WithImageBackgroundColor",
     "Core/Avatar:WithBadge"
   ],
   "combinations": [
@@ -95,12 +96,19 @@ foreground, the initials fallback uses 25% HSL lightness in Light mode and
 continues to resolve it centrally as white in Light mode and near-black in
 Dark mode.
 
+When an image is rendered, optional `backgroundColor` supplies the background
+behind it, for images with transparent areas. It accepts a CSS color value and
+does not change the initials fallback color. When both `backgroundColor` and
+`style.backgroundColor` are provided, `backgroundColor` takes precedence while
+the image is rendered.
+
 ## Public API Proposal
 
 ```ts
 interface AvatarProps {
   name: string;
   src?: string;
+  backgroundColor?: CSSProperties['backgroundColor'];
   alt?: string;
   badge?: React.ReactNode;
   className?: string;
@@ -137,11 +145,12 @@ the confirmed name-derived HSL fallback and `--on-accent`.
 
 Tests must cover one-word and multi-word names, whitespace normalization,
 uppercase initials, deterministic HSL output, Light/Dark lightness mapping,
-image rendering/fallback, badge composition, accessible naming, server
-rendering, no accidental focus target, group overlap, group size override, and
-overflow counts. Visual verification must cover density sizes, image/fallback
-states, badge placement, group overlap, overflow tile, light/dark/high-contrast
-and localized names.
+image rendering/fallback, image background color (including precedence over
+`style.backgroundColor` and unchanged fallback color), badge composition,
+accessible naming, server rendering, no accidental focus target, group overlap,
+group size override, and overflow counts. Visual verification must cover
+density sizes, image/fallback states, image background color, badge placement,
+group overlap, overflow tile, light/dark/high-contrast and localized names.
 
 ## Readiness
 

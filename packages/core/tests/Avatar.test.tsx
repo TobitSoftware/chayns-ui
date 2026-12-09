@@ -61,6 +61,33 @@ describe('Avatar', () => {
     expect(screen.queryByRole('img', { name: '' })).not.toBeInTheDocument();
   });
 
+  it('applies the optional background color only while an image is rendered', () => {
+    render(<Avatar backgroundColor="rebeccapurple" name="Peter Schmidt" src="/avatar.png" />);
+
+    const avatar = screen.getByRole('img', { name: 'Peter Schmidt' });
+    expect(avatar).toHaveStyle({ backgroundColor: 'rebeccapurple' });
+
+    fireEvent.error(avatar.querySelector('img')!);
+
+    expect(avatar).not.toHaveStyle({ backgroundColor: 'rebeccapurple' });
+    expect(avatar).toHaveTextContent('PS');
+  });
+
+  it('prefers the backgroundColor prop over style.backgroundColor for images', () => {
+    render(
+      <Avatar
+        backgroundColor="rebeccapurple"
+        name="Peter Schmidt"
+        src="/avatar.png"
+        style={{ backgroundColor: 'papayawhip' }}
+      />,
+    );
+
+    expect(screen.getByRole('img', { name: 'Peter Schmidt' })).toHaveStyle({
+      backgroundColor: 'rebeccapurple',
+    });
+  });
+
   it('renders a decorative badge', () => {
     render(<Avatar badge={<span data-testid="badge">✉</span>} name="Peter Schmidt" />);
 

@@ -1,4 +1,4 @@
-import type { ComponentPropsWithRef, ReactNode } from 'react';
+import type { ComponentPropsWithRef, CSSProperties, ReactNode } from 'react';
 
 /** Named configuration values; existing literal props and value lists remain supported. */
 export enum AvatarSizes {
@@ -38,6 +38,12 @@ export interface AvatarProps extends Omit<
    * omitted or when the image fails to load.
    */
   src?: string;
+
+  /**
+   * @description CSS color shown behind a rendered image, useful when the
+   * image has transparent areas. Does not affect the initials fallback.
+   */
+  backgroundColor?: CSSProperties['backgroundColor'];
 
   /**
    * @description Optional accessible name override for the avatar, used

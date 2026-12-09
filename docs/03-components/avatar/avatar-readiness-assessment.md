@@ -6,7 +6,7 @@
 - Component Category: Core
 - Component Specification: `avatar-specification.md`
 - Specification Status: READY FOR IMPLEMENTATION
-- Relevant Decision IDs: AVATAR-001-003, AVATAR-006-007, A11Y-001-007,
+- Relevant Decision IDs: AVATAR-001-003, AVATAR-006-008, A11Y-001-007,
   DENSITY-005-006
 - Foundation Dependencies: `--k36`, `--k44`, `--k52`, `--on-accent`,
   `--ctrl-h`, `.theme-dark`, `.theme-auto`
@@ -20,12 +20,12 @@
 |---|---|---|---|
 | 01 | Specification Exists | PASS | Normative specification exists. |
 | 02 | Specification Status | PASS | Specification is READY FOR IMPLEMENTATION. |
-| 03 | Source Decisions | PASS | Avatar decisions are confirmed in AVATAR-001-003 and AVATAR-006-007. |
+| 03 | Source Decisions | PASS | Avatar decisions are confirmed in AVATAR-001-003 and AVATAR-006-008. |
 | 04 | Category and Boundary | PASS | Avatar is a presentational Core component with no business logic. |
 | 05 | Purpose and Selection Boundary | PASS | Identity presentation is separated from status and business data. |
 | 06 | Anatomy and Composition | PASS | Image/initials fallback, decorative badge slot, and AvatarGroup composition are defined. |
 | 07 | Semantic Contract | PASS | Root accessible name and decorative badge behavior are defined. |
-| 08 | Public API Contract | PASS | `AvatarProps` and fallback behavior are confirmed. |
+| 08 | Public API Contract | PASS | `AvatarProps`, image-only `backgroundColor`, its precedence over `style.backgroundColor`, and fallback behavior are confirmed. |
 | 10 | Variants | PASS | No color or behavior variants are proposed. |
 | 11 | Local Size Variants vs Density | PASS | Avatar exposes the Bodywork `small`/`default`/`large` geometry at 36/44/52 px; this is separate from global density. |
 | 12 | State Model | PASS | Image failure switches to initials. |
@@ -39,6 +39,14 @@
 
 The Avatar specification authorizes implementation within the documented
 contract.
+
+## Confirmed API extension, 2026-12-09
+
+AVATAR-008 confirms optional image-only `backgroundColor`. The prop accepts a
+CSS color value, takes precedence over `style.backgroundColor` while an image
+is rendered, and does not affect the deterministic initials fallback. The
+specification and tests include these cases; the implementation remains within
+the component's READY scope.
 
 ## Bodywork recheck, 2026-12-03
 

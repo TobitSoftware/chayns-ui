@@ -25,7 +25,7 @@ export const getColorFromInitials = (input: string): string => {
 };
 
 const Avatar = forwardRef<HTMLSpanElement, AvatarProps>(function Avatar(
-  { alt, badge, className, name, size = 'default', src, style, ...spanProps },
+  { alt, backgroundColor, badge, className, name, size = 'default', src, style, ...spanProps },
   ref,
 ) {
   const [failedSource, setFailedSource] = useState<string>();
@@ -34,6 +34,7 @@ const Avatar = forwardRef<HTMLSpanElement, AvatarProps>(function Avatar(
   const initialsColorStyle: CSSProperties & Record<'--chayns-avatar-initials-color', string> = {
     '--chayns-avatar-initials-color': getColorFromInitials(name),
     ...style,
+    ...(showImage && backgroundColor !== undefined ? { backgroundColor } : {}),
   };
 
   return (
