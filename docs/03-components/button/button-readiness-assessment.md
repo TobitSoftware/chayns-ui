@@ -15,6 +15,14 @@
 
 ## Gate Checks
 
+READY correction 2026-12-09, BUTTON-023: Ghost Button, IconButton and both
+SplitButton controls never lift on hover or receive decorative shadows.
+Existing focus rings, color/icon feedback and press scaling remain intact.
+The user correction supplies the bounded decision; the Bodywork endpoint
+returned HTTP 404. GhostWithoutElevation defines browser regression evidence;
+its presence does not claim successful execution. No new design-review point,
+token, API or geometry is introduced.
+
 READY extension 2026-12-09, BUTTON-022: IconButton matches the existing
 single-line Button height per variant/density; SplitButton follows its text
 half. Exact geometry and unchanged semantics are specified in the shared

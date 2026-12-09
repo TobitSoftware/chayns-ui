@@ -1,6 +1,6 @@
 import usage from '../../../docs/03-components/split-button/split-button-usage.md?raw';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, fn, userEvent, within } from 'storybook/test';
+import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 
 import SplitButton from '../src/components/split-button/SplitButton.js';
 import Button from '../src/components/button/Button.js';
@@ -83,6 +83,51 @@ export const MatchingControlHeights: Story = {
 
 export const NoHoverLift: Story = {
   args: { icon: 'fa-paper-plane', disableHoverLift: true },
+};
+
+export const GhostWithoutElevation: Story = {
+  render: () => (
+    <div className="chayns-storybook-example-row">
+      <Button icon="fa-paper-plane" variant="ghost">
+        Senden
+      </Button>
+      <IconButton aria-label="Anhang" icon="fa-paperclip" variant="ghost" />
+      <SplitButton icon="fa-paper-plane" items={createItems()} variant="ghost">
+        Optionen
+      </SplitButton>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const buttons = within(canvasElement).getAllByRole('button');
+    for (const button of buttons) {
+      await expect(getComputedStyle(button).boxShadow).toBe('none');
+      await userEvent.hover(button);
+      await waitFor(async () => {
+        await expect(getComputedStyle(button).transform).toBe('none');
+        await expect(getComputedStyle(button).boxShadow).toBe('none');
+        await expect(getComputedStyle(button).filter).toBe('none');
+      });
+      await expect(
+        getComputedStyle(button.querySelector('.chayns-icon__weight--active')!).display,
+      ).toBe('flex');
+      await userEvent.pointer({ target: button, keys: '[MouseLeft>]' });
+      await expect(button.matches(':active')).toBe(true);
+      await userEvent.pointer({ keys: '[/MouseLeft]' });
+      await userEvent.keyboard('{Escape}');
+      await userEvent.unhover(button);
+    }
+    for (const button of buttons) {
+      await userEvent.tab();
+      button.focus();
+      await expect(button).toHaveFocus();
+      await userEvent.hover(button);
+      await waitFor(async () => {
+        await expect(getComputedStyle(button).boxShadow).not.toBe('none');
+        await expect(getComputedStyle(button).transform).toBe('none');
+      });
+      await userEvent.unhover(button);
+    }
+  },
 };
 
 export const Primary: Story = {

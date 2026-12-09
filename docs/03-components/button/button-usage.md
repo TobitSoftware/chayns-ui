@@ -33,7 +33,8 @@ import { Button, ButtonVariants } from '@chayns-ui/core';
 
 `disableHoverLift` verhindert nur die Positionsverschiebung beim Hover.
 Farbe, Icon-Wechsel und der Druck-/Klick-Effekt bleiben erhalten.
-Ohne diese Prop gilt das bisherige Hover-Verhalten.
+Ohne diese Prop gilt das variantenspezifische Hover-Verhalten. Ghost hat immer
+keinen Hover-Lift und keinen dekorativen Schatten; der Tastatur-Fokusring bleibt.
 
 Ghost-Buttons können mit `isActive` als kontrollierter Toggle dienen.
 `isActive={true}` hält Accent-Farbe und Solid-Icon aktiv, ohne einen gedrückten

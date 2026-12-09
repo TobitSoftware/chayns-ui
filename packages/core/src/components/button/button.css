@@ -163,7 +163,7 @@
   }
 
   @media (hover: hover) {
-    .chayns-button:hover:not(:disabled) {
+    .chayns-button:where(:not(.chayns-button--ghost)):hover:not(:disabled) {
       filter: brightness(1.06);
       transform: translateY(calc(-1 * var(--motion-lift-s)));
     }
@@ -191,7 +191,7 @@
       transform: translateY(calc(-1 * var(--motion-lift-s)));
     }
 
-    .chayns-icon-button:hover:not(:disabled) {
+    .chayns-icon-button:where(:not(.chayns-icon-button--ghost)):hover:not(:disabled) {
       transform: translateY(calc(-1 * var(--motion-lift-m)));
       box-shadow: 0 7px 16px -6px rgb(var(--accent-rgb), 0.55);
     }

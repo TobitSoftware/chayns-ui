@@ -33,6 +33,9 @@ import { ButtonVariants, SplitButton } from '@chayns-ui/core';
 
 ## Besonderheiten
 
+Ghost hat bei beiden Hälften grundsätzlich keinen Hover-Lift und keinen
+dekorativen Schatten. Farb-/Icon-Feedback, Druckskalierung und Fokusring bleiben.
+
 `disableHoverLift` unterbindet die Hover-Positionsverschiebung für beide
 Buttons. Farben, Icon-Wechsel, Chevron-Rotation und Druck-/Klick-Effekt
 bleiben unverändert.

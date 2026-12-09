@@ -36,6 +36,10 @@
 ---
 # IconButton — Component Specification
 
+BUTTON-023 (2026-12-09) excludes Ghost from hover lift and decorative shadows,
+independent of `disableHoverLift`. Existing focus ring, colors/icons and press
+scaling remain; see the shared Button specification's Ghost elevation contract.
+
 The user-confirmed BUTTON-022 sizing correction (2026-12-09) replaces ctrl-h
 with the matching single-line text Button height, including outline borders.
 See the shared Button specification's “Equal control heights” section.

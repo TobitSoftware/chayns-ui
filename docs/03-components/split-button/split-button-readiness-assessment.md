@@ -3,6 +3,12 @@
 - Component Specification: `split-button-specification.md`
 - Gate Result: READY
 
+READY correction 2026-12-09, BUTTON-023: both Ghost halves exclude hover lift
+and decorative shadows while preserving focus rings, press scaling, icons
+and popup behavior. The shared Button assessment records the user-confirmed
+reference, failed live Bodywork retrieval and unchanged tokens/Reduced Motion.
+GhostWithoutElevation defines browser coverage without claiming execution.
+
 READY sizing correction 2026-12-09 under BUTTON-022: remove the trigger's
 vertical padding so the text half determines the shared height. Existing
 horizontal geometry, native semantics, popup and motion stay unchanged.

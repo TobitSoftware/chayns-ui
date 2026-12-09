@@ -55,6 +55,23 @@ vertical padding. No native, focus, motion, icon or API contract changes.
 Core/SplitButton:MatchingControlHeights records all variants and densities;
 manual theme, zoom and pointer-target acceptance remain release obligations.
 
+## Ghost has no elevation — confirmed 2026-12-09
+
+BUTTON-023 is READY for Button, IconButton and both SplitButton halves:
+Ghost never receives hover translation, hover brightness filtering or decorative
+elevation shadows, regardless of `disableHoverLift`. Existing background/color
+feedback, Regular/Solid switching and active press scaling remain unchanged.
+The accessibility focus ring remains visible, including while hovered; it is
+not an elevation shadow. Disabled/loading and Reduced Motion retain priority.
+Other variants are unchanged. This supersedes variant-independent hover-lift
+and IconButton hover-shadow statements below for Ghost only.
+
+Reference: explicit user correction citing Bodywork on 2026-12-09. The live
+reference URL returned HTTP 404 on that date; no new visual measurement is
+claimed. Existing tokens, geometry and transitions remain unchanged.
+Core/SplitButton:GhostWithoutElevation records resting/hover, paired icons,
+press and keyboard-focus acceptance for all four control targets.
+
 ## Optional hover lift — confirmed 2026-12-08
 
 READY user-confirmed extension for Button, IconButton and both SplitButton

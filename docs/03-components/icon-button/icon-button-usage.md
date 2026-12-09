@@ -33,6 +33,9 @@ import { ButtonVariants, IconButton } from '@chayns-ui/core';
 ## Besonderheiten
 
 `disableHoverLift` verhindert nur die Positionsverschiebung beim Hover.
+
+Ghost hat unabhängig von dieser Prop nie Hover-Lift oder dekorative Schatten.
+Farb-/Icon-Feedback, Druckskalierung und Tastatur-Fokusring bleiben erhalten.
 Farbe, Icon-Wechsel und der Druck-/Klick-Effekt bleiben erhalten.
 
 Mit `variant="ghost"` und `isActive` wird der IconButton zum kontrollierten

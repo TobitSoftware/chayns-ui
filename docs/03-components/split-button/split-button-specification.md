@@ -35,6 +35,11 @@
 ---
 # SplitButton — Component Specification
 
+READY correction, BUTTON-023 (2026-12-09): both Ghost halves have no hover lift
+or decorative shadows, regardless of `disableHoverLift`. Color/icon feedback,
+press scaling, focus ring and popup behavior remain unchanged. The shared
+Button Ghost elevation contract and GhostWithoutElevation story apply.
+
 READY sizing correction, BUTTON-022 (2026-12-09): the unchanged text Button
 determines the overall height. The menu trigger has zero vertical padding
 and stretches to that height, including when the label wraps. Horizontal
