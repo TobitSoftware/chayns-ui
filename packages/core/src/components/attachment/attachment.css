@@ -68,17 +68,6 @@
     flex: 0 0 auto;
   }
 
-  .chayns-attachment__download {
-    text-decoration: none;
-  }
-
-  .chayns-attachment__download[aria-disabled='true'] {
-    color: var(--disabled-fg);
-    cursor: not-allowed;
-    pointer-events: none;
-    transform: none;
-  }
-
   @media (forced-colors: active) {
     .chayns-attachment {
       border-color: CanvasText;
@@ -88,10 +77,6 @@
 
     .chayns-attachment__details {
       color: CanvasText;
-    }
-
-    .chayns-attachment__download[aria-disabled='true'] {
-      color: GrayText;
     }
   }
 }

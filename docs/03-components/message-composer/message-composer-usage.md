@@ -70,7 +70,7 @@ Native Props/Ref gehen an den Editor; rootProps adressiert ausdrücklich die äu
 
 Attachments sind Datei-Daten (`id`, `name`, `mimeType`, Byte-`size` und
 `locale`), keine frei gerenderten `content`-Nodes. MessageComposer zeigt jeweils
-die Core-`Attachment`-Darstellung. Preview, Download-Link und `onRemove` sind
+die Core-`Attachment`-Darstellung. Preview, `onDownload` und `onRemove` sind
 optional; Entfernen aktualisiert der Consumer über den Callback des Items.
 Download- und Remove-Labels sind vollständige lokalisierte Accessible Names.
 

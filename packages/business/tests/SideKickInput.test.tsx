@@ -22,6 +22,32 @@ const base: SideKickInputProps = {
 };
 
 describe('optimistic Business draft dispatch', () => {
+  it('forwards attachment downloads and disables them while the input is locked', () => {
+    const onDownload = vi.fn();
+    const props: SideKickInputProps = {
+      ...base,
+      attachments: [
+        {
+          id: 'report',
+          name: 'Report.pdf',
+          mimeType: 'application/pdf',
+          size: 1024,
+          locale: 'en-US',
+          onDownload,
+          downloadLabel: 'Download report',
+        },
+      ],
+    };
+    const { rerender } = render(<SideKickInput {...props} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Download report' }));
+    expect(onDownload).toHaveBeenCalledExactlyOnceWith();
+    rerender(<SideKickInput {...props} disabled />);
+    const downloadButton = screen.getByRole('button', { name: 'Download report' });
+    expect(downloadButton).toBeDisabled();
+    fireEvent.click(downloadButton);
+    expect(onDownload).toHaveBeenCalledOnce();
+  });
+
   it('hands off a detached, complete snapshot before requesting the controlled clear', () => {
     const order: string[] = [];
     const onSend = vi.fn(() => {

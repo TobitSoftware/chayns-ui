@@ -3,7 +3,7 @@ import VoiceMessageComposer from './examples/VoiceMessageComposer.js';
 import { installCaptureMocks, StoryRecognition, storyTrack } from './mocks/native-capture.js';
 import { composerLabels } from './examples/ComposerLabels.js';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, userEvent, within, waitFor } from 'storybook/test';
+import { expect, fn, userEvent, within, waitFor } from 'storybook/test';
 import usage from '../../../docs/03-components/message-composer/message-composer-usage.md?raw';
 import MessageComposer from '../src/components/message-composer/MessageComposer.js';
 import ControlledMessageComposer from './examples/ControlledMessageComposer.js';
@@ -160,7 +160,7 @@ export const AttachmentsAndSnippets: Story = {
         mimeType: 'application/pdf',
         size: 1450000,
         locale: 'de-DE',
-        downloadUrl: '/files/bericht.pdf',
+        onDownload: fn(),
         downloadLabel: 'Bericht.pdf herunterladen',
         onRemove: () => undefined,
         removeLabel: 'Bericht.pdf entfernen',

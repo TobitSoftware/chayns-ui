@@ -5,7 +5,7 @@ const attachment: AttachmentProps = {
   mimeType: 'application/pdf',
   size: 1024,
   locale: 'en-US',
-  downloadUrl: '/report.pdf',
+  onDownload: () => undefined,
   downloadLabel: 'Download report',
   onRemove: () => undefined,
   removeLabel: 'Remove report',
@@ -22,11 +22,24 @@ const composerAttachment: ComposerAttachment = {
   removeLabel: 'Remove report',
 };
 
-// @ts-expect-error a download link requires its accessible name
+// @ts-expect-error a download action requires its accessible name
 const missingDownloadName: AttachmentProps = { ...attachment, downloadLabel: undefined };
 // @ts-expect-error a remove action requires its accessible name
 const missingRemoveName: AttachmentProps = { ...attachment, removeLabel: undefined };
 // @ts-expect-error an attachment item requires a stable ID
 const missingComposerId: ComposerAttachment = { ...composerAttachment, id: undefined };
 
-void [attachment, composerAttachment, missingDownloadName, missingRemoveName, missingComposerId];
+// @ts-expect-error download URLs are application-owned, not an Attachment prop
+const downloadUrl: AttachmentProps = { ...attachment, downloadUrl: '/report.pdf' };
+// @ts-expect-error a download action requires a callback
+const missingDownloadCallback: AttachmentProps = { ...attachment, onDownload: undefined };
+
+void [
+  attachment,
+  composerAttachment,
+  missingDownloadName,
+  missingRemoveName,
+  missingComposerId,
+  downloadUrl,
+  missingDownloadCallback,
+];

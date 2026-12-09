@@ -21,8 +21,12 @@ interface AttachmentBaseProps {
 }
 
 type DownloadActionProps =
-  | { downloadUrl: string; downloadLabel: string }
-  | { downloadUrl?: never; downloadLabel?: never };
+  | {
+      /** @description Delegates download handling to the application. */
+      onDownload: () => void;
+      downloadLabel: string;
+    }
+  | { onDownload?: never; downloadLabel?: never };
 
 type RemoveActionProps =
   | { onRemove: () => void; removeLabel: string }

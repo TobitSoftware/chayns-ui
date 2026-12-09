@@ -49,7 +49,7 @@ persist a file. Those responsibilities remain with the consumer or
 - Owner / Responsible Area: chayns UI Core
 - Design Reference: User-provided attachment reference image, 2026-12-09
 - Related Components: MessageComposer, FileUpload, IconButton
-- Decision IDs: ATTACHMENT-001-003
+- Decision IDs: ATTACHMENT-001-004
 - Last Reviewed: 2026-12-09
 
 ## Purpose and boundaries
@@ -71,7 +71,7 @@ ordered IDs in its existing draft snapshot.
   MIME type.
 - The text column shows the file name on one truncated line and a secondary
   line containing the short MIME-derived type name and formatted file size.
-- Optional download link and remove button appear at the trailing edge.
+- Optional download and remove buttons appear at the trailing edge.
 
 No public Compound Parts or file-type-specific component variants are exposed.
 
@@ -89,8 +89,8 @@ interface AttachmentBaseProps {
   disabled?: boolean;
 }
 type DownloadActionProps =
-  | { downloadUrl: string; downloadLabel: string }
-  | { downloadUrl?: never; downloadLabel?: never };
+  | { onDownload: () => void; downloadLabel: string }
+  | { onDownload?: never; downloadLabel?: never };
 type RemoveActionProps =
   | { onRemove: () => void; removeLabel: string }
   | { onRemove?: never; removeLabel?: never };
@@ -107,14 +107,14 @@ type AttachmentProps = Omit<
 non-negative byte count. `locale` is a required BCP-47 locale and is used only
 to format the size; locale is never inferred.
 
-`downloadUrl` requires a complete localized `downloadLabel`. The action is an
-`<a href>` so it retains native download/navigation semantics. It uses the
-visual classes and icon styling of a ghost IconButton with hover lift disabled.
+`onDownload` requires a complete localized `downloadLabel`. The action is a
+native ghost `IconButton` with hover lift disabled. Activation invokes the
+callback without arguments; the application owns download handling, URLs and
+error reporting. Attachment does not navigate, fetch files or manage async state.
 `onRemove` requires a complete localized `removeLabel`; it renders a native
 ghost `IconButton` with hover lift disabled. Missing labels for enabled actions
 are developer errors. When disabled, both actions remain visible but disabled:
-the button is natively disabled and the link is removed from keyboard
-navigation and prevents navigation.
+both buttons are natively disabled and excluded from sequential keyboard focus.
 
 The root is a non-interactive `div`; compatible native `div` props and ref are
 forwarded. `children` and `dangerouslySetInnerHTML` are excluded. The optional
@@ -151,11 +151,12 @@ rounding and decimal separator from `Intl.NumberFormat(locale)`. Zero is `0 B`.
 
 ## Interaction, state and accessibility
 
-The download action is a native link; the remove action is a native button.
+Both download and remove actions are native buttons, activated by pointer,
+Enter or Space.
 Both have complete consumer-provided accessible names and visible focus.
-Download is only rendered when `downloadUrl` exists; remove is only rendered
+Download is only rendered when `onDownload` exists; remove is only rendered
 when `onRemove` exists. `disabled` preserves the affordance visually but makes
-it inoperable and removes the disabled link from sequential keyboard focus.
+it inoperable and removes disabled buttons from sequential keyboard focus.
 The component adds no focus target of its own.
 
 Text may truncate only the visible file name; its full string remains available
@@ -178,8 +179,7 @@ width. The text column shrinks and the single-line filename ends in an
 ellipsis while preview and actions retain their dimensions. This is an
 explicit user-confirmed layout refinement, not a screenshot-derived measure.
 The action controls use the existing
-ghost IconButton visual contract and `disableHoverLift`; the download anchor
-uses the same appearance while preserving link semantics.
+ghost IconButton contract and `disableHoverLift`.
 
 Reduced Motion adds no animation. Forced-colors preserves the border, text,
 focus and system link/button affordances. Light/dark/high-contrast, localized
@@ -190,7 +190,7 @@ cases.
 
 Test MIME parsing and all documented icon/label groups plus unknown types,
 preview precedence, localized decimal sizes at boundaries, invalid size/locale
-and missing action labels, native link/button behavior, disabled action
+and missing action labels, native button/callback behavior, disabled action
 behavior, accessible action names, native prop/ref forwarding, long-name
 truncation, and server rendering.
 

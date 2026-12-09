@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
 
 import usage from '../../../docs/03-components/attachment/attachment-usage.md?raw';
 import Attachment from '../src/components/attachment/Attachment.js';
@@ -42,7 +43,7 @@ export const WithPreview: Story = {
 export const Actions: Story = {
   args: {
     downloadLabel: 'Tagesbericht herunterladen',
-    downloadUrl: '/files/tagesbericht.txt',
+    onDownload: fn(),
     locale: 'de-DE',
     mimeType: 'text/plain',
     name: 'tagesbericht-2026-11-05.txt',

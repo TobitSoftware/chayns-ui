@@ -67,18 +67,18 @@ export function ComposerAttachments({
       else remove();
     };
 
-    if (attachment.downloadUrl !== undefined) {
+    if (attachment.onDownload !== undefined) {
       if (remove)
         return {
           ...base,
-          downloadUrl: attachment.downloadUrl,
+          onDownload: attachment.onDownload,
           downloadLabel: attachment.downloadLabel,
           onRemove: handleRemove,
           removeLabel: attachment.removeLabel,
         };
       return {
         ...base,
-        downloadUrl: attachment.downloadUrl,
+        onDownload: attachment.onDownload,
         downloadLabel: attachment.downloadLabel,
       };
     }

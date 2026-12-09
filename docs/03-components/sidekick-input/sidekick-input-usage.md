@@ -68,5 +68,5 @@ Voice wird nur angeboten, wenn der Consumer `voice={{ onStream: handleStream }}`
 Business/SideKickInput:Default zeigt die vollständige Oberfläche mit nativen Browser-APIs, externen Prompt-Aktionen, Agent-/Modellwahl und Consumer-eigenem Dateidialog. Attachments zeigt vorausgelieferte Items sowie Auswahl, Entfernen und Snapshot-Übergabe beim Versand. Dateien und Upload bleiben beim Consumer; innerhalb des Feldes rendert Core die
 strukturierte `Attachment`-Komponente und ruft das optionale `onRemove` des
 betroffenen Items auf. Die Anwendung aktualisiert danach ihre Attachment-Liste.
-Preview, MIME-Fallback-Icon, Größe, Download-Link und Accessible Names folgen
+Preview, MIME-Fallback-Icon, Größe, `onDownload` und Accessible Names folgen
 dem [Attachment-Vertrag](../attachment/attachment-usage.md).

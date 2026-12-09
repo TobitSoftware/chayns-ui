@@ -88,7 +88,7 @@ smallest component that owns the needed behavior. Business consumes Core only.
 Named declarative item collections describe actions, prompts, snippets, attachments
 and selector groups. Core owns all wrappers, menus, buttons and status UI.
 Attachments are structured file records rendered by the public Core `Attachment`
-component. Each record may provide its own removal callback and download URL;
+component. Each record may provide its own removal and download callbacks;
 selection, upload and controlled list updates remain consumer-owned. No public
 Compound tree or arbitrary wrapper children is introduced.
 
@@ -169,8 +169,8 @@ semantics, disable pointer minimums or introduce keyboard/contrast violations.
 `attachments` accepts the structured `ComposerAttachment` records documented in
 the [shared contract](../sidekick-input/sidekick-input-contract-review.md). Each
 record includes its ID, file name, MIME type, byte size and explicit locale,
-with optional preview, download link and per-item remove callback. Core renders
-the public `Attachment` component. `onRemove` and `downloadUrl` independently
+with optional preview and per-item download/remove callbacks. Core renders
+the public `Attachment` component. `onRemove` and `onDownload` independently
 control the corresponding actions; each visible action requires its complete
 localized accessible label. The consumer updates the controlled array after
 removal. Draft submission continues to snapshot ordered attachment IDs only.

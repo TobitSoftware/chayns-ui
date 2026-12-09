@@ -212,7 +212,7 @@ export interface ComposerAttachment {
   readonly size: number;
   readonly locale: string;
   readonly preview?: React.ReactNode;
-  readonly downloadUrl?: string;
+  readonly onDownload?: () => void;
   readonly downloadLabel?: string;
   readonly onRemove?: () => void;
   readonly removeLabel?: string;
@@ -271,7 +271,8 @@ of being inferred from chat history. Long/full accessible names are preserved.
 Core reports onSubmit without clearing. It never interprets an action ID, changes
 selectedItems, removes attachments/prompts or reorders recents. Each attachment
 record is rendered by Core `Attachment`; its optional `onRemove` is called by the
-per-item remove action. Download link and remove action labels are complete,
+per-item remove action. Its optional `onDownload` delegates downloads to the
+application without arguments. Download and remove action labels are complete,
 consumer-localized names. The required locale formats byte size and is not inferred.
 The consumer updates attachment arrays and retains records/resources for retries.
 Upload/progress/error workflows are external. No native file picker, hidden upload

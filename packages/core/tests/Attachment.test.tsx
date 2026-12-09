@@ -1,6 +1,7 @@
 import { createRef } from 'react';
 import { renderToString } from 'react-dom/server';
 import { fireEvent, render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 
 import Attachment from '../src/components/attachment/Attachment.js';
@@ -87,12 +88,14 @@ describe('Attachment', () => {
     expect(screen.getByText('PDF · 1 kB')).toBeInTheDocument();
   });
 
-  it('renders a native download link and remove button with localized names', () => {
+  it('renders native download and remove buttons with localized names', async () => {
+    const user = userEvent.setup();
+    const onDownload = vi.fn();
     const onRemove = vi.fn();
     render(
       <Attachment
         downloadLabel="Download report"
-        downloadUrl="/report.pdf"
+        onDownload={onDownload}
         locale="en-US"
         mimeType="application/pdf"
         name="Report.pdf"
@@ -102,16 +105,16 @@ describe('Attachment', () => {
       />,
     );
 
-    expect(screen.getByRole('link', { name: 'Download report' })).toHaveAttribute(
-      'href',
-      '/report.pdf',
-    );
-    expect(screen.getByRole('link', { name: 'Download report' })).toHaveClass(
-      'chayns-button--no-hover-lift',
-    );
-    expect(screen.getByRole('link', { name: 'Download report' })).toHaveClass(
-      'chayns-icon-button--ghost',
-    );
+    const downloadButton = screen.getByRole('button', { name: 'Download report' });
+    expect(downloadButton).toHaveAttribute('type', 'button');
+    expect(downloadButton).toHaveClass('chayns-button--no-hover-lift');
+    expect(downloadButton).toHaveClass('chayns-icon-button--ghost');
+    await user.click(downloadButton);
+    downloadButton.focus();
+    await user.keyboard('{Enter}');
+    await user.keyboard(' ');
+    expect(onDownload).toHaveBeenCalledTimes(3);
+    expect(onDownload.mock.calls).toEqual([[], [], []]);
     const removeButton = screen.getByRole('button', { name: 'Remove report' });
     expect(removeButton).toHaveClass('chayns-button--no-hover-lift');
     expect(removeButton).toHaveClass('chayns-icon-button--ghost');
@@ -130,39 +133,42 @@ describe('Attachment', () => {
     expect(screen.queryByRole('link')).not.toBeInTheDocument();
     expect(screen.queryByRole('button')).not.toBeInTheDocument();
 
-    rerender(<Attachment {...base} downloadLabel="Download report" downloadUrl="/report.txt" />);
-    expect(screen.getByRole('link', { name: 'Download report' })).toBeInTheDocument();
-    expect(screen.queryByRole('button')).not.toBeInTheDocument();
+    rerender(<Attachment {...base} downloadLabel="Download report" onDownload={() => undefined} />);
+    expect(screen.getByRole('button', { name: 'Download report' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Remove report' })).not.toBeInTheDocument();
 
     rerender(
       <Attachment {...base} onRemove={() => undefined} removeLabel="Remove report" />,
     );
-    expect(screen.queryByRole('link')).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Download report' })).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Remove report' })).toBeInTheDocument();
   });
 
   it('keeps disabled actions visible but unavailable', () => {
+    const onDownload = vi.fn();
+    const onRemove = vi.fn();
     render(
       <Attachment
         disabled
         downloadLabel="Download report"
-        downloadUrl="/report.pdf"
+        onDownload={onDownload}
         locale="en-US"
         mimeType="application/pdf"
         name="Report.pdf"
-        onRemove={() => undefined}
+        onRemove={onRemove}
         removeLabel="Remove report"
         size={0}
       />,
     );
 
-    expect(screen.getByRole('link', { name: 'Download report' })).toHaveAttribute(
-      'aria-disabled',
-      'true',
-    );
-    expect(screen.getByRole('link', { name: 'Download report' })).not.toHaveAttribute('href');
-    expect(screen.getByRole('link', { name: 'Download report' })).toHaveAttribute('tabindex', '-1');
-    expect(screen.getByRole('button', { name: 'Remove report' })).toBeDisabled();
+    const downloadButton = screen.getByRole('button', { name: 'Download report' });
+    const removeButton = screen.getByRole('button', { name: 'Remove report' });
+    expect(downloadButton).toBeDisabled();
+    expect(removeButton).toBeDisabled();
+    fireEvent.click(downloadButton);
+    fireEvent.click(removeButton);
+    expect(onDownload).not.toHaveBeenCalled();
+    expect(onRemove).not.toHaveBeenCalled();
   });
 
   it('forwards native div props and ref', () => {
@@ -194,9 +200,10 @@ describe('Attachment', () => {
     ).toThrow('Attachment requires a valid MIME type.');
     expect(() =>
       render(
-        <Attachment downloadUrl="/report.pdf" locale="en-US" mimeType="application/pdf" name="Report" size={0} />,
+        // @ts-expect-error intentionally missing required action label
+        <Attachment onDownload={() => undefined} locale="en-US" mimeType="application/pdf" name="Report" size={0} />,
       ),
-    ).toThrow('Attachment requires a localized downloadLabel when downloadUrl is set.');
+    ).toThrow('Attachment requires a localized downloadLabel when onDownload is set.');
     expect(() =>
       render(
         <Attachment

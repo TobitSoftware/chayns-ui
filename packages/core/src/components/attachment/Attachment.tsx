@@ -144,7 +144,7 @@ const Attachment: ForwardRefExoticComponent<
     className,
     disabled = false,
     downloadLabel,
-    downloadUrl,
+    onDownload,
     locale,
     mimeType,
     name,
@@ -157,10 +157,8 @@ const Attachment: ForwardRefExoticComponent<
   ref,
 ) {
   if (!name.trim()) throw new Error('Attachment requires a nonempty name.');
-  if (downloadUrl !== undefined && !downloadUrl.trim())
-    throw new Error('Attachment downloadUrl must not be empty.');
-  if (downloadUrl !== undefined && !downloadLabel?.trim())
-    throw new Error('Attachment requires a localized downloadLabel when downloadUrl is set.');
+  if (onDownload && !downloadLabel?.trim())
+    throw new Error('Attachment requires a localized downloadLabel when onDownload is set.');
   if (onRemove && !removeLabel?.trim())
     throw new Error('Attachment requires a localized removeLabel when onRemove is set.');
 
@@ -184,23 +182,16 @@ const Attachment: ForwardRefExoticComponent<
           {mime.shortName} · {formattedSize}
         </span>
       </span>
-      {downloadUrl ? (
-        <a
-          aria-disabled={disabled || undefined}
+      {onDownload ? (
+        <IconButton
           aria-label={downloadLabel}
-          className={[
-            'chayns-icon-button',
-            'chayns-icon-button--ghost',
-            'chayns-button--no-hover-lift',
-            'chayns-attachment__action',
-            'chayns-attachment__download',
-          ].join(' ')}
-          download
-          href={disabled ? undefined : downloadUrl}
-          tabIndex={disabled ? -1 : undefined}
-        >
-          <Icon icon="fa-download" />
-        </a>
+          className="chayns-attachment__action"
+          disabled={disabled}
+          disableHoverLift
+          icon="fa-download"
+          onClick={() => onDownload()}
+          variant="ghost"
+        />
       ) : null}
       {onRemove ? (
         <IconButton
