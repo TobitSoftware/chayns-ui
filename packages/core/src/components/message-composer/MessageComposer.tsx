@@ -4,7 +4,7 @@ import RichTextEditor from '../rich-text-editor/RichTextEditor.js';
 import type { RichTextEditorCommands } from '../rich-text-editor/RichTextEditor.types.js';
 import { EditorCaptureContext } from '../rich-text-editor/hooks/EditorCaptureContext.js';
 import { documentText } from '../rich-text-editor/utils/document.js';
-import ButtonIcon from '../button/button-icon/ButtonIcon.js';
+import Icon from '../icon/Icon.js';
 import type { MessageComposerProps } from './MessageComposer.types.js';
 import { useComposerMenu } from './hooks/useComposerMenu.js';
 import { useComposerCapture } from './hooks/useComposerCapture.js';
@@ -127,7 +127,7 @@ const MessageComposer = forwardRef<HTMLDivElement, MessageComposerProps>(
           onKeyDown={isDictating ? undefined : (event) => menuKeys('add', event)}
           type="button"
         >
-          <ButtonIcon icon="fa-plus" />
+          <Icon icon="fa-plus" />
         </button>
       ) : null;
 

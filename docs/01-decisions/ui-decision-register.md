@@ -344,6 +344,7 @@ Diese bestätigten Teilentscheidungen ersetzen keine komponentenspezifische READ
 | ICON-001 | ICON | Interaktive Icons: Regular in Ruhe, Solid bei Hover/Active. | CONFIRMED | AGENTS.md | |
 | ICON-002 | ICON | Informative Icons bleiben Regular. | CONFIRMED | AGENTS.md | |
 | ICON-003 | ICON | Fehlende Paare verwenden die verfügbare Variante konsistent. | CONFIRMED | AGENTS.md | |
+| ICON-004 | ICON | Public Core Icon renders a plain inherited-size/color glyph; interactive defaults true for direct Regular/Solid hover, interactive=false locks informative Regular, and optional active explicitly controls weight. Native span props/ref and optional localized aria-label are supported; unlabelled icons are decorative. Brands/custom icons keep their available appearance. All library-owned Core/Layout/Business icon rendering migrates to this shared basis while preserving control states. | CONFIRMED | User answers, 2026-12-09 | Icon specification/readiness define the bounded migration; no new font, token, dependency or action semantics. |
 
 ## Inputs / Form Controls
 

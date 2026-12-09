@@ -1,6 +1,6 @@
 import { forwardRef, useState } from 'react';
 
-import ButtonIcon from '../button/button-icon/ButtonIcon.js';
+import Icon from '../icon/Icon.js';
 import type { BannerProps } from './Banner.types.js';
 
 const Banner = forwardRef<HTMLElement, BannerProps>(function Banner(
@@ -42,7 +42,7 @@ const Banner = forwardRef<HTMLElement, BannerProps>(function Banner(
     <aside {...asideProps} className={resolvedClassName} ref={ref}>
       {icon ? (
         <span aria-hidden="true" className="chayns-banner__icon">
-          <ButtonIcon icon={icon} />
+          <Icon icon={icon} interactive={false} />
         </span>
       ) : null}
       <div className="chayns-banner__content">{children}</div>
@@ -53,7 +53,7 @@ const Banner = forwardRef<HTMLElement, BannerProps>(function Banner(
           onClick={handleClose}
           type="button"
         >
-          <ButtonIcon icon="fa-xmark" />
+          <Icon icon="fa-xmark" />
         </button>
       ) : null}
     </aside>

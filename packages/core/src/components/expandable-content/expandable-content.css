@@ -19,16 +19,16 @@
     -webkit-line-clamp: 3;
   }
 
-  .chayns-expandable-content__toggle .chayns-button-icon {
+  .chayns-expandable-content__toggle .chayns-icon {
     transition: transform var(--dur-spring) var(--spring-default);
   }
 
-  .chayns-expandable-content__toggle[aria-expanded='true'] .chayns-button-icon {
+  .chayns-expandable-content__toggle[aria-expanded='true'] .chayns-icon {
     transform: rotate(180deg);
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .chayns-expandable-content__toggle .chayns-button-icon {
+    .chayns-expandable-content__toggle .chayns-icon {
       transition: none;
     }
   }

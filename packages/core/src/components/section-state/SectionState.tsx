@@ -1,5 +1,5 @@
 import { forwardRef } from 'react';
-import ButtonIcon from '../button/button-icon/ButtonIcon.js';
+import Icon from '../icon/Icon.js';
 import type { ButtonIcon as IconName } from '../button/Button.types.js';
 import Spinner from '../spinner/Spinner.js';
 import type { SectionStateProps, SectionStatus } from './SectionState.types.js';
@@ -32,7 +32,7 @@ const SectionState = forwardRef<HTMLDivElement, SectionStateProps>(function Sect
           <Spinner />
         ) : (
           <span className="chayns-section-state__icon">
-            <ButtonIcon icon={icons[state]} />
+            <Icon icon={icons[state]} interactive={false} />
           </span>
         )}
         <strong>{title}</strong>

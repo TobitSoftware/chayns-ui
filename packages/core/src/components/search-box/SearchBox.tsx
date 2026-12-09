@@ -1,6 +1,7 @@
 import { forwardRef, useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import type { ChangeEvent, ForwardedRef, KeyboardEvent, MouseEvent, ReactElement } from 'react';
+import Icon from '../icon/Icon.js';
 
 import { useOverlayPosition } from '../../hooks/useOverlayPosition.js';
 import { composeNativeRefs } from '../../utils/native-ref.js';
@@ -245,7 +246,7 @@ function SearchBoxInner<T>(
             onClick={() => onRemove(entry)}
             type="button"
           >
-            <i aria-hidden="true" className="far fa-xmark" />
+            <Icon icon="fa-xmark" />
           </button>
         </span>
       ))}
@@ -323,7 +324,7 @@ function SearchBoxInner<T>(
                       <span className="chayns-search-box__option-content">
                         {renderSuggestion(entry.item)}
                       </span>
-                      {selected ? <i aria-hidden="true" className="far fa-check" /> : null}
+                      {selected ? <Icon icon="fa-check" interactive={false} /> : null}
                     </div>
                   );
                 })}

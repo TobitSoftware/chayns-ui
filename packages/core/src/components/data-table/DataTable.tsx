@@ -1,7 +1,7 @@
 import { forwardRef, useId, type CSSProperties } from 'react';
 
 import Button from '../button/Button.js';
-import ButtonIcon from '../button/button-icon/ButtonIcon.js';
+import Icon from '../icon/Icon.js';
 import DataTableSelectionBox from './DataTableSelectionBox.js';
 import type { DataTableColumn, DataTableProps } from './DataTable.types.js';
 
@@ -69,7 +69,7 @@ const DataTable = forwardRef<HTMLTableElement, DataTableProps>(function DataTabl
       >
         {column.label}
         {direction && (
-          <ButtonIcon
+          <Icon
             icon={direction === 'ascending' ? 'fa-arrow-up-long' : 'fa-arrow-down-long'}
           />
         )}

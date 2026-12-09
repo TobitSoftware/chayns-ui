@@ -1,4 +1,4 @@
-import { Avatar, AvatarGroup, Button, Checkbox, IconButton, Popup } from '@chayns-ui/core';
+import { Avatar, AvatarGroup, Button, Checkbox, Icon, IconButton, Popup } from '@chayns-ui/core';
 import { forwardRef, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import type { ChangeEvent, FormEvent, KeyboardEvent, Ref } from 'react';
 
@@ -239,7 +239,7 @@ const TeamTalkInput = forwardRef<HTMLDivElement, TeamTalkInputProps>(function Te
               role="dialog"
             >
               <label className="chayns-team-talk-input__people-search">
-                <i aria-hidden="true" className="far fa-magnifying-glass" />
+                <Icon icon="fa-magnifying-glass" interactive={false} />
                 <input
                   aria-label={labels.peopleSearch}
                   autoComplete="off"

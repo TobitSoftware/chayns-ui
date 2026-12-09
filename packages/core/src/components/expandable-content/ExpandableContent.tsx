@@ -1,7 +1,7 @@
 import { forwardRef, useId, useState } from 'react';
 import type { ComponentPropsWithRef, ReactNode } from 'react';
 import Button from '../button/Button.js';
-import ButtonIcon from '../button/button-icon/ButtonIcon.js';
+import Icon from '../icon/Icon.js';
 
 export interface ExpandableContentProps extends ComponentPropsWithRef<'div'> {
   preview: string;
@@ -38,7 +38,7 @@ const ExpandableContent = forwardRef<HTMLDivElement, ExpandableContentProps>(
           onClick={() => setExpanded(!expanded)}
         >
           {expanded ? lessLabel : moreLabel}
-          <ButtonIcon icon="fa-chevron-down" />
+          <Icon icon="fa-chevron-down" />
         </Button>
       </div>
     );

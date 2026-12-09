@@ -1,7 +1,7 @@
 import { forwardRef } from 'react';
 import type { ComponentPropsWithRef } from 'react';
 
-import ButtonIcon from '../button/button-icon/ButtonIcon.js';
+import Icon from '../icon/Icon.js';
 
 export interface VerificationBadgeProps extends Omit<
   ComponentPropsWithRef<'span'>,
@@ -19,7 +19,7 @@ const VerificationBadge = forwardRef<HTMLSpanElement, VerificationBadgeProps>(
         ref={ref}
         role="img"
       >
-        <ButtonIcon icon="fa-check" />
+        <Icon icon="fa-check" interactive={false} />
       </span>
     );
   },

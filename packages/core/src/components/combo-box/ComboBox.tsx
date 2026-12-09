@@ -13,7 +13,7 @@ import { createPortal } from 'react-dom';
 import type { CSSProperties, KeyboardEvent, MouseEvent, ReactElement, ReactNode } from 'react';
 
 import { composeNativeRefs } from '../../utils/native-ref.js';
-import ButtonIcon from '../button/button-icon/ButtonIcon.js';
+import Icon from '../icon/Icon.js';
 import { ComboBoxContext, getOptionLabel, useComboBoxContext } from './ComboBoxContext.js';
 import type { ComboBoxOptionProps, ComboBoxProps } from './ComboBox.types.js';
 
@@ -88,7 +88,7 @@ const Option = forwardRef<HTMLDivElement, ComboBoxOptionProps>(function Option(
       {children}
       {!comboBox.multiple && isSelected ? (
         <span aria-hidden="true" className="chayns-combo-box__checkmark">
-          <i className="far fa-check" />
+          <Icon icon="fa-check" interactive={false} />
         </span>
       ) : null}
     </div>
@@ -411,7 +411,7 @@ const ComboBoxRoot = forwardRef<HTMLButtonElement, ComboBoxProps>(
           >
             <span className="chayns-combo-box__value">{displayValue || placeholder}</span>
             <span aria-hidden="true" className="chayns-combo-box__chevron">
-              <ButtonIcon icon="fa-chevron-down" />
+              <Icon icon="fa-chevron-down" />
             </span>
           </button>
           {placeholder !== undefined ? (

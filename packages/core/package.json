@@ -23,6 +23,7 @@
       "import": "./dist/index.js"
     },
     "./button.css": "./dist/button.css",
+    "./icon.css": "./dist/icon.css",
     "./message-bubble.css": "./dist/message-bubble.css",
     "./badge.css": "./dist/badge.css",
     "./skeleton.css": "./dist/skeleton.css",

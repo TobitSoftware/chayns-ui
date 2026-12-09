@@ -1,7 +1,7 @@
 import { forwardRef } from 'react';
 
 import Avatar from '../avatar/Avatar.js';
-import ButtonIcon from '../button/button-icon/ButtonIcon.js';
+import Icon from '../icon/Icon.js';
 import List from '../list/List.js';
 import Tag from '../tag/Tag.js';
 import type { ContactProfileProps } from './ContactProfile.types.js';
@@ -45,7 +45,7 @@ const ContactProfile = forwardRef<HTMLDivElement, ContactProfileProps>(function 
             {channels.map(({ id, icon, label, href }) => (
               <Tag key={id}>
                 <a href={href}>
-                  <ButtonIcon icon={icon} /> {label}
+                  <Icon icon={icon} interactive={false} /> {label}
                 </a>
               </Tag>
             ))}
@@ -61,7 +61,7 @@ const ContactProfile = forwardRef<HTMLDivElement, ContactProfileProps>(function 
                 const details = (
                   <>
                     <List.Item.Leading>
-                      <ButtonIcon icon={icon} />
+                      <Icon icon={icon} interactive={false} />
                     </List.Item.Leading>
                     <List.Item.Body>
                       <List.Item.Title>{title}</List.Item.Title>

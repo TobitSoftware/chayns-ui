@@ -1,5 +1,5 @@
 import { forwardRef, useId, type MouseEvent } from 'react';
-import ButtonIcon from '../button/button-icon/ButtonIcon.js';
+import Icon from '../icon/Icon.js';
 import { stepperValues } from './stepper-values.js';
 import type { StepperProps } from './Stepper.types.js';
 
@@ -52,7 +52,7 @@ const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper(
           disabled={value === min}
           type="button"
         >
-          <ButtonIcon icon="fa-minus" />
+          <Icon icon="fa-minus" />
         </button>
         <span aria-atomic="true" aria-live="polite" className="chayns-stepper__value">
           {formatValue(value)}
@@ -64,7 +64,7 @@ const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper(
           disabled={value === max}
           type="button"
         >
-          <ButtonIcon icon="fa-plus" />
+          <Icon icon="fa-plus" />
         </button>
       </div>
     </div>

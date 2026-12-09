@@ -73,13 +73,13 @@
 
     .chayns-card:not(.chayns-card--hover-disabled):hover
       .chayns-card__header-icon
-      .chayns-button-icon__weight:not(.chayns-button-icon__weight--active) {
+      .chayns-icon__weight:not(.chayns-icon__weight--active) {
       display: none;
     }
 
     .chayns-card:not(.chayns-card--hover-disabled):hover
       .chayns-card__header-icon
-      .chayns-button-icon__weight--active {
+      .chayns-icon__weight--active {
       display: inline-flex;
     }
   }

@@ -1,3 +1,5 @@
+@import url('@chayns-ui/core/icon.css');
+
 @layer chayns.components {
   .chayns-tabs__icon {
     pointer-events: none;
@@ -252,30 +254,22 @@
     }
   }
 
-  .chayns-tabs__weight {
-    display: inline-flex;
-  }
-
-  .chayns-tabs__weight--active {
-    display: none;
-  }
-
   :where(.chayns-tabs__tab, .chayns-tabs__add):active:not(:disabled)
-    .chayns-tabs__weight:not(.chayns-tabs__weight--active) {
+    .chayns-icon__weight:not(.chayns-icon__weight--active) {
     display: none;
   }
 
-  :where(.chayns-tabs__tab, .chayns-tabs__add):active:not(:disabled) .chayns-tabs__weight--active {
+  :where(.chayns-tabs__tab, .chayns-tabs__add):active:not(:disabled) .chayns-icon__weight--active {
     display: inline-flex;
   }
 
   @media (hover: hover) {
     :where(.chayns-tabs__tab, .chayns-tabs__add):hover:not(:disabled)
-      .chayns-tabs__weight:not(.chayns-tabs__weight--active) {
+      .chayns-icon__weight:not(.chayns-icon__weight--active) {
       display: none;
     }
 
-    :where(.chayns-tabs__tab, .chayns-tabs__add):hover:not(:disabled) .chayns-tabs__weight--active {
+    :where(.chayns-tabs__tab, .chayns-tabs__add):hover:not(:disabled) .chayns-icon__weight--active {
       display: inline-flex;
     }
   }

@@ -1,5 +1,5 @@
 import Avatar from '../../avatar/Avatar.js';
-import ButtonIcon from '../../button/button-icon/ButtonIcon.js';
+import Icon from '../../icon/Icon.js';
 import type { ComposerSelectionItem } from '../MessageComposer.types.js';
 
 function ComposerIdentity({ item }: { item: ComposerSelectionItem }) {
@@ -13,7 +13,7 @@ function ComposerIdentity({ item }: { item: ComposerSelectionItem }) {
     );
   return (
     <span aria-hidden="true" className="chayns-message-composer__identity-icon">
-      <ButtonIcon icon={item.icon} />
+      <Icon icon={item.icon} interactive={false} />
     </span>
   );
 }

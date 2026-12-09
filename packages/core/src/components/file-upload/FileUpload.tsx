@@ -2,7 +2,7 @@ import { forwardRef, useId, useImperativeHandle, useRef, useState } from 'react'
 import type { DragEvent } from 'react';
 
 import Button from '../button/Button.js';
-import ButtonIcon from '../button/button-icon/ButtonIcon.js';
+import Icon from '../icon/Icon.js';
 import type { ButtonIcon as ButtonIconName } from '../button/Button.types.js';
 import type { FileUploadProps, FileUploadState } from './FileUpload.types.js';
 
@@ -70,7 +70,7 @@ const FileUpload = forwardRef<HTMLInputElement, FileUploadProps>(function FileUp
         onDrop={handleDrop}
       >
         <span className="chayns-file-upload__illustration">
-          <ButtonIcon icon="fa-cloud-arrow-up" />
+          <Icon icon="fa-cloud-arrow-up" interactive={false} />
         </span>
         <div className="chayns-file-upload__heading">{heading}</div>
         {separator ? <div className="chayns-file-upload__separator">{separator}</div> : null}
@@ -105,7 +105,7 @@ const FileUpload = forwardRef<HTMLInputElement, FileUploadProps>(function FileUp
         <ul className="chayns-file-upload__files">
           {files.map(({ id, name, description, state, icon, action }) => (
             <li className="chayns-file-upload__file" data-state={state} key={id}>
-              <ButtonIcon icon={icon ?? uploadIcons[state]} />
+              <Icon icon={icon ?? uploadIcons[state]} interactive={false} />
               <div className="chayns-file-upload__file-text">
                 <div>{name}</div>
                 <div className="chayns-file-upload__description">{description}</div>

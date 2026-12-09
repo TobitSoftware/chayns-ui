@@ -1,7 +1,7 @@
 import { forwardRef } from 'react';
 
 import type { ButtonProps } from './Button.types.js';
-import ButtonIcon from './button-icon/ButtonIcon.js';
+import Icon from '../icon/Icon.js';
 
 const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
   {
@@ -45,7 +45,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
       ref={ref}
       type={type}
     >
-      {loading ? <ButtonIcon icon="fa-spinner" /> : icon ? <ButtonIcon icon={icon} /> : null}
+      {loading ? <Icon icon="fa-spinner" /> : icon ? <Icon icon={icon} /> : null}
       {children}
     </button>
   );

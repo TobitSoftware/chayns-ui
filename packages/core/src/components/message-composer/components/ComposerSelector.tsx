@@ -1,5 +1,5 @@
 import ComposerIdentity from './ComposerIdentity.js';
-import ButtonIcon from '../../button/button-icon/ButtonIcon.js';
+import Icon from '../../icon/Icon.js';
 import type { ComposerSelector as Selector, ComposerLabels } from '../MessageComposer.types.js';
 interface ComposerSelectorProps {
   selector: Selector | undefined;
@@ -38,7 +38,7 @@ function ComposerSelector({
           <span className="chayns-message-composer__short-label">
             {selector.selectedItem.shortLabel}
           </span>
-          <ButtonIcon icon="fa-chevron-down" />
+          <Icon icon="fa-chevron-down" />
         </button>
       ) : null}
     </>

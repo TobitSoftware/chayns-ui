@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-import ButtonIcon from '../button/button-icon/ButtonIcon.js';
-import type { ButtonIcon as Icon } from '../button/Button.types.js';
+import Icon from '../icon/Icon.js';
+import type { IconName } from '../icon/Icon.types.js';
 import type { ToastItem, ToastTone } from './ToastQueue.types.js';
 
 const EXPIRY_MS = 3500;
-const icons: Record<ToastTone, Icon> = {
+const icons: Record<ToastTone, IconName> = {
   neutral: 'fa-circle-info',
   success: 'fa-circle-check',
   warning: 'fa-triangle-exclamation',
@@ -75,7 +75,7 @@ function ToastRow({ item, onDismiss, onExit }: ToastRowProps) {
       inert={closing}
     >
       <span className="chayns-toast-queue__icon">
-        <ButtonIcon icon={icons[tone]} />
+        <Icon icon={icons[tone]} interactive={false} />
       </span>
       <div className="chayns-toast-queue__text">
         <div>{title}</div>
@@ -88,7 +88,7 @@ function ToastRow({ item, onDismiss, onExit }: ToastRowProps) {
         aria-label={dismissLabel}
         onClick={handleClose}
       >
-        <ButtonIcon icon="fa-xmark" />
+        <Icon icon="fa-xmark" />
       </button>
     </div>
   );

@@ -1,5 +1,5 @@
 import { forwardRef } from 'react';
-import ButtonIcon from '../button/button-icon/ButtonIcon.js';
+import Icon from '../icon/Icon.js';
 import type { RelationshipTrendProps } from './ContactProfile.types.js';
 
 const RelationshipTrend = forwardRef<HTMLDivElement, RelationshipTrendProps>(
@@ -30,7 +30,7 @@ const RelationshipTrend = forwardRef<HTMLDivElement, RelationshipTrendProps>(
             {title}
           </span>
           <span data-increasing={increasing ? true : undefined}>
-            {increasing ? <ButtonIcon icon="fa-arrow-trend-up" /> : null} {trendLabel}
+            {increasing ? <Icon icon="fa-arrow-trend-up" interactive={false} /> : null} {trendLabel}
           </span>
         </div>
         <span className="chayns-visually-hidden">{summary}</span>

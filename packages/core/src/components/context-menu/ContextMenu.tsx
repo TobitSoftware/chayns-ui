@@ -2,7 +2,7 @@ import { forwardRef, useCallback, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 
 import IconButton from '../icon-button/IconButton.js';
-import ButtonIcon from '../button/button-icon/ButtonIcon.js';
+import Icon from '../icon/Icon.js';
 import Popup from '../popup/Popup.js';
 import type { ContextMenuProps } from './ContextMenu.types.js';
 
@@ -78,7 +78,7 @@ const ContextMenu = forwardRef<HTMLButtonElement, ContextMenuProps>(function Con
                   data-destructive={item.destructive ? true : undefined}
                   className="chayns-context-menu__item"
                 >
-                  <ButtonIcon icon={item.icon} />
+                  <Icon icon={item.icon} />
                   <span>{item.text}</span>
                   {item.shortcut ? (
                     <kbd className="chayns-context-menu__shortcut">{item.shortcut}</kbd>

@@ -1,8 +1,9 @@
 import { forwardRef } from 'react';
 
 import IconButton from '../icon-button/IconButton.js';
-import ButtonIcon from '../button/button-icon/ButtonIcon.js';
+import Icon from '../icon/Icon.js';
 import type { AttachmentProps } from './Attachment.types.js';
+import type { IconName } from '../icon/Icon.types.js';
 
 const archiveMimeTypes = new Set([
   'application/gzip',
@@ -82,7 +83,7 @@ const normalizeMimeType = (mimeType: string): string => {
 
 const getMimePresentation = (mimeType: string) => {
   const normalized = normalizeMimeType(mimeType);
-  let icon = 'fa-file';
+  let icon: IconName = 'fa-file';
 
   if (normalized === 'application/pdf') icon = 'fa-file-pdf';
   else if (normalized.startsWith('image/')) icon = 'fa-file-image';
@@ -170,7 +171,7 @@ const Attachment = forwardRef<HTMLDivElement, AttachmentProps>(function Attachme
       ref={ref}
     >
       <span aria-hidden="true" className="chayns-attachment__preview">
-        {preview ?? <ButtonIcon icon={mime.icon} />}
+        {preview ?? <Icon icon={mime.icon} interactive={false} />}
       </span>
       <span className="chayns-attachment__text">
         <span className="chayns-attachment__name" title={name}>
@@ -195,7 +196,7 @@ const Attachment = forwardRef<HTMLDivElement, AttachmentProps>(function Attachme
           href={disabled ? undefined : downloadUrl}
           tabIndex={disabled ? -1 : undefined}
         >
-          <ButtonIcon icon="fa-download" />
+          <Icon icon="fa-download" />
         </a>
       ) : null}
       {onRemove ? (

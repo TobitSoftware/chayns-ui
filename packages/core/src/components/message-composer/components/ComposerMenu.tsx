@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import type { KeyboardEvent } from 'react';
 import { useComposerOverlayPosition } from '../../../hooks/useComposerOverlayPosition.js';
 import ComposerIdentity from './ComposerIdentity.js';
-import ButtonIcon from '../../button/button-icon/ButtonIcon.js';
+import Icon from '../../icon/Icon.js';
 import type { ComposerAction, ComposerSelectionGroup } from '../MessageComposer.types.js';
 
 interface ComposerMenuProps {
@@ -143,7 +143,7 @@ function ComposerMenu({
                   {item.label}
                   {item.description ? <small>{item.description}</small> : null}
                 </span>
-                {item.id === selectedId ? <ButtonIcon icon="fa-check" /> : null}
+                {item.id === selectedId ? <Icon icon="fa-check" interactive={false} /> : null}
               </button>
             ))}
           </div>
@@ -161,9 +161,9 @@ function ComposerMenu({
           tabIndex={-1}
           type="button"
         >
-          {action.icon ? <ButtonIcon icon={action.icon} /> : null}
+          {action.icon ? <Icon icon={action.icon} /> : null}
           <span className="chayns-message-composer__menu-text">{action.label}</span>
-          {groups.length ? <ButtonIcon icon="fa-chevron-right" /> : null}
+          {groups.length ? <Icon icon="fa-chevron-right" /> : null}
         </button>
       ))}
     </div>,

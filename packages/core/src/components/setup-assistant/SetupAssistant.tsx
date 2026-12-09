@@ -1,7 +1,7 @@
 import { forwardRef, useLayoutEffect, useRef } from 'react';
 import type { ComponentPropsWithRef, ReactNode } from 'react';
 import Button from '../button/Button.js';
-import ButtonIcon from '../button/button-icon/ButtonIcon.js';
+import Icon from '../icon/Icon.js';
 
 export interface SetupStep {
   id: string;
@@ -71,7 +71,7 @@ const SetupAssistant = forwardRef<HTMLDivElement, SetupAssistantProps>(function 
           const content = (
             <>
               <span className="chayns-setup-assistant__marker" aria-hidden="true">
-                {state === 'completed' ? <ButtonIcon icon="fa-check" /> : index + 1}
+                {state === 'completed' ? <Icon icon="fa-check" interactive={false} /> : index + 1}
               </span>
               <span>{label}</span>
             </>

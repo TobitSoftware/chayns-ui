@@ -1,6 +1,6 @@
 import { useCallback, useRef, type KeyboardEvent } from 'react';
 
-import ButtonIcon from '../button/button-icon/ButtonIcon.js';
+import Icon from '../icon/Icon.js';
 import Popup from './Popup.js';
 import type { PopupListProps } from './Popup.types.js';
 
@@ -44,7 +44,7 @@ const PopupList = ({ className, items, trigger }: PopupListProps) => {
               tabIndex={-1}
               type="button"
             >
-              <ButtonIcon icon={item.icon} />
+              <Icon icon={item.icon} />
               <span>{item.text}</span>
             </button>
           ))}

@@ -25,7 +25,7 @@
     cursor: pointer;
   }
 
-  .chayns-context-menu__item .chayns-button-icon {
+  .chayns-context-menu__item .chayns-icon {
     inline-size: 16px;
     flex: none;
     color: var(--text-3);
@@ -33,7 +33,7 @@
   }
 
   .chayns-context-menu__item[data-destructive],
-  .chayns-context-menu__item[data-destructive] .chayns-button-icon {
+  .chayns-context-menu__item[data-destructive] .chayns-icon {
     color: var(--danger);
   }
 

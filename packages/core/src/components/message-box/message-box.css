@@ -1,3 +1,5 @@
+@import url('../icon/icon.css');
+
 @layer chayns.components {
   .chayns-message-box {
     display: flex;

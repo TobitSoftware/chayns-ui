@@ -1,7 +1,7 @@
 import { forwardRef, useId } from 'react';
 
 import Button from '../button/Button.js';
-import ButtonIcon from '../button/button-icon/ButtonIcon.js';
+import Icon from '../icon/Icon.js';
 import PopupList from '../popup/PopupList.js';
 import type { SplitButtonProps } from './SplitButton.types.js';
 
@@ -56,7 +56,7 @@ const SplitButton = forwardRef<HTMLDivElement, SplitButtonProps>(function SplitB
             type="button"
           >
             <span aria-hidden="true" className="chayns-split-button__chevron">
-              <ButtonIcon icon="fa-chevron-down" />
+              <Icon icon="fa-chevron-down" />
             </span>
           </button>
         }

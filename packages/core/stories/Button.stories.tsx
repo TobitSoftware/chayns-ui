@@ -119,13 +119,11 @@ export const GhostToggle: Story = {
       await expect(getComputedStyle(button).transform).toBe('none');
     });
     await expect(
-      getComputedStyle(button.querySelector('.chayns-button-icon__weight--active')!).display,
+      getComputedStyle(button.querySelector('.chayns-icon__weight--active')!).display,
     ).toBe('flex');
     await expect(
       getComputedStyle(
-        button.querySelector(
-          '.chayns-button-icon__weight:not(.chayns-button-icon__weight--active)',
-        )!,
+        button.querySelector('.chayns-icon__weight:not(.chayns-icon__weight--active)')!,
       ).display,
     ).toBe('none');
     await userEvent.keyboard(' ');

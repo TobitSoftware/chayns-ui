@@ -124,7 +124,7 @@
     cursor: pointer;
   }
 
-  .chayns-data-table__selection span {
+  .chayns-data-table__selection > span {
     display: grid;
     box-sizing: border-box;
     width: var(--k18);
@@ -137,7 +137,7 @@
     pointer-events: none;
   }
 
-  .chayns-data-table__selection i {
+  .chayns-data-table__selection .chayns-icon {
     opacity: 0;
     transform: scale(var(--motion-scale-mark));
     transition:
@@ -150,7 +150,7 @@
     border-color: var(--accent);
   }
 
-  .chayns-data-table__selection input:is(:checked, :indeterminate) + span i {
+  .chayns-data-table__selection input:is(:checked, :indeterminate) + span .chayns-icon {
     opacity: 1;
     transform: none;
   }
@@ -232,7 +232,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .chayns-data-table__selection i {
+    .chayns-data-table__selection .chayns-icon {
       transition: none;
     }
   }
@@ -245,7 +245,7 @@
       opacity: 1;
     }
 
-    .chayns-data-table__selection span {
+    .chayns-data-table__selection > span {
       display: none;
     }
   }

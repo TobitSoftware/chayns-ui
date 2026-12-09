@@ -1,5 +1,5 @@
 import { forwardRef, type MouseEvent } from 'react';
-import ButtonIcon from '../button/button-icon/ButtonIcon.js';
+import Icon from '../icon/Icon.js';
 import { paginationPages } from './pagination-pages.js';
 import type { PaginationProps } from './Pagination.types.js';
 
@@ -42,7 +42,7 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination(
         disabled={page === 1}
         type="button"
       >
-        <ButtonIcon icon="fa-chevron-left" />
+        <Icon icon="fa-chevron-left" />
       </button>
       {paginationPages(page, pageCount).map((item, index) =>
         item === 'ellipsis' ? (
@@ -73,7 +73,7 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination(
         disabled={page === pageCount}
         type="button"
       >
-        <ButtonIcon icon="fa-chevron-right" />
+        <Icon icon="fa-chevron-right" />
       </button>
     </nav>
   );

@@ -105,12 +105,12 @@ describe('Button', () => {
     );
 
     const button = screen.getByRole('button', { name: 'Create' });
-    const icon = button.querySelector('.chayns-button-icon');
+    const icon = button.querySelector('.chayns-icon');
 
     expect(icon).toHaveAttribute('aria-hidden', 'true');
     expect(icon?.children).toHaveLength(2);
     expect(icon?.children[0]?.querySelector('i')).toHaveClass('far', 'fa-plus');
-    expect(icon?.children[1]).toHaveClass('chayns-button-icon__weight--active');
+    expect(icon?.children[1]).toHaveClass('chayns-icon__weight--active');
     expect(icon?.children[1]?.querySelector('i')).toHaveClass('fas', 'fa-plus');
   });
 

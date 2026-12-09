@@ -41,6 +41,7 @@ Die Anwendung setzt auf `html` einen Farbmodus (`theme-light`, `theme-dark` oder
 | Import | CSS-Export |
 |---|---|
 | `Button`, `IconButton` | `@chayns-ui/core/button.css` |
+| `Icon` | `@chayns-ui/core/icon.css` |
 | `Badge` | `@chayns-ui/core/badge.css` |
 | `Skeleton` | `@chayns-ui/core/skeleton.css` |
 | `Spinner` | `@chayns-ui/core/spinner.css` |

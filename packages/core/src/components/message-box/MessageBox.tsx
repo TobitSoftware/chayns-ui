@@ -1,4 +1,5 @@
 import { forwardRef, useId } from 'react';
+import Icon from '../icon/Icon.js';
 import { MessageBoxHeadingLevels, type MessageBoxProps } from './MessageBox.types.js';
 
 const headings = { 1: 'h1', 2: 'h2', 3: 'h3', 4: 'h4', 5: 'h5', 6: 'h6' } as const;
@@ -32,7 +33,7 @@ const MessageBox = forwardRef<HTMLDivElement, MessageBoxProps>(function MessageB
     >
       {icon && (
         <span className="chayns-message-box__icon" aria-hidden="true">
-          <i className={icon.startsWith('fa-') ? `far ${icon}` : icon} />
+          <Icon icon={icon} interactive={false} />
         </span>
       )}
       <div className="chayns-message-box__content">

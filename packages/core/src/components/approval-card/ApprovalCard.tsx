@@ -1,6 +1,6 @@
 import { forwardRef, useLayoutEffect, useRef } from 'react';
 
-import ButtonIcon from '../button/button-icon/ButtonIcon.js';
+import Icon from '../icon/Icon.js';
 import Spinner from '../spinner/Spinner.js';
 import type { ApprovalCardProps } from './ApprovalCard.types.js';
 
@@ -32,7 +32,7 @@ const ApprovalCard = forwardRef<HTMLDivElement, ApprovalCardProps>(function Appr
     >
       <div className="chayns-approval-card__header">
         <span className="chayns-approval-card__icon">
-          {state === 'running' ? <Spinner /> : <ButtonIcon icon={icon} />}
+          {state === 'running' ? <Spinner /> : <Icon icon={icon} interactive={false} />}
         </span>
         <div>
           <div className="chayns-approval-card__title">{title}</div>

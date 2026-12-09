@@ -69,7 +69,7 @@ describe('MarkdownEditor', () => {
     );
     expect(
       buttons.every(
-        (button) => button.querySelectorAll('.chayns-markdown-editor__icon i').length === 1,
+        (button) => button.querySelectorAll('.chayns-markdown-editor__icon.chayns-icon').length === 1,
       ),
     ).toBe(true);
     expect(buttons.every((button) => button.tagName.toLowerCase() === 'button')).toBe(true);
@@ -109,7 +109,10 @@ describe('MarkdownEditor', () => {
     fireEvent.mouseEnter(activeButton);
     expect(activeButton).toHaveClass('chayns-markdown-editor__toolbar-button--active');
     expect(activeButton).toHaveClass('chayns-markdown-editor__toolbar-button--hovered');
-    expect(activeButton.querySelector('.chayns-markdown-editor__icon i')).toHaveClass('fas');
+    expect(activeButton.querySelector('.chayns-icon__weight--active')).toHaveStyle({
+      display: 'inline-flex',
+    });
+    expect(activeButton.querySelector('.chayns-icon__weight--active i')).toHaveClass('fas');
   });
 
   it('creates links through the popup and falls back to the URL for empty text', async () => {

@@ -1,4 +1,5 @@
 import { forwardRef } from 'react';
+import Icon from '../icon/Icon.js';
 
 import type { CheckboxProps } from './Checkbox.types.js';
 
@@ -12,7 +13,7 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Checkbox(
     <label className="chayns-checkbox">
       <input {...inputProps} className={inputClassName} ref={ref} type="checkbox" />
       <span aria-hidden="true" className="chayns-checkbox__control">
-        <i className="far fa-check" />
+        <Icon icon="fa-check" interactive={false} />
       </span>
       <span className="chayns-checkbox__content">
         <span className="chayns-checkbox__label">{children}</span>

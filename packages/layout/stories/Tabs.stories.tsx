@@ -155,9 +155,9 @@ export const AttachedWithIcons: Story = {
     const calendar = canvas.getByRole('tab', { name: 'Calendar' });
     const tasks = canvas.getByRole('tab', { name: 'Tasks' });
     const regular = calendar.querySelector(
-      '.chayns-tabs__weight:not(.chayns-tabs__weight--active)',
+      '.chayns-icon__weight:not(.chayns-icon__weight--active)',
     );
-    const solid = calendar.querySelector('.chayns-tabs__weight--active');
+    const solid = calendar.querySelector('.chayns-icon__weight--active');
 
     await expect(regular).toBeVisible();
     await expect(solid).not.toBeVisible();
@@ -168,9 +168,9 @@ export const AttachedWithIcons: Story = {
     await expect(solid).not.toBeVisible();
 
     await expect(tasks).toBeDisabled();
-    await expect(tasks.querySelector('.chayns-tabs__weight--active')).not.toBeVisible();
+    await expect(tasks.querySelector('.chayns-icon__weight--active')).not.toBeVisible();
     await expect(
-      tasks.querySelector('.chayns-tabs__weight:not(.chayns-tabs__weight--active)'),
+      tasks.querySelector('.chayns-icon__weight:not(.chayns-icon__weight--active)'),
     ).toBeVisible();
     await userEvent.keyboard('{ArrowRight}');
     await expect(canvas.getByRole('tab', { name: 'Inbox' })).toHaveFocus();

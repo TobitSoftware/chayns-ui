@@ -120,12 +120,12 @@ export const GhostToggle: Story = {
     await expect(button).toHaveAttribute('aria-pressed', 'true');
     await userEvent.unhover(button);
     await expect(
-      getComputedStyle(button.querySelector('.chayns-button-icon__weight--active')!).display,
+      getComputedStyle(button.querySelector('.chayns-icon__weight--active')!).display,
     ).toBe('flex');
     await expect(
       getComputedStyle(
         button.querySelector(
-          '.chayns-button-icon__weight:not(.chayns-button-icon__weight--active)',
+          '.chayns-icon__weight:not(.chayns-icon__weight--active)',
         )!,
       ).display,
     ).toBe('none');

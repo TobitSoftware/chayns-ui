@@ -179,12 +179,12 @@
   color: var(--on-accent);
 }
 
-.chayns-message-composer .chayns-button-icon,
-.chayns-message-composer__menu .chayns-button-icon {
+.chayns-message-composer .chayns-icon,
+.chayns-message-composer__menu .chayns-icon {
   inline-size: auto;
 }
 
-.chayns-message-composer__send .chayns-button-icon {
+.chayns-message-composer__send .chayns-icon {
   transform: translate(calc(-1.5 * var(--u)), calc(1.5 * var(--u)));
 }
 
@@ -428,7 +428,7 @@
     :hover,
     :active
   ):not(:disabled)
-  .chayns-button-icon__weight:not(.chayns-button-icon__weight--active) {
+  .chayns-icon__weight:not(.chayns-icon__weight--active) {
   display: none;
 }
 
@@ -436,7 +436,7 @@
     :hover,
     :active
   ):not(:disabled)
-  .chayns-button-icon__weight--active {
+  .chayns-icon__weight--active {
   display: inline-flex;
 }
 
@@ -449,31 +449,31 @@
   }
 }
 
-.chayns-message-composer__add--cancel .chayns-button-icon {
+.chayns-message-composer__add--cancel .chayns-icon {
   transform: rotate(45deg);
 }
 
-.chayns-message-composer__chip .chayns-button-icon {
+.chayns-message-composer__chip .chayns-icon {
   font-size: var(--k10);
 }
 
-.chayns-message-composer__add .chayns-button-icon,
-.chayns-message-composer__selector > .chayns-button-icon:last-child {
+.chayns-message-composer__add .chayns-icon,
+.chayns-message-composer__selector > .chayns-icon:last-child {
   font-size: var(--k10);
   transition: transform var(--dur-spring) var(--spring-default);
 }
 
-.chayns-message-composer__add[aria-expanded='true'] .chayns-button-icon {
+.chayns-message-composer__add[aria-expanded='true'] .chayns-icon {
   transform: rotate(45deg);
 }
 
-.chayns-message-composer__selector[aria-expanded='true'] > .chayns-button-icon:last-child {
+.chayns-message-composer__selector[aria-expanded='true'] > .chayns-icon:last-child {
   transform: rotate(180deg);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .chayns-message-composer__add .chayns-button-icon,
-  .chayns-message-composer__selector > .chayns-button-icon:last-child {
+  .chayns-message-composer__add .chayns-icon,
+  .chayns-message-composer__selector > .chayns-icon:last-child {
     transition: none;
   }
 }
@@ -621,7 +621,7 @@
   background: var(--border);
 }
 
-.chayns-message-composer__menu-item[aria-checked='true'] > .chayns-button-icon:last-child {
+.chayns-message-composer__menu-item[aria-checked='true'] > .chayns-icon:last-child {
   flex-shrink: 0;
   width: var(--k16);
   color: var(--accent);

@@ -1,7 +1,7 @@
 import { forwardRef, useLayoutEffect, useRef } from 'react';
 import type { MouseEvent } from 'react';
 
-import ButtonIcon from '../button/button-icon/ButtonIcon.js';
+import Icon from '../icon/Icon.js';
 import type { AccordionHeadProps } from './Accordion.types.js';
 import { useAccordionItemContext } from './AccordionContext.js';
 
@@ -41,7 +41,7 @@ const AccordionHead = forwardRef<HTMLButtonElement, AccordionHeadProps>(function
       type="button"
     >
       <span aria-hidden="true" className="chayns-accordion__chevron">
-        <ButtonIcon icon="fa-chevron-right" />
+        <Icon icon="fa-chevron-right" />
       </span>
       {children}
     </button>
@@ -63,7 +63,7 @@ const AccordionHead = forwardRef<HTMLButtonElement, AccordionHeadProps>(function
         }}
         ref={searchRoot}
       >
-        <ButtonIcon icon="fa-magnifying-glass" />
+        <Icon icon="fa-magnifying-glass" interactive={false} />
         <input {...search} disabled={!isOpen || search.disabled} type="search" />
       </div>
     </div>

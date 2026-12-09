@@ -1,5 +1,5 @@
 import { forwardRef } from 'react';
-import ButtonIcon from '../button/button-icon/ButtonIcon.js';
+import Icon from '../icon/Icon.js';
 import type { BreadcrumbProps } from './Breadcrumb.types.js';
 
 const Breadcrumb = forwardRef<HTMLElement, BreadcrumbProps>(function Breadcrumb(
@@ -24,16 +24,20 @@ const Breadcrumb = forwardRef<HTMLElement, BreadcrumbProps>(function Breadcrumb(
         {items.map((item, index) => (
           <li className="chayns-breadcrumb__item" key={item.href ?? 'current'}>
             {index > 0 ? (
-              <i aria-hidden="true" className="chayns-breadcrumb__separator far fa-chevron-right" />
+              <Icon
+                icon="fa-chevron-right"
+                interactive={false}
+                className="chayns-breadcrumb__separator"
+              />
             ) : null}
             {item.href !== undefined ? (
               <a className="chayns-breadcrumb__link" href={item.href}>
-                {item.icon ? <ButtonIcon icon={item.icon} /> : null}
+                {item.icon ? <Icon icon={item.icon} /> : null}
                 {item.label}
               </a>
             ) : (
               <span aria-current="page" className="chayns-breadcrumb__current">
-                {item.icon ? <ButtonIcon icon={item.icon} /> : null}
+                {item.icon ? <Icon icon={item.icon} interactive={false} /> : null}
                 {item.label}
               </span>
             )}

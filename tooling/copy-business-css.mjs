@@ -18,7 +18,8 @@ const copyTasks = imports.map((importPath) => {
   return readFile(resolve(packageDirectory, 'src', importPath), 'utf8').then((source) => {
     const packagedCss = source.replace(
       importPattern,
-      (_, dependency) => `@import url('./${basename(dependency)}');`,
+      (statement, dependency) =>
+        dependency.startsWith('.') ? `@import url('./${basename(dependency)}');` : statement,
     );
     return writeFile(resolve(outputDirectory, fileName), packagedCss, 'utf8');
   });

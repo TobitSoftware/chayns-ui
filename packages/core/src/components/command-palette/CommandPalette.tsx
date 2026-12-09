@@ -1,7 +1,7 @@
 import { forwardRef, useImperativeHandle, useLayoutEffect, useRef } from 'react';
 import type { KeyboardEvent } from 'react';
 
-import ButtonIcon from '../button/button-icon/ButtonIcon.js';
+import Icon from '../icon/Icon.js';
 import type { CommandPaletteProps } from './CommandPalette.types.js';
 
 const CommandPalette = forwardRef<HTMLDialogElement, CommandPaletteProps>(function CommandPalette(
@@ -103,7 +103,7 @@ const CommandPalette = forwardRef<HTMLDialogElement, CommandPaletteProps>(functi
     >
       <div className="chayns-command-palette__content" inert={!open}>
         <div className="chayns-command-palette__search">
-          <ButtonIcon icon="fa-magnifying-glass" />
+          <Icon icon="fa-magnifying-glass" interactive={false} />
           <input
             type="search"
             ref={inputRef}
@@ -134,7 +134,7 @@ const CommandPalette = forwardRef<HTMLDialogElement, CommandPaletteProps>(functi
                 }}
               >
                 <span className="chayns-command-palette__icon">
-                  <ButtonIcon icon={icon} />
+                  <Icon icon={icon} />
                 </span>
                 <span className="chayns-command-palette__label">
                   <span>{label}</span>

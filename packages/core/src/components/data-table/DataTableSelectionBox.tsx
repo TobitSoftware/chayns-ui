@@ -1,4 +1,5 @@
 import type { ChangeEvent } from 'react';
+import Icon from '../icon/Icon.js';
 
 interface DataTableSelectionBoxProps {
   checked: boolean;
@@ -34,7 +35,7 @@ function DataTableSelectionBox({
         onChange={handleChange}
       />
       <span aria-hidden="true">
-        <i className={mixed ? 'far fa-minus' : 'far fa-check'} />
+        <Icon icon={mixed ? 'fa-minus' : 'fa-check'} interactive={false} />
       </span>
     </label>
   );

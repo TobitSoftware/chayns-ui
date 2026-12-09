@@ -1,13 +1,13 @@
 import { forwardRef } from 'react';
 
 import Badge from '../badge/Badge.js';
-import ButtonIcon from '../button/button-icon/ButtonIcon.js';
+import Icon from '../icon/Icon.js';
 import List from '../list/List.js';
-import type { ButtonIcon as Icon } from '../button/Button.types.js';
+import type { IconName } from '../icon/Icon.types.js';
 import type { BadgeTone } from '../badge/Badge.types.js';
 import type { PriorityRowProps, Priority } from './PriorityRow.types.js';
 
-const markers: Record<Priority, { tone: BadgeTone; icon: Icon }> = {
+const markers: Record<Priority, { tone: BadgeTone; icon: IconName }> = {
   urgent: { tone: 'danger', icon: 'fa-circle-exclamation' },
   important: { tone: 'warning', icon: 'fa-triangle-exclamation' },
   info: { tone: 'neutral', icon: 'fa-circle-info' },
@@ -39,7 +39,7 @@ const PriorityRow = forwardRef<HTMLLIElement, PriorityRowProps>(function Priorit
       data-priority={priority}
     >
       <Badge tone={marker.tone} disableHover>
-        <ButtonIcon icon={marker.icon} /> {priorityLabel}
+        <Icon icon={marker.icon} interactive={false} /> {priorityLabel}
       </Badge>
       <List.Item.Body className="chayns-priority-row__subject">
         <List.Item.Title>{href ? <a href={href}>{subject}</a> : subject}</List.Item.Title>
@@ -47,7 +47,7 @@ const PriorityRow = forwardRef<HTMLLIElement, PriorityRowProps>(function Priorit
       </List.Item.Body>
       {manualLabel ? (
         <span className="chayns-priority-row__manual">
-          <ButtonIcon icon="fa-flag" /> {manualLabel}
+          <Icon icon="fa-flag" interactive={false} /> {manualLabel}
         </span>
       ) : null}
       <time dateTime={dateTime}>{timeLabel}</time>

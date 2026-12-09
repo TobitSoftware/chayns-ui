@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import Button from '../../button/Button.js';
-import ButtonIcon from '../../button/button-icon/ButtonIcon.js';
+import Icon from '../../icon/Icon.js';
 import Attachment from '../../attachment/Attachment.js';
 import type { DictationState } from '../hooks/speech-recognition.js';
 import type { useComposerCapture } from '../hooks/useComposerCapture.js';
@@ -154,7 +154,7 @@ export function ComposerPrompts({
               }
               type="button"
             >
-              {prompt.icon ? <ButtonIcon icon={prompt.icon} /> : null}
+              {prompt.icon ? <Icon icon={prompt.icon} /> : null}
               {prompt.label}
             </button>
           ))}

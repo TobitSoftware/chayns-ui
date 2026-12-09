@@ -3,7 +3,7 @@ import type { ComponentPropsWithRef } from 'react';
 
 import Avatar from '../avatar/Avatar.js';
 import type { AvatarProps } from '../avatar/Avatar.types.js';
-import ButtonIcon from '../button/button-icon/ButtonIcon.js';
+import Icon from '../icon/Icon.js';
 import Checkbox from '../checkbox/Checkbox.js';
 import List from '../list/List.js';
 import type { Priority } from '../priority-row/PriorityRow.types.js';
@@ -58,7 +58,7 @@ const TaskRow = forwardRef<HTMLLIElement, TaskRowProps>(function TaskRow(
         {source ? (
           <List.Item.Description>
             <a href={source.href}>
-              <ButtonIcon icon="fa-link" /> {source.label}
+              <Icon icon="fa-link" /> {source.label}
             </a>
           </List.Item.Description>
         ) : null}

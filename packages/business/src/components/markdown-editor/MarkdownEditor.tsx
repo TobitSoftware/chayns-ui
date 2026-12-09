@@ -1,7 +1,7 @@
 import { EditorContent, useEditor } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
 import { Markdown } from '@tiptap/markdown';
-import { Button, Popup, TextField } from '@chayns-ui/core';
+import { Button, Icon, Popup, TextField } from '@chayns-ui/core';
 import {
   Fragment,
   forwardRef,
@@ -90,19 +90,7 @@ interface ToolbarIconProps {
 }
 
 function ToolbarIcon({ icon, solid }: ToolbarIconProps) {
-  const isBrandIcon = icon.startsWith('fab ') || icon.startsWith('fa-brands ');
-  const isTokenIcon = icon.startsWith('ts-');
-  const iconClassName = isTokenIcon
-    ? icon
-    : isBrandIcon
-      ? `fab ${icon.replace(/^(fab |fa-brands )/, '')}`
-      : icon.replace(/^(fas |far )/, '');
-
-  return (
-    <span aria-hidden="true" className="chayns-markdown-editor__icon">
-      <i className={`${solid ? 'fas' : 'far'} ${iconClassName.replace(/^(far |fas )/, '')}`} />
-    </span>
-  );
+  return <Icon icon={icon} active={solid} className="chayns-markdown-editor__icon" />;
 }
 
 ToolbarIcon.displayName = 'ToolbarIcon';

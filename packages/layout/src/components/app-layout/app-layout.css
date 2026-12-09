@@ -1,3 +1,5 @@
+@import url('@chayns-ui/core/icon.css');
+
 @layer chayns.components {
   .chayns-app-layout {
     display: grid;
@@ -296,11 +298,15 @@
     transform: rotate(180deg);
   }
 
-  .chayns-app-layout__weight {
-    display: inline-flex;
-  }
-
-  .chayns-app-layout__weight--active {
+  :where(
+      .chayns-app-layout__action:active:not(:disabled),
+      .chayns-app-layout__action:hover:not(:disabled),
+      .chayns-app-layout__disclosure:active:not(:disabled),
+      .chayns-app-layout__disclosure:hover:not(:disabled),
+      .chayns-app-layout__collapse:active:not(:disabled),
+      .chayns-app-layout__collapse:hover:not(:disabled)
+    )
+    .chayns-icon__weight:not(.chayns-icon__weight--active) {
     display: none;
   }
 
@@ -312,19 +318,7 @@
       .chayns-app-layout__collapse:active:not(:disabled),
       .chayns-app-layout__collapse:hover:not(:disabled)
     )
-    .chayns-app-layout__weight:not(.chayns-app-layout__weight--active) {
-    display: none;
-  }
-
-  :where(
-      .chayns-app-layout__action:active:not(:disabled),
-      .chayns-app-layout__action:hover:not(:disabled),
-      .chayns-app-layout__disclosure:active:not(:disabled),
-      .chayns-app-layout__disclosure:hover:not(:disabled),
-      .chayns-app-layout__collapse:active:not(:disabled),
-      .chayns-app-layout__collapse:hover:not(:disabled)
-    )
-    .chayns-app-layout__weight--active {
+    .chayns-icon__weight--active {
     display: inline-flex;
   }
 

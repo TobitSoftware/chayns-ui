@@ -1,3 +1,5 @@
+@import url('@chayns-ui/core/icon.css');
+
 @layer chayns.components {
   .chayns-team-talk-input {
     min-inline-size: 0;
@@ -265,19 +267,19 @@
     border-radius: 999px;
   }
 
-  .chayns-team-talk-input__submit .chayns-button-icon i {
+  .chayns-team-talk-input__submit .chayns-icon i {
     transition:
       opacity var(--dur-micro) var(--ease-enter),
       transform var(--dur-spring) var(--spring-default);
   }
 
-  .chayns-team-talk-input__submit .chayns-button-icon i[class~='fa-arrow-up'],
-  .chayns-team-talk-input__submit--send-icon .chayns-button-icon i[class~='fa-thumbs-up'] {
+  .chayns-team-talk-input__submit .chayns-icon i[class~='fa-arrow-up'],
+  .chayns-team-talk-input__submit--send-icon .chayns-icon i[class~='fa-thumbs-up'] {
     opacity: 0;
     transform: scale(var(--motion-scale-swap));
   }
 
-  .chayns-team-talk-input__submit--send-icon .chayns-button-icon i[class~='fa-arrow-up'] {
+  .chayns-team-talk-input__submit--send-icon .chayns-icon i[class~='fa-arrow-up'] {
     opacity: 1;
     transform: none;
   }
@@ -285,7 +287,7 @@
   @media (prefers-reduced-motion: reduce) {
     .chayns-team-talk-input__composer,
     .chayns-team-talk-input__submit,
-    .chayns-team-talk-input__submit .chayns-button-icon i {
+    .chayns-team-talk-input__submit .chayns-icon i {
       transition: none;
     }
   }

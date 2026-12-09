@@ -1,7 +1,7 @@
 import { forwardRef } from 'react';
 import type { ComponentPropsWithRef, ReactNode } from 'react';
 
-import ButtonIcon from '../button/button-icon/ButtonIcon.js';
+import Icon from '../icon/Icon.js';
 
 export interface ComposerFrameProps extends ComponentPropsWithRef<'div'> {
   heading: string;
@@ -22,7 +22,7 @@ const ComposerFrame = forwardRef<HTMLDivElement, ComposerFrameProps>(function Co
     >
       <div className="chayns-composer-frame__header">
         <span className="chayns-composer-frame__heading" role="heading" aria-level={3}>
-          <ButtonIcon icon="fa-pen-to-square" /> {heading}
+          <Icon icon="fa-pen-to-square" interactive={false} /> {heading}
         </span>
         <span className="chayns-composer-frame__status" role="status">
           {status}

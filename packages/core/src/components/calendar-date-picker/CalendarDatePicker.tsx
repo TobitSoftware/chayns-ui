@@ -1,7 +1,7 @@
 import { forwardRef, useLayoutEffect, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 
-import ButtonIcon from '../button/button-icon/ButtonIcon.js';
+import Icon from '../icon/Icon.js';
 import { CALENDAR_WEEKDAYS } from './CalendarDatePicker.types.js';
 import type { CalendarDatePickerProps } from './CalendarDatePicker.types.js';
 import {
@@ -66,7 +66,7 @@ const CalendarDatePicker = forwardRef<HTMLDivElement, CalendarDatePickerProps>(
     return (
       <div className="chayns-calendar-date-picker">
         <div className="chayns-calendar-date-picker__summary" data-empty={!value || undefined}>
-          <ButtonIcon icon="fa-calendar" />
+          <Icon icon="fa-calendar" interactive={false} />
           <span>{value ? labels.formatDate(value) : labels.placeholder}</span>
         </div>
         <div className="chayns-calendar-date-picker__panel">
@@ -77,7 +77,7 @@ const CalendarDatePicker = forwardRef<HTMLDivElement, CalendarDatePickerProps>(
               disabled={isSameMonth(previous, monthDate)}
               onClick={() => setCursor(previous)}
             >
-              <ButtonIcon icon="fa-chevron-left" />
+              <Icon icon="fa-chevron-left" />
             </button>
             <span aria-live="polite" aria-atomic="true">
               {labels.formatMonth(monthDate)}
@@ -88,7 +88,7 @@ const CalendarDatePicker = forwardRef<HTMLDivElement, CalendarDatePickerProps>(
               disabled={isSameMonth(next, monthDate)}
               onClick={() => setCursor(next)}
             >
-              <ButtonIcon icon="fa-chevron-right" />
+              <Icon icon="fa-chevron-right" />
             </button>
           </div>
           <div

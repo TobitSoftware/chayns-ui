@@ -1,7 +1,7 @@
 import { forwardRef } from 'react';
 import type { ComponentPropsWithRef, ReactNode } from 'react';
 
-import ButtonIcon from '../button/button-icon/ButtonIcon.js';
+import Icon from '../icon/Icon.js';
 
 export interface TagProps extends ComponentPropsWithRef<'span'> {
   children: ReactNode;
@@ -17,7 +17,7 @@ const Tag = forwardRef<HTMLSpanElement, TagProps>(function Tag(
       {children}
       {remove ? (
         <button type="button" aria-label={remove.label} onClick={remove.onRemove}>
-          <ButtonIcon icon="fa-xmark" />
+          <Icon icon="fa-xmark" />
         </button>
       ) : null}
     </span>

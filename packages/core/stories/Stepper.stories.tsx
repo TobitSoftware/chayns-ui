@@ -40,10 +40,10 @@ export const Default: Story = {
     for (const button of canvas.getAllByRole('button')) {
       await expect(
         button.querySelector(
-          '.chayns-button-icon__weight:not(.chayns-button-icon__weight--active)',
+          '.chayns-icon__weight:not(.chayns-icon__weight--active)',
         ),
       ).toBeVisible();
-      await expect(button.querySelector('.chayns-button-icon__weight--active')).not.toBeVisible();
+      await expect(button.querySelector('.chayns-icon__weight--active')).not.toBeVisible();
     }
     await userEvent.click(increase);
     await expect(canvas.getByText('3')).toBeVisible();
@@ -52,10 +52,10 @@ export const Default: Story = {
     await expect(increase).toBeDisabled();
     await expect(
       increase.querySelector(
-        '.chayns-button-icon__weight:not(.chayns-button-icon__weight--active)',
+        '.chayns-icon__weight:not(.chayns-icon__weight--active)',
       ),
     ).toBeVisible();
-    await expect(increase.querySelector('.chayns-button-icon__weight--active')).not.toBeVisible();
+    await expect(increase.querySelector('.chayns-icon__weight--active')).not.toBeVisible();
   },
 };
 export const Decimal: Story = {

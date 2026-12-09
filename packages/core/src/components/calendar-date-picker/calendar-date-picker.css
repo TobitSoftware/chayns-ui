@@ -15,7 +15,7 @@
   }
 
   .chayns-calendar-date-picker__summary[data-empty],
-  .chayns-calendar-date-picker__summary .chayns-button-icon {
+  .chayns-calendar-date-picker__summary .chayns-icon {
     color: var(--text-3);
   }
 

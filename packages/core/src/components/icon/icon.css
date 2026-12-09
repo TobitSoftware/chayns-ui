@@ -1,0 +1,76 @@
+@layer chayns.components {
+  .chayns-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 1em;
+    block-size: 1em;
+    flex: none;
+    line-height: 1;
+  }
+
+  .chayns-icon__weight {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .chayns-icon__weight--active {
+    display: none;
+  }
+
+  :where(button, a, [role='button'], [role='tab'], [role='menuitem'], [role='menuitemradio'])
+    .chayns-icon {
+    pointer-events: none;
+  }
+
+  .chayns-icon:active > .chayns-icon__weight:not(.chayns-icon__weight--active) {
+    display: none;
+  }
+
+  .chayns-icon:active > .chayns-icon__weight--active {
+    display: inline-flex;
+  }
+
+  :where(button, a, [role='button'], [role='tab'], [role='menuitem'], [role='menuitemradio']):active:not(
+      :disabled,
+      [aria-disabled='true']
+    )
+    .chayns-icon__weight:not(.chayns-icon__weight--active) {
+    display: none;
+  }
+
+  :where(button, a, [role='button'], [role='tab'], [role='menuitem'], [role='menuitemradio']):active:not(
+      :disabled,
+      [aria-disabled='true']
+    )
+    .chayns-icon__weight--active {
+    display: inline-flex;
+  }
+
+  @media (hover: hover) {
+    .chayns-icon:hover > .chayns-icon__weight:not(.chayns-icon__weight--active) {
+      display: none;
+    }
+
+    .chayns-icon:hover > .chayns-icon__weight--active {
+      display: inline-flex;
+    }
+
+    :where(button, a, [role='button'], [role='tab'], [role='menuitem'], [role='menuitemradio']):hover:not(
+        :disabled,
+        [aria-disabled='true']
+      )
+      .chayns-icon__weight:not(.chayns-icon__weight--active) {
+      display: none;
+    }
+
+    :where(button, a, [role='button'], [role='tab'], [role='menuitem'], [role='menuitemradio']):hover:not(
+        :disabled,
+        [aria-disabled='true']
+      )
+      .chayns-icon__weight--active {
+      display: inline-flex;
+    }
+  }
+}

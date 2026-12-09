@@ -1,3 +1,5 @@
+@import url('../icon/icon.css');
+
 @layer chayns.components {
   .chayns-checkbox {
     display: inline-flex;
@@ -38,7 +40,7 @@
       color var(--dur-micro) var(--ease-enter);
   }
 
-  .chayns-checkbox__control > :is(i, svg) {
+  .chayns-checkbox__control > .chayns-icon {
     opacity: 0;
     transform: scale(var(--motion-scale-mark));
     transition:
@@ -51,7 +53,7 @@
     background: var(--accent);
   }
 
-  .chayns-checkbox__input:checked + .chayns-checkbox__control > :is(i, svg) {
+  .chayns-checkbox__input:checked + .chayns-checkbox__control > .chayns-icon {
     opacity: 1;
     transform: scale(1);
   }
@@ -91,7 +93,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     .chayns-checkbox__control,
-    .chayns-checkbox__control > :is(i, svg) {
+    .chayns-checkbox__control > .chayns-icon {
       transition: none;
     }
   }

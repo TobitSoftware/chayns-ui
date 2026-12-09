@@ -1,4 +1,5 @@
 import type { ComponentPropsWithRef, ReactNode } from 'react';
+import type { IconName } from '../icon/Icon.types.js';
 
 /** Named configuration values; existing literal props and value lists remain supported. */
 export enum ButtonVariants {
@@ -43,7 +44,7 @@ export type ButtonRadius = (typeof BUTTON_RADII)[number];
  * Brands icons are rendered as a single icon and must not be combined with
  * `far` or `fas`.
  */
-export type ButtonIcon = `fa-${string}` | `fab fa-${string}` | `ts-${string}`;
+export type ButtonIcon = IconName;
 
 /**
  * @description Visible content that gives a `Button` its accessible name.

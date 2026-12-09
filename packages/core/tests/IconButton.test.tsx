@@ -11,7 +11,7 @@ describe('IconButton', () => {
     render(<IconButton aria-label="Attach file" icon="fa-paperclip" variant="ghost" />);
 
     const button = screen.getByRole('button', { name: 'Attach file' });
-    const icon = button.querySelector('.chayns-button-icon');
+    const icon = button.querySelector('.chayns-icon');
 
     expect(button).toHaveAttribute('type', 'button');
     expect(icon).toHaveAttribute('aria-hidden', 'true');
@@ -53,11 +53,11 @@ describe('IconButton', () => {
     render(<IconButton aria-label="Favorite" icon="fa-star" variant="primary" />);
 
     const button = screen.getByRole('button', { name: 'Favorite' });
-    const icons = button.querySelectorAll('.chayns-button-icon__weight');
+    const icons = button.querySelectorAll('.chayns-icon__weight');
 
     expect(icons).toHaveLength(2);
     expect(icons[0]?.querySelector('i')).toHaveClass('far', 'fa-star');
-    expect(icons[1]).toHaveClass('chayns-button-icon__weight--active');
+    expect(icons[1]).toHaveClass('chayns-icon__weight--active');
     expect(icons[1]?.querySelector('i')).toHaveClass('fas', 'fa-star');
   });
 

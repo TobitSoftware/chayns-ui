@@ -1,6 +1,6 @@
 import { forwardRef } from 'react';
 
-import ButtonIcon from '../button/button-icon/ButtonIcon.js';
+import Icon from '../icon/Icon.js';
 import type { TimelineProps } from './Timeline.types.js';
 
 const Timeline = forwardRef<HTMLOListElement, TimelineProps>(function Timeline(
@@ -17,7 +17,7 @@ const Timeline = forwardRef<HTMLOListElement, TimelineProps>(function Timeline(
         <li className="chayns-timeline__item" data-tone={tone ?? 'accent'} key={id}>
           <div className="chayns-timeline__connector" aria-hidden="true">
             <span className="chayns-timeline__icon">
-              <ButtonIcon icon={icon} />
+              <Icon icon={icon} interactive={false} />
             </span>
           </div>
           <div className="chayns-timeline__content">

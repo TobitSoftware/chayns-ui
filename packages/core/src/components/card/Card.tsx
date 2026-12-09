@@ -1,7 +1,7 @@
 import { Children, forwardRef, isValidElement } from 'react';
 import type { ReactElement, ReactNode } from 'react';
 
-import ButtonIcon from '../button/button-icon/ButtonIcon.js';
+import Icon from '../icon/Icon.js';
 import type {
   CardContentProps,
   CardFooterProps,
@@ -19,7 +19,7 @@ const CardHeader = forwardRef<HTMLElement, CardHeaderProps>(function CardHeader(
     <header {...headerProps} className={resolvedClassName} ref={ref}>
       {icon ? (
         <span aria-hidden="true" className="chayns-card__header-icon">
-          <ButtonIcon icon={icon} />
+          <Icon icon={icon} />
         </span>
       ) : null}
       <span className="chayns-card__header-content">{children}</span>

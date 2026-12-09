@@ -1,5 +1,5 @@
 import type { RefObject } from 'react';
-import ButtonIcon from '../../button/button-icon/ButtonIcon.js';
+import Icon from '../../icon/Icon.js';
 import Spinner from '../../spinner/Spinner.js';
 import ComposerActionButton from './ComposerActionButton.js';
 import CaptureActions from './CaptureActions.js';
@@ -84,7 +84,7 @@ function ComposerControls({
         onClick={handleMicrophone}
         type="button"
       >
-        <ButtonIcon icon={isDictating && !isPaused ? 'fa-microphone-slash' : 'fa-microphone'} />
+        <Icon icon={isDictating && !isPaused ? 'fa-microphone-slash' : 'fa-microphone'} />
       </ComposerActionButton>
       <ComposerActionButton
         isVisible={!capture.isActive && canSend}
@@ -94,7 +94,7 @@ function ComposerControls({
         onClick={submit}
         type="button"
       >
-        {pending ? <Spinner /> : <ButtonIcon icon="fa-paper-plane" />}
+        {pending ? <Spinner /> : <Icon icon="fa-paper-plane" />}
       </ComposerActionButton>
       <ComposerActionButton
         isVisible={!capture.isActive && !canSend && canVoice && (voice?.state ?? 'idle') === 'idle'}
@@ -107,7 +107,7 @@ function ComposerControls({
         ref={voiceStart}
         type="button"
       >
-        <ButtonIcon icon="fa-waveform-lines" />
+        <Icon icon="fa-waveform-lines" />
       </ComposerActionButton>
       <ComposerActionButton
         isVisible={isDictating}
@@ -117,7 +117,7 @@ function ComposerControls({
         onClick={capture.endDictation}
         type="button"
       >
-        <ButtonIcon icon="fa-check" />
+        <Icon icon="fa-check" />
       </ComposerActionButton>
     </div>
   );

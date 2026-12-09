@@ -11,7 +11,7 @@ import {
 import type { KeyboardEvent, ReactNode } from 'react';
 
 import { composeNativeRefs } from '../../utils/native-ref.js';
-import ButtonIcon from '../button/button-icon/ButtonIcon.js';
+import Icon from '../icon/Icon.js';
 import { TooltipBase } from '../tooltip/Tooltip.js';
 import { SegmentedControlContext, useSegmentedControlContext } from './SegmentedControlContext.js';
 import type { SegmentedControlProps, SegmentProps } from './SegmentedControl.types.js';
@@ -138,7 +138,7 @@ const Segment = forwardRef<HTMLButtonElement, SegmentProps>(function Segment(
       tabIndex={control.entryValue === value ? 0 : -1}
       type="button"
     >
-      {icon ? <ButtonIcon icon={icon} /> : null}
+      {icon ? <Icon icon={icon} /> : null}
       {control.activeLabelOnly ? (
         <>
           <span className="chayns-segmented-control__segment-label" ref={labelRef}>
@@ -248,7 +248,7 @@ const SegmentedControlRoot = forwardRef<HTMLDivElement, SegmentedControlProps>(
         const number = (value: string) => Number.parseFloat(value) || 0;
         const base = buttons.reduce((total, button) => {
           const style = getComputedStyle(button);
-          const icon = button.querySelector<HTMLElement>('.chayns-button-icon');
+          const icon = button.querySelector<HTMLElement>('.chayns-icon');
           return (
             total +
             (icon?.getBoundingClientRect().width ?? 0) +
@@ -283,7 +283,7 @@ const SegmentedControlRoot = forwardRef<HTMLDivElement, SegmentedControlProps>(
       });
       buttons.forEach((button) => {
         observer?.observe(button);
-        const icon = button.querySelector('.chayns-button-icon');
+        const icon = button.querySelector('.chayns-icon');
         if (icon) observer?.observe(icon);
       });
       return () => observer?.disconnect();

@@ -1,6 +1,6 @@
 import { forwardRef } from 'react';
 
-import ButtonIcon from '../button/button-icon/ButtonIcon.js';
+import Icon from '../icon/Icon.js';
 import IconButton from '../icon-button/IconButton.js';
 import type { AgendaEvent, DayAgendaProps } from './DayAgenda.types.js';
 
@@ -21,8 +21,8 @@ function AgendaEventCard({
           {timeLabel} · {sourceLabel}
         </div>
       </div>
-      {kind === 'focus' ? <ButtonIcon icon="fa-lock" /> : null}
-      {kind === 'suggestion' ? <ButtonIcon icon="fa-sparkles" /> : null}
+      {kind === 'focus' ? <Icon icon="fa-lock" interactive={false} /> : null}
+      {kind === 'suggestion' ? <Icon icon="fa-sparkles" interactive={false} /> : null}
     </li>
   );
 }
