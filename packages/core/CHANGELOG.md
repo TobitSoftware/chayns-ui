@@ -1,5 +1,11 @@
 # @chayns-ui/core
 
+## 0.20.1
+
+### Patch Changes
+
+- 21f9576: Explicitly type the Attachment component export to fix TS4023 during TypeScript declaration generation, without changing its public API or runtime behavior.
+
 ## 0.20.0
 
 ### Minor Changes
