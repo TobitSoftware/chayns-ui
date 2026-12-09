@@ -4,7 +4,7 @@
 - Checked: 2026-10-22
 - Component Category: Core
 - Specification: [message-composer-specification.md](message-composer-specification.md)
-- Confirmed decisions: SIDEKICK-001–026, ADR 0004
+- Confirmed decisions: SIDEKICK-001–035, ATTACHMENT-001–002, ADR 0004
 - Open implementation blockers: **0**
 
 The [shared scoped assessment](../sidekick-input/sidekick-input-readiness-assessment.md)
@@ -28,6 +28,15 @@ The authorized implementation and executable stories are now present. See the
 [implementation report](../sidekick-input/sidekick-input-implementation-report.md)
 for automated evidence, existing workspace failures and outstanding manual/design
 acceptance. The preceding READY assessment records authorization, not a release approval.
+
+## Attachment extension — 2026-12-09
+
+ATTACHMENT-001–002 and SIDEKICK-035 authorize MessageComposer to render the
+public Core `Attachment` component from structured file records. The record,
+locale, MIME fallback, action-label and consumer ownership contracts are
+specified in the shared SideKickInput contract and the
+[Attachment readiness assessment](../attachment/attachment-readiness-assessment.md).
+The extension does not add upload or file-selection behavior. The preceding READY assessment records authorization, not a release approval.
 
 
 ## Capture/default revision — 2026-10-23

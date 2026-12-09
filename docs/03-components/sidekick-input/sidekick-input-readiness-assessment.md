@@ -3,7 +3,7 @@
 - Gate Result: **READY**
 - Checked: 2026-10-22
 - Scope: Core RichTextEditor, Core MessageComposer, Business SideKickInput
-- Product / scope decisions: SIDEKICK-001–034; editor boundary ADR 0004
+- Product / scope decisions: SIDEKICK-001–035, ATTACHMENT-001–002; editor boundary ADR 0004
 - Open implementation blockers: **0**
 - Specifications: [RichTextEditor](../rich-text-editor/rich-text-editor-specification.md),
   [MessageComposer](../message-composer/message-composer-specification.md),
@@ -48,7 +48,7 @@ It does **not** mean a not-yet-existing runtime or manual test has passed.
 | Check | Result | Evidence |
 | --- | --- | --- |
 | Specification exists and status | PASS | Three normative READY specifications; accepted R-01/R-02 outcome. |
-| Confirmed decisions and responsible review | PASS | SIDEKICK-001–034, ADR 0004, recorded user answers. |
+| Confirmed decisions and responsible review | PASS | SIDEKICK-001–035, ATTACHMENT-001–002, ADR 0004, recorded user answers. |
 | Purpose/category/use/not-use boundaries | PASS | Generic editing/composition versus AI context/send orchestration; no service ownership. |
 | Anatomy/composition/Context | PASS | Minimal direct API, named item content and wrapper target; no artificial Parts or public Context. |
 | Native semantics/DOM/ref/props | PASS | Editable div primary control, native action buttons, Core-owned lists/menus; ordinary ref versus commandsRef/rootProps. |
@@ -179,3 +179,13 @@ keyboard/screenreader, reduced-motion and final designer checks remain outstandi
 ## Bodywork refresh, 2026-12-03
 
 READY for the user-confirmed motion update to oneLine and twoLine. The current KI & Sidekick section, `resizeSkField` and `.sk-input`, action, menu and Reduced Motion rules establish intrinsic surface height and spring translation, including interruption. Token mapping is in the shared SideKick visual contract. Core/MessageComposer:ReversibleExpansion and StableActionTransitions exercise the shared interaction. Business/SideKickInput:OneLine and Default show the public layouts. The earlier capture-specific manual checks remain outstanding.
+
+## Attachment component extension — 2026-12-09
+
+The user confirmed a reusable Core `Attachment` rendered directly by
+MessageComposer and reused through SideKickInput. The component's standalone
+API, MIME presentation, locale-aware decimal size, accessible download/remove
+actions and screenshot reference have their own bounded READY assessment:
+[Attachment readiness](../attachment/attachment-readiness-assessment.md).
+SideKickInput remains a Core-only mapper and snapshot owner; file picking,
+upload and controlled item updates remain with the consumer.

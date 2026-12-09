@@ -52,6 +52,7 @@ Die Anwendung setzt auf `html` einen Farbmodus (`theme-light`, `theme-dark` oder
 | `DataTable` | `@chayns-ui/core/data-table.css` |
 | `Card` | `@chayns-ui/core/card.css` |
 | `Avatar`, `AvatarGroup` | `@chayns-ui/core/avatar.css` |
+| `Attachment` | `@chayns-ui/core/attachment.css` |
 | `List` | `@chayns-ui/core/list.css` |
 | `Accordion`, `AccordionGroup` | `@chayns-ui/core/accordion.css` |
 | `Popup`, `PopupList` | `@chayns-ui/core/popup.css` |

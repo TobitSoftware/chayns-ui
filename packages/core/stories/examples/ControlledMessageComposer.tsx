@@ -37,11 +37,18 @@ function ControlledMessageComposer(props: Partial<MessageComposerProps>) {
           const files = Array.from(event.currentTarget.files ?? []);
           setAttachments((items) => [
             ...items,
-            ...files.map((file) => ({
-              id: crypto.randomUUID(),
-              content: file.name,
-              removeLabel: `${file.name} entfernen`,
-            })),
+            ...files.map((file) => {
+              const id = crypto.randomUUID();
+              return {
+                id,
+                name: file.name,
+                mimeType: file.type || 'application/octet-stream',
+                size: file.size,
+                locale: 'de-DE',
+                onRemove: () => setAttachments((items) => items.filter((item) => item.id !== id)),
+                removeLabel: `${file.name} entfernen`,
+              };
+            }),
           ]);
           event.currentTarget.value = '';
         }}
@@ -53,9 +60,6 @@ function ControlledMessageComposer(props: Partial<MessageComposerProps>) {
         {...props}
         onAction={handleAction}
         attachments={attachments}
-        onAttachmentRemove={(id) =>
-          setAttachments((items) => items.filter((item) => item.id !== id))
-        }
         prompts={prompts}
         onPrompt={(id) => {
           setPrompt(id);

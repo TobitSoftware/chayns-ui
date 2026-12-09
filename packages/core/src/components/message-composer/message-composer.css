@@ -2,6 +2,7 @@
 @import url('../button/button.css');
 @import url('../avatar/avatar.css');
 @import url('../spinner/spinner.css');
+@import url('../attachment/attachment.css');
 
 .chayns-message-composer {
   min-width: 0;
@@ -264,25 +265,13 @@
 }
 
 .chayns-message-composer__attachments li {
-  display: flex;
-  align-items: start;
   min-width: 0;
   max-width: 100%;
-  padding: var(--sp-2);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--surface);
-  box-shadow: var(--shadow-card);
+  flex: 0 1 24rem;
 }
 
-.chayns-message-composer__attachments li > div {
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-
-.chayns-message-composer__attachments img {
-  max-width: 100%;
-  height: auto;
+.chayns-message-composer__attachments .chayns-attachment {
+  width: 100%;
 }
 
 .chayns-message-composer__error {

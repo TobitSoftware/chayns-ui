@@ -1,6 +1,9 @@
 import type * as React from 'react';
 import type { ButtonIcon } from '../button/Button.types.js';
+import type { ComposerAttachment } from '../attachment/Attachment.types.js';
 import type { RichTextEditorProps } from '../rich-text-editor/RichTextEditor.types.js';
+
+export type { ComposerAttachment } from '../attachment/Attachment.types.js';
 
 export enum MessageComposerLayouts {
   OneLine = 'oneLine',
@@ -17,12 +20,6 @@ export interface ComposerSnippet {
   readonly id: string;
   readonly label: string;
   readonly text: string;
-  readonly disabled?: boolean;
-}
-export interface ComposerAttachment {
-  readonly id: string;
-  readonly content: React.ReactNode;
-  readonly removeLabel: string;
   readonly disabled?: boolean;
 }
 export interface ComposerSelectionItem {
@@ -51,7 +48,6 @@ export interface MessageComposerProps extends RichTextEditorProps {
   labels: ComposerLabels;
   rootProps?: Omit<React.ComponentPropsWithRef<'div'>, 'children' | 'dangerouslySetInnerHTML'>;
   attachments?: readonly ComposerAttachment[];
-  onAttachmentRemove?: (id: string) => void;
   actions?: readonly ComposerAction[];
   onAction?: (id: string) => void;
   prompts?: readonly ComposerAction[];

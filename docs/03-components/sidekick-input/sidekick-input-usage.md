@@ -65,4 +65,8 @@ Diktieren ist bei leerem Feld und Browserunterstützung ohne zusätzliche Konfig
 
 Voice wird nur angeboten, wenn der Consumer `voice={{ onStream: handleStream }}` übergibt. Der Consumer kann zusätzlich `state` und `onEnd` liefern, um Verbindung und Beenden an seinen Transport zu koppeln. Ohne Callback gibt es weder einen Voice-Button noch Mikrofonzugriff dafür.
 
-Business/SideKickInput:Default zeigt die vollständige Oberfläche mit nativen Browser-APIs, externen Prompt-Aktionen, Agent-/Modellwahl und Consumer-eigenem Dateidialog. Attachments zeigt vorausgelieferte Items sowie Auswahl, Entfernen und Snapshot-Übergabe beim Versand. Dateien und Upload bleiben beim Consumer; innerhalb des Feldes übernimmt Core die Anordnung und Entfernen-Steuerung.
+Business/SideKickInput:Default zeigt die vollständige Oberfläche mit nativen Browser-APIs, externen Prompt-Aktionen, Agent-/Modellwahl und Consumer-eigenem Dateidialog. Attachments zeigt vorausgelieferte Items sowie Auswahl, Entfernen und Snapshot-Übergabe beim Versand. Dateien und Upload bleiben beim Consumer; innerhalb des Feldes rendert Core die
+strukturierte `Attachment`-Komponente und ruft das optionale `onRemove` des
+betroffenen Items auf. Die Anwendung aktualisiert danach ihre Attachment-Liste.
+Preview, MIME-Fallback-Icon, Größe, Download-Link und Accessible Names folgen
+dem [Attachment-Vertrag](../attachment/attachment-usage.md).

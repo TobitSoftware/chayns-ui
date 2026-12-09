@@ -15,11 +15,7 @@ export function validateComposer(props: MessageComposerProps) {
   unique(prompts, 'Composer prompts');
   unique(attachments, 'Composer attachments');
   unique(snippets, 'Composer snippets');
-  if (
-    (actions.length && !props.onAction) ||
-    (prompts.length && !props.onPrompt) ||
-    (attachments.length && !props.onAttachmentRemove)
-  )
+  if ((actions.length && !props.onAction) || (prompts.length && !props.onPrompt))
     throw new Error('Composer interactive collections require callbacks.');
   if (selector) {
     unique(selector.groups, 'Composer groups');

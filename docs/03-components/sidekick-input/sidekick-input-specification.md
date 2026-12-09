@@ -22,7 +22,7 @@
     "sidekick-input-visual-contract.md",
     "sidekick-input-acceptance-plan.md"
   ],
-  "checkedOn": "2026-12-03",
+  "checkedOn": "2026-12-09",
   "stories": [
     "Business/SideKickInput:Default",
     "Business/SideKickInput:OneLine",
@@ -44,7 +44,7 @@
 - Specification Status: READY FOR IMPLEMENTATION
 - Owner / Responsible Area: chayns UI; product/design acceptance by the requesting user
 - Design Reference: Bodywork / Muster / KI & Sidekick; checked 2026-10-23
-- Relevant Decisions: SIDEKICK-001–030, CORE native-prop/composition/a11y/i18n rules, ADR 0004
+- Relevant Decisions: SIDEKICK-001–035, ATTACHMENT-001–002, CORE native-prop/composition/a11y/i18n rules, ADR 0004
 - Foundation Dependencies: existing spacing/density/type/color/focus/overlay patterns;
   scoped token transfer and Lexical integration described in the shared contracts
 - Related Components: MessageComposer
@@ -211,7 +211,7 @@ Manual assistive-technology and real-device acceptance remain separate.
   source when enabled, accepted contract and source-backed visual scope.
 - Forbidden assumptions: installed new public exports, internal data retrieval,
   unsupported capture capability, automatic recents/layout transitions or final design.
-- Related decisions: SIDEKICK-001–026 and ADR 0004; accepted reviews R-01/R-02 (SIDEKICK-025/026).
+- Related decisions: SIDEKICK-001–035, ATTACHMENT-001–002 and ADR 0004; accepted reviews R-01/R-02 (SIDEKICK-025/026).
 
 ## Canonical Example
 

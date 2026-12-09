@@ -95,10 +95,15 @@ treatment only to the newly requested areas without a Bodywork design:
   colors, adapt the anchoring to the editor. Text-only labels in the first scope;
   status/error text uses existing text roles. This is reuse of styling/behavior
   patterns, not an instance of SearchBox nested in the editor.
-- **Attachment items:** Core owns a wrapping list above editor, gap sp-2. Item uses
-  existing Card visual language, consumer content bounded to available width, and
-  a separate existing ghost IconButton with the supplied remove name. No fixed
-  thumbnail size, upload bar, file-type catalogue or invented status design.
+- **Attachment items:** Core owns a wrapping list above editor, gap sp-2. The public
+  `Attachment` component follows the user-provided 2026-12-09 screenshot: leading
+  preview or MIME-selected file icon, a flexible name/type/size column and optional
+  trailing download/remove actions. It uses existing surface/border/text/spacing
+  tokens; file selection, upload bar, validation and status design remain external.
+  MIME icon families, decimal byte-size formatting, action semantics and sizing
+  constraints are specified in `../attachment/attachment-specification.md`.
+  ATTACHMENT-003 caps each item at 24rem or the available width, without flex
+  growth; long filenames use ellipsis and a supplementary native title.
 - **Text snippets:** existing ghost Button, before the outer composer surface,
   wrapping with sp-2 gaps and sp-2 separation from it. Full localized labels wrap;
   the composer owns this relationship rather than each Button adding margins.

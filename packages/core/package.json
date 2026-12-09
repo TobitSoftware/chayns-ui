@@ -35,6 +35,7 @@
     "./data-table.css": "./dist/data-table.css",
     "./card.css": "./dist/card.css",
     "./avatar.css": "./dist/avatar.css",
+    "./attachment.css": "./dist/attachment.css",
     "./list.css": "./dist/list.css",
     "./accordion.css": "./dist/accordion.css",
     "./popup.css": "./dist/popup.css",

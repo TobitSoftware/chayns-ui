@@ -153,7 +153,19 @@ export const PromptActions: Story = {
 };
 export const AttachmentsAndSnippets: Story = {
   args: {
-    attachments: [{ id: 'file', content: 'Bericht.pdf', removeLabel: 'Bericht entfernen' }],
+    attachments: [
+      {
+        id: 'file',
+        name: 'Bericht.pdf',
+        mimeType: 'application/pdf',
+        size: 1450000,
+        locale: 'de-DE',
+        downloadUrl: '/files/bericht.pdf',
+        downloadLabel: 'Bericht.pdf herunterladen',
+        onRemove: () => undefined,
+        removeLabel: 'Bericht.pdf entfernen',
+      },
+    ],
     snippets: [{ id: 'review', label: 'Prüfung anfragen', text: 'Bitte prüfe den Bericht.' }],
   },
 };

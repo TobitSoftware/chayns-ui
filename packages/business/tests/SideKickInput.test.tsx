@@ -33,8 +33,15 @@ describe('optimistic Business draft dispatch', () => {
     render(
       <SideKickInput
         {...base}
-        attachments={[{ id: 'attachment', content: 'Report', removeLabel: 'Remove' }]}
-        onAttachmentRemove={() => undefined}
+        attachments={[
+          {
+            id: 'attachment',
+            name: 'Report',
+            mimeType: 'text/plain',
+            size: 128,
+            locale: 'en-US',
+          },
+        ]}
         onSend={onSend}
         onValueChange={onValueChange}
       />,
@@ -117,8 +124,15 @@ describe('optimistic Business draft dispatch', () => {
       ...base,
       value: { version: 1, content: [] },
       allowAttachmentOnly: true,
-      attachments: [{ id: 'file', content: 'File', removeLabel: 'Remove' }],
-      onAttachmentRemove: () => undefined,
+      attachments: [
+        {
+          id: 'file',
+          name: 'File',
+          mimeType: 'text/plain',
+          size: 128,
+          locale: 'en-US',
+        },
+      ],
       onSend,
     };
     const { rerender } = render(<SideKickInput {...props} />);

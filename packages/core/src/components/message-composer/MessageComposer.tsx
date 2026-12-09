@@ -29,7 +29,6 @@ const MessageComposer = forwardRef<HTMLDivElement, MessageComposerProps>(
       labels,
       rootProps,
       attachments = [],
-      onAttachmentRemove,
       actions = [],
       onAction,
       prompts = [],
@@ -155,7 +154,6 @@ const MessageComposer = forwardRef<HTMLDivElement, MessageComposerProps>(
             <ComposerAttachments
               items={attachments}
               isLocked={isLocked}
-              onRemove={onAttachmentRemove}
               preserveRemovedFocus={preserveRemovedFocus}
             />
             <div

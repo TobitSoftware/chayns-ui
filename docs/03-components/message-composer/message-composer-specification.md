@@ -16,6 +16,7 @@
   ],
   "combinations": [
     "RichTextEditor",
+    "Attachment",
     "Button",
     "Avatar",
     "Spinner"
@@ -26,7 +27,7 @@
     "../sidekick-input/sidekick-input-visual-contract.md",
     "../sidekick-input/sidekick-input-acceptance-plan.md"
   ],
-  "checkedOn": "2026-12-03",
+  "checkedOn": "2026-12-09",
   "stories": [
     "Core/MessageComposer:DictationRecording",
     "Core/MessageComposer:DictationWaveform",
@@ -51,7 +52,7 @@
 - Specification Status: READY FOR IMPLEMENTATION
 - Owner / Responsible Area: chayns UI; product/design acceptance by the requesting user
 - Design Reference: Bodywork / Muster / KI & Sidekick; checked 2026-10-23
-- Relevant Decisions: SIDEKICK-001–034, CORE native-prop/composition/a11y/i18n rules, ADR 0004
+- Relevant Decisions: SIDEKICK-001–035, ATTACHMENT-001–002, CORE native-prop/composition/a11y/i18n rules, ADR 0004
 - Foundation Dependencies: existing spacing/density/type/color/focus/overlay patterns;
   scoped token transfer and Lexical integration described in the shared contracts
 - Related Components: RichTextEditor, Button, Avatar, Spinner
@@ -85,8 +86,10 @@ smallest component that owns the needed behavior. Business consumes Core only.
 ## Anatomy, Composition and Context Dependencies
 
 Named declarative item collections describe actions, prompts, snippets, attachments
-and selector groups. Core owns all wrappers, menus, buttons and status UI. Attachment
-content is the single consumer presentation slot inside a Core-owned item. No public
+and selector groups. Core owns all wrappers, menus, buttons and status UI.
+Attachments are structured file records rendered by the public Core `Attachment`
+component. Each record may provide its own removal callback and download URL;
+selection, upload and controlled list updates remain consumer-owned. No public
 Compound tree or arbitrary wrapper children is introduced.
 
 No public Context requirement. Any private Context is an implementation detail and
@@ -161,6 +164,18 @@ contracts. Consumer container owns outer placement; rootProps addresses only the
 composer wrapper. Native className/style remain available but cannot replace owned
 semantics, disable pointer minimums or introduce keyboard/contrast violations.
 
+## Attachment Contract
+
+`attachments` accepts the structured `ComposerAttachment` records documented in
+the [shared contract](../sidekick-input/sidekick-input-contract-review.md). Each
+record includes its ID, file name, MIME type, byte size and explicit locale,
+with optional preview, download link and per-item remove callback. Core renders
+the public `Attachment` component. `onRemove` and `downloadUrl` independently
+control the corresponding actions; each visible action requires its complete
+localized accessible label. The consumer updates the controlled array after
+removal. Draft submission continues to snapshot ordered attachment IDs only.
+Upload, picker, validation, progress, persistence and retry remain external.
+
 ## Loading, Async and Error Contract
 
 The shared contracts define external mention query IDs/results, no internal fetching,
@@ -216,7 +231,7 @@ existing contracts. Completion requires actual new stories and test/manual evide
   source when enabled, accepted contract and source-backed visual scope.
 - Forbidden assumptions: installed new public exports, internal data retrieval,
   unsupported capture capability, automatic recents/layout transitions or final design.
-- Related decisions: SIDEKICK-001–026 and ADR 0004; accepted reviews R-01/R-02 (SIDEKICK-025/026).
+- Related decisions: SIDEKICK-001–035, ATTACHMENT-001–002 and ADR 0004; accepted reviews R-01/R-02 (SIDEKICK-025/026).
 
 ## Canonical Example
 

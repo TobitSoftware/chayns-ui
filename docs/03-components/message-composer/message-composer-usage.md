@@ -30,8 +30,19 @@ import { useState } from 'react';
 import {
   MessageComposer,
   MessageComposerLayouts,
+  type ComposerAttachment,
   type RichTextDocument,
 } from '@chayns-ui/core';
+
+const attachments: ComposerAttachment[] = [
+  {
+    id: 'report',
+    name: 'Tagesbericht.pdf',
+    mimeType: 'application/pdf',
+    size: 245800,
+    locale: 'de-DE',
+  },
+];
 
 function GenericComposer() {
   const [value, setValue] = useState<RichTextDocument>({ version: 1, content: [] });
@@ -43,15 +54,25 @@ function GenericComposer() {
       labels={composerLabels}
       value={value}
       onValueChange={setValue}
+      attachments={attachments}
       onSubmit={() => consumeDraft(value)}
     />
   );
 }
 ```
 
+For attachments, pass structured file data. Each item owns its optional actions;
+the consumer updates the controlled list when `onRemove` runs.
+
 ## Besonderheiten
 
 Native Props/Ref gehen an den Editor; rootProps adressiert ausdrücklich die äußere Hülle. Collections sind extern kontrolliert. Diktierung ist bei leerem Feld und unterstützter Browser-API standardmäßig verfügbar. Mit `dictation={{ disabled: true }}` wird sie ausgeblendet. `dictation.language` überschreibt optional die HTML-/Browsersprache. Voice erscheint nur mit `voice={{ onStream: handleStream }}`; die Komponente gibt einen lebenden MediaStream aus und beendet eigene Tracks. `voice.state` und `voice.onEnd` sind optional. Während aktiver oder pausierter Diktierung bleibt der Editor gesperrt. Alle Texte kommen aufgelöst vom Consumer.
+
+Attachments sind Datei-Daten (`id`, `name`, `mimeType`, Byte-`size` und
+`locale`), keine frei gerenderten `content`-Nodes. MessageComposer zeigt jeweils
+die Core-`Attachment`-Darstellung. Preview, Download-Link und `onRemove` sind
+optional; Entfernen aktualisiert der Consumer über den Callback des Items.
+Download- und Remove-Labels sind vollständige lokalisierte Accessible Names.
 
 
 X verwirft die gesamte Diktier-Sitzung; der Haken übernimmt den finalen Text ohne Versand. Das Mikrofon pausiert und setzt fort. Die Core-Stories DictationRecording und DictationPaused zeigen diese Zustände mit ausdrücklich simulierter Browser-Erkennung.

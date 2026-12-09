@@ -5,21 +5,22 @@ Date: 2026-10-22. Status: **ACCEPTED — SIDEKICK-025/026**.
 The user accepted R-01 (technical/API/distribution/evidence frame) and R-02/V-01
 (functional-first additional visual treatment) through structured questions on
 2026-10-22. This document is normative together with the component specifications.
-SIDEKICK-001–026 remain authoritative. No production code or dependency is added
-as part of the specification work. Examples describe future public exports.
+SIDEKICK-001–035 and ATTACHMENT-001–002 are authoritative for the current scope.
 
 ## 1. Component and distribution boundary
 
 | Public component | Package | Responsibility |
 | --- | --- | --- |
 | RichTextEditor | `@chayns-ui/core` | Generic controlled text/break/atomic-mention editing, query suggestions, selection and history. |
-| MessageComposer | `@chayns-ui/core` | Complete visible composer, attachment presentation/removal, prompt actions, snippet insertion, grouped selector, menus, capture UI and native browser capture. Composes RichTextEditor. |
+| MessageComposer | `@chayns-ui/core` | Complete visible composer, structured Attachment presentation and per-item actions, prompt actions, snippet insertion, grouped selector, menus, capture UI and native browser capture. Composes RichTextEditor. |
 | SideKickInput | `@chayns-ui/business` | Maps agent/model identities and external data/actions into MessageComposer, captures draft snapshots and orchestrates optimistic send. Renders Core only. |
 
-No fourth public component, public Context or public Compound Part is needed. An
-attachment is an exported data item, rendered inside Core-owned item/list structure.
-Its content is a named consumer content slot; its remove button belongs to Core.
-Internal editor nodes, action buttons and menu rows are implementation details.
+The public Core `Attachment` component owns one file's presentation and optional
+native download/remove actions. `MessageComposer` owns its list and renders one
+`Attachment` for each structured record. This is a leaf component, not a public
+Compound Part or Context. Consumers own file selection, upload, validation and
+controlled list updates. Internal editor nodes, action buttons and menu rows
+remain implementation details.
 
 Rejected: extending TextArea with a second editing engine, interactive Badge,
 Business-owned HTML for the composer, and a Compound tree derived only from visual
@@ -40,8 +41,9 @@ Token ownership belongs to the token package; Business adds no tokens/styles.
 
 ## 2. Public content and identity types
 
-The following are accepted TypeScript contracts, not currently exported symbols.
-Use readonly inputs and detached callback payloads; do not mutate consumer objects.
+The following are implemented public TypeScript contracts exported by Core and
+Business. Use readonly inputs and detached callback payloads; do not mutate
+consumer objects.
 
 ```ts
 export enum RichTextNodeTypes {
@@ -205,8 +207,15 @@ export interface ComposerSnippet {
 }
 export interface ComposerAttachment {
   readonly id: string;
-  readonly content: React.ReactNode;
-  readonly removeLabel: string;
+  readonly name: string;
+  readonly mimeType: string;
+  readonly size: number;
+  readonly locale: string;
+  readonly preview?: React.ReactNode;
+  readonly downloadUrl?: string;
+  readonly downloadLabel?: string;
+  readonly onRemove?: () => void;
+  readonly removeLabel?: string;
   readonly disabled?: boolean;
 }
 export interface ComposerSelectionItem {
@@ -235,7 +244,6 @@ export interface MessageComposerProps extends RichTextEditorProps {
   labels: ComposerLabels;
   rootProps?: Omit<React.ComponentPropsWithRef<'div'>, 'children' | 'dangerouslySetInnerHTML'>;
   attachments?: readonly ComposerAttachment[];
-  onAttachmentRemove?: (id: string) => void;
   actions?: readonly ComposerAction[];
   onAction?: (id: string) => void;
   prompts?: readonly ComposerAction[];
@@ -261,11 +269,13 @@ scroll. The selector is optional in either layout; its presence is explicit inst
 of being inferred from chat history. Long/full accessible names are preserved.
 
 Core reports onSubmit without clearing. It never interprets an action ID, changes
-selectedItems, removes attachments/prompts or reorders recents. Attachment content
-is externally supplied noninteractive presentation (for example an image or a Core
-composition); Core supplies the list, bounded item container and separate remove
-button. Upload/progress/error/preview workflows are external. No native file picker,
-hidden upload input, rich file-drop or paste-upload support is implied.
+selectedItems, removes attachments/prompts or reorders recents. Each attachment
+record is rendered by Core `Attachment`; its optional `onRemove` is called by the
+per-item remove action. Download link and remove action labels are complete,
+consumer-localized names. The required locale formats byte size and is not inferred.
+The consumer updates attachment arrays and retains records/resources for retries.
+Upload/progress/error workflows are external. No native file picker, hidden upload
+input, rich file-drop or paste-upload support is implied.
 
 Direct props/ref still target the editor. rootProps targets only the outer wrapper;
 it may supply layout class/style and a wrapper ref, never editor props. Owned child

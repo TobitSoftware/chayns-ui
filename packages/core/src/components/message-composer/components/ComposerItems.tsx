@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import Button from '../../button/Button.js';
 import ButtonIcon from '../../button/button-icon/ButtonIcon.js';
-import IconButton from '../../icon-button/IconButton.js';
+import Attachment from '../../attachment/Attachment.js';
 import type { DictationState } from '../hooks/speech-recognition.js';
 import type { useComposerCapture } from '../hooks/useComposerCapture.js';
 import type {
@@ -9,6 +9,7 @@ import type {
   ComposerAttachment,
   ComposerSnippet,
 } from '../MessageComposer.types.js';
+import type { AttachmentItemProps } from '../../attachment/Attachment.types.js';
 
 export function ComposerSnippets({
   items: snippets,
@@ -43,30 +44,55 @@ ComposerSnippets.displayName = 'ComposerSnippets';
 export function ComposerAttachments({
   items: attachments,
   isLocked,
-  onRemove,
   preserveRemovedFocus,
 }: {
   items: readonly ComposerAttachment[];
   isLocked: boolean;
-  onRemove: ((id: string) => void) | undefined;
   preserveRemovedFocus: (target: HTMLButtonElement, action: () => void) => void;
 }) {
+  const toAttachmentProps = (attachment: ComposerAttachment): AttachmentItemProps => {
+    const base = {
+      name: attachment.name,
+      mimeType: attachment.mimeType,
+      size: attachment.size,
+      locale: attachment.locale,
+      ...(attachment.preview !== undefined ? { preview: attachment.preview } : {}),
+      disabled: isLocked || !!attachment.disabled,
+    };
+    const remove = attachment.onRemove;
+    const handleRemove = () => {
+      if (!remove) return;
+      const target = document.activeElement;
+      if (target instanceof HTMLButtonElement) preserveRemovedFocus(target, remove);
+      else remove();
+    };
+
+    if (attachment.downloadUrl !== undefined) {
+      if (remove)
+        return {
+          ...base,
+          downloadUrl: attachment.downloadUrl,
+          downloadLabel: attachment.downloadLabel,
+          onRemove: handleRemove,
+          removeLabel: attachment.removeLabel,
+        };
+      return {
+        ...base,
+        downloadUrl: attachment.downloadUrl,
+        downloadLabel: attachment.downloadLabel,
+      };
+    }
+    if (remove) return { ...base, onRemove: handleRemove, removeLabel: attachment.removeLabel };
+    return base;
+  };
+
   return (
     <>
       {attachments.length ? (
         <ul className="chayns-message-composer__attachments">
           {attachments.map((attachment) => (
             <li key={attachment.id}>
-              <div>{attachment.content}</div>
-              <IconButton
-                aria-label={attachment.removeLabel}
-                disabled={isLocked || attachment.disabled}
-                icon="fa-xmark"
-                onClick={(event) =>
-                  preserveRemovedFocus(event.currentTarget, () => onRemove?.(attachment.id))
-                }
-                variant="ghost"
-              />
+              <Attachment {...toAttachmentProps(attachment)} />
             </li>
           ))}
         </ul>

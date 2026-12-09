@@ -9,6 +9,8 @@ import type {
 import type { ComposerAction, ComposerAttachment, RichTextDocument } from '@chayns-ui/core';
 import { composerLabels } from '../ComposerLabels.js';
 
+type DemoAttachment = Pick<ComposerAttachment, 'id' | 'name' | 'mimeType' | 'size' | 'locale'>;
+
 const agents: readonly SideKickIdentity[] = [
   { id: 'support', label: 'Support-Agent', shortLabel: 'Support', description: 'Kundenservice' },
   {
@@ -36,13 +38,15 @@ function SideKickDemo({
 }: Partial<SideKickInputProps> & { withAttachment?: boolean }) {
   const [value, setValue] = useState<RichTextDocument>(props.value ?? { version: 1, content: [] });
   const [selection, setSelection] = useState<SideKickSelection>({ kind: 'automatic' });
-  const [attachments, setAttachments] = useState<readonly ComposerAttachment[]>(
+  const [attachments, setAttachments] = useState<readonly DemoAttachment[]>(
     withAttachment
       ? [
           {
             id: 'report',
-            content: 'Projektbericht.pdf',
-            removeLabel: 'Projektbericht.pdf entfernen',
+            name: 'Projektbericht.pdf',
+            mimeType: 'application/pdf',
+            size: 1450000,
+            locale: 'de-DE',
           },
         ]
       : [],
@@ -55,6 +59,12 @@ function SideKickDemo({
     selection.kind === 'automatic'
       ? undefined
       : [...agents, ...models].find((item) => item.id === selection.id);
+  const composerAttachments: ComposerAttachment[] = attachments.map((attachment) => ({
+    ...attachment,
+    onRemove: () =>
+      setAttachments((items) => items.filter((item) => item.id !== attachment.id)),
+    removeLabel: `${attachment.name} entfernen`,
+  }));
 
   return (
     <>
@@ -70,8 +80,10 @@ function SideKickDemo({
             ...items,
             ...files.map((file) => ({
               id: crypto.randomUUID(),
-              content: file.name,
-              removeLabel: `${file.name} entfernen`,
+              name: file.name,
+              mimeType: file.type || 'application/octet-stream',
+              size: file.size,
+              locale: 'de-DE',
             })),
           ]);
           event.currentTarget.value = '';
@@ -85,10 +97,7 @@ function SideKickDemo({
         {...props}
         value={value}
         onValueChange={setValue}
-        attachments={attachments}
-        onAttachmentRemove={(id) =>
-          setAttachments((items) => items.filter((item) => item.id !== id))
-        }
+        attachments={composerAttachments}
         actions={[
           { id: 'images', label: 'Bilder', icon: 'fa-image' },
           { id: 'files', label: 'Dateien', icon: 'fa-paperclip' },
