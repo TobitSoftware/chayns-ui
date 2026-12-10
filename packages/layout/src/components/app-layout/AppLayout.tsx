@@ -144,7 +144,15 @@ const NavigationItem = forwardRef<
     <ItemWrapper
       className={`chayns-app-layout__item${footerItem ? ' chayns-app-layout__footer-item-wrapper' : ''}${isActive ? ' chayns-app-layout__item--active' : ''}`}
     >
-      <div className="chayns-app-layout__row">
+      <div
+        className={[
+          'chayns-app-layout__row',
+          badge && 'chayns-app-layout__row--has-badge',
+          badge && hasChildren && !footerItem && 'chayns-app-layout__row--has-disclosure',
+        ]
+          .filter(Boolean)
+          .join(' ')}
+      >
         {href !== undefined ? (
           <a
             {...(props as ComponentPropsWithRef<'a'>)}

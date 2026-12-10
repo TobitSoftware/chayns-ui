@@ -138,10 +138,9 @@
   .chayns-app-layout__action--has-badge {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-  }
-
-  .chayns-app-layout__action--has-badge-and-icon {
-    grid-template-columns: auto minmax(0, 1fr) auto;
+    box-sizing: border-box;
+    gap: 0;
+    padding-inline: 0;
   }
 
   .chayns-app-layout__label {
@@ -152,21 +151,51 @@
     white-space: nowrap;
   }
 
-  .chayns-app-layout__action--has-badge-and-icon .chayns-app-layout__label {
-    grid-column: 2;
+  .chayns-app-layout__action--has-badge > .chayns-app-layout__label {
+    grid-area: 1 / 1;
+    margin-inline-start: var(--sp-3);
+  }
+
+  .chayns-app-layout__action--has-badge-and-icon > .chayns-app-layout__label {
+    margin-inline-start: calc(var(--sp-3) + var(--icon) + var(--sp-2));
+  }
+
+  .chayns-app-layout__action--has-badge > :where(.chayns-app-layout__icon) {
+    grid-area: 1 / 1;
+    margin-inline-start: var(--sp-3);
+  }
+
+  .chayns-app-layout__row--has-badge {
+    position: relative;
+  }
+
+  .chayns-app-layout__row--has-disclosure :where(.chayns-app-layout__disclosure) {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+  }
+
+  .chayns-app-layout__row--has-disclosure .chayns-app-layout__label {
+    padding-inline-end: var(--ctrl-h);
   }
 
   .chayns-app-layout__badge {
     display: inline-flex;
+    grid-area: 1 / 2;
     align-items: center;
     place-self: stretch end;
     min-inline-size: 0;
     max-inline-size: 100%;
-    transform: translateY(0);
+    margin-inline-end: var(--sp-3);
+    transform: translate(0, 0);
   }
 
-  .chayns-app-layout__action--has-badge-and-icon .chayns-app-layout__badge {
-    grid-column: 3;
+  .chayns-app-layout__row--has-disclosure .chayns-app-layout__badge {
+    transform: translateX(calc(-1 * var(--ctrl-h)));
+  }
+
+  .chayns-app-layout__row--has-disclosure:dir(rtl) .chayns-app-layout__badge {
+    transform: translateX(var(--ctrl-h));
   }
 
   .chayns-app-layout__action .chayns-app-layout__badge > .chayns-badge {
@@ -198,7 +227,7 @@
     }
 
     .chayns-app-layout--collapsed .chayns-app-layout__label--hidden {
-      transition-delay: var(--dur-spring);
+      transition-delay: var(--dur-micro);
     }
   }
 
@@ -385,32 +414,17 @@
   }
 
   .chayns-app-layout--collapsed .chayns-app-layout__action--has-badge {
-    box-sizing: border-box;
-    grid-template-columns: minmax(0, 1fr);
     padding-inline: 0;
   }
 
-  .chayns-app-layout--collapsed .chayns-app-layout__action--has-badge > * {
-    grid-area: 1 / 1;
-  }
-
-  .chayns-app-layout--collapsed .chayns-app-layout__action--has-badge > .chayns-app-layout__icon {
-    margin-inline-start: var(--sp-3);
-  }
-
-  .chayns-app-layout--collapsed .chayns-app-layout__action--has-badge > .chayns-app-layout__label {
-    margin-inline-start: var(--sp-3);
+  .chayns-app-layout--collapsed .chayns-app-layout__row--has-badge .chayns-app-layout__badge {
+    transform: translate(calc(var(--sp-3) + var(--k3)), calc(-50% - var(--sp-2)));
   }
 
   .chayns-app-layout--collapsed
-    .chayns-app-layout__action--has-badge-and-icon
-    > .chayns-app-layout__label {
-    margin-inline-start: calc(var(--sp-3) + var(--icon) + var(--sp-2));
-  }
-
-  .chayns-app-layout--collapsed .chayns-app-layout__badge {
-    margin-inline-end: calc(-1 * var(--k3));
-    transform: translateY(calc(-50% - var(--sp-2)));
+    .chayns-app-layout__row--has-badge:dir(rtl)
+    .chayns-app-layout__badge {
+    transform: translate(calc(-1 * (var(--sp-3) + var(--k3))), calc(-50% - var(--sp-2)));
   }
 
   .chayns-app-layout--collapsed .chayns-app-layout__badge > .chayns-badge {

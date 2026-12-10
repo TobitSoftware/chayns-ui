@@ -1,5 +1,9 @@
 # AppLayout — Component Implementation Readiness Gate
 
+## Navigation label fade correction — 2026-12-10
+
+The user confirmed that labels start fading `--dur-micro` after collapse begins, rather than after `--dur-spring`. The existing `--dur-micro` transition duration and `--ease-exit` easing are unchanged; expansion remains immediate and reduced motion disables the animation. The footer reference checked 2026-11-26 remains applicable except for this user-confirmed timing correction. Storybook evidence: `Layout/AppLayout:NavigationBadges`. No unresolved design-review point remains.
+
 ## Navigation badges — 2026-12-10
 
 READY extends to optional Core `Badge` content on `Navigation.Item`, including nested items. The user-confirmed placement is after the label and before a disclosure control when present; collapsed placement is the upper-end corner with the existing Badge `sm` size. Position motion reuses AppLayout's spring tokens through `transform` and is disabled for reduced motion. The existing Badge owns content and accessible semantics. Reference mapping: Core Badge contract (`#status`, Bodywork checked 2026-09-21); the new placement and collapsed sizing are explicit user decisions, not inferred from Bodywork; geometry uses existing `--ctrl-h` and `--sp-2`, and motion uses `--dur-spring` and `--spring-default`. Storybook evidence: `Layout/AppLayout:NavigationBadges`. No unresolved design-review point remains for this scope.
@@ -9,6 +13,8 @@ The user clarified on 2026-12-10 that navigation badges have no hover effect and
 The user-provided screenshot on 2026-12-10 corrects collapsed placement: the compact badge slightly overlaps the item's upper inline-end edge while remaining visible in the sidebar. The user confirmed compact count geometry in both sidebar states, a `--k20` minimum and a pill for longer content. This supersedes the earlier `sm` sizing decision. The existing count reference checked in Bodywork `#status` on 2026-09-21 establishes the 20px minimum; `--k4`, `--fs-caption` and the pill radius reuse the Badge foundation, while `--k3` overlap and bold count text follow the supplied screenshot. Reduced motion retains the final position without transitions. Storybook evidence: `Layout/AppLayout:NavigationBadges`. No unresolved design-review point remains for this correction.
 
 The user corrected this on 2026-12-10: the badge minimum is `--k18` in both states, and item labels must not shift along with the badge during sidebar transitions. The previous `--k20` minimum is superseded; colors, placement, typography, motion and reduced-motion behavior remain unchanged. Bodywork count reference `#status` was checked 2026-09-21; the size change is the explicit user decision. Storybook evidence: `Layout/AppLayout:NavigationBadges`. No unresolved design-review point remains for this correction.
+
+The user further clarified on 2026-12-10 that badge motion follows a straight path in both directions. The existing spring timing, target geometry and reduced-motion behavior remain unchanged. Storybook evidence: `Layout/AppLayout:NavigationBadges` measures intermediate badge positions with and without icons and disclosure controls. The Bodywork count reference remains the one checked on 2026-09-21; the path correction is an explicit user decision. No unresolved design-review point remains for this correction.
 
 ## Footer divider correction — 2026-12-07
 

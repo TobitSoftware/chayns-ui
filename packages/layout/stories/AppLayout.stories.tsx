@@ -206,6 +206,7 @@ export const NavigationBadges: Story = {
           href="#reports"
           label="Reports"
         />
+        <AppLayout.Navigation.Item badge={<Badge>2</Badge>} label="Projects" />
         <AppLayout.Navigation.Item icon="fa-calendar" label="Without badge" />
         <AppLayout.Navigation.Item label="Without icon" />
       </AppLayout.Navigation>
@@ -251,17 +252,65 @@ export const NavigationBadges: Story = {
     const calendarBadge = calendar.querySelector<HTMLElement>('.chayns-badge');
     if (!calendarBadge) throw new Error('Calendar badge is missing.');
     await expect(calendarBadge.getBoundingClientRect().width).toBeGreaterThan(unit);
+    const projectsBadge = canvas
+      .getByRole('button', { name: 'Projects 2' })
+      .querySelector<HTMLElement>('.chayns-badge');
+    if (!projectsBadge) throw new Error('Projects badge is missing.');
+    const reportsBadge = reports.querySelector<HTMLElement>('.chayns-badge');
+    if (!reportsBadge) throw new Error('Reports badge is missing.');
     await userEvent.hover(badge);
     await expect(getComputedStyle(badge).filter).toBe('none');
-    await userEvent.click(canvas.getByRole('button', { name: 'Collapse navigation' }));
-    await expect(badge).toHaveClass('chayns-badge--md');
-    await expect(Math.abs(labelOffset(action) - iconLabelOffset)).toBeLessThan(1);
-    await expect(Math.abs(labelOffset(reports) - plainLabelOffset)).toBeLessThan(1);
     const layout = action.closest<HTMLElement>('.chayns-app-layout');
     if (!layout) throw new Error('AppLayout is missing.');
-    await Promise.all(
-      layout.getAnimations({ subtree: true }).map((animation) => animation.finished),
-    );
+    const expectStraightPaths = async (toggle: HTMLElement, collapsing: boolean) => {
+      const positions: { x: number; y: number }[][] = [[], [], [], []];
+      let sampling = true;
+      const sampleBadges = () => {
+        [badge, calendarBadge, projectsBadge, reportsBadge].forEach((item, index) => {
+          const rect = item.getBoundingClientRect();
+          positions[index]?.push({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 });
+        });
+        if (sampling) requestAnimationFrame(sampleBadges);
+      };
+      sampleBadges();
+      await userEvent.click(toggle);
+      const label = action.querySelector<HTMLElement>('.chayns-app-layout__label');
+      if (!label) throw new Error('Inbox label is missing.');
+      const fade = label.getAnimations().find((animation) => {
+        const effect = animation.effect;
+        return (
+          effect instanceof KeyframeEffect && effect.getKeyframes().some((key) => 'opacity' in key)
+        );
+      });
+      if (!fade?.effect) throw new Error('Navigation label fade is missing.');
+      const fadeTiming = fade.effect.getTiming();
+      const micro = parseFloat(
+        getComputedStyle(document.documentElement).getPropertyValue('--dur-micro'),
+      );
+      await expect(fadeTiming.delay).toBe(collapsing ? micro : 0);
+      await expect(fadeTiming.duration).toBe(micro);
+      await Promise.all(
+        layout.getAnimations({ subtree: true }).map((animation) => animation.finished),
+      );
+      sampling = false;
+      sampleBadges();
+      for (const path of positions) {
+        const first = path[0];
+        const last = path[path.length - 1];
+        if (!first || !last) throw new Error('Badge positions are missing.');
+        const dx = last.x - first.x;
+        const dy = last.y - first.y;
+        const distance = Math.hypot(dx, dy);
+        const maximumDeviation = Math.max(
+          ...path.map((point) =>
+            distance ? Math.abs(dx * (point.y - first.y) - dy * (point.x - first.x)) / distance : 0,
+          ),
+        );
+        await expect(maximumDeviation).toBeLessThan(2);
+      }
+    };
+    await expectStraightPaths(canvas.getByRole('button', { name: 'Collapse navigation' }), true);
+    await expect(badge).toHaveClass('chayns-badge--md');
     await expect(Math.abs(labelOffset(action) - iconLabelOffset)).toBeLessThan(1);
     await expect(Math.abs(labelOffset(reports) - plainLabelOffset)).toBeLessThan(1);
     await waitFor(async () => {
@@ -278,8 +327,6 @@ export const NavigationBadges: Story = {
       await expect(badgeRect.top).toBeGreaterThanOrEqual(actionRect.top);
       await expect(badgeRect.top).toBeLessThan(actionRect.top + actionRect.height / 2);
     });
-    const reportsBadge = reports.querySelector<HTMLElement>('.chayns-badge');
-    if (!reportsBadge) throw new Error('Reports badge is missing.');
     const reportsRect = reports.getBoundingClientRect();
     const reportsBadgeRect = reportsBadge.getBoundingClientRect();
     await expect(reportsBadgeRect.left).toBeGreaterThanOrEqual(reportsRect.left);
@@ -288,7 +335,7 @@ export const NavigationBadges: Story = {
     );
     await expect(reportsBadgeRect.top).toBeGreaterThanOrEqual(reportsRect.top);
     await expect(reportsBadgeRect.top).toBeLessThan(reportsRect.top + reportsRect.height / 2);
-    await userEvent.click(canvas.getByRole('button', { name: 'Expand navigation' }));
+    await expectStraightPaths(canvas.getByRole('button', { name: 'Expand navigation' }), false);
     await expect(badge).toHaveClass('chayns-badge--md');
     await expect(Math.abs(labelOffset(action) - iconLabelOffset)).toBeLessThan(1);
     await expect(Math.abs(labelOffset(reports) - plainLabelOffset)).toBeLessThan(1);
