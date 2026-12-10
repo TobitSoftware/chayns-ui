@@ -1,4 +1,5 @@
-import type { ComponentPropsWithRef, ReactNode } from 'react';
+import type { Badge as CoreBadge, BadgeProps } from '@chayns-ui/core';
+import type { ComponentPropsWithRef, ReactElement, ReactNode } from 'react';
 
 export interface AppLayoutProps extends Omit<ComponentPropsWithRef<'div'>, 'children'> {
   children: ReactNode;
@@ -13,6 +14,7 @@ export interface NavigationItemContent {
   /** Leading FontAwesome icon; content and routing remain application-owned. */
   icon?: `fa-${string}`;
   label: ReactNode;
+  badge?: ReactElement<BadgeProps, typeof CoreBadge>;
   children?: ReactNode;
   isActive?: boolean;
   /** Omit this item from rendering. */
@@ -26,9 +28,10 @@ export type AppLayoutNavigationItemProps = NavigationItemContent &
         type?: never;
       })
   );
+type OmitBadge<T> = T extends unknown ? Omit<T, 'badge'> : never;
 export type AppLayoutContentProps = ComponentPropsWithRef<'main'>;
 export type AppLayoutFooterProps = ComponentPropsWithRef<'footer'>;
-export type AppLayoutFooterItemProps = AppLayoutNavigationItemProps;
+export type AppLayoutFooterItemProps = OmitBadge<AppLayoutNavigationItemProps>;
 export interface AppLayoutCollapseToggleProps extends Omit<
   ComponentPropsWithRef<'button'>,
   'children' | 'type' | 'aria-label'

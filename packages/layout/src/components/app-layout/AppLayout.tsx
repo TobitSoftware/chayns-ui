@@ -1,5 +1,6 @@
 import {
   Children,
+  cloneElement,
   createContext,
   forwardRef,
   isValidElement,
@@ -99,7 +100,7 @@ const NavigationItem = forwardRef<
   HTMLAnchorElement | HTMLButtonElement,
   AppLayoutNavigationItemProps
 >(function NavigationItem(
-  { children, className, href, icon, isActive = false, isHidden = false, label, ...props },
+  { badge, children, className, href, icon, isActive = false, isHidden = false, label, ...props },
   ref,
 ) {
   const placement = useContext(NavigationContext);
@@ -118,13 +119,21 @@ const NavigationItem = forwardRef<
   const content = (
     <span
       id={`${childrenId}-label`}
-      className={`chayns-app-layout__label${collapsed || footerItem ? ' chayns-app-layout__label--hidden' : ''}`}
+      className={[
+        'chayns-app-layout__label',
+        (collapsed || footerItem) && 'chayns-app-layout__label--hidden',
+      ]
+        .filter(Boolean)
+        .join(' ')}
     >
       {label}
     </span>
   );
+  const badgeContent = badge ? cloneElement(badge, { disableHover: true }) : null;
   const actionClass = [
     'chayns-app-layout__action',
+    badge && 'chayns-app-layout__action--has-badge',
+    badge && icon && 'chayns-app-layout__action--has-badge-and-icon',
     footerItem && 'chayns-app-layout__footer-item',
     className,
   ]
@@ -147,6 +156,12 @@ const NavigationItem = forwardRef<
           >
             {icon ? <AppLayoutIcon icon={icon} /> : null}
             {content}
+            {badgeContent ? (
+              <>
+                {' '}
+                <span className="chayns-app-layout__badge">{badgeContent}</span>
+              </>
+            ) : null}
           </a>
         ) : (
           <button
@@ -163,6 +178,12 @@ const NavigationItem = forwardRef<
           >
             {icon ? <AppLayoutIcon icon={icon} /> : null}
             {content}
+            {badgeContent ? (
+              <>
+                {' '}
+                <span className="chayns-app-layout__badge">{badgeContent}</span>
+              </>
+            ) : null}
           </button>
         )}
         {hasChildren && !collapsed && !footerItem ? (

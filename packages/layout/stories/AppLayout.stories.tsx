@@ -9,6 +9,7 @@ import { AppLayoutCollapseToggle } from './docs/AppLayoutCollapseToggle.js';
 import usage from '../../../docs/03-components/app-layout/app-layout-usage.md?raw';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
+import { Badge } from '@chayns-ui/core';
 
 import { AppLayout } from '../src/components/app-layout/AppLayout.js';
 
@@ -162,6 +163,135 @@ export const FooterNavigation: Story = {
       canvas.getByRole('button', { name: 'Collapse navigation', expanded: true }),
     ).toBeInTheDocument();
     await expectFullWidthDivider();
+  },
+};
+
+export const NavigationBadges: Story = {
+  args: { children: null },
+  decorators: [
+    (Story) => (
+      <div className="chayns-storybook-example-layout">
+        <Story />
+      </div>
+    ),
+  ],
+  render: (args) => (
+    <AppLayout {...args}>
+      <AppLayout.Header>
+        <AppLayout.Logo src={logo} />
+      </AppLayout.Header>
+      <AppLayout.Navigation aria-label="Application navigation">
+        <AppLayout.Navigation.Item
+          badge={
+            <Badge size="md" tone="danger">
+              2
+            </Badge>
+          }
+          icon="fa-inbox"
+          label="Inbox"
+        >
+          <AppLayout.Navigation.Item
+            badge={<Badge tone="warning">2</Badge>}
+            icon="fa-envelope"
+            label="Unread"
+          />
+        </AppLayout.Navigation.Item>
+        <AppLayout.Navigation.Item
+          badge={<Badge tone="success">New</Badge>}
+          icon="fa-calendar"
+          label="Calendar"
+        />
+        <AppLayout.Navigation.Item
+          badge={<Badge tone="warning">123456789</Badge>}
+          href="#reports"
+          label="Reports"
+        />
+        <AppLayout.Navigation.Item icon="fa-calendar" label="Without badge" />
+        <AppLayout.Navigation.Item label="Without icon" />
+      </AppLayout.Navigation>
+      <AppLayout.CollapseToggle
+        collapseLabel="Collapse navigation"
+        expandLabel="Expand navigation"
+      />
+      <AppLayout.Content>Navigation badges remain associated with their items.</AppLayout.Content>
+    </AppLayout>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const action = canvas.getByRole('button', { name: 'Inbox 2' });
+    const badge = action.querySelector<HTMLElement>('.chayns-app-layout__badge .chayns-badge');
+    const navigation = canvas.getByRole('navigation', { name: 'Application navigation' });
+    if (!badge) throw new Error('Navigation badge is missing.');
+    await expect(badge).toHaveClass('chayns-badge--md');
+    await expect(badge).toHaveClass('chayns-badge--hover-disabled');
+    const scale = Number(getComputedStyle(document.documentElement).getPropertyValue('--sf'));
+    const unit = 18 * scale;
+    const reports = canvas.getByRole('link', { name: 'Reports 123456789' });
+    const labelOffset = (element: HTMLElement) => {
+      const label = element.querySelector<HTMLElement>('.chayns-app-layout__label');
+      if (!label) throw new Error('Navigation label is missing.');
+      return label.getBoundingClientRect().left - element.getBoundingClientRect().left;
+    };
+    const iconLabelOffset = labelOffset(action);
+    const plainLabelOffset = labelOffset(reports);
+    await expect(
+      Math.abs(
+        iconLabelOffset - labelOffset(canvas.getByRole('button', { name: 'Without badge' })),
+      ),
+    ).toBeLessThan(1);
+    await expect(
+      Math.abs(
+        plainLabelOffset - labelOffset(canvas.getByRole('button', { name: 'Without icon' })),
+      ),
+    ).toBeLessThan(1);
+    const expandedBadgeRect = badge.getBoundingClientRect();
+    await expect(Math.abs(expandedBadgeRect.width - unit)).toBeLessThan(1);
+    await expect(Math.abs(expandedBadgeRect.height - unit)).toBeLessThan(1);
+    const calendar = canvas.getByRole('button', { name: 'Calendar New' });
+    const calendarBadge = calendar.querySelector<HTMLElement>('.chayns-badge');
+    if (!calendarBadge) throw new Error('Calendar badge is missing.');
+    await expect(calendarBadge.getBoundingClientRect().width).toBeGreaterThan(unit);
+    await userEvent.hover(badge);
+    await expect(getComputedStyle(badge).filter).toBe('none');
+    await userEvent.click(canvas.getByRole('button', { name: 'Collapse navigation' }));
+    await expect(badge).toHaveClass('chayns-badge--md');
+    await expect(Math.abs(labelOffset(action) - iconLabelOffset)).toBeLessThan(1);
+    await expect(Math.abs(labelOffset(reports) - plainLabelOffset)).toBeLessThan(1);
+    const layout = action.closest<HTMLElement>('.chayns-app-layout');
+    if (!layout) throw new Error('AppLayout is missing.');
+    await Promise.all(
+      layout.getAnimations({ subtree: true }).map((animation) => animation.finished),
+    );
+    await expect(Math.abs(labelOffset(action) - iconLabelOffset)).toBeLessThan(1);
+    await expect(Math.abs(labelOffset(reports) - plainLabelOffset)).toBeLessThan(1);
+    await waitFor(async () => {
+      const badgeRect = badge.getBoundingClientRect();
+      const actionRect = action.getBoundingClientRect();
+      const navigationRect = navigation.getBoundingClientRect();
+      const overlap = 3 * scale;
+      await expect(Math.abs(badgeRect.right - actionRect.right - overlap)).toBeLessThan(1);
+      await expect(Math.abs(badgeRect.top - actionRect.top)).toBeLessThan(1);
+      await expect(Math.abs(badgeRect.width - unit)).toBeLessThan(1);
+      await expect(Math.abs(badgeRect.height - unit)).toBeLessThan(1);
+      await expect(badgeRect.left).toBeGreaterThanOrEqual(navigationRect.left);
+      await expect(badgeRect.right).toBeLessThanOrEqual(navigationRect.right);
+      await expect(badgeRect.top).toBeGreaterThanOrEqual(actionRect.top);
+      await expect(badgeRect.top).toBeLessThan(actionRect.top + actionRect.height / 2);
+    });
+    const reportsBadge = reports.querySelector<HTMLElement>('.chayns-badge');
+    if (!reportsBadge) throw new Error('Reports badge is missing.');
+    const reportsRect = reports.getBoundingClientRect();
+    const reportsBadgeRect = reportsBadge.getBoundingClientRect();
+    await expect(reportsBadgeRect.left).toBeGreaterThanOrEqual(reportsRect.left);
+    await expect(reportsBadgeRect.right).toBeLessThanOrEqual(
+      navigation.getBoundingClientRect().right,
+    );
+    await expect(reportsBadgeRect.top).toBeGreaterThanOrEqual(reportsRect.top);
+    await expect(reportsBadgeRect.top).toBeLessThan(reportsRect.top + reportsRect.height / 2);
+    await userEvent.click(canvas.getByRole('button', { name: 'Expand navigation' }));
+    await expect(badge).toHaveClass('chayns-badge--md');
+    await expect(Math.abs(labelOffset(action) - iconLabelOffset)).toBeLessThan(1);
+    await expect(Math.abs(labelOffset(reports) - plainLabelOffset)).toBeLessThan(1);
   },
 };
 

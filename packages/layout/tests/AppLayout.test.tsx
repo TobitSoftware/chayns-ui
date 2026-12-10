@@ -1,6 +1,7 @@
 import { createRef } from 'react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { Badge } from '@chayns-ui/core';
 import { describe, expect, it, vi } from 'vitest';
 import { AppLayout } from '../src/components/app-layout/AppLayout.js';
 
@@ -70,6 +71,35 @@ describe('AppLayout', () => {
     expect(screen.getByRole('button', { name: 'Reports', expanded: false })).toHaveAttribute(
       'aria-expanded',
       'false',
+    );
+  });
+
+  it('renders navigation badges without hover and preserves the supplied size prop', async () => {
+    const user = userEvent.setup();
+    render(
+      <AppLayout>
+        <AppLayout.Navigation aria-label="Main navigation">
+          <AppLayout.Navigation.Item
+            badge={<Badge size="md">4</Badge>}
+            icon="fa-inbox"
+            label="Inbox"
+          >
+            <AppLayout.Navigation.Item badge={<Badge>2</Badge>} label="Unread" />
+          </AppLayout.Navigation.Item>
+        </AppLayout.Navigation>
+        <AppLayout.CollapseToggle collapseLabel="Collapse" expandLabel="Expand" />
+      </AppLayout>,
+    );
+
+    const inboxAction = screen.getByRole('button', { name: 'Inbox 4' });
+    const badge = inboxAction.querySelector('.chayns-app-layout__badge .chayns-badge');
+    expect(badge).toHaveClass('chayns-badge--md', 'chayns-badge--hover-disabled');
+    await user.click(screen.getByRole('button', { name: 'Inbox', expanded: false }));
+    expect(screen.getByRole('button', { name: 'Unread 2' })).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Collapse' }));
+    expect(inboxAction.querySelector('.chayns-app-layout__badge .chayns-badge')).toHaveClass(
+      'chayns-badge--md',
     );
   });
 
