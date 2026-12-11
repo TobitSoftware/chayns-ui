@@ -16,10 +16,8 @@ const copyTasks = imports.map((importPath) => {
   flattenedCss = flattenedCss.replace(importPath, `./${fileName}`);
 
   return readFile(resolve(packageDirectory, 'src', importPath), 'utf8').then((source) => {
-    const packagedCss = source.replace(
-      importPattern,
-      (statement, dependency) =>
-        dependency.startsWith('.') ? `@import url('./${basename(dependency)}');` : statement,
+    const packagedCss = source.replace(importPattern, (statement, dependency) =>
+      dependency.startsWith('.') ? `@import url('./${basename(dependency)}');` : statement,
     );
     return writeFile(resolve(outputDirectory, fileName), packagedCss, 'utf8');
   });

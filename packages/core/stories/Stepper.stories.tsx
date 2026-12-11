@@ -39,9 +39,7 @@ export const Default: Story = {
     const increase = canvas.getByRole('button', { name: 'Anzahl erhöhen' });
     for (const button of canvas.getAllByRole('button')) {
       await expect(
-        button.querySelector(
-          '.chayns-icon__weight:not(.chayns-icon__weight--active)',
-        ),
+        button.querySelector('.chayns-icon__weight:not(.chayns-icon__weight--active)'),
       ).toBeVisible();
       await expect(button.querySelector('.chayns-icon__weight--active')).not.toBeVisible();
     }
@@ -51,9 +49,7 @@ export const Default: Story = {
     await userEvent.click(increase);
     await expect(increase).toBeDisabled();
     await expect(
-      increase.querySelector(
-        '.chayns-icon__weight:not(.chayns-icon__weight--active)',
-      ),
+      increase.querySelector('.chayns-icon__weight:not(.chayns-icon__weight--active)'),
     ).toBeVisible();
     await expect(increase.querySelector('.chayns-icon__weight--active')).not.toBeVisible();
   },

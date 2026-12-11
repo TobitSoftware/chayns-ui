@@ -14,15 +14,18 @@ describe('Attachment', () => {
     );
 
     expect(screen.getByText(name)).toHaveAttribute('title', name);
-    rerender(
-      <Attachment locale="de-DE" mimeType="application/pdf" name="Neu.pdf" size={1024} />,
-    );
+    rerender(<Attachment locale="de-DE" mimeType="application/pdf" name="Neu.pdf" size={1024} />);
     expect(screen.getByText('Neu.pdf')).toHaveAttribute('title', 'Neu.pdf');
   });
 
   it('uses the MIME fallback icon and shows localized type and decimal size', () => {
     const { container } = render(
-      <Attachment locale="de-DE" mimeType="text/plain; charset=utf-8" name="Bericht.txt" size={2458} />,
+      <Attachment
+        locale="de-DE"
+        mimeType="text/plain; charset=utf-8"
+        name="Bericht.txt"
+        size={2458}
+      />,
     );
 
     expect(container.querySelector('.fa-file-lines')).toBeInTheDocument();
@@ -61,9 +64,7 @@ describe('Attachment', () => {
   });
 
   it('scales a rounded decimal value into the next unit', () => {
-    render(
-      <Attachment locale="en-US" mimeType="text/plain" name="Report.txt" size={999950} />,
-    );
+    render(<Attachment locale="en-US" mimeType="text/plain" name="Report.txt" size={999950} />);
 
     expect(screen.getByText('TXT · 1 MB')).toBeInTheDocument();
   });
@@ -137,9 +138,7 @@ describe('Attachment', () => {
     expect(screen.getByRole('button', { name: 'Download report' })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Remove report' })).not.toBeInTheDocument();
 
-    rerender(
-      <Attachment {...base} onRemove={() => undefined} removeLabel="Remove report" />,
-    );
+    rerender(<Attachment {...base} onRemove={() => undefined} removeLabel="Remove report" />);
     expect(screen.queryByRole('button', { name: 'Download report' })).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Remove report' })).toBeInTheDocument();
   });
@@ -174,7 +173,14 @@ describe('Attachment', () => {
   it('forwards native div props and ref', () => {
     const ref = createRef<HTMLDivElement>();
     render(
-      <Attachment data-purpose="file" locale="en-US" mimeType="text/plain" name="Report" ref={ref} size={0} />,
+      <Attachment
+        data-purpose="file"
+        locale="en-US"
+        mimeType="text/plain"
+        name="Report"
+        ref={ref}
+        size={0}
+      />,
     );
 
     expect(ref.current).toHaveAttribute('data-purpose', 'file');
@@ -201,7 +207,13 @@ describe('Attachment', () => {
     expect(() =>
       render(
         // @ts-expect-error intentionally missing required action label
-        <Attachment onDownload={() => undefined} locale="en-US" mimeType="application/pdf" name="Report" size={0} />,
+        <Attachment
+          onDownload={() => undefined}
+          locale="en-US"
+          mimeType="application/pdf"
+          name="Report"
+          size={0}
+        />,
       ),
     ).toThrow('Attachment requires a localized downloadLabel when onDownload is set.');
     expect(() =>

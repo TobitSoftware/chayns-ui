@@ -32,18 +32,26 @@
     display: inline-flex;
   }
 
-  :where(button, a, [role='button'], [role='tab'], [role='menuitem'], [role='menuitemradio']):active:not(
-      :disabled,
-      [aria-disabled='true']
-    )
+  :where(
+      button,
+      a,
+      [role='button'],
+      [role='tab'],
+      [role='menuitem'],
+      [role='menuitemradio']
+    ):active:not(:disabled, [aria-disabled='true'])
     .chayns-icon__weight:not(.chayns-icon__weight--active) {
     display: none;
   }
 
-  :where(button, a, [role='button'], [role='tab'], [role='menuitem'], [role='menuitemradio']):active:not(
-      :disabled,
-      [aria-disabled='true']
-    )
+  :where(
+      button,
+      a,
+      [role='button'],
+      [role='tab'],
+      [role='menuitem'],
+      [role='menuitemradio']
+    ):active:not(:disabled, [aria-disabled='true'])
     .chayns-icon__weight--active {
     display: inline-flex;
   }
@@ -57,18 +65,26 @@
       display: inline-flex;
     }
 
-    :where(button, a, [role='button'], [role='tab'], [role='menuitem'], [role='menuitemradio']):hover:not(
-        :disabled,
-        [aria-disabled='true']
-      )
+    :where(
+        button,
+        a,
+        [role='button'],
+        [role='tab'],
+        [role='menuitem'],
+        [role='menuitemradio']
+      ):hover:not(:disabled, [aria-disabled='true'])
       .chayns-icon__weight:not(.chayns-icon__weight--active) {
       display: none;
     }
 
-    :where(button, a, [role='button'], [role='tab'], [role='menuitem'], [role='menuitemradio']):hover:not(
-        :disabled,
-        [aria-disabled='true']
-      )
+    :where(
+        button,
+        a,
+        [role='button'],
+        [role='tab'],
+        [role='menuitem'],
+        [role='menuitemradio']
+      ):hover:not(:disabled, [aria-disabled='true'])
       .chayns-icon__weight--active {
       display: inline-flex;
     }

@@ -29,8 +29,7 @@ type DownloadActionProps =
   | { onDownload?: never; downloadLabel?: never };
 
 type RemoveActionProps =
-  | { onRemove: () => void; removeLabel: string }
-  | { onRemove?: never; removeLabel?: never };
+  { onRemove: () => void; removeLabel: string } | { onRemove?: never; removeLabel?: never };
 
 export type AttachmentItemProps = AttachmentBaseProps & DownloadActionProps & RemoveActionProps;
 

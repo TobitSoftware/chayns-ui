@@ -69,7 +69,8 @@ describe('MarkdownEditor', () => {
     );
     expect(
       buttons.every(
-        (button) => button.querySelectorAll('.chayns-markdown-editor__icon.chayns-icon').length === 1,
+        (button) =>
+          button.querySelectorAll('.chayns-markdown-editor__icon.chayns-icon').length === 1,
       ),
     ).toBe(true);
     expect(buttons.every((button) => button.tagName.toLowerCase() === 'button')).toBe(true);

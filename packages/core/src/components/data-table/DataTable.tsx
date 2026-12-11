@@ -69,9 +69,7 @@ const DataTable = forwardRef<HTMLTableElement, DataTableProps>(function DataTabl
       >
         {column.label}
         {direction && (
-          <Icon
-            icon={direction === 'ascending' ? 'fa-arrow-up-long' : 'fa-arrow-down-long'}
-          />
+          <Icon icon={direction === 'ascending' ? 'fa-arrow-up-long' : 'fa-arrow-down-long'} />
         )}
       </button>
     );

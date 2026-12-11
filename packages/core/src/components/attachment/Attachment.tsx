@@ -103,8 +103,13 @@ const getMimePresentation = (mimeType: string) => {
   const subtype = normalized.split('/')[1] ?? normalized;
   const shortName =
     shortTypeNames[normalized] ??
-    (normalized.startsWith('image/') || normalized.startsWith('audio/') || normalized.startsWith('video/')
-      ? subtype.replace(/^x-/, '').replace(/\+xml$/, '').toUpperCase()
+    (normalized.startsWith('image/') ||
+    normalized.startsWith('audio/') ||
+    normalized.startsWith('video/')
+      ? subtype
+          .replace(/^x-/, '')
+          .replace(/\+xml$/, '')
+          .toUpperCase()
       : normalized);
 
   return { icon, normalized, shortName };
@@ -122,11 +127,7 @@ const formatFileSize = (size: number, locale: string) => {
     value /= 1000;
     unitIndex += 1;
   }
-  if (
-    unitIndex > 0 &&
-    unitIndex < units.length - 1 &&
-    Math.round(value * 10) / 10 >= 1000
-  ) {
+  if (unitIndex > 0 && unitIndex < units.length - 1 && Math.round(value * 10) / 10 >= 1000) {
     value /= 1000;
     unitIndex += 1;
   }

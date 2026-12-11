@@ -124,9 +124,7 @@ export const GhostToggle: Story = {
     ).toBe('flex');
     await expect(
       getComputedStyle(
-        button.querySelector(
-          '.chayns-icon__weight:not(.chayns-icon__weight--active)',
-        )!,
+        button.querySelector('.chayns-icon__weight:not(.chayns-icon__weight--active)')!,
       ).display,
     ).toBe('none');
     await userEvent.keyboard(' ');

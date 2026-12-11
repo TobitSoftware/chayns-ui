@@ -61,8 +61,7 @@ function SideKickDemo({
       : [...agents, ...models].find((item) => item.id === selection.id);
   const composerAttachments: ComposerAttachment[] = attachments.map((attachment) => ({
     ...attachment,
-    onRemove: () =>
-      setAttachments((items) => items.filter((item) => item.id !== attachment.id)),
+    onRemove: () => setAttachments((items) => items.filter((item) => item.id !== attachment.id)),
     removeLabel: `${attachment.name} entfernen`,
   }));
 
