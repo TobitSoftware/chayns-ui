@@ -22,6 +22,7 @@
   "stories": [
     "Layout/Tabs:WorkspaceTabs",
     "Layout/Tabs:Underline",
+    "Layout/Tabs:UnderlineWithEnlargedText",
     "Layout/Tabs:ScrollableWithoutScrollbar",
     "Layout/Tabs:Reorderable",
     "Layout/Tabs:UnderlineReorderable",
@@ -202,6 +203,10 @@ confirmed 2px height, `--k6` bottom offset and 6-unit extension on both sides.
 Position and width follow the selected native button, including horizontal scrolling,
 resize, density, changed labels and dynamic/reordered/disabled entries. Its only
 animated property is transform (translation and scale), 220ms with the entry curve.
+The indicator has the measured target width in CSS layout. Transform interpolates
+from the previous rendered bounds to that width during a selection change.
+Storybook `UnderlineWithEnlargedText` checks both edges with enlarged text,
+fractional zoom and keyboard selection in a horizontally scrollable list.
 Geometry is measured on selection and relevant layout changes, not on animation
 frames. Initial placement and layout corrections are immediate. Tab-local after
 pseudo-elements provide the same static underline until a shared indicator is ready.

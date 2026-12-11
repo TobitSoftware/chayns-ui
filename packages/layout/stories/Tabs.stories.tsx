@@ -8,8 +8,9 @@ import EditableTabs from './examples/EditableTabs.js';
 import editableSource from './examples/EditableTabs.tsx?raw';
 import usage from '../../../docs/03-components/tabs/tabs-usage.md?raw';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, userEvent, within } from 'storybook/test';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { useState } from 'react';
+import type { CSSProperties } from 'react';
 
 import { Tabs } from '../src/components/tabs/Tabs.js';
 import { TabsAppearances } from '../src/components/tabs/Tabs.types.js';
@@ -81,6 +82,50 @@ export const Underline: Story = {
     await userEvent.keyboard('{Delete}{Backspace}');
     await expect(calendar).toHaveAttribute('aria-selected', 'true');
     await expect(canvas.getByRole('tabpanel')).toHaveTextContent('Your calendar');
+    await waitForTabPanels(canvasElement);
+  },
+};
+
+export const UnderlineWithEnlargedText: Story = {
+  args: { ...Underline.args },
+  render: (args) => (
+    <div style={{ zoom: 1.5, maxInlineSize: 320, '--fs-body': '2rem' } as CSSProperties}>
+      <Tabs {...args}>
+        <Tabs.List aria-label="Ansichten">
+          <Tabs.Tab value="inbox">Posteingang</Tabs.Tab>
+          <Tabs.Tab value="calendar">Kalender</Tabs.Tab>
+          <Tabs.Tab value="tasks">Offene Aufgaben</Tabs.Tab>
+        </Tabs.List>
+        <Tabs.Panel value="inbox">Nachrichten</Tabs.Panel>
+        <Tabs.Panel value="calendar">Termine</Tabs.Panel>
+        <Tabs.Panel value="tasks">Aufgabenliste</Tabs.Panel>
+      </Tabs>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const list = canvas.getByRole('tablist');
+    const indicator = list.querySelector('.chayns-tabs__indicator');
+    if (!indicator) throw new Error('Tabs underline is missing.');
+
+    const checkUnderline = () =>
+      waitFor(async () => {
+        const selected = canvas.getByRole('tab', { selected: true });
+        const bounds = selected.getBoundingClientRect();
+        const line = indicator.getBoundingClientRect();
+        const extension =
+          -parseFloat(getComputedStyle(selected, '::after').insetInlineStart) *
+          (selected.currentCSSZoom ?? 1);
+        await expect(Math.abs(line.left - (bounds.left - extension))).toBeLessThan(1);
+        await expect(Math.abs(line.right - (bounds.right + extension))).toBeLessThan(1);
+        await expect(indicator).toBeVisible();
+      });
+
+    await checkUnderline();
+    await userEvent.click(canvas.getByRole('tab', { name: 'Posteingang' }));
+    await userEvent.keyboard('{End}');
+    await expect(canvas.getByRole('tab', { name: 'Offene Aufgaben' })).toHaveFocus();
+    await checkUnderline();
     await waitForTabPanels(canvasElement);
   },
 };

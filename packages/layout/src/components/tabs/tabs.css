@@ -223,7 +223,6 @@
     position: absolute;
     inset-block-end: var(--k6);
     left: 0;
-    inline-size: 1px;
     block-size: 2px;
     background: currentcolor;
     color: var(--accent);
