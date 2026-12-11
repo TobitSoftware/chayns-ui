@@ -151,6 +151,13 @@ Accessibility ist funktionale Korrektheit und MUST mindestens [WCAG 2.2 AA](../0
 * Programmatic Focus, Focus-Begrenzung und Fokuswiederherstellung MUST einen funktionalen, spezifizierten Grund haben. Für komplexe Patterns darf kein Focus-Verhalten geraten werden.
 * Zoom, Reflow, lokalisierte Textlängen, Pointer/Touch und `prefers-reduced-motion` MUST gemäß [Accessibility](../02-design-system/accessibility.md) und den betreffenden Foundations berücksichtigt werden.
 
+### Skalierung und gemessene Geometrie
+
+* Für Breiten, Höhen und Ausrichtung zuerst intrinsisches CSS-Layout verwenden. Ein sichtbarer Indikator hat seine tatsächliche Zielgröße im Layout. Für eine Animation darf `transform` zwischen den tatsächlichen Start- und Zielmaßen interpolieren.
+* Wenn JavaScript Geometrie übernehmen muss, Nachkommastellen bis zur Ausgabe beibehalten und alle Eingaben im gleichen Koordinatensystem halten. `offsetWidth`, `offsetHeight` und `offsetLeft` liefern gerundete Werte. Ihre Rundung summiert sich bei wiederholten Abständen. Viewport-Rechtecke berücksichtigen Transformationen und CSS-Zoom. Vor der Übernahme in lokale CSS-Maße die Koordinaten umrechnen. `devicePixelRatio` gehört zur Umrechnung in physische Pixel, etwa beim Canvas-Backing-Store.
+* Neue oder geänderte geometrieabhängige Komponenten benötigen einen Browser-Regressionstest mit gebrochenen Maßen. Je nach Komponente prüft er Ausrichtung, Reflow, Scrollen oder Bedienbarkeit bei vergrößertem Text und nach Änderungen von Auswahl, Inhalt oder Layout. Assertions verwenden gerenderte Maße mit einer kleinen Subpixel-Toleranz.
+* Für die Freigabe visueller Änderungen zusätzlich die betroffenen Zustände bei 100 % und 150 % Windows-Anzeigeskalierung, mit Browser-Zoom, mit bis zu 200 % Textvergrößerung sowie bei 320 CSS-Pixeln verfügbarer Breite prüfen. Lange lokalisierte Inhalte, Text-Spacing und die betroffenen Dichten einbeziehen. Die geprüften Kombinationen dokumentieren. Browser-Emulation liefert zusätzliche Regressionsevidenz. Native Windows-Anzeigeskalierung muss auf Windows geprüft werden.
+
 Eine bekannte WCAG-2.2-AA-Verletzung in Core UI blockiert die Veröffentlichung. Das [Accessibility Implementation Gate](../../AGENTS.md#accessibility-implementation-gate) gilt für Core, Layout und Business.
 
 ## 11. Motion Contract
