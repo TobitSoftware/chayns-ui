@@ -71,6 +71,140 @@ const Trigger = forwardRef<HTMLButtonElement, PopupTriggerProps>(function Trigge
     </button>
   );
 });
+
+export function PopupContextualTrigger({
+  children,
+  enabled,
+  longPress,
+}: {
+  children: React.ReactNode;
+  enabled: boolean;
+  longPress: boolean;
+}) {
+  const popup = usePopup('ContextualTrigger');
+  if (!isValidElement<ComponentPropsWithRef<'button'>>(children)) {
+    throw new Error('Contextual PopupList requires a single button trigger.');
+  }
+  const child = children;
+  const childRef = child.props.ref;
+  const setTriggerElement = popup.setTriggerElement;
+  const ref = useMemo(
+    () => composeNativeRefs(childRef, setTriggerElement),
+    [childRef, setTriggerElement],
+  );
+  const touch = useRef<{
+    id: number;
+    x: number;
+    y: number;
+    timer: ReturnType<typeof setTimeout>;
+  } | null>(null);
+  const suppress = useRef(false);
+  const suppressContext = useRef(false);
+  const cancel = useCallback(() => {
+    if (touch.current) clearTimeout(touch.current.timer);
+    touch.current = null;
+  }, []);
+  useEffect(() => {
+    const pointerDown = (event: PointerEvent) => {
+      if (event.pointerType === 'touch' && touch.current && event.pointerId !== touch.current.id) {
+        cancel();
+      }
+    };
+    document.addEventListener('pointerdown', pointerDown, true);
+    return () => {
+      cancel();
+      document.removeEventListener('pointerdown', pointerDown, true);
+    };
+  }, [cancel]);
+  const available = enabled && !child.props.disabled;
+  // eslint-disable-next-line react-hooks/refs
+  return cloneElement(child, {
+    ref,
+    'aria-controls': child.props['aria-controls'] ?? popup.contentId,
+    'aria-haspopup': available ? 'menu' : undefined,
+    'aria-expanded': available ? popup.open : undefined,
+    onClick: (event) => {
+      if (suppress.current) {
+        suppress.current = false;
+        event.preventDefault();
+        event.stopPropagation();
+        return;
+      }
+      child.props.onClick?.(event);
+    },
+    onContextMenu: (event) => {
+      child.props.onContextMenu?.(event);
+      if (touch.current && !event.defaultPrevented) {
+        event.preventDefault();
+        return;
+      }
+      if (suppressContext.current) {
+        suppressContext.current = false;
+        event.preventDefault();
+        return;
+      }
+      if (!available || event.defaultPrevented) return;
+      event.preventDefault();
+      popup.setOpen(true);
+    },
+    onKeyDown: (event) => {
+      suppress.current = false;
+      suppressContext.current = false;
+      child.props.onKeyDown?.(event);
+      if (!available || event.defaultPrevented) return;
+      if (event.key === 'ContextMenu' || (event.shiftKey && event.key === 'F10')) {
+        event.preventDefault();
+        popup.setOpen(true);
+      }
+    },
+    onPointerDown: (event) => {
+      child.props.onPointerDown?.(event);
+      if (event.isPrimary) {
+        suppress.current = false;
+        suppressContext.current = false;
+      }
+      if (
+        !available ||
+        !longPress ||
+        event.defaultPrevented ||
+        event.pointerType !== 'touch' ||
+        !event.isPrimary
+      )
+        return;
+      cancel();
+      const { pointerId, clientX, clientY } = event;
+      touch.current = {
+        id: pointerId,
+        x: clientX,
+        y: clientY,
+        timer: setTimeout(() => {
+          touch.current = null;
+          suppress.current = true;
+          suppressContext.current = true;
+          popup.setOpen(true);
+        }, 500),
+      };
+    },
+    onPointerMove: (event) => {
+      child.props.onPointerMove?.(event);
+      const current = touch.current;
+      if (
+        current &&
+        (event.defaultPrevented ||
+          Math.hypot(event.clientX - current.x, event.clientY - current.y) > 5)
+      )
+        cancel();
+    },
+    onPointerUp: (event) => {
+      child.props.onPointerUp?.(event);
+      cancel();
+    },
+    onPointerCancel: (event) => {
+      child.props.onPointerCancel?.(event);
+      cancel();
+    },
+  });
+}
 const Content = forwardRef<HTMLDivElement, PopupContentProps>(function Content(
   { children, ...props },
   ref,

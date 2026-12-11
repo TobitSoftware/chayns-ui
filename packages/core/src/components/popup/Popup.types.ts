@@ -24,8 +24,13 @@ export interface PopupListItem {
   text: string;
   onClick: () => void;
 }
-export interface PopupListProps {
+interface PopupListBaseProps {
   trigger: ReactNode;
   items: PopupListItem[];
   className?: string;
 }
+export type PopupListProps = PopupListBaseProps &
+  (
+    | { contextual: true; longPress?: boolean; menuLabel: string }
+    | { contextual?: false; longPress?: never; menuLabel?: never }
+  );

@@ -9,6 +9,7 @@ import editableSource from './examples/EditableTabs.tsx?raw';
 import usage from '../../../docs/03-components/tabs/tabs-usage.md?raw';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, within } from 'storybook/test';
+import { useState } from 'react';
 
 import { Tabs } from '../src/components/tabs/Tabs.js';
 import { TabsAppearances } from '../src/components/tabs/Tabs.types.js';
@@ -181,4 +182,127 @@ export const AttachedWithIcons: Story = {
 export const UnderlineWithIcons: Story = {
   ...AttachedWithIcons,
   args: { ...AttachedWithIcons.args, appearance: TabsAppearances.Underline },
+};
+
+export const ScrollableWithoutScrollbar: Story = {
+  args: { children: null },
+  render: () => (
+    <>
+      {[TabsAppearances.Attached, TabsAppearances.Underline].map((appearance) => (
+        <div
+          key={appearance}
+          style={{
+            width: 200,
+            background:
+              appearance === TabsAppearances.Underline ? 'var(--surface)' : 'var(--accent)',
+          }}
+        >
+          <Tabs appearance={appearance} defaultValue="one">
+            <Tabs.List aria-label={appearance}>
+              {['one', 'two', 'three', 'four', 'five'].map((value) => (
+                <Tabs.Tab key={value} value={value}>
+                  {`Tab ${value}`}
+                </Tabs.Tab>
+              ))}
+            </Tabs.List>
+            {['one', 'two', 'three', 'four', 'five'].map((value) => (
+              <Tabs.Panel key={value} value={value}>
+                {`Content ${value}`}
+              </Tabs.Panel>
+            ))}
+          </Tabs>
+        </div>
+      ))}
+    </>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    for (const appearance of [TabsAppearances.Attached, TabsAppearances.Underline]) {
+      const list = canvas.getByRole('tablist', { name: appearance });
+      await expect(getComputedStyle(list).overflowX).toBe('auto');
+      await expect(getComputedStyle(list).scrollbarWidth).toBe('none');
+      await expect(getComputedStyle(list, '::-webkit-scrollbar').display).toBe('none');
+      await expect(list.scrollWidth).toBeGreaterThan(list.clientWidth);
+      list.scrollLeft = list.scrollWidth;
+      await expect(list.scrollLeft).toBeGreaterThan(0);
+      const first = within(list).getByRole('tab', { name: 'Tab one' });
+      first.focus();
+      await userEvent.keyboard('{End}');
+      await expect(within(list).getByRole('tab', { name: 'Tab five' })).toHaveFocus();
+      await waitForTabPanels(canvasElement);
+    }
+  },
+};
+
+function ReorderExample({ appearance }: { appearance: TabsAppearances }) {
+  const [values, setValues] = useState(['Inbox', 'Calendar', 'Tasks', 'Notes', 'Archive']);
+  return (
+    <div style={{ maxWidth: 350 }}>
+      <p
+        style={{
+          color: appearance === TabsAppearances.Attached ? 'var(--on-accent)' : 'var(--text)',
+        }}
+      >
+        Reihenfolge: Kontextmenü öffnen oder Alt + Umschalt + Pfeiltasten verwenden.
+      </p>
+      <Tabs
+        appearance={appearance}
+        defaultValue="Inbox"
+        reorderLabels={{
+          menu: 'Tab verschieben',
+          moveLeft: 'Nach links verschieben',
+          moveRight: 'Nach rechts verschieben',
+          instructions:
+            'Zum Verschieben Alt und Umschalt mit einer Pfeiltaste drücken oder das Kontextmenü öffnen.',
+          announcement: (value, index, total) => `${value}, Position ${index + 1} von ${total}`,
+        }}
+        onReorderError={(error) => console.error(error)}
+        onReorder={(value, index) => {
+          setValues((current) => {
+            const next = current.filter((entry) => entry !== value);
+            next.splice(index, 0, value);
+            return next;
+          });
+          return Promise.resolve(true);
+        }}
+      >
+        <Tabs.List aria-label="Arbeitsbereiche">
+          {values.map((value) => (
+            <Tabs.Tab key={value} value={value}>
+              {value}
+            </Tabs.Tab>
+          ))}
+        </Tabs.List>
+        {values.map((value) => (
+          <Tabs.Panel key={value} value={value}>
+            {value}
+          </Tabs.Panel>
+        ))}
+      </Tabs>
+    </div>
+  );
+}
+
+export const Reorderable: Story = {
+  args: { children: null },
+  render: () => <ReorderExample appearance={TabsAppearances.Attached} />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const inbox = canvas.getByRole('tab', { name: 'Inbox' });
+    inbox.focus();
+    await userEvent.keyboard('{Alt>}{Shift>}{ArrowRight}{/Shift}{/Alt}');
+    await expect(canvas.getByText('Inbox, Position 2 von 5')).toBeInTheDocument();
+    await expect(inbox).toHaveFocus();
+    await expect(inbox).toHaveAttribute('aria-selected', 'true');
+    await userEvent.keyboard('{Shift>}{F10}{/Shift}');
+    const body = within(document.body);
+    await userEvent.click(body.getByRole('menuitem', { name: 'Nach rechts verschieben' }));
+    await expect(canvas.getByText('Inbox, Position 3 von 5')).toBeInTheDocument();
+  },
+};
+
+export const UnderlineReorderable: Story = {
+  ...Reorderable,
+  args: { children: null, appearance: TabsAppearances.Underline },
+  render: () => <ReorderExample appearance={TabsAppearances.Underline} />,
 };

@@ -96,3 +96,37 @@ consumer child compatibility, native/ref/event contracts and test acceptance.
 The existing Bodywork reference, tokens, accessible label and Reduced Motion are
 unchanged. AttachedWithIcons/UnderlineWithIcons provide evidence. No new public
 Icon component or unresolved design-review point exists.
+
+## Hidden scrollbar — 2026-12-10
+
+READY for hiding the scrollbar in both appearances while keeping existing horizontal
+scrolling and keyboard navigation. The user explicitly requested the visual
+correction; the checked reference and existing geometry, tokens, states and Reduced
+Motion remain otherwise unchanged. Storybook `ScrollableWithoutScrollbar` covers
+overflow and keyboard access in both appearances. No design-review point remains
+for this bounded change.
+
+## Optional reordering — 2026-12-10
+
+NOT READY. The specification records the confirmed ownership and input decisions,
+but the user-approved PopupList extension differs from its existing click-trigger
+contract and needs its own specification and readiness assessment.
+At that time the remaining interaction and accessibility details required
+clarification and review; see the later implementation scope below.
+
+## Reordering clarifications — 2026-12-11
+
+The specification now records callback acceptance, error reporting, supersession,
+focus, announcement, event cancellation, gesture interruption and the user's
+explicit existing-PopupList visual reference. The subsequent implementation scope
+below records the completed assessment.
+
+## Reordering implementation scope — 2026-12-11
+
+READY for the bounded reorder implementation contract and its contextual PopupList
+dependency documented in the respective specifications. The user explicitly
+authorized technical decisions within that scope and the existing PopupList visuals.
+The checked references, states, token mapping, Reduced Motion and required new
+Storybook evidence are recorded there. No unresolved design-review item remains
+within this scope. READY authorizes implementation, not a release claim; browser,
+keyboard, screenreader and visual verification remain mandatory.

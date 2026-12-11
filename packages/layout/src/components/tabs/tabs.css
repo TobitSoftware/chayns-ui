@@ -1,4 +1,5 @@
 @import url('@chayns-ui/core/icon.css');
+@import url('@chayns-ui/core/popup.css');
 
 @layer chayns.components {
   .chayns-tabs__icon {
@@ -27,6 +28,11 @@
     overflow-x: auto;
     padding-inline-end: var(--k8);
     background: transparent;
+    scrollbar-width: none;
+  }
+
+  .chayns-tabs__list::-webkit-scrollbar {
+    display: none;
   }
 
   .chayns-tabs__tab {
@@ -47,6 +53,40 @@
     font-weight: 500;
     color: var(--on-accent);
     cursor: pointer;
+  }
+
+  .chayns-tabs__reorder-marker {
+    position: absolute;
+    inset-block: 0;
+    left: 0;
+    z-index: 2;
+    inline-size: 2px;
+    background: var(--on-accent);
+    pointer-events: none;
+  }
+
+  .chayns-tabs__reorder-marker[hidden] {
+    display: none;
+  }
+
+  .chayns-tabs--underline .chayns-tabs__reorder-marker {
+    background: var(--accent);
+  }
+
+  @media (forced-colors: active) {
+    .chayns-tabs__reorder-marker,
+    .chayns-tabs--underline .chayns-tabs__reorder-marker {
+      background: Highlight;
+    }
+  }
+
+  .chayns-tabs__sr-only {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
   .chayns-tabs__tab--active {
@@ -124,11 +164,6 @@
     block-size: auto;
     overflow-y: hidden;
     padding-inline: var(--k6);
-    scrollbar-width: none;
-  }
-
-  .chayns-tabs--underline .chayns-tabs__list::-webkit-scrollbar {
-    display: none;
   }
 
   .chayns-tabs--underline .chayns-tabs__tab {

@@ -11,6 +11,14 @@ export const TABS_APPEARANCES = ['attached', 'underline'] as const;
 export type TabsAppearance = (typeof TABS_APPEARANCES)[number];
 
 /** Peer content views; use navigation links for routes and SegmentedControl for settings. */
+export interface TabsReorderLabels {
+  menu: string;
+  moveLeft: string;
+  moveRight: string;
+  instructions: string;
+  announcement: (value: string, index: number, total: number) => string;
+}
+
 export interface TabsProps extends Omit<ComponentPropsWithRef<'div'>, 'children'> {
   children: ReactNode;
   /** attached joins a panel surface; underline switches peer views on one shared surface. */
@@ -18,6 +26,9 @@ export interface TabsProps extends Omit<ComponentPropsWithRef<'div'>, 'children'
   value?: string;
   defaultValue?: string;
   onValueChange?: (value: string) => void;
+  onReorder?: (value: string, index: number) => Promise<boolean>;
+  onReorderError?: (error: unknown, value: string, index: number) => void;
+  reorderLabels?: TabsReorderLabels;
 }
 export type TabsListProps = ComponentPropsWithRef<'div'>;
 export interface TabsTabProps extends Omit<

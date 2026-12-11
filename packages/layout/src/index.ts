@@ -18,5 +18,6 @@ export type {
   TabsListProps,
   TabsPanelProps,
   TabsProps,
+  TabsReorderLabels,
   TabsTabProps,
 } from './components/tabs/Tabs.types.js';

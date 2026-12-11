@@ -31,3 +31,9 @@ import { PopupList } from '@chayns-ui/core';
 ## Besonderheiten
 
 PopupList übernimmt Menu-Semantik und fokussiert beim Öffnen die erste Aktion. Pfeiltasten sowie Home/End navigieren. Aktivieren einer Aktion und Escape schließen mit Fokus-Rückkehr zum Trigger. Die zugrunde liegende Popup-Struktur bleibt ein Implementierungsdetail; im Verbrauchscode werden keine zusätzlichen Popup-Parts um PopupList gelegt.
+
+Mit `contextual` und einem lokalisierten `menuLabel` öffnet PopupList über
+Rechtsklick oder die Kontextmenü-Taste beziehungsweise Umschalt+F10, ohne den
+normalen Klick des vorhandenen Button-Triggers zu verändern. `longPress` aktiviert
+zusätzlich langes Drücken auf Touch-Geräten. Der Trigger muss Button-Props und Ref
+an sein natives Button-Element weiterreichen.

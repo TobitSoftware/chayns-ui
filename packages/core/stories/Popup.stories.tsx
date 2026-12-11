@@ -74,6 +74,34 @@ export const KeyboardNavigation: Story = {
   },
 };
 
+export const Contextual: Story = {
+  render: () => (
+    <PopupList
+      contextual
+      longPress
+      menuLabel="Aktionen"
+      items={[...defaultItems]}
+      trigger={
+        <button className="chayns-button chayns-button--primary" type="button">
+          Kontextziel
+        </button>
+      }
+    />
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const body = within(document.body);
+    const trigger = canvas.getByRole('button', { name: 'Kontextziel' });
+    await userEvent.click(trigger);
+    await expect(body.queryByRole('menu')).toBeNull();
+    await userEvent.keyboard('{Shift>}{F10}{/Shift}');
+    await expect(body.getByRole('menu', { name: 'Aktionen' })).toBeVisible();
+    await expect(body.getByRole('menuitem', { name: 'Später senden' })).toHaveFocus();
+    await userEvent.keyboard('{Escape}');
+    await expect(trigger).toHaveFocus();
+  },
+};
+
 export const BaseComposition: Story = {
   render: () => (
     <Popup>

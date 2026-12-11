@@ -22,6 +22,9 @@
   "stories": [
     "Layout/Tabs:WorkspaceTabs",
     "Layout/Tabs:Underline",
+    "Layout/Tabs:ScrollableWithoutScrollbar",
+    "Layout/Tabs:Reorderable",
+    "Layout/Tabs:UnderlineReorderable",
     "Layout/Tabs:UnderlineEditable",
     "Layout/Tabs:AutomaticSelection",
     "Layout/Tabs:AttachedWithIcons",
@@ -294,3 +297,152 @@ hover/pressed/disabled/focus, density/theme and source visibility.
 
 The checked Bodywork reference and token mapping above remain unchanged; the user
 confirmed this API mapping, not a visual deviation. No design-review gap remains.
+
+## Scrollbar visibility — user correction 2026-12-10
+
+Both appearances hide the horizontal scrollbar while retaining horizontal overflow,
+scrolling and keyboard access to off-screen tabs. This changes neither geometry
+nor the existing selection, motion and Reduced Motion contracts. The correction
+is the user's explicit override of the checked reference above; it introduces no
+new tokens. Storybook `ScrollableWithoutScrollbar` exercises both appearances,
+overflow and keyboard access. No design-review point remains for this correction.
+
+## Optional reordering draft — 2026-12-10
+
+The user requested optional reordering of individual tabs. The application owns the
+order and opts in through `onReorder(tabValue, newIndex)` on Tabs, receiving the
+tab value and its new zero-based index in the complete tab order. The callback
+returns a Promise indicating acceptance or rejection. With reordering enabled,
+`reorderLabels` requires localized `menu`, `moveLeft`, `moveRight`, `instructions`
+and `announcement` values from the application.
+The announcement function receives the tab value, zero-based index and total
+number of tabs.
+Enabled tabs are movable across disabled
+tabs, which cannot themselves be moved. Mouse dragging, Alt+Shift+Left/Right,
+and a menu opened by secondary click, long press on touch, Context Menu key or
+Shift+F10 are requested. Touch uses the menu rather than dragging. The application
+provides localized menu text, position announcements and Screenreader instructions,
+as well as visible instructions outside Tabs. Only after the application accepts
+the proposed order, including a delayed update, is the position announced. For
+drag and keyboard requests, the moved tab is focused after acceptance unless the
+user has since intentionally moved focus elsewhere; menu actions return focus
+immediately as described below. Selection remains unchanged. A newer reorder
+request replaces an outstanding proposal; the application must not apply
+superseded results. During drag a 2px-wide
+vertical insertion line spans the list height; the order changes only on drop.
+The dragged tab is also shown as the native browser drag preview following the
+pointer. Drag initiation follows the browser's threshold rather than a fixed 5px.
+Dragging within 24px of either list edge
+scrolls horizontally at a constant 240px per second. Escape or release outside
+the list cancels the drag. Touch long press opens the menu after 500ms, unless
+movement exceeds 5px. The menu is anchored to the tab and omits actions that
+cannot move it farther at either end. Its two movement actions use left and right
+arrow icons, respectively. With only one tab, no reorder menu or action is offered.
+The application owns error notification and any retry when a reorder is rejected
+or the callback fails.
+
+### Clarifications — 2026-12-11
+
+`onReorder` returns `Promise<boolean>`: `true` means the application has decided
+to apply the proposed index; Tabs also waits until the rendered order actually
+places the tab at that index before announcing it. `false` produces no position
+announcement; the application owns notification. The required
+`onReorderError(error, tabValue, newIndex)` reports Promise failures, including
+failures of superseded requests. The application decides whether to display them.
+A newer request supersedes a pending one; removal, disabling or unmount also
+invalidates pending confirmation. The application discards superseded results.
+Accepted moves are announced in a polite live region, with the localized
+`announcement(tabValue, index, total)`. Existing `aria-describedby` references
+are preserved and the localized reorder instructions appended.
+
+Consumer drag and pointer handlers run first; `preventDefault()` cancels the
+corresponding internal action. Escape or native drag cancellation removes the
+marker without calling `onReorder`. A drag cannot start on the remove affordance,
+which retains its existing click behavior. A drop at the original position does
+not invoke the callback or announce a position. The insertion marker moves without
+animation, including under Reduced Motion, and uses `Highlight` in forced colors.
+Its foreground is `--on-accent` for Attached and `--accent` for Underline.
+When reorder is enabled Tabs owns the native `draggable` attribute; disabled tabs
+offer no reorder menu or action. Adding, removing or externally reordering tabs
+during a drag cancels it without calling `onReorder`.
+Focus and selection may differ after drag: the accepted tab may receive focus
+without changing selection, including if focus was outside Tabs when drag started,
+unless focus has since been intentionally moved. Opening a menu for an unselected
+tab does not change selection. Keyboard moves preserve focus unless the user has
+since moved it elsewhere. The existing PopupList implementation and its states are
+the user-approved visual reference for the menu while Bodywork is unavailable.
+The user authorized the implementer to decide and document purely technical
+details, such as ref composition, internal request identity and event cleanup,
+within these confirmed contracts and existing project patterns. This does not
+authorize inventing visual, interaction or accessibility behavior.
+
+The user subsequently selected Core PopupList instead of ContextMenu, and approved
+extending it to open without toggling on the tab's normal click. Long-press support
+is opt-in. This is not an implementation contract yet: the current PopupList always
+toggles on trigger click. Its extension needs its own specification and readiness
+assessment. Menu ownership, gesture interruption, edge-scroll boundaries and
+event composition remain open. Closing the menu returns focus to the originating
+tab except after outside pointer or Tab intentionally moves focus elsewhere. After
+a menu action, focus returns immediately, even while acceptance is pending, and is
+not moved again when the update is confirmed.
+The tab retains its panel `aria-controls` relationship; the menu is additionally
+indicated by `aria-haspopup` and `aria-expanded`.
+Keyboard and assistive-technology behavior, focus after consumer acceptance or
+rejection and announcement timing need a complete accessible contract and review.
+The subsequent implementation contract and readiness assessment supersede this
+initial draft.
+
+## Reorder implementation contract — 2026-12-11
+
+This addendum resolves the earlier NOT READY draft to the extent specified here.
+Tabs accepts either no reorder props or all of `onReorder(value, index):
+Promise<boolean>`, `onReorderError(error, value, index)` and `reorderLabels:
+{ menu, moveLeft, moveRight, instructions, announcement(value, index, total) }`.
+The application renders the order and is responsible for serializing or discarding
+superseded asynchronous results. Tab values must be unique and stable. The index
+counts every tab, including disabled ones; only enabled tabs may initiate a move.
+Boundary moves and unchanged drops do nothing. Add and remove remain independent.
+
+Root owns request identities, the polite live region and instructions. Requests
+are superseded by newer requests and invalidated by target removal, disabling or
+unmount. A successful latest request is announced exactly once when both its
+Promise resolves true and the committed DOM order has its target at the requested
+index, regardless of which happens first. False clears that request. Promise
+rejections invoke the supplied error callback even for superseded requests. The
+application reports failure and applies no stale result. Focus is never reclaimed
+after an intervening intentional focus change. A menu action restores its target
+immediately; accepted keyboard moves retain focus; accepted mouse drags focus
+their target unless focus has intentionally moved in the meantime.
+
+The native Tab button owns its `draggable` state only when reordering is enabled,
+retains its native ref and selection semantics, and appends the instruction ID to
+consumer `aria-describedby`. PopupList contextual mode supplies the menu using
+the existing button and preserves its panel `aria-controls`. Consumer event handlers
+run before corresponding component handling and can prevent it. Alt+Shift+Left
+or Right proposes one physical position; unmodified arrows retain selection
+navigation. Contextual menu actions propose one position, omit unavailable
+directions, use left/right arrow icons and return focus immediately. Disabled tabs
+and a single-tab list expose no menu actions. PopupList owns menu semantics.
+
+Mouse native drag uses the browser preview and threshold; only the list containing
+the dragged tab accepts the drop. The target slot is determined by the pointer
+relative to tab midpoints; remove the dragged tab from the calculation before
+deriving the final index. The marker spans the list height and is 2px wide, using
+`--on-accent` for Attached, `--accent` for Underline and `Highlight` in forced
+colors; it is noninteractive and never animated. Within 24px of either list edge
+the list scrolls at 240px/s, clamped to its scroll range. On drop, escape, native
+drag cancellation, unmount or a change to the list's tab order, clean up drag,
+marker and scrolling. Only an in-list changed drop invokes the callback. A drag
+cannot originate on the removal affordance. Native touch scrolling remains possible;
+touch long press follows the PopupList contract.
+
+The existing checked Tabs states and token mapping above and the user-approved
+existing PopupList design are the reference; Bodywork returned 404 on 2026-12-10.
+No new motion or density token is introduced. Existing stories `WorkspaceTabs`,
+`UnderlineEditable` and `ScrollableWithoutScrollbar` cover the unchanged states;
+`Reorderable` and `UnderlineReorderable` demonstrate both appearances,
+consumer-owned ordering, keyboard and menu. Automated tests must cover requests,
+rejections, supersession, target disappearance, handler cancellation and regressions.
+Browser verification must cover pointer/touch cancellation, scrolling, forced
+colors, contrast, zoom/reflow and reduced motion. Keyboard and screenreader checks
+are required before release; automated checks alone are insufficient.

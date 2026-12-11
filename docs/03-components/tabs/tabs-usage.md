@@ -43,6 +43,18 @@ Darstellungen ohne zusätzlichen Icon-Wrapper im Verbrauchscode.
 
 ## Besonderheiten
 
+Die Tab-Leiste zeigt keine Scrollbar; bei Überlauf bleibt sie horizontal scrollbar.
+Auch die Tastaturnavigation erreicht Tabs außerhalb des sichtbaren Bereichs.
+
+Optionales Umordnen wird mit `onReorder`, `onReorderError` und `reorderLabels`
+gemeinsam aktiviert. Die Anwendung verwaltet die Reihenfolge und gibt nach ihrer
+Entscheidung `Promise<boolean>` zurück; ältere Anfragen darf sie nicht nach
+neueren übernehmen. Der Index zählt alle Tabs und beginnt bei null. Die Anwendung
+stellt die lokalisierten Menünamen, Bedienhinweise und Positionsansagen sowie
+eine sichtbare Anleitung außerhalb der Tabs bereit. Maus-Drag, Alt+Umschalt und
+Pfeiltasten sowie das Kontextmenü stehen zur Verfügung; Touch nutzt langen Druck.
+[Reorderable](?path=/story/layout-tabs--reorderable) zeigt die Integration.
+
 Die Anwendung verwaltet dynamische Einträge. `onRemove` je Tab macht ihn entfernbar;
 ohne Callback fehlen Entfernen-Symbol und Delete/Backspace-Aktion. Hinzufügen gibt
 es nur mit einem komponierten `Tabs.Add`. [UnderlineEditable](?path=/story/layout-tabs--underline-editable)

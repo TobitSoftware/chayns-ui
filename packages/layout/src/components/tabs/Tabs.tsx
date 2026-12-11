@@ -3,6 +3,9 @@ import Panel from './TabsPanel.js';
 import { TabsContext, useTabs } from './TabsContext.js';
 import useElementRef from './hooks/useElementRef.js';
 import TabsIcon from './tabs-icon/TabsIcon.js';
+import useTabsReorder from './hooks/useTabsReorder.js';
+import { PopupList } from '@chayns-ui/core';
+import type { PopupListItem } from '@chayns-ui/core';
 import { forwardRef, useCallback, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import type { TabsAddProps, TabsProps, TabsTabProps } from './Tabs.types.js';
@@ -19,6 +22,17 @@ const Tab = forwardRef<HTMLButtonElement, TabsTabProps>(function Tab(
     onKeyDown?.(event);
     if (event.defaultPrevented) return;
 
+    if (
+      tabs.reorder &&
+      event.altKey &&
+      event.shiftKey &&
+      (event.key === 'ArrowLeft' || event.key === 'ArrowRight')
+    ) {
+      event.preventDefault();
+      const index = tabs.orderedTabs().findIndex(([entry]) => entry === value);
+      tabs.reorder(value, index + (event.key === 'ArrowLeft' ? -1 : 1), 'keyboard');
+      return;
+    }
     if ((event.key === 'Delete' || event.key === 'Backspace') && onRemove) {
       event.preventDefault();
       onRemove(value);
@@ -59,15 +73,24 @@ const Tab = forwardRef<HTMLButtonElement, TabsTabProps>(function Tab(
     [register, setElement, value],
   );
   useLayoutEffect(() => notify(), [notify, props.disabled]);
-  return (
+  const entries = tabs.orderedTabs();
+  const index = entries.findIndex(([entry]) => entry === value);
+  const movable = !!tabs.reorder && !props.disabled && entries.length > 1 && index >= 0;
+  const describedBy =
+    [props['aria-describedby'], movable ? `${tabs.baseId}-reorder-instructions` : undefined]
+      .filter(Boolean)
+      .join(' ') || undefined;
+  const button = (
     <button
       {...props}
+      aria-describedby={describedBy}
       aria-controls={panelId}
       aria-selected={selected}
       className={['chayns-tabs__tab', selected && 'chayns-tabs__tab--active', className]
         .filter(Boolean)
         .join(' ')}
       id={tabId}
+      draggable={tabs.reorder ? movable : props.draggable}
       onClick={(event) => {
         onClick?.(event);
         if (event.defaultPrevented) return;
@@ -96,6 +119,30 @@ const Tab = forwardRef<HTMLButtonElement, TabsTabProps>(function Tab(
       ) : null}
     </button>
   );
+  if (!movable || !tabs.reorderLabels || !tabs.reorder) return button;
+  const labels = tabs.reorderLabels;
+  const reorder = tabs.reorder;
+  const items: PopupListItem[] = [
+    ...(index > 0
+      ? [
+          {
+            icon: 'fa-arrow-left' as const,
+            text: labels.moveLeft,
+            onClick: () => reorder(value, index - 1, 'menu'),
+          },
+        ]
+      : []),
+    ...(index < entries.length - 1
+      ? [
+          {
+            icon: 'fa-arrow-right' as const,
+            text: labels.moveRight,
+            onClick: () => reorder(value, index + 1, 'menu'),
+          },
+        ]
+      : []),
+  ];
+  return <PopupList contextual longPress menuLabel={labels.menu} items={items} trigger={button} />;
 });
 const Add = forwardRef<HTMLButtonElement, TabsAddProps>(function Add(
   { children, className, ...props },
@@ -114,13 +161,38 @@ const Add = forwardRef<HTMLButtonElement, TabsAddProps>(function Add(
   );
 });
 const Root = forwardRef<HTMLDivElement, TabsProps>(function Root(
-  { appearance = 'attached', children, className, defaultValue, onValueChange, value, ...props },
+  {
+    appearance = 'attached',
+    children,
+    className,
+    defaultValue,
+    onValueChange,
+    onReorder,
+    onReorderError,
+    reorderLabels,
+    value,
+    ...props
+  },
   ref,
 ) {
+  if (
+    (onReorder || onReorderError || reorderLabels) &&
+    (!onReorder || !onReorderError || !reorderLabels)
+  ) {
+    throw new Error('Tabs requires onReorder, onReorderError and reorderLabels together.');
+  }
   const baseId = useId();
   const [internalValue, setInternalValue] = useState(defaultValue);
   const [tabMap] = useState(() => new Map<string, HTMLButtonElement>());
   const [registryVersion, setRegistryVersion] = useState(0);
+  const reorderState = useTabsReorder(
+    tabMap,
+    children,
+    registryVersion,
+    onReorder,
+    onReorderError,
+    reorderLabels,
+  );
   const [selection, setSelection] = useState({ valid: true, entry: value ?? defaultValue });
   const lastProposal = useRef<{ value: string | undefined; next: string } | undefined>(undefined);
   const selectedValue = value ?? internalValue;
@@ -132,6 +204,14 @@ const Root = forwardRef<HTMLDivElement, TabsProps>(function Root(
     [onValueChange, value],
   );
   const notify = useCallback(() => setRegistryVersion((current) => current + 1), []);
+  const lastOrder = useRef('');
+  useLayoutEffect(() => {
+    const order = JSON.stringify(reorderState.orderedTabs().map(([tabValue]) => tabValue));
+    if (lastOrder.current !== order) {
+      lastOrder.current = order;
+      notify();
+    }
+  });
   const register = useCallback(
     (tabValue: string, node: HTMLButtonElement | null) => {
       if (node) tabMap.set(tabValue, node);
@@ -186,6 +266,10 @@ const Root = forwardRef<HTMLDivElement, TabsProps>(function Root(
       notify,
       entryValue: selection.entry,
       value: selection.valid ? selectedValue : undefined,
+      registryVersion,
+      reorderLabels,
+      reorder: reorderState.reorder,
+      orderedTabs: reorderState.orderedTabs,
     }),
     [
       appearance,
@@ -198,6 +282,10 @@ const Root = forwardRef<HTMLDivElement, TabsProps>(function Root(
       selection,
       tabMap,
       views.exiting,
+      reorderLabels,
+      reorderState.reorder,
+      reorderState.orderedTabs,
+      registryVersion,
     ],
   );
   return (
@@ -210,6 +298,16 @@ const Root = forwardRef<HTMLDivElement, TabsProps>(function Root(
         ref={ref}
       >
         {children}
+        {reorderLabels ? (
+          <>
+            <span className="chayns-tabs__sr-only" id={`${baseId}-reorder-instructions`}>
+              {reorderLabels.instructions}
+            </span>
+            <span aria-live="polite" aria-atomic="true" className="chayns-tabs__sr-only">
+              {reorderState.announcement}
+            </span>
+          </>
+        ) : null}
       </div>
     </TabsContext.Provider>
   );

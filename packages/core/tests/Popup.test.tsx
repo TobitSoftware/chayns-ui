@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -6,6 +6,80 @@ import Popup from '../src/components/popup/Popup.js';
 import PopupList from '../src/components/popup/PopupList.js';
 
 describe('PopupList', () => {
+  it('opens on long press and suppresses the follow-up click', () => {
+    vi.useFakeTimers();
+    const click = vi.fn();
+    try {
+      render(
+        <PopupList
+          contextual
+          longPress
+          menuLabel="Actions"
+          items={[{ icon: 'fa-clock', onClick: vi.fn(), text: 'Later' }]}
+          trigger={<button onClick={click}>Tab</button>}
+        />,
+      );
+      const target = screen.getByRole('button', { name: 'Tab' });
+      const pointer = new MouseEvent('pointerdown', { bubbles: true, clientX: 10, clientY: 10 });
+      Object.defineProperties(pointer, {
+        pointerType: { value: 'touch' },
+        pointerId: { value: 1 },
+        isPrimary: { value: true },
+      });
+      fireEvent(target, pointer);
+      act(() => {
+        vi.advanceTimersByTime(500);
+      });
+      expect(screen.getByRole('menu', { name: 'Actions' })).toBeInTheDocument();
+      fireEvent.click(target);
+      expect(click).not.toHaveBeenCalled();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('opens contextually without changing normal clicks or the trigger relationship', async () => {
+    const user = userEvent.setup();
+    const click = vi.fn();
+    const ref = vi.fn();
+    render(
+      <PopupList
+        contextual
+        menuLabel="Actions"
+        items={[{ icon: 'fa-clock', onClick: vi.fn(), text: 'Later' }]}
+        trigger={
+          <button ref={ref} aria-controls="panel" onClick={click}>
+            Tab
+          </button>
+        }
+      />,
+    );
+    const trigger = screen.getByRole('button', { name: 'Tab' });
+    await user.click(trigger);
+    expect(click).toHaveBeenCalledOnce();
+    expect(screen.queryByRole('menu')).not.toBeInTheDocument();
+    fireEvent.contextMenu(trigger);
+    expect(screen.getByRole('menu', { name: 'Actions' })).toBeInTheDocument();
+    expect(trigger).toHaveAttribute('aria-controls', 'panel');
+    expect(trigger).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByRole('menuitem')).toHaveFocus();
+    await user.keyboard('{Escape}');
+    expect(trigger).toHaveFocus();
+    expect(ref).toHaveBeenCalledWith(trigger);
+  });
+
+  it('lets trigger handlers cancel contextual opening', () => {
+    render(
+      <PopupList
+        contextual
+        menuLabel="Actions"
+        items={[{ icon: 'fa-clock', onClick: vi.fn(), text: 'Later' }]}
+        trigger={<button onContextMenu={(event) => event.preventDefault()}>Tab</button>}
+      />,
+    );
+    fireEvent.contextMenu(screen.getByRole('button'));
+    expect(screen.queryByRole('menu')).not.toBeInTheDocument();
+  });
   it('opens, focuses the first item and closes after an action', async () => {
     const user = userEvent.setup();
     const onClick = vi.fn();

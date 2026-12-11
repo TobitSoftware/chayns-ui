@@ -1,10 +1,17 @@
 import { useCallback, useRef, type KeyboardEvent } from 'react';
 
 import Icon from '../icon/Icon.js';
-import Popup from './Popup.js';
+import Popup, { PopupContextualTrigger } from './Popup.js';
 import type { PopupListProps } from './Popup.types.js';
 
-const PopupList = ({ className, items, trigger }: PopupListProps) => {
+const PopupList = ({
+  className,
+  items,
+  trigger,
+  contextual,
+  longPress,
+  menuLabel,
+}: PopupListProps) => {
   const itemRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const handleMenuRef = useCallback((element: HTMLDivElement | null) => {
@@ -29,9 +36,21 @@ const PopupList = ({ className, items, trigger }: PopupListProps) => {
 
   return (
     <Popup>
-      <Popup.Trigger asChild>{trigger}</Popup.Trigger>
+      {contextual ? (
+        <PopupContextualTrigger enabled={items.length > 0} longPress={longPress ?? false}>
+          {trigger}
+        </PopupContextualTrigger>
+      ) : (
+        <Popup.Trigger asChild>{trigger}</Popup.Trigger>
+      )}
       <Popup.Content className={className}>
-        <div onKeyDown={handleKeyDown} ref={handleMenuRef} role="menu" tabIndex={-1}>
+        <div
+          aria-label={menuLabel}
+          onKeyDown={handleKeyDown}
+          ref={handleMenuRef}
+          role="menu"
+          tabIndex={-1}
+        >
           {items.map((item, index) => (
             <button
               className="chayns-popup-list__item"

@@ -1,5 +1,5 @@
 import { createContext, useContext } from 'react';
-import type { TabsAppearance } from './Tabs.types.js';
+import type { TabsAppearance, TabsReorderLabels } from './Tabs.types.js';
 
 export interface TabsContextValue {
   baseId: string;
@@ -12,6 +12,11 @@ export interface TabsContextValue {
   register: (value: string, node: HTMLButtonElement | null) => void;
   notify: () => void;
   value: string | undefined;
+  registryVersion: number;
+  reorderLabels: TabsReorderLabels | undefined;
+  reorder:
+    ((value: string, index: number, source: 'keyboard' | 'menu' | 'drag') => void) | undefined;
+  orderedTabs: () => [string, HTMLButtonElement][];
 }
 export const TabsContext = createContext<TabsContextValue | null>(null);
 export function useTabs(part: string) {
