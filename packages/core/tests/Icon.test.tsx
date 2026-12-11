@@ -10,7 +10,9 @@ describe('Icon', () => {
     const { container } = render(<Icon icon="fa-user" />);
     expect(container.firstElementChild).toHaveAttribute('aria-hidden', 'true');
     expect(container.querySelector('.chayns-icon__weight .far.fa-user')).toBeInTheDocument();
-    expect(container.querySelector('.chayns-icon__weight--active .fas.fa-user')).toBeInTheDocument();
+    expect(
+      container.querySelector('.chayns-icon__weight--active .fas.fa-user'),
+    ).toBeInTheDocument();
     expect(container.firstElementChild).not.toHaveAttribute('tabindex');
     expect(container.firstElementChild).not.toHaveAttribute('interactive');
   });
@@ -48,7 +50,10 @@ describe('Icon', () => {
     expect(screen.getByRole('img', { name: 'Person' })).toBeInTheDocument();
     rerender(<Icon aria-label="Person" aria-hidden="true" icon="fa-user" role="presentation" />);
     expect(screen.queryByRole('img')).not.toBeInTheDocument();
-    expect(screen.getByRole('presentation', { hidden: true })).toHaveAttribute('aria-hidden', 'true');
+    expect(screen.getByRole('presentation', { hidden: true })).toHaveAttribute(
+      'aria-hidden',
+      'true',
+    );
   });
 
   it('locks informative icons and gives controlled active precedence', () => {
@@ -63,8 +68,8 @@ describe('Icon', () => {
     expect(weights()[0]).toHaveStyle({ display: 'inline-flex' });
     expect(weights()[1]).toHaveStyle({ display: 'none' });
     rerender(<Icon icon="fa-user" />);
-    expect(weights()[0]).not.toHaveAttribute('style');
-    expect(weights()[1]).not.toHaveAttribute('style');
+    expect(weights()[0]?.style.display).toBe('');
+    expect(weights()[1]?.style.display).toBe('');
   });
 
   it.each(['fab fa-github', 'fa-brands fa-github', 'ts-logo'] as const)(

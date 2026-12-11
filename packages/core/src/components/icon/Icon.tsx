@@ -9,7 +9,8 @@ const Icon = forwardRef<HTMLSpanElement, IconProps>(function Icon(
   const plain = icon.startsWith('fab ') || icon.startsWith('fa-brands ') || icon.startsWith('ts-');
   const fixed = active !== undefined || !interactive;
   const solid = active ?? false;
-  const labelled = !!(spanProps['aria-label']?.trim() || spanProps['aria-labelledby']?.trim());
+  const labelled =
+    Boolean(spanProps['aria-label']?.trim()) || Boolean(spanProps['aria-labelledby']?.trim());
 
   return (
     <span
