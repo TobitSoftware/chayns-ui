@@ -43,15 +43,15 @@ export const Active: Story = {
           active
           appearance={appearance}
           aria-current="true"
-          hoverActions={[
-            { id: 'complete', icon: 'fa-check', title: 'Erledigen', onClick: fn() },
-          ]}
+          hoverActions={[{ id: 'complete', icon: 'fa-check', title: 'Erledigen', onClick: fn() }]}
           key={appearance}
         >
           <List.Item.Action aria-current="true" href={`#active-${appearance}`}>
             <List.Item.Body {...(appearance === 'three-line' ? { sender: 'Eva Sommer' } : {})}>
               <List.Item.Title>Aktiver Eintrag: {appearance}</List.Item.Title>
-              <List.Item.Description>Hintergrund bleibt auch beim Hover aktiv.</List.Item.Description>
+              <List.Item.Description>
+                Hintergrund bleibt auch beim Hover aktiv.
+              </List.Item.Description>
             </List.Item.Body>
           </List.Item.Action>
         </List.Item>
@@ -64,7 +64,9 @@ export const Active: Story = {
       const row = within(item);
       const primary = row.getByRole('link');
       const action = row.getByRole('button', { name: 'Erledigen' });
-      const viewport = item.querySelector<HTMLElement>('.chayns-list-item__hover-actions-viewport')!;
+      const viewport = item.querySelector<HTMLElement>(
+        '.chayns-list-item__hover-actions-viewport',
+      )!;
       const actions = item.querySelector<HTMLElement>('.chayns-list-item__hover-actions')!;
       const probe = document.createElement('span');
       probe.style.color = 'var(--accent-201)';
@@ -79,12 +81,6 @@ export const Active: Story = {
           });
         };
         await checkBackground();
-        await userEvent.hover(primary);
-        await checkBackground();
-        await userEvent.hover(action);
-        await checkBackground();
-        await expect(getComputedStyle(action).backgroundColor).toBe('rgba(0, 0, 0, 0)');
-        await userEvent.unhover(action);
         primary.focus();
         await userEvent.tab();
         await expect(action).toHaveFocus();

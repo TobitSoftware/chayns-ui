@@ -78,4 +78,80 @@ export async function verifyNativeControls(page, origin) {
     const button = globalThis.document.querySelector('#storybook-root button');
     return button === globalThis.document.activeElement;
   });
+
+  await story('core-icon--default');
+  const icon = page.getByRole('img', { name: 'Person' });
+  const regular = icon.locator('.chayns-icon__weight').first();
+  const solid = icon.locator('.chayns-icon__weight--active');
+  await page.mouse.move(0, 0);
+  assert.equal(await regular.isVisible(), true);
+  assert.equal(await solid.isVisible(), false);
+  await icon.hover();
+  assert.equal(await regular.isVisible(), false);
+  assert.equal(await solid.isVisible(), true);
+  await page.mouse.move(0, 0);
+  assert.equal(await regular.isVisible(), true);
+
+  await story('core-list--active');
+  const activeItems = page.getByRole('listitem');
+  await activeItems.first().waitFor();
+  for (const item of await activeItems.all()) {
+    const backgrounds = () =>
+      item.evaluate((node) =>
+        [
+          node,
+          node.querySelector('.chayns-list-item__hover-actions-viewport'),
+          node.querySelector('.chayns-list-item__hover-actions'),
+        ].map((part) => globalThis.getComputedStyle(part).backgroundColor),
+      );
+    const restingBackgrounds = await backgrounds();
+    await item.getByRole('link').hover();
+    assert.deepEqual(await backgrounds(), restingBackgrounds);
+    const action = item.getByRole('button', { name: 'Erledigen' });
+    await action.hover();
+    assert.deepEqual(await backgrounds(), restingBackgrounds);
+    assert.equal(
+      await action.evaluate((node) => globalThis.getComputedStyle(node).backgroundColor),
+      'rgba(0, 0, 0, 0)',
+    );
+    await page.mouse.move(0, 0);
+  }
+
+  await story('core-splitbutton--ghost-without-elevation');
+  const ghostButtons = page.locator('#storybook-root').getByRole('button');
+  await ghostButtons.first().waitFor();
+  for (const button of await ghostButtons.all()) {
+    const styles = () =>
+      button.evaluate((node) => {
+        const { boxShadow, transform, filter } = globalThis.getComputedStyle(node);
+        return { boxShadow, transform, filter };
+      });
+    await button.hover();
+    assert.deepEqual(await styles(), { boxShadow: 'none', transform: 'none', filter: 'none' });
+    assert.equal(await button.locator('.chayns-icon__weight--active').isVisible(), true);
+    await page.mouse.down();
+    try {
+      assert.equal(await button.evaluate((node) => node.matches(':active')), true);
+    } finally {
+      await page.mouse.up();
+    }
+    await page.keyboard.press('Escape');
+    await page.mouse.move(0, 0);
+  }
+  await story('core-splitbutton--ghost-without-elevation');
+  await ghostButtons.first().waitFor();
+  for (const button of await ghostButtons.all()) {
+    await page.keyboard.press('Tab');
+    assert.equal(await button.evaluate((node) => node.matches(':focus-visible')), true);
+    await button.hover();
+    await button.evaluate((node) =>
+      Promise.all(node.getAnimations().map((animation) => animation.finished)),
+    );
+    const { boxShadow, transform } = await button.evaluate((node) => {
+      const style = globalThis.getComputedStyle(node);
+      return { boxShadow: style.boxShadow, transform: style.transform };
+    });
+    assert.notEqual(boxShadow, 'none');
+    assert.equal(transform, 'none');
+  }
 }

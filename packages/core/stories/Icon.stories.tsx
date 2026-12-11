@@ -17,20 +17,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {
-  play: async ({ canvasElement }) => {
-    const icon = within(canvasElement).getByRole('img', { name: 'Person' });
-    const regular = icon.querySelector<HTMLElement>('.chayns-icon__weight')!;
-    const solid = icon.querySelector<HTMLElement>('.chayns-icon__weight--active')!;
-    await expect(getComputedStyle(regular).display).toBe('flex');
-    await expect(getComputedStyle(solid).display).toBe('none');
-    await userEvent.hover(icon);
-    await expect(getComputedStyle(regular).display).toBe('none');
-    await expect(getComputedStyle(solid).display).toBe('flex');
-    await userEvent.unhover(icon);
-    await expect(getComputedStyle(regular).display).toBe('flex');
-  },
-};
+export const Default: Story = {};
 
 export const Informative: Story = {
   args: { icon: 'fa-circle-info', interactive: false, 'aria-label': 'Information' },
