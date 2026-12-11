@@ -102,9 +102,17 @@
   }
 
   .chayns-date-time-picker__wheels {
+    --chayns-date-time-picker-row-size: var(--k40);
+
     display: flex;
     position: relative;
-    block-size: calc(var(--k40) * 5);
+    block-size: calc(var(--chayns-date-time-picker-row-size) * 5);
+  }
+
+  @supports (height: 1lh) {
+    .chayns-date-time-picker__wheels {
+      --chayns-date-time-picker-row-size: max(var(--k40), 1lh);
+    }
   }
 
   .chayns-date-time-picker__popup .chayns-date-time-picker__wheels {
@@ -122,7 +130,7 @@
     inset-block-start: 50%;
     inset-inline: var(--k8);
     z-index: 1;
-    block-size: var(--k40);
+    block-size: var(--chayns-date-time-picker-row-size);
     border-radius: var(--k6);
     background: rgb(var(--accent-rgb), 0.1);
     pointer-events: none;
@@ -147,7 +155,7 @@
     flex: 1;
     overflow-y: auto;
     overscroll-behavior: contain;
-    padding-block: calc(var(--k40) * 2);
+    padding-block: calc(var(--chayns-date-time-picker-row-size) * 2);
     perspective: 18rem;
     perspective-origin: center;
     scrollbar-width: none;
@@ -186,7 +194,7 @@
   .chayns-date-time-picker__wheel-option {
     display: block;
     inline-size: 100%;
-    min-block-size: var(--k40);
+    block-size: var(--chayns-date-time-picker-row-size);
     padding: 0;
     border: 0;
     background: transparent;

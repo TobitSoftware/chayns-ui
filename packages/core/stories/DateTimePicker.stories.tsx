@@ -4,7 +4,9 @@ import timeSource from './examples/ControlledTimePicker.tsx?raw';
 import ControlledDatePicker from './examples/ControlledDatePicker.js';
 import dateSource from './examples/ControlledDatePicker.tsx?raw';
 import { useState } from 'react';
+import type { CSSProperties } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
 
 import DateTimePicker from '../src/components/date-time-picker/DateTimePicker.js';
 
@@ -72,5 +74,31 @@ export const InlineDateTime: Story = {
   render: (args) => {
     const [value, setValue] = useState(args.value);
     return <DateTimePicker {...args} onChange={setValue} value={value} />;
+  },
+};
+
+export const InlineTimeWithEnlargedText: Story = {
+  args: { ...Time.args, inline: true },
+  render: (args) => (
+    <div style={{ zoom: 1.5, fontSize: '2rem', lineHeight: 1.7, '--sf': 1.07 } as CSSProperties}>
+      <ControlledTimePicker {...args} />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const hour = within(canvasElement).getByRole('listbox', { name: 'Stunde' });
+    const center = (node: Element) => {
+      const { top, bottom } = node.getBoundingClientRect();
+      return (top + bottom) / 2;
+    };
+    const checkCenteredHour = (name: string) =>
+      waitFor(async () => {
+        const option = within(hour).getByRole('option', { name, selected: true });
+        await expect(Math.abs(center(option) - center(hour))).toBeLessThan(1.5);
+      });
+
+    await checkCenteredHour('10');
+    hour.focus();
+    await userEvent.keyboard('{ArrowDown}');
+    await checkCenteredHour('11');
   },
 };

@@ -18,6 +18,27 @@ interface WheelProps {
   selected: number;
 }
 
+function getItemHeight(option: HTMLButtonElement | null) {
+  // The projected rectangle includes the wheel's perspective transform.
+  return option ? parseFloat(getComputedStyle(option).height) || 0 : 0;
+}
+
+function applyPerspective(wheel: HTMLDivElement, itemHeight: number) {
+  const position = wheel.scrollTop / itemHeight;
+  for (const option of wheel.querySelectorAll<HTMLButtonElement>(
+    '.chayns-date-time-picker__wheel-option',
+  )) {
+    const index = Number(option.dataset.wheelIndex);
+    const distance = Math.max(-2.5, Math.min(2.5, index - position));
+    const progress = Math.min(1, Math.abs(distance) / 2.5);
+
+    option.style.color = progress < 0.2 ? 'var(--text)' : 'var(--text-3)';
+    option.style.fontWeight = progress < 0.2 ? '600' : '400';
+    option.style.opacity = String(1 - progress * 0.7);
+    option.style.transform = `rotateX(${distance * 22}deg) scale(${1 - progress * 0.24})`;
+  }
+}
+
 function Wheel({ ariaLabel, disabled = false, onEscape, onSelect, options, selected }: WheelProps) {
   const wheelId = useId();
   const wheelRef = useRef<HTMLDivElement>(null);
@@ -29,37 +50,26 @@ function Wheel({ ariaLabel, disabled = false, onEscape, onSelect, options, selec
 
   useLayoutEffect(() => {
     const wheel = wheelRef.current;
-    const itemHeight = selectedRef.current?.offsetHeight;
+    const option = selectedRef.current;
     const selectedIndex = options.findIndex((option) => option.value === selected);
-    if (!wheel || !itemHeight || selectedIndex < 0) return;
+    if (!wheel || !option || selectedIndex < 0) return;
 
-    wheel.scrollTop = (WHEEL_CENTER_CYCLE * options.length + selectedIndex) * itemHeight;
-    applyPerspective();
-  }, [options, selected]);
-
-  function applyPerspective() {
-    const wheel = wheelRef.current;
-    const itemHeight = selectedRef.current?.offsetHeight;
-    if (!wheel || !itemHeight) return;
-
-    const position = wheel.scrollTop / itemHeight;
-    for (const option of wheel.querySelectorAll<HTMLButtonElement>(
-      '.chayns-date-time-picker__wheel-option',
-    )) {
-      const index = Number(option.dataset.wheelIndex);
-      const distance = Math.max(-2.5, Math.min(2.5, index - position));
-      const progress = Math.min(1, Math.abs(distance) / 2.5);
-
-      option.style.color = progress < 0.2 ? 'var(--text)' : 'var(--text-3)';
-      option.style.fontWeight = progress < 0.2 ? '600' : '400';
-      option.style.opacity = String(1 - progress * 0.7);
-      option.style.transform = `rotateX(${distance * 22}deg) scale(${1 - progress * 0.24})`;
+    function center() {
+      const itemHeight = getItemHeight(selectedRef.current);
+      if (!wheel || !itemHeight) return;
+      wheel.scrollTop = (WHEEL_CENTER_CYCLE * options.length + selectedIndex) * itemHeight;
+      applyPerspective(wheel, itemHeight);
     }
-  }
+
+    center();
+    const observer = typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(center);
+    observer?.observe(option);
+    return () => observer?.disconnect();
+  }, [options, selected]);
 
   function selectCenteredValue() {
     const wheel = wheelRef.current;
-    const itemHeight = selectedRef.current?.offsetHeight;
+    const itemHeight = getItemHeight(selectedRef.current);
     if (!wheel || !itemHeight) return;
 
     const index = Math.round(wheel.scrollTop / itemHeight);
@@ -69,7 +79,7 @@ function Wheel({ ariaLabel, disabled = false, onEscape, onSelect, options, selec
 
   function handleScroll() {
     const wheel = wheelRef.current;
-    const itemHeight = selectedRef.current?.offsetHeight;
+    const itemHeight = getItemHeight(selectedRef.current);
     if (!wheel || !itemHeight) return;
 
     const index = Math.round(wheel.scrollTop / itemHeight);
@@ -78,7 +88,7 @@ function Wheel({ ariaLabel, disabled = false, onEscape, onSelect, options, selec
       wheel.scrollTop = (WHEEL_CENTER_CYCLE * options.length + normalizedIndex) * itemHeight;
     }
 
-    applyPerspective();
+    applyPerspective(wheel, itemHeight);
     selectCenteredValue();
   }
 
@@ -124,7 +134,8 @@ function Wheel({ ariaLabel, disabled = false, onEscape, onSelect, options, selec
     const distance = event.clientY - drag.startY;
     if (Math.abs(distance) > 3) {
       ignoreClickRef.current = true;
-      event.currentTarget.scrollTop = drag.scrollTop - distance;
+      const zoom = event.currentTarget.currentCSSZoom ?? 1;
+      event.currentTarget.scrollTop = drag.scrollTop - distance / zoom;
     }
   }
 

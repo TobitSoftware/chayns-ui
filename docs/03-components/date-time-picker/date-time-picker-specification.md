@@ -21,7 +21,8 @@
   "stories": [
     "Core/DateTimePicker:Time",
     "Core/DateTimePicker:DateMode",
-    "Core/DateTimePicker:InlineDateTime"
+    "Core/DateTimePicker:InlineDateTime",
+    "Core/DateTimePicker:InlineTimeWithEnlargedText"
   ],
   "combinations": [
     "TextField",
@@ -135,6 +136,12 @@ Each wheel supports pointer dragging, mouse-wheel scrolling, click selection, Ar
 ## Visual Contract
 
 The popup follows the confirmed POC: surface background, border, popover shadow, a central `rgb(var(--accent-rgb), 0.1)` selection band and a five-row viewport. It is portalled to `document.body` and fixed-positioned from the trigger's viewport rectangle, including viewport-aware repositioning on resize and scroll. Each wheel has a 3D perspective and uses only `transform` and `opacity` for its wheel presentation. Date and combined DateTime selection bands follow the measured wheel content, which is centered when the trigger makes the popup wider. Time wheels are centered in the trigger-wide popup so its selection band does not become too narrow. The date band's inline end uses `--k5` to give its outer year value additional inner space. Combined date-time wheels have a `--k8` visual gap between date and time. The inline panel uses `--k12` padding so its selected area and wheel text retain sufficient separation from its outer border; its selection band spans the full wheel area, increasing the space from its outer selected values to the band edges. The trigger uses its intrinsic content width and reserves the width of its longest valid time display. In date mode, it reserves every valid month/year end-date instead, so choosing a shorter month never reduces the trigger width. A placeholder contributes only while no value is selected, preventing value-dependent width shifts without retaining empty-state width once a value is present. The popup is at least trigger-wide and expands to the measured sum of its Wheel widths when that is larger. Every Wheel is explicitly set to the width of its widest option, so localized month labels are never clipped. The time mode has a 100px minimum inline size. The container owns external placement and optional sizing.
+
+The wheel keeps its five-row viewport at larger text sizes. Its rows, scroll
+padding and selection band use the same height, starting at `--k40` and allowing
+the text line height to grow. Scroll positioning retains fractional row heights
+throughout the repeated cycle. `InlineTimeWithEnlargedText` checks centering
+before and after keyboard selection.
 
 ## Accessibility
 
