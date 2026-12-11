@@ -41,18 +41,17 @@ jobs:
 
       # Opens/updates a "Version Packages" PR when changesets are pending.
       # When that PR is merged (versions bumped, changesets consumed), the same
-      # action runs `pnpm release` to build and publish to npm.
+      # action builds once and retries transient provenance failures during publish.
       #
       # Publishing uses npm Trusted Publishing (OIDC): npm authenticates via the
       # workflow's id-token instead of a stored NPM_TOKEN, and attaches build
       # provenance automatically. The publisher must be configured once on
       # npmjs.com for each package (see docs/04-release/first-release-checklist.md).
       - name: Create release PR or publish
-        uses: changesets/action@v1
+        uses: changesets/action@v2
         with:
-          version: pnpm version-packages
-          publish: pnpm release
-          commit: '🔖 Version packages'
-          title: '🔖 Version packages'
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          version-script: pnpm version-packages
+          publish-script: node tooling/publish-release.mjs
+          commit-message: '🔖 Version packages'
+          pr-title: '🔖 Version packages'
+          push-with-git-cli: true

@@ -72,8 +72,10 @@ Der Release läuft über Changesets in zwei Stufen:
    - bumpt die Paketversionen anhand der Changesets in `.changeset/`,
    - schreibt/aktualisiert die `CHANGELOG.md` der Pakete,
    - entfernt die verbrauchten Changeset-Dateien.
-3. **Diesen Version-PR prüfen und mergen.** Beim Merge nach `main` führt `release.yml`
-   `pnpm release` aus (Build + `changeset publish`) und veröffentlicht die Pakete auf npm.
+3. **Diesen Version-PR prüfen und mergen.** Beim Merge nach `main` baut `release.yml`
+   die Pakete und veröffentlicht sie mit `changeset publish` auf npm. Bei HTTP-5xx-Fehlern
+   des Provenance-Transparenzlogs wiederholt der Workflow den Publish-Schritt bis zu
+   zweimal. Changesets überspringt dabei bereits veröffentlichte Versionen.
 4. **Storybook** wird beim selben Push auf `main` über `storybook.yml` neu deployt.
 
 > Hinweis: Ist der Trusted Publisher noch nicht verbunden, schlägt nur der Publish-Schritt
