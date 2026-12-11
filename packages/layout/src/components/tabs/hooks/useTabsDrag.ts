@@ -10,6 +10,8 @@ interface DragState {
   edges: number[];
   left: number;
   right: number;
+  zoom: number;
+  border: number;
   clientX: number;
   inside: boolean;
   frame: number;
@@ -58,7 +60,7 @@ export default function useTabsDrag(
   function position(state: DragState) {
     const list = listRef.current;
     if (!list || !marker.current) return;
-    const coordinate = state.clientX - state.left + list.scrollLeft;
+    const coordinate = (state.clientX - state.left) / state.zoom + list.scrollLeft - state.border;
     let index = state.centers.findIndex((center) => coordinate < center);
     if (index < 0) index = state.centers.length;
     state.index = index;
@@ -99,13 +101,16 @@ export default function useTabsDrag(
     const entry = entries[original];
     if (!entry || entry[1].disabled) return;
     const bounds = list.getBoundingClientRect();
+    const zoom = list.currentCSSZoom ?? 1;
+    const border = parseFloat(getComputedStyle(list).borderLeftWidth) || 0;
+    const scrollOffset = list.scrollLeft - border;
     const rects = entries
       .filter((_, index) => index !== original)
       .map(([, node]) => {
         const rect = node.getBoundingClientRect();
         return {
-          left: rect.left - bounds.left + list.scrollLeft,
-          right: rect.right - bounds.left + list.scrollLeft,
+          left: (rect.left - bounds.left) / zoom + scrollOffset,
+          right: (rect.right - bounds.left) / zoom + scrollOffset,
         };
       });
     const centers = rects.map((rect) => (rect.left + rect.right) / 2);
@@ -121,6 +126,8 @@ export default function useTabsDrag(
       edges,
       left: bounds.left,
       right: bounds.right,
+      zoom,
+      border,
       clientX: event.clientX,
       inside: true,
       frame: 0,
