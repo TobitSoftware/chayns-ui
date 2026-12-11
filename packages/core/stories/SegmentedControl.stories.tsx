@@ -41,6 +41,34 @@ export const Selected: Story = {
   args: { children: null, defaultValue: 'month', label: 'Zeitraum' },
 };
 
+export const SelectionWithEnlargedText: Story = {
+  args: { ...Selected.args },
+  decorators: [
+    (Story) => (
+      <div style={{ zoom: 1.5, inlineSize: '229.5px', fontSize: '1.5rem' }}>
+        <Story />
+      </div>
+    ),
+  ],
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const indicator = canvasElement.querySelector('.chayns-segmented-control__indicator');
+    if (!indicator) throw new Error('SegmentedControl indicator is missing.');
+
+    const checkIndicator = () =>
+      waitFor(async () => {
+        const selected = canvas.getByRole('radio', { checked: true }).getBoundingClientRect();
+        const highlight = indicator.getBoundingClientRect();
+        await expect(Math.abs(highlight.left - selected.left)).toBeLessThan(0.5);
+        await expect(Math.abs(highlight.right - selected.right)).toBeLessThan(0.5);
+      });
+
+    await checkIndicator();
+    await userEvent.click(canvas.getByRole('radio', { name: 'Jahr' }));
+    await checkIndicator();
+  },
+};
+
 export const AutomaticSelection: Story = {
   args: { children: null, label: 'Zeitraum' },
 };

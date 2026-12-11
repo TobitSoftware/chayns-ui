@@ -246,12 +246,13 @@ const SegmentedControlRoot = forwardRef<HTMLDivElement, SegmentedControlProps>(
         if (!container) return;
         const containerStyle = getComputedStyle(container);
         const number = (value: string) => Number.parseFloat(value) || 0;
+        const zoom = container.currentCSSZoom ?? 1;
         const base = buttons.reduce((total, button) => {
           const style = getComputedStyle(button);
           const icon = button.querySelector<HTMLElement>('.chayns-icon');
           return (
             total +
-            (icon?.getBoundingClientRect().width ?? 0) +
+            (icon?.getBoundingClientRect().width ?? 0) / zoom +
             number(style.paddingLeft) +
             number(style.paddingRight) +
             number(style.borderLeftWidth) +
@@ -263,7 +264,8 @@ const SegmentedControlRoot = forwardRef<HTMLDivElement, SegmentedControlProps>(
           ...measures.map((measure, index) => {
             const button = buttons[index];
             return measure && button
-              ? measure.getBoundingClientRect().width + number(getComputedStyle(button).columnGap)
+              ? measure.getBoundingClientRect().width / zoom +
+                  number(getComputedStyle(button).columnGap)
               : 0;
           }),
         );
@@ -315,7 +317,7 @@ const SegmentedControlRoot = forwardRef<HTMLDivElement, SegmentedControlProps>(
       for (const [button, oldRect] of previous) {
         if (!button.isConnected || typeof button.animate !== 'function') continue;
         const currentRect = button.getBoundingClientRect();
-        const x = oldRect.left - currentRect.left;
+        const x = (oldRect.left - currentRect.left) / (button.currentCSSZoom ?? 1);
         if (x) {
           const animation = button.animate(
             [{ transform: `translateX(${x}px)` }, { transform: 'translateX(0)' }],
@@ -403,15 +405,25 @@ const SegmentedControlRoot = forwardRef<HTMLDivElement, SegmentedControlProps>(
       const observedSegment = selectedSegment;
 
       function updateIndicator() {
-        const paddingInlineStart = Number.parseFloat(
-          window.getComputedStyle(observedContainer).paddingInlineStart,
-        );
+        const style = getComputedStyle(observedContainer);
+        const origin =
+          (parseFloat(style.paddingLeft) || 0) + (parseFloat(style.borderLeftWidth) || 0);
+        const zoom = observedContainer.currentCSSZoom ?? 1;
+        const bounds = observedSegment.getBoundingClientRect();
+        const containerBounds = observedContainer.getBoundingClientRect();
+        // The highlight follows the layout position while the button's own motion runs.
+        const transform = positionAnimations.current.has(observedSegment)
+          ? getComputedStyle(observedSegment).transform
+          : 'none';
+        const motionOffset = transform === 'none' ? 0 : new DOMMatrixReadOnly(transform).m41;
 
         const nextIndicator = {
           offset:
-            observedSegment.offsetLeft -
-            (Number.isNaN(paddingInlineStart) ? 0 : paddingInlineStart),
-          width: observedSegment.offsetWidth,
+            (bounds.left - containerBounds.left) / zoom +
+            observedContainer.scrollLeft -
+            origin -
+            motionOffset,
+          width: bounds.width / zoom,
         };
         setIndicator((current) =>
           current.offset === nextIndicator.offset && current.width === nextIndicator.width
@@ -427,11 +439,13 @@ const SegmentedControlRoot = forwardRef<HTMLDivElement, SegmentedControlProps>(
       }
 
       const observer = new ResizeObserver(updateIndicator);
-      observer.observe(observedContainer);
-      observer.observe(observedSegment);
+      observer.observe(observedContainer, { box: 'border-box' });
+      for (const segment of segments.current.values()) {
+        observer.observe(segment, { box: 'border-box' });
+      }
 
       return () => observer.disconnect();
-    }, [selectedValue, selection.valid]);
+    }, [registryVersion, selectedValue, selection.valid]);
 
     const contextValue = useMemo(
       () => ({

@@ -22,6 +22,7 @@
   "stories": [
     "Core/SegmentedControl:Default",
     "Core/SegmentedControl:Selected",
+    "Core/SegmentedControl:SelectionWithEnlargedText",
     "Core/SegmentedControl:AutomaticSelection",
     "Core/SegmentedControl:ActiveLabelOnly",
     "Core/SegmentedControl:ActiveLabelOnlyConstrained"

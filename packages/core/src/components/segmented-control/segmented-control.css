@@ -34,7 +34,8 @@
     position: absolute;
     z-index: 0;
     inset-block: var(--k4);
-    inset-inline-start: var(--k4);
+    left: var(--k4);
+    box-sizing: border-box;
     border: 1px solid var(--border);
     border-radius: 8px;
     background: var(--surface);
