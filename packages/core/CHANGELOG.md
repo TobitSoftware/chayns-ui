@@ -1,5 +1,11 @@
 # @chayns-ui/core
 
+## 0.23.0
+
+### Minor Changes
+
+- 6d63369: Keep the SegmentedControl selection highlight aligned at fractional zoom. Keep DateTimePicker wheels centered with fractional row heights and larger text.
+
 ## 0.22.0
 
 ### Minor Changes
