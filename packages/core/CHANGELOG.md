@@ -1,5 +1,11 @@
 # @chayns-ui/core
 
+## 0.22.0
+
+### Minor Changes
+
+- 3ccd6bc: Add optional contextual popups and tab reordering to Tabs, plus navigation badges and refined badge layouts in AppLayout.
+
 ## 0.21.0
 
 ### Minor Changes
