@@ -84,13 +84,14 @@ export async function verifyNativeControls(page, origin) {
   const regular = icon.locator('.chayns-icon__weight').first();
   const solid = icon.locator('.chayns-icon__weight--active');
   await page.mouse.move(0, 0);
-  assert.equal(await regular.isVisible(), true);
-  assert.equal(await solid.isVisible(), false);
+  await regular.waitFor({ state: 'visible' });
+  await solid.waitFor({ state: 'hidden' });
   await icon.hover();
-  assert.equal(await regular.isVisible(), false);
-  assert.equal(await solid.isVisible(), true);
+  await solid.waitFor({ state: 'visible' });
+  await regular.waitFor({ state: 'hidden' });
   await page.mouse.move(0, 0);
-  assert.equal(await regular.isVisible(), true);
+  await regular.waitFor({ state: 'visible' });
+  await solid.waitFor({ state: 'hidden' });
 
   await story('core-list--active');
   const activeItems = page.getByRole('listitem');
