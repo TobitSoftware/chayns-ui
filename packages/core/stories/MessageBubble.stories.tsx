@@ -136,7 +136,15 @@ export const HoverActions: Story = {
   ),
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement);
+    const body = within(document.body);
     const root = canvas.getByLabelText('Nachricht von Anna');
+    const getVisibleReplyTooltip = () =>
+      waitFor(async () => {
+        const tooltip = body.getByRole('tooltip', { name: 'Antworten' });
+        await expect(tooltip).toBeVisible();
+        return tooltip;
+      });
+
     await userEvent.hover(root);
     await waitFor(() => expect(canvas.getByRole('button', { name: 'Antworten' })).toBeVisible());
     await userEvent.unhover(root);
@@ -145,7 +153,7 @@ export const HoverActions: Story = {
     await expect(canvas.getByRole('button', { name: 'Antworten' })).toHaveFocus();
     await userEvent.keyboard('{Enter}');
     await expect(args.hoverActions?.[0]?.onClick).toHaveBeenCalledOnce();
-    await expect(within(document.body).getByRole('tooltip', { name: 'Antworten' })).toBeVisible();
+    await getVisibleReplyTooltip();
     await userEvent.keyboard('{Escape}');
     await expect(canvas.getByRole('button', { name: 'Antworten' })).toHaveFocus();
     await userEvent.tab();
@@ -159,7 +167,7 @@ export const HoverActions: Story = {
       await expect(style.fontSize).toBe(getComputedStyle(root.querySelector('time')!).fontSize);
       await expect(style.transform).toBe('none');
     });
-    const tooltip = within(document.body).getByRole('tooltip', { name: 'Antworten' });
+    const tooltip = await getVisibleReplyTooltip();
     await userEvent.hover(tooltip);
     await expect(canvas.getByRole('button', { name: 'Antworten' })).toBeVisible();
     await userEvent.unhover(tooltip);
