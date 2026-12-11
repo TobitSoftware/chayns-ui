@@ -1,5 +1,16 @@
 # @chayns-ui/layout
 
+## 0.12.0
+
+### Minor Changes
+
+- 6d63369: Keep the Tabs underline aligned with the selected tab at fractional display scaling and with larger text. Align the tab reorder insertion marker when the tab list is zoomed.
+
+### Patch Changes
+
+- Updated dependencies [6d63369]
+  - @chayns-ui/core@0.23.0
+
 ## 0.11.0
 
 ### Minor Changes
