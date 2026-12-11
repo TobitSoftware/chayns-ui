@@ -65,11 +65,11 @@ describe('Avatar', () => {
     render(<Avatar backgroundColor="rebeccapurple" name="Peter Schmidt" src="/avatar.png" />);
 
     const avatar = screen.getByRole('img', { name: 'Peter Schmidt' });
-    expect(avatar).toHaveStyle({ backgroundColor: 'rebeccapurple' });
+    expect(avatar).toHaveStyle({ backgroundColor: 'rgb(102, 51, 153)' });
 
     fireEvent.error(avatar.querySelector('img')!);
 
-    expect(avatar).not.toHaveStyle({ backgroundColor: 'rebeccapurple' });
+    expect(avatar.style.backgroundColor).toBe('');
     expect(avatar).toHaveTextContent('PS');
   });
 
@@ -84,7 +84,7 @@ describe('Avatar', () => {
     );
 
     expect(screen.getByRole('img', { name: 'Peter Schmidt' })).toHaveStyle({
-      backgroundColor: 'rebeccapurple',
+      backgroundColor: 'rgb(102, 51, 153)',
     });
   });
 
