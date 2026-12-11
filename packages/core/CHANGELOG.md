@@ -1,5 +1,11 @@
 # @chayns-ui/core
 
+## 0.23.1
+
+### Patch Changes
+
+- 6c1b947: Keep Outline Button, IconButton, and SplitButton dimensions aligned with their Ghost variants when borders are rounded to device pixels. Improve text contrast on active list rows in light and dark themes and keep list action buttons transparent on hover and press.
+
 ## 0.23.0
 
 ### Minor Changes
