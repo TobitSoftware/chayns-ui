@@ -19,7 +19,19 @@
   }
 
   .chayns-list-item--active {
+    --chayns-list-active-text: var(--text);
+
     background: var(--accent-201);
+  }
+
+  :where(.theme-dark) .chayns-list-item--active {
+    --chayns-list-active-text: var(--on-accent);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :where(.theme-auto) .chayns-list-item--active {
+      --chayns-list-active-text: var(--on-accent);
+    }
   }
 
   .chayns-list-item__action {
@@ -252,11 +264,23 @@
     transform: none;
   }
 
+  .chayns-list-item--active
+    :is(
+      .chayns-list-item__title,
+      .chayns-list-item__description,
+      .chayns-list-item__trailing,
+      .chayns-list-item__sender,
+      .chayns-list-item__info,
+      .chayns-list-item__info :is(i, svg)
+    ) {
+    color: var(--chayns-list-active-text);
+  }
+
   .chayns-list-item--with-actions:not(.chayns-list-item--active):is(
-    :hover,
-    :focus-within,
-    :has(.chayns-list-item__hover-actions [aria-expanded='true'])
-  ) {
+      :hover,
+      :focus-within,
+      :has(.chayns-list-item__hover-actions [aria-expanded='true'])
+    ) {
     background: var(--hover);
   }
 

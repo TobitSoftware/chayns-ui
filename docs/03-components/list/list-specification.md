@@ -22,6 +22,7 @@
   "stories": [
     "Core/List:Default",
     "Core/List:Active",
+    "Core/List:ActiveDark",
     "Core/List:ThreeLine",
     "Core/List:ThreeLineConstrained",
     "Core/List:ThreeLineHoverActions",
@@ -44,6 +45,8 @@ The row background is `var(--accent-201)` while active, taking precedence over
 hover, focus-within, open hover-action popups and the existing aria-current
 background. The action viewport and action row inherit that same background;
 the icon buttons remain transparent. Inactive rows retain their existing styles.
+The active surface stays light in both themes. Built-in row text uses `--text`
+in light mode and `--on-accent` in dark mode to keep that text readable.
 This explicit user decision refines the checked Bodywork treatment; it changes
 no geometry, typography, motion, keyboard behavior or focus ownership.
 

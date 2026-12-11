@@ -92,6 +92,11 @@ export const Active: Story = {
     }
   },
 };
+export const ActiveDark: Story = {
+  ...Active,
+  globals: { colorMode: 'dark' },
+};
+
 export const PopupActions: Story = {
   render: () => <HoverActionPopups owner="list" />,
   play: async ({ canvasElement }) => exerciseHoverActionPopups(canvasElement),
