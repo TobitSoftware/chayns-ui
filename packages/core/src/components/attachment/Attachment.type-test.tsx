@@ -1,3 +1,4 @@
+import { Attachment } from '../../index.js';
 import type { AttachmentProps, ComposerAttachment } from '../../index.js';
 
 const attachment: AttachmentProps = {
@@ -9,8 +10,9 @@ const attachment: AttachmentProps = {
   downloadLabel: 'Download report',
   onRemove: () => undefined,
   removeLabel: 'Remove report',
-  'data-testid': 'attachment',
 };
+
+const nativeAttributes = <Attachment {...attachment} data-testid="attachment" />;
 
 const composerAttachment: ComposerAttachment = {
   id: 'report',
@@ -36,6 +38,7 @@ const missingDownloadCallback: AttachmentProps = { ...attachment, onDownload: un
 
 void [
   attachment,
+  nativeAttributes,
   composerAttachment,
   missingDownloadName,
   missingRemoveName,

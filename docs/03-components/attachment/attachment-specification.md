@@ -18,7 +18,7 @@
     "SideKickInput"
   ],
   "sourceReferences": [
-    "User-provided attachment reference image, checked 2026-12-09"
+    "attachment-readiness-assessment.md#reference-and-scope"
   ],
   "checkedOn": "2026-12-09",
   "stories": [
