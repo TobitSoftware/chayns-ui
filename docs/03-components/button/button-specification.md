@@ -47,10 +47,11 @@
 BUTTON-024 supersedes the variant-dependent dimensions below: every variant
 matches its corresponding Ghost control in both height and width for identical
 content and density. All text Buttons use sp-4 horizontal padding and btn-py
-vertical padding. Outline subtracts its 1.5px border from each padding edge.
+vertical padding. Outline paints its 1.5px border inside the control without
+affecting its layout dimensions when the browser snaps borders to device pixels.
 All IconButtons use the Ghost square `calc(1.1em + 2 * var(--btn-py))`, including
 their borders. SplitButton keeps its joined geometry and k14 trigger padding;
-Outline subtracts its inline borders from trigger padding. No fixed text-control
+The trigger uses the same inset Outline border. No fixed text-control
 height is introduced; wrapping still grows naturally. This bounded correction
 is READY by explicit user confirmation on 2026-12-09. No new Bodywork measurement,
 token, API, motion or accessibility behavior is claimed.

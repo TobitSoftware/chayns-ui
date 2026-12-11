@@ -26,21 +26,13 @@
     cursor: pointer;
   }
 
-  .chayns-split-button__trigger.chayns-button--outline {
-    padding-inline: calc(var(--k14) - 1.5px);
-    border: 1.5px solid var(--accent);
-  }
-
   .chayns-split-button__trigger:disabled {
     background: var(--disabled-bg);
-    border-inline-start-color: var(--disabled-border);
-    border-inline-end-color: var(--disabled-border);
     color: var(--disabled-fg);
     cursor: not-allowed;
   }
 
   .chayns-split-button__trigger.chayns-button--outline:disabled {
-    border-block-color: var(--disabled-border);
     background: var(--surface);
   }
 

@@ -37,7 +37,7 @@
 
 READY correction, BUTTON-024 (2026-12-09): all variants match Ghost outer
 height and width for identical content/density. The text half uses the shared
-Ghost padding; Outline compensates its borders in text and trigger padding.
+Ghost padding; Outline paints the border inside both halves without affecting layout.
 The trigger retains k14 outer inline spacing and stretches to the text half.
 MatchingControlHeights compares both halves and wrapper against Ghost.
 

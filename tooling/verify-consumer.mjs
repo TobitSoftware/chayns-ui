@@ -45,10 +45,10 @@ try {
     await page.goto(server.resolvedUrls.local[0]);
     const button = page.getByRole('button', { name: 'Packed consumer', exact: true });
     const icon = page.getByRole('button', { name: 'Consumer icon action' });
-    for (const [density, textHeight, iconHeight] of [
-      ['m', 37.4, 42],
-      ['s', 33.66, 37.8],
-      ['l', 42.075, 47.25],
+    for (const [density, expected] of [
+      ['m', 37.4],
+      ['s', 33.66],
+      ['l', 42.075],
     ]) {
       if (density !== 'm') {
         await page.locator('html').evaluate((root, next) => {
@@ -56,14 +56,14 @@ try {
           root.classList.add(`theme-density-${next}`);
         }, density);
       }
-      for (const [control, expected] of [
-        [button, textHeight],
-        [icon, iconHeight],
+      for (const [dimension, measured] of [
+        ['text button height', (await button.boundingBox())?.height],
+        ['icon button height', (await icon.boundingBox())?.height],
+        ['icon button width', (await icon.boundingBox())?.width],
       ]) {
-        const height = await control.evaluate((element) => element.getBoundingClientRect().height);
         assert.ok(
-          Math.abs(height - expected) < 0.05,
-          `Density ${density}: expected ${expected}px, got ${height}px`,
+          measured !== undefined && Math.abs(measured - expected) < 0.05,
+          `Density ${density}: expected ${expected}px for ${dimension}, got ${measured}px`,
         );
       }
     }
