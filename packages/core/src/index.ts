@@ -252,13 +252,6 @@ export type {
   CalendarTimeGridProps,
 } from './components/calendar-time-grid/CalendarTimeGrid.types.js';
 
-export { default as CalendarSourceList } from './components/calendar-source-list/CalendarSourceList.js';
-export type {
-  CalendarSource,
-  CalendarSourceGroup,
-  CalendarSourceListProps,
-} from './components/calendar-source-list/CalendarSourceList.types.js';
-
 export { default as ExpandableContent } from './components/expandable-content/ExpandableContent.js';
 export type { ExpandableContentProps } from './components/expandable-content/ExpandableContent.js';
 export { default as Timeline } from './components/timeline/Timeline.js';

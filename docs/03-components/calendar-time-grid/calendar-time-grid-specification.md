@@ -12,7 +12,7 @@
     "List events chronologically without a time scale; use DayAgenda."
   ],
   "alternatives": ["DayAgenda"],
-  "combinations": ["CalendarDatePicker", "CalendarSourceList", "Button", "SegmentedControl"],
+  "combinations": ["CalendarDatePicker", "Button", "SegmentedControl"],
   "sourceReferences": [
     "https://tappqa.tobit.com/Bodywork/Designsystem/#/muster/kalender",
     "../../01-decisions/ui-decision-register.md"

@@ -12,7 +12,7 @@ DayAgenda für eine chronologische Terminliste je Tag.
 
 ## Gut kombinierbar
 
-CalendarDatePicker und CalendarSourceList in der Seitenleiste, Button und SegmentedControl in der Werkzeugleiste.
+CalendarDatePicker in der Seitenleiste, Button und SegmentedControl in der Werkzeugleiste.
 
 ## Verwendung
 
