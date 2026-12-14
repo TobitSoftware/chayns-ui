@@ -28,11 +28,7 @@ export interface EmailHtmlOptions {
   backgroundColor?: string;
 }
 
-/**
- * Wraps editor HTML in an inline-styled container and inlines table borders.
- * Editable region markers are removed because they are editor-only metadata.
- */
-export function toEmailHtml(html: string, options: EmailHtmlOptions) {
+function inlineEmailStyles(html: string) {
   const template = document.createElement('template');
   template.innerHTML = html;
   const content = template.content;
@@ -50,11 +46,25 @@ export function toEmailHtml(html: string, options: EmailHtmlOptions) {
   content.querySelectorAll('p:empty').forEach((paragraph) => {
     paragraph.appendChild(document.createElement('br'));
   });
+  return content;
+}
 
+/** Returns an email-ready HTML fragment without wrapper, e.g. for one editable region. */
+export function toEmailFragment(html: string) {
+  const container = document.createElement('div');
+  container.appendChild(inlineEmailStyles(html));
+  return container.innerHTML;
+}
+
+/**
+ * Wraps editor HTML in an inline-styled container and inlines table borders.
+ * Editable region markers are removed because they are editor-only metadata.
+ */
+export function toEmailHtml(html: string, options: EmailHtmlOptions) {
   const wrapper = document.createElement('div');
   wrapper.style.fontFamily = quoteFontFamily(options.fontFamily);
   wrapper.style.fontSize = `${options.fontSizePt}pt`;
   if (options.backgroundColor) wrapper.style.backgroundColor = options.backgroundColor;
-  wrapper.appendChild(content);
+  wrapper.appendChild(inlineEmailStyles(html));
   return wrapper.outerHTML;
 }

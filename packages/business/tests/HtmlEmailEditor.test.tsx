@@ -22,7 +22,13 @@ beforeAll(() => {
 });
 
 interface TestEditor {
-  readonly state: { readonly doc: { readonly content: { readonly size: number } } };
+  readonly state: {
+    readonly doc: {
+      readonly content: { readonly size: number };
+      textBetween(from: number, to: number, separator: string): string;
+    };
+    readonly selection: { readonly from: number; readonly to: number };
+  };
   readonly commands: {
     insertContentAt(position: number, content: string): boolean;
     selectAll(): boolean;
@@ -263,6 +269,36 @@ describe('HtmlEmailEditor', () => {
     });
     fireEvent.click(screen.getByRole('button', { name: 'Einzug vergrößern' }));
     expect(ref.current?.getHTML()).toMatch(/<li><p>A<\/p><ul><li><p>B<\/p><\/li><\/ul><\/li>/);
+  });
+
+  it('returns email-ready region contents keyed by ID', () => {
+    const { ref } = renderEditor({
+      restrictToEditableRegions: true,
+      value:
+        '<p>Fest</p><div data-editable-region="intro"><p><strong>Hallo</strong></p></div><div data-editable-region="sign"><table><tbody><tr><td><p>x</p></td></tr></tbody></table></div>',
+    });
+    const contents = ref.current?.getRegionContents() ?? {};
+    expect(Object.keys(contents)).toEqual(['intro', 'sign']);
+    expect(contents.intro).toBe('<p><strong>Hallo</strong></p>');
+    expect(contents.sign).toContain('border: 1px solid');
+    expect(JSON.stringify(contents)).not.toContain('Fest');
+  });
+
+  it('limits select all to the current region in restricted mode', () => {
+    renderEditor({
+      restrictToEditableRegions: true,
+      value: '<p>Fest</p><div data-editable-region="a"><p>Frei</p><p>Mehr</p></div>',
+    });
+    const editor = getEditor();
+    act(() => {
+      editor.commands.setTextSelection(10);
+    });
+    fireEvent.keyDown(screen.getByRole('textbox', { name: 'E-Mail' }), {
+      key: 'a',
+      ctrlKey: true,
+    });
+    const { from, to } = editor.state.selection;
+    expect(editor.state.doc.textBetween(from, to, '|')).toBe('Frei|Mehr');
   });
 
   it('builds send-ready email HTML with inline defaults', () => {

@@ -22,6 +22,7 @@ import InsertMenu from './InsertMenu.js';
 import {
   EditableRegion,
   externalContentMeta,
+  getEditableRegionContents,
   hasEditableRegion,
   isInsideEditableRegion,
 } from './extensions/EditableRegion.js';
@@ -31,7 +32,7 @@ import type {
   HtmlEmailEditorProps,
   HtmlEmailEditorRef,
 } from './HtmlEmailEditor.types.js';
-import { isSafeImageSrc, isUnsafeHref, toEmailHtml } from './utils/email-html.js';
+import { isSafeImageSrc, isUnsafeHref, toEmailFragment, toEmailHtml } from './utils/email-html.js';
 
 type IconName = Parameters<typeof Icon>[0]['icon'];
 
@@ -364,6 +365,12 @@ const HtmlEmailEditor = forwardRef<HtmlEmailEditorRef, HtmlEmailEditorProps>(
             fontSizePt: defaultFontSize,
             ...(backgroundColor ? { backgroundColor } : {}),
           }),
+        getRegionContents: () =>
+          Object.fromEntries(
+            Object.entries(editor ? getEditableRegionContents(editor.state.doc) : {}).map(
+              ([id, html]) => [id, toEmailFragment(html)],
+            ),
+          ),
         focus: () => {
           editor?.commands.focus();
         },

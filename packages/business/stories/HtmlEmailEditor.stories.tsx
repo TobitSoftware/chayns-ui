@@ -15,6 +15,7 @@ function ControlledHtmlEmailEditor(props: Partial<HtmlEmailEditorProps>) {
   const [value, setValue] = useState(props.value ?? '');
   const [backgroundColor, setBackgroundColor] = useState<string | undefined>();
   const [emailHtml, setEmailHtml] = useState('');
+  const [regions, setRegions] = useState('');
   const editorRef = useRef<HtmlEmailEditorRef>(null);
 
   return (
@@ -43,6 +44,19 @@ function ControlledHtmlEmailEditor(props: Partial<HtmlEmailEditorProps>) {
           E-Mail-HTML auslesen
         </button>
         <pre aria-label="E-Mail-HTML">{emailHtml || '(noch nicht ausgelesen)'}</pre>
+        {props.restrictToEditableRegions ? (
+          <>
+            <button
+              type="button"
+              onClick={() =>
+                setRegions(JSON.stringify(editorRef.current?.getRegionContents() ?? {}, null, 2))
+              }
+            >
+              Bereiche auslesen
+            </button>
+            <pre aria-label="Bereichsinhalte">{regions || '(noch nicht ausgelesen)'}</pre>
+          </>
+        ) : null}
       </div>
     </div>
   );

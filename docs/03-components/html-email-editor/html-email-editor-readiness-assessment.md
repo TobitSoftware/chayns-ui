@@ -9,10 +9,10 @@
 - Component Name: HtmlEmailEditor
 - Component Category: Business
 - Component Specification: [html-email-editor-specification.md](./html-email-editor-specification.md)
-- Relevant Decision IDs: HTMLMAIL-001–009, MARKDOWN-001
+- Relevant Decision IDs: HTMLMAIL-001–011, MARKDOWN-001
 - Review Context: user-supplied toolbar reference image and user decisions on 2026-12-14. Bodywork has no mail editor reference (Bodywork audit 2026-12-03).
 - Gate Date: 2026-12-14
-- Gate Result: READY for the documented scope (HTMLMAIL-001–009 confirmed)
+- Gate Result: READY for the documented scope (HTMLMAIL-001–011 confirmed)
 
 ## Gate Checks
 
@@ -24,7 +24,7 @@ None. HTMLMAIL-009 was confirmed by the user on 2026-12-14.
 
 ## Verification Status
 
-- Unit tests: 21 passing (`packages/business/tests/HtmlEmailEditor.test.tsx`).
+- Unit tests: 23 passing (`packages/business/tests/HtmlEmailEditor.test.tsx`).
 - Browser (Storybook dev): typing, formatting, selects, indent, table, link form, color input, region locking and dark theme checked on 2026-12-14.
 - Not run locally: `package:check`, `storybook:build`, `test:storybook`, tree-shaking and consumer checks (Windows environment: `corepack` spawn fails); docs check only with CRLF/path normalization.
 - Storybook: stories listed in the specification.

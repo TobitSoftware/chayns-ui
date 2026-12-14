@@ -56,6 +56,11 @@ export interface HtmlEmailEditorRef {
   getHTML(): string;
   /** Returns a send-ready HTML fragment with inline default font, size and background. */
   getEmailHTML(): string;
+  /**
+   * Returns the email-ready HTML of every editable region keyed by its data-editable-region ID,
+   * for server-side assembly from a trusted template. Region IDs must be unique.
+   */
+  getRegionContents(): Record<string, string>;
   focus(): void;
 }
 

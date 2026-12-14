@@ -70,4 +70,6 @@ Alle Texte lassen sich über `labels` überschreiben; ohne Angabe gelten deutsch
 
 ## Besonderheiten
 
-Eingelesenes HTML wird bereinigt: Nur bekannte Elemente und Attribute bleiben erhalten, unsichere Links und Bildquellen werden entfernt. Mit `<div data-editable-region="id">` lassen sich bearbeitbare Bereiche markieren; `restrictToEditableRegions` sperrt alles außerhalb. Die Markierungen bleiben in `value` erhalten und werden in `getEmailHTML()` entfernt. Der Editor kann von Nutzenden nicht in der Größe verändert werden.
+Eingelesenes HTML wird bereinigt: Nur bekannte Elemente und Attribute bleiben erhalten, unsichere Links und Bildquellen werden entfernt. Mit `<div data-editable-region="id">` lassen sich bearbeitbare Bereiche markieren; `restrictToEditableRegions` sperrt alles außerhalb. Die Markierungen bleiben in `value` erhalten und werden in `getEmailHTML()` entfernt. Im gesperrten Modus markiert Strg+A nur den aktuellen Bereich. `ref.current.getRegionContents()` liefert die Bereichsinhalte als `{ id: html }`. Der Editor kann von Nutzenden nicht in der Größe verändert werden.
+
+Wichtig: Sperre und Bereinigung im Editor sind keine Sicherheitsgrenze. Über die Browser-Konsole oder direkte Requests lassen sie sich umgehen. Bereinige das HTML deshalb serverseitig. Bei Vorlagen schickst du am besten nur `getRegionContents()` an den Server und setzt die Mail dort aus der eigenen Vorlage zusammen.

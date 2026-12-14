@@ -11,7 +11,7 @@
 - Specification Status: IMPLEMENTED (manual accessibility and visual review pending)
 - Owner / Responsible Area: chayns UI Business
 - Design Reference: toolbar reference image supplied by the user on 2026-12-14; Bodywork has no mail editor (see Bodywork audit 2026-12-03)
-- Relevant Decision IDs: HTMLMAIL-001–009, MARKDOWN-001 (link popup)
+- Relevant Decision IDs: HTMLMAIL-001–011, MARKDOWN-001 (link popup)
 - Foundation Dependencies: React, Tiptap 3.33.0 (HTMLMAIL-006), Core Icon/Popup/TextField/Button, context-menu CSS
 - Related Components: MarkdownEditor
 - Last Reviewed: 2026-12-14
@@ -89,7 +89,7 @@ Disabled and read-only disable every action, including AI, spell check and backg
 | `defaultSpellCheck` | `boolean` | `true` | Initial spell check state. |
 | `restrictToEditableRegions` | `boolean` | `false` | Locks content outside editable regions. |
 
-Compatible native div props go to the root; `children`, `onChange`, `role` and `spellCheck` are excluded. The ref (`HtmlEmailEditorRef`) exposes `getHTML()`, `getEmailHTML()` and `focus()`.
+Compatible native div props go to the root; `children`, `onChange`, `role` and `spellCheck` are excluded. The ref (`HtmlEmailEditorRef`) exposes `getHTML()`, `getEmailHTML()`, `getRegionContents()` and `focus()`. `getRegionContents()` returns `Record<string, string>`: the email-ready content of every editable region keyed by its `data-editable-region` ID, without wrapper and marker (HTMLMAIL-010). IDs must be unique; a later duplicate overwrites an earlier one.
 
 ## Composition
 
@@ -125,7 +125,7 @@ Required accessible name, localized labels for every control, native buttons/sel
 
 ## Keyboard Contract
 
-Native contenteditable behavior plus Tiptap defaults (Ctrl/Cmd+B/I/U, Ctrl/Cmd+Z/Y, Tab moves between table cells and adds a row at the end). Insert menu: focus moves to the first item; ArrowUp/ArrowDown/Home/End move; Escape closes. Link form per MARKDOWN-001.
+Native contenteditable behavior plus Tiptap defaults (Ctrl/Cmd+B/I/U, Ctrl/Cmd+Z/Y, Tab moves between table cells and adds a row at the end). With `restrictToEditableRegions`, Ctrl/Cmd+A inside a region selects only that region's content (HTMLMAIL-011). Insert menu: focus moves to the first item; ArrowUp/ArrowDown/Home/End move; Escape closes. Link form per MARKDOWN-001.
 
 ## Focus Contract
 
@@ -164,7 +164,7 @@ Missing accessible name throws. Unsafe URLs are rejected silently (link form sho
 
 ## Editable Regions
 
-`<div data-editable-region="id">` parses into an isolating block node. Regions are authored in the HTML only; there is no toolbar entry. They are shown with a dashed frame. With `restrictToEditableRegions`, any transaction whose steps touch content outside a region is rejected; controlled value replacement is always allowed. If the document has no region, nothing is locked.
+`<div data-editable-region="id">` parses into an isolating block node. Regions are authored in the HTML only; there is no toolbar entry. They are shown with a dashed frame. With `restrictToEditableRegions`, any transaction whose steps touch content outside a region is rejected; controlled value replacement is always allowed. If the document has no region, nothing is locked. The lock and the client-side sanitizing are not a security boundary: console access or direct requests bypass them. Consumers must sanitize on the server and should assemble the email from a trusted template plus `getRegionContents()` (HTMLMAIL-010).
 
 ## Performance Characteristics
 
@@ -194,7 +194,7 @@ See [the Usage Guide](./html-email-editor-usage.md).
 
 ## Test Contract
 
-Unit tests cover accessible name requirement, roles/names, optional actions, controlled parsing, sanitizing, spell check toggle, disabled state, insert menu entries, link form, image callback, table insertion, block format, text color, list indentation, editable region markers, rejected edits outside regions, controlled replacement in restricted mode, email HTML output and URL validation. Browser checks (Storybook) covered typing, toolbar formatting, selects, indent, table, link form, color input event, region locking and the dark theme.
+Unit tests cover accessible name requirement, roles/names, optional actions, controlled parsing, sanitizing, spell check toggle, disabled state, insert menu entries, link form, image callback, table insertion, block format, text color, list indentation, editable region markers, rejected edits outside regions, region contents, region-scoped select all, controlled replacement in restricted mode, email HTML output and URL validation. Browser checks (Storybook) covered typing, toolbar formatting, selects, indent, table, link form, color input event, region locking and the dark theme.
 
 ## Visual Verification Contract
 
@@ -220,7 +220,7 @@ Do not assume built-in uploads, emoji picker, sending or a themed email canvas.
 
 ### Related decisions
 
-HTMLMAIL-001–009, MARKDOWN-001.
+HTMLMAIL-001–011, MARKDOWN-001.
 
 ## Open Decisions
 
