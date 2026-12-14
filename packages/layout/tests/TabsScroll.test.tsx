@@ -92,6 +92,23 @@ describe('Tabs overflow scrolling', () => {
     expect(screen.getByRole('tab', { name: 'one' })).toHaveAttribute('aria-selected', 'true');
   });
 
+  it('tracks the first partially visible selected tab and an empty viewport', async () => {
+    const { controls, list } = setup();
+    await controls.findByRole('button', { name: 'Scroll right' });
+    await waitFor(() => expect(list).toHaveClass('chayns-tabs__list--first-visible-selected'));
+    list.scrollLeft = 99;
+    fireEvent.scroll(list);
+    await waitFor(() => expect(list).toHaveClass('chayns-tabs__list--first-visible-selected'));
+    list.scrollLeft = 100;
+    fireEvent.scroll(list);
+    await waitFor(() => expect(list).not.toHaveClass('chayns-tabs__list--first-visible-selected'));
+    fireEvent.click(screen.getByRole('tab', { name: 'two' }));
+    await waitFor(() => expect(list).toHaveClass('chayns-tabs__list--first-visible-selected'));
+    Object.defineProperty(list, 'clientWidth', { configurable: true, value: 0 });
+    fireEvent(window, new Event('resize'));
+    await waitFor(() => expect(list).not.toHaveClass('chayns-tabs__list--first-visible-selected'));
+  });
+
   it('removes controls when content fits or the available width cannot fit both', async () => {
     const { controls, resize } = setup();
     await controls.findByRole('button', { name: 'Scroll right' });

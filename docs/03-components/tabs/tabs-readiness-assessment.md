@@ -149,3 +149,13 @@ tab. If no opposite button exists, the documented tab or tablist fallback applie
 The user subsequently requested releasing the space of hidden buttons; READY
 includes this correction with the existing focus, sizing and scroll contracts.
 Storybook `ScrollableSmallOverflow` covers small overflows and both boundaries.
+
+## AppLayout attached panel corner — 2026-12-14
+
+READY for the user-confirmed AppLayout-specific corner correction. The
+specification records the supplied screenshot, existing `--k12` radius and
+inactive-tab background, first-visible and empty-viewport states, scroll and
+selection updates, unchanged motion and Reduced Motion, and Storybook
+`Layout/AppLayout + Tabs:Workspace` and `WorkspaceScrolled` evidence. Bodywork returned 404 on
+2026-12-14. No design-review point remains within this bounded correction;
+browser visual checks remain necessary for release.

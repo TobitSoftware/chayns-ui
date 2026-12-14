@@ -338,6 +338,9 @@ export const ScrollableWithoutScrollbar: Story = {
       first.focus();
       await userEvent.keyboard('{End}');
       await expect(within(list).getByRole('tab', { name: 'Tab five' })).toHaveFocus();
+      await expect(
+        getComputedStyle(within(shell.parentElement!).getByRole('tabpanel')).borderTopLeftRadius,
+      ).toBe('0px');
       list.scrollLeft = 5;
       await waitFor(
         async () =>

@@ -514,3 +514,25 @@ contract on 2026-12-14; this does not authorize new interaction or design decisi
 
 Bodywork returned 404 when checked on 2026-12-14. The user chose the existing
 `Tabs.Add` button as the visual reference for this extension.
+
+## AppLayout attached panel corner — 2026-12-14
+
+For Attached Tabs inside `AppLayout.Content`, the first tab intersecting the
+visible list viewport determines the panel's upper inline-start corner, including
+a partially visible tab. If that tab is selected, the corner is square; otherwise
+the panel has the existing `--k12` radius. If no tab is visible, the corner is
+rounded. The inactive tab's existing `color-mix(in srgb, var(--on-accent) 10%,
+transparent)` background extends behind the rounded corner on the AppLayout accent
+surface. This follows the screenshot and user clarifications on 2026-12-14 and
+supersedes the square-corner contract above for this composition only. Underline
+and Attached Tabs outside AppLayout are unchanged.
+
+Recompute for selection, scrolling, resizing, reorder and tab additions/removals;
+no focus, selection, native-prop, panel lifecycle or motion behavior changes.
+The existing crossfade and Reduced Motion contracts remain. Storybook
+`Layout/AppLayout + Tabs:Workspace` exercises both selected states;
+`WorkspaceScrolled` exercises scrolling and the first-visible state. Visual
+checks include dark mode, S/M/L,
+scroll controls, zoom and forced colors. Bodywork returned 404 when checked
+2026-12-14; the supplied screenshot and existing component tokens are the
+authorized reference for this correction.

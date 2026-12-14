@@ -65,7 +65,13 @@ const List = forwardRef<HTMLDivElement, TabsListProps>(function List(
       </div>
       <div
         {...props}
-        className={['chayns-tabs__list', className].filter(Boolean).join(' ')}
+        className={[
+          'chayns-tabs__list',
+          scroll.firstVisibleSelected && 'chayns-tabs__list--first-visible-selected',
+          className,
+        ]
+          .filter(Boolean)
+          .join(' ')}
         id={listId}
         ref={setElement}
         role="tablist"

@@ -6,6 +6,7 @@ interface ScrollState {
   reserved: boolean;
   left: boolean;
   right: boolean;
+  firstVisibleSelected: boolean;
 }
 
 export default function useTabsScroll(
@@ -16,7 +17,12 @@ export default function useTabsScroll(
   rightRef: RefObject<HTMLButtonElement | null>,
   tabs: TabsContextValue,
 ) {
-  const [state, setState] = useState<ScrollState>({ reserved: false, left: false, right: false });
+  const [state, setState] = useState<ScrollState>({
+    reserved: false,
+    left: false,
+    right: false,
+    firstVisibleSelected: false,
+  });
   const latest = useRef(tabs);
   const pending = useRef<number | undefined>(undefined);
   const restoreFocus = useRef<'left' | 'right' | undefined>(undefined);
@@ -59,10 +65,18 @@ export default function useTabsScroll(
           : Math.max(...rects.map((rect) => (rect.right + extension - listLeft) / zoom)) +
             list.scrollLeft;
       const reserved = contentEnd > fullWidth + 0.5 && fullWidth > slot.offsetWidth * 2;
+      const firstVisibleIndex =
+        list.clientWidth > 0
+          ? rects.findIndex(
+              (rect) => rect.width > 0 && rect.right > listLeft && rect.left < listRight,
+            )
+          : -1;
       const next = {
         reserved,
         left: reserved && rects.some((rect) => rect.left - extension < listLeft - 0.5 * zoom),
         right: reserved && rects.some((rect) => rect.right + extension > listRight + 0.5 * zoom),
+        firstVisibleSelected:
+          firstVisibleIndex >= 0 && entries[firstVisibleIndex]?.[0] === latest.current.value,
       };
       if (state.left !== next.left) anchor.current = { left: bounds.left, scroll: list.scrollLeft };
       if (document.activeElement === leftRef.current && !next.left) restoreFocus.current = 'left';
@@ -72,7 +86,8 @@ export default function useTabsScroll(
         if (
           current.reserved === next.reserved &&
           current.left === next.left &&
-          current.right === next.right
+          current.right === next.right &&
+          current.firstVisibleSelected === next.firstVisibleSelected
         )
           return current;
         return next;
@@ -125,6 +140,7 @@ export default function useTabsScroll(
     state.left,
     state.reserved,
     tabs.registryVersion,
+    tabs.value,
   ]);
 
   useLayoutEffect(() => {

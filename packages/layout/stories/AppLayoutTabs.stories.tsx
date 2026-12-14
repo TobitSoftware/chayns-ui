@@ -1,6 +1,6 @@
 import waitForTabPanels from './utils/waitForTabPanels.js';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, userEvent, within } from 'storybook/test';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
 
 import { AppLayout } from '../src/components/app-layout/AppLayout.js';
 import { Tabs } from '../src/components/tabs/Tabs.js';
@@ -61,10 +61,90 @@ export const Workspace: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
 
+    const panel = () => canvas.getByRole('tabpanel');
+    await waitFor(
+      async () => await expect(getComputedStyle(panel()).borderTopLeftRadius).toBe('0px'),
+    );
     await userEvent.click(canvas.getByRole('tab', { name: 'Calendar' }));
     await expect(canvas.getByRole('tabpanel')).toHaveTextContent('Your calendar');
+    await waitFor(
+      async () =>
+        await expect(getComputedStyle(panel()).borderTopLeftRadius).toBe(
+          getComputedStyle(canvas.getByRole('tab', { name: 'Inbox' })).borderTopLeftRadius,
+        ),
+    );
+    const root = canvas.getByRole('tablist').closest('.chayns-tabs');
+    if (!root) throw new Error('Tabs root is missing.');
+    await expect(getComputedStyle(root, '::before').backgroundColor).toBe(
+      getComputedStyle(canvas.getByRole('tab', { name: 'Inbox' })).backgroundColor,
+    );
     await userEvent.click(canvas.getByRole('button', { name: 'Collapse navigation' }));
     await expect(canvas.getByRole('button', { name: 'Expand navigation' })).toBeInTheDocument();
+    await waitForTabPanels(canvasElement);
+  },
+};
+
+export const WorkspaceScrolled: Story = {
+  render: () => (
+    <div style={{ width: 360, height: 240 }}>
+      <AppLayout>
+        <AppLayout.Content>
+          <Tabs defaultValue="one">
+            <Tabs.List
+              aria-label="Scrollable tabs"
+              scrollLeftLabel="Scroll left"
+              scrollRightLabel="Scroll right"
+            >
+              {['one', 'two', 'three'].map((value) => (
+                <Tabs.Tab key={value} value={value} style={{ minInlineSize: 120 }}>
+                  {value}
+                </Tabs.Tab>
+              ))}
+            </Tabs.List>
+            {['one', 'two', 'three'].map((value) => (
+              <Tabs.Panel key={value} value={value}>
+                {value} content
+              </Tabs.Panel>
+            ))}
+          </Tabs>
+        </AppLayout.Content>
+      </AppLayout>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const list = canvas.getByRole('tablist');
+    const panel = () => canvas.getByRole('tabpanel');
+    const first = canvas.getByRole('tab', { name: 'one' });
+    const second = canvas.getByRole('tab', { name: 'two' });
+    const radius = getComputedStyle(first).borderTopLeftRadius;
+    await waitFor(
+      async () => await expect(getComputedStyle(panel()).borderTopLeftRadius).toBe('0px'),
+    );
+    list.scrollLeft = first.offsetWidth - 20;
+    await waitFor(
+      async () =>
+        await expect(first.getBoundingClientRect().right).toBeGreaterThan(
+          list.getBoundingClientRect().left,
+        ),
+    );
+    await expect(getComputedStyle(panel()).borderTopLeftRadius).toBe('0px');
+    list.scrollLeft = first.offsetWidth + 8;
+    await waitFor(
+      async () => await expect(getComputedStyle(panel()).borderTopLeftRadius).toBe(radius),
+    );
+    await userEvent.click(second);
+    await waitFor(
+      async () => await expect(getComputedStyle(panel()).borderTopLeftRadius).toBe('0px'),
+    );
+    list.scrollLeft = 0;
+    await waitFor(
+      async () => await expect(getComputedStyle(panel()).borderTopLeftRadius).toBe(radius),
+    );
+    await userEvent.click(first);
+    await waitFor(
+      async () => await expect(getComputedStyle(panel()).borderTopLeftRadius).toBe('0px'),
+    );
     await waitForTabPanels(canvasElement);
   },
 };

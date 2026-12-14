@@ -52,6 +52,10 @@ Scroll-Button am Rand, erhält der gegenüberliegende Button den Fokus; die
 Scrollposition bleibt erhalten. Ausgeblendete Buttons belegen keinen Platz.
 Auch die Tastaturnavigation erreicht Tabs außerhalb des sichtbaren Bereichs.
 
+Bei Attached Tabs im AppLayout folgt die obere linke Ecke der Inhaltsfläche dem
+ersten sichtbaren Tab: Ist er aktiv, schließt die Fläche bündig an; andernfalls
+ist sie abgerundet und zeigt dahinter die Farbe des inaktiven Tabs.
+
 Optionales Umordnen wird mit `onReorder`, `onReorderError` und `reorderLabels`
 gemeinsam aktiviert. Die Anwendung verwaltet die Reihenfolge und gibt nach ihrer
 Entscheidung `Promise<boolean>` zurück; ältere Anfragen darf sie nicht nach

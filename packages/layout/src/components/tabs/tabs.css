@@ -191,6 +191,20 @@
     color: var(--text);
   }
 
+  .chayns-app-layout__content
+    .chayns-tabs--attached:has(
+      > .chayns-tabs__list-shell
+        > .chayns-tabs__list:not(.chayns-tabs__list--first-visible-selected)
+    )::before {
+    grid-area: 2 / 1;
+    z-index: 0;
+    inline-size: var(--k12);
+    block-size: var(--k12);
+    background: color-mix(in srgb, var(--on-accent) 10%, transparent);
+    pointer-events: none;
+    content: '';
+  }
+
   .chayns-tabs__tab:disabled,
   .chayns-tabs__add:disabled {
     color: var(--disabled-fg);
@@ -306,6 +320,16 @@
   .chayns-tabs--underline .chayns-tabs__panel {
     border: 0;
     background: transparent;
+  }
+
+  .chayns-app-layout__content
+    .chayns-tabs--attached:has(
+      > .chayns-tabs__list-shell
+        > .chayns-tabs__list:not(.chayns-tabs__list--first-visible-selected)
+    )
+    > .chayns-tabs__panel {
+    z-index: 1;
+    border-start-start-radius: var(--k12);
   }
 
   @media (width <= 900px) {
