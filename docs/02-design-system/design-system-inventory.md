@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Dieses Dokument erfasst den aktuell relevanten Stand des [Tobit.Software DesignSystems](https://tappqa.tobit.com/Bodywork/DesignSystem/) (abgerufen am 22.09.2026) und gleicht ihn mit den bestätigten Regeln von `chayns UI` ab.
+Dieses Dokument erfasst den aktuell relevanten Stand des [Tobit.Software DesignSystems](https://tappqa.tobit.com/Bodywork/Designsystem/) (abgerufen am 22.09.2026) und gleicht ihn mit den bestätigten Regeln von `chayns UI` ab.
 
 Es ist:
 

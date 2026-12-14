@@ -16,7 +16,7 @@
     "DateTimePicker"
   ],
   "sourceReferences": [
-    "https://tappqa.tobit.com/Bodywork/DesignSystem/"
+    "https://tappqa.tobit.com/Bodywork/Designsystem/"
   ],
   "checkedOn": "2026-12-03",
   "stories": [

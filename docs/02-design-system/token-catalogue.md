@@ -6,7 +6,7 @@ Dieses Dokument ist der konkrete, versionierte Arbeitskatalog der in `chayns UI`
 
 Es ist die fachliche Grundlage für die spätere technische Token Source of Truth. Die zukünftige maschinenlesbare Token-Datei beziehungsweise Token-Build-Pipeline ist weiterhin nicht entschieden. Dieses Markdown-Dokument ist daher zunächst die normative Inventarisierung bestätigter Token-Daten, aber keine Runtime-Implementierung.
 
-Die externen Daten wurden am 20.08.2026 aus der ausgelieferten [Tobit.Software-DesignSystem-CSS](https://tappqa.tobit.com/Bodywork/DesignSystem/tobit-ds.css) geprüft. Bei Konflikten haben bestätigte chayns-UI-Entscheidungen Vorrang.
+Die externen Daten wurden am 20.08.2026 aus der ausgelieferten [Tobit.Software-DesignSystem-CSS](https://tappqa.tobit.com/Bodywork/Designsystem/tobit-ds.css) geprüft. Bei Konflikten haben bestätigte chayns-UI-Entscheidungen Vorrang.
 
 ## 2. Catalogue Status Model
 

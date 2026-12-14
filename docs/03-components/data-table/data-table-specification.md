@@ -8,7 +8,7 @@
   "doNotUseWhen": ["Editing cells or arrow-key navigation requires a separate grid pattern."],
   "alternatives": ["List"],
   "combinations": ["Button", "Badge", "Avatar"],
-  "sourceReferences": ["https://tappqa.tobit.com/Bodywork/DesignSystem/#/komponenten/daten"],
+  "sourceReferences": ["https://tappqa.tobit.com/Bodywork/Designsystem/#/komponenten/daten"],
   "checkedOn": "2026-12-03",
   "stories": ["Core/DataTable:Wide", "Core/DataTable:TeamMembers", "Core/DataTable:Medium", "Core/DataTable:Compact", "Core/DataTable:Empty"]
 }

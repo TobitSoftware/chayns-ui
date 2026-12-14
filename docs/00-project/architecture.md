@@ -73,7 +73,7 @@ Es definiert beispielsweise:
 
 Referenz:
 
-https://tappqa.tobit.com/Bodywork/DesignSystem/
+https://tappqa.tobit.com/Bodywork/Designsystem/
 
 Das DesignSystem selbst ist keine Runtime-Abhängigkeit von `chayns UI`.
 

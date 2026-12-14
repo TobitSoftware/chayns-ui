@@ -1,6 +1,6 @@
 # Business-Komponenten aus Bodywork
 
-Stand 03.12.2026. Die acht Muster sind über dokumentierte öffentliche Exports verfügbar. Grundlage sind die acht Produktabschnitte im [DesignSystem](https://tappqa.tobit.com/Bodywork/DesignSystem/). Bestehende Eingabekomponenten decken jeweils einen Teil des zugehörigen Produkts ab. Die folgenden Grenzen gelten zusätzlich zu deren READY-Scope.
+Stand 03.12.2026. Die acht Muster sind über dokumentierte öffentliche Exports verfügbar. Grundlage sind die acht Produktabschnitte im [DesignSystem](https://tappqa.tobit.com/Bodywork/Designsystem/). Bestehende Eingabekomponenten decken jeweils einen Teil des zugehörigen Produkts ab. Die folgenden Grenzen gelten zusätzlich zu deren READY-Scope.
 
 ## Gemeinsamer Vertrag
 

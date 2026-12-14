@@ -18,7 +18,7 @@
     "Avatar"
   ],
   "sourceReferences": [
-    "https://tappqa.tobit.com/Bodywork/DesignSystem/"
+    "https://tappqa.tobit.com/Bodywork/Designsystem/"
   ],
   "checkedOn": "2026-10-15",
   "stories": [

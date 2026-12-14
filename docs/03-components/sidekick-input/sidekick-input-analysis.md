@@ -8,7 +8,7 @@ decisions below take precedence over the observed Bodywork demo.
 
 ## Reference and verification
 
-- [Bodywork: Muster / KI & Sidekick](https://tappqa.tobit.com/Bodywork/DesignSystem/#/muster/ki-sidekick), section `sidekick-input`.
+- [Bodywork: Muster / KI & Sidekick](https://tappqa.tobit.com/Bodywork/Designsystem/#/muster/ki-sidekick), section `sidekick-input`.
 - Live HTML, `tobit-ds.css` and inline demo handlers were inspected. Bodywork links
   the design to Figma node `1595:1633`; Figma itself was not inspected.
 - Chromium checks exercised prompt activation, replacement of existing text,

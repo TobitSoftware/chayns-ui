@@ -1,7 +1,7 @@
 # Bodywork component selection reconciliation
 
 Checked 2026-10-06 against the live Bodywork HTML usage rows and `tobit-ds.css`.
-Reference: https://tappqa.tobit.com/Bodywork/DesignSystem/ . This records selection
+Reference: https://tappqa.tobit.com/Bodywork/Designsystem/ . This records selection
 reasons and contradictions, not a claim of completed visual/screenreader testing.
 Confirmed repository decisions take priority. Frontmatter restates the applicable
 reason; it does not create variants shown only in Bodywork.

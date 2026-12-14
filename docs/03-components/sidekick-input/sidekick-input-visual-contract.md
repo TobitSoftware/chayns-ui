@@ -1,7 +1,7 @@
 # SideKick Input — visual evidence and accepted mapping
 
 Checked: 2026-10-22. Status: **ACCEPTED for functional implementation — SIDEKICK-026**.
-Reference: [Bodywork / Muster / KI & Sidekick](https://tappqa.tobit.com/Bodywork/DesignSystem/#/muster/ki-sidekick).
+Reference: [Bodywork / Muster / KI & Sidekick](https://tappqa.tobit.com/Bodywork/Designsystem/#/muster/ki-sidekick).
 
 Follow-up checked 2026-10-23 and 2026-10-26: [Live design recheck](sidekick-input-design-recheck.md).
 The user's specified microphone/pause/check/cancel design supersedes the generic

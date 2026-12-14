@@ -13,7 +13,7 @@
   "alternatives": [],
   "combinations": [],
   "sourceReferences": [
-    "https://tappqa.tobit.com/Bodywork/DesignSystem/#/muster/kalender",
+    "https://tappqa.tobit.com/Bodywork/Designsystem/#/muster/kalender",
     "../bodywork-implementation-decisions-2026-12-03.md"
   ],
   "checkedOn": "2026-12-03",

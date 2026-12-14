@@ -126,5 +126,5 @@ Titel.
 ## Weiterführend
 
 - Storybook (Live): https://tobitsoftware.github.io/chayns-ui/
-- Design System: https://tappqa.tobit.com/Bodywork/DesignSystem/
+- Design System: https://tappqa.tobit.com/Bodywork/Designsystem/
 - Release-Details & manuelle Einrichtung: `docs/04-release/first-release-checklist.md`

@@ -15,7 +15,7 @@
     "Popup"
   ],
   "sourceReferences": [
-    "https://tappqa.tobit.com/Bodywork/DesignSystem/",
+    "https://tappqa.tobit.com/Bodywork/Designsystem/",
     "../popup/popup-specification.md"
   ],
   "checkedOn": "2026-10-06",

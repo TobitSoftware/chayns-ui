@@ -8,7 +8,7 @@
   "doNotUseWhen": ["Use DateTimePicker for time, combined date/time, or wheel selection."],
   "alternatives": ["DateTimePicker"],
   "combinations": ["Card"],
-  "sourceReferences": ["https://tappqa.tobit.com/Bodywork/DesignSystem/#/komponenten/picker", "../bodywork-implementation-decisions-2026-12-03.md"],
+  "sourceReferences": ["https://tappqa.tobit.com/Bodywork/Designsystem/#/komponenten/picker", "../bodywork-implementation-decisions-2026-12-03.md"],
   "checkedOn": "2026-12-03",
   "stories": ["Core/CalendarDatePicker:DateSelection", "Core/CalendarDatePicker:SundayFirst"]
 }

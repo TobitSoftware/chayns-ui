@@ -278,7 +278,7 @@ Breaking Changes, neue Komponenten und Designänderungen folgen nachvollziehbare
 
 Die visuelle und konzeptionelle Grundlage ist das Tobit.Software DesignSystem:
 
-https://tappqa.tobit.com/Bodywork/DesignSystem/
+https://tappqa.tobit.com/Bodywork/Designsystem/
 
 Das DesignSystem beschreibt die gewünschte Nutzererfahrung und die visuellen Regeln.
 

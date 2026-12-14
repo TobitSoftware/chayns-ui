@@ -14,7 +14,7 @@
     "load-more Button"
   ],
   "sourceReferences": [
-    "https://tappqa.tobit.com/Bodywork/DesignSystem/"
+    "https://tappqa.tobit.com/Bodywork/Designsystem/"
   ],
   "checkedOn": "2026-10-06",
   "stories": [
@@ -40,7 +40,7 @@ Alternatives: load-more Button.
 - Category: Core
 - Status: READY FOR IMPLEMENTATION
 - Decisions: user decisions 2026-10-06; CORE-010–012; A11Y-001–007
-- Reference: https://tappqa.tobit.com/Bodywork/DesignSystem/ and tobit-ds.css, checked 2026-10-06
+- Reference: https://tappqa.tobit.com/Bodywork/Designsystem/ and tobit-ds.css, checked 2026-10-06
 
 ## Purpose and selection
 

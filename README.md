@@ -5,7 +5,7 @@ chayns-Anwendungen. Es liefert konsistente, barrierefreie Core-Komponenten auf
 Grundlage zentraler Design Tokens – ohne Business-Logik und ohne Laufzeit-Magie.
 
 - **Storybook (Live):** https://tobitsoftware.github.io/chayns-ui/
-- **Design-System-Referenz:** https://tappqa.tobit.com/Bodywork/DesignSystem/
+- **Design-System-Referenz:** https://tappqa.tobit.com/Bodywork/Designsystem/
 - **Mitwirken & Releases:** [`CONTRIBUTING.md`](./CONTRIBUTING.md)
 
 ## Ziele

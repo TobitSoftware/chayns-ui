@@ -14,7 +14,7 @@
     "Button"
   ],
   "sourceReferences": [
-    "https://tappqa.tobit.com/Bodywork/DesignSystem/",
+    "https://tappqa.tobit.com/Bodywork/Designsystem/",
     "../button/button-specification.md"
   ],
   "checkedOn": "2026-10-06",

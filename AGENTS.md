@@ -415,4 +415,4 @@ Every component specification and readiness assessment MUST record the checked B
 
 ## External Design Reference
 
-Die externe UI-Dokumentation unter [chayns Design System](https://tappqa.tobit.com/Bodywork/DesignSystem/) ist die zentrale Designreferenz. Bestätigte Entscheidungen innerhalb dieses Repositories können sie für die technische chayns-UI-Umsetzung präzisieren oder bewusst abweichend festlegen.
+Die externe UI-Dokumentation unter [chayns Design System](https://tappqa.tobit.com/Bodywork/Designsystem/) ist die zentrale Designreferenz. Bestätigte Entscheidungen innerhalb dieses Repositories können sie für die technische chayns-UI-Umsetzung präzisieren oder bewusst abweichend festlegen.
