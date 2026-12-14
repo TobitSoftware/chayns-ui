@@ -8,7 +8,11 @@ import { Tabs } from '../src/components/tabs/Tabs.js';
 function Example({ onValueChange = vi.fn() }: { onValueChange?: (value: string) => void }) {
   return (
     <Tabs defaultValue="one" onValueChange={onValueChange}>
-      <Tabs.List aria-label="Bereiche">
+      <Tabs.List
+        scrollLeftLabel="Scroll left"
+        scrollRightLabel="Scroll right"
+        aria-label="Bereiche"
+      >
         <Tabs.Tab value="one">Eins</Tabs.Tab>
         <Tabs.Tab value="two">Zwei</Tabs.Tab>
       </Tabs.List>
@@ -23,7 +27,7 @@ describe('Tabs', () => {
     const user = userEvent.setup();
     render(
       <Tabs defaultValue="inbox">
-        <Tabs.List>
+        <Tabs.List scrollLeftLabel="Scroll left" scrollRightLabel="Scroll right">
           <Tabs.Tab value="inbox" icon="fa-inbox" onRemove={onRemove}>
             <span>Inbox</span>
           </Tabs.Tab>
@@ -45,7 +49,7 @@ describe('Tabs', () => {
     (icon) => {
       render(
         <Tabs defaultValue="one">
-          <Tabs.List>
+          <Tabs.List scrollLeftLabel="Scroll left" scrollRightLabel="Scroll right">
             <Tabs.Tab value="one" icon={icon}>
               One
             </Tabs.Tab>
@@ -94,7 +98,11 @@ describe('Tabs', () => {
     function StatefulExample() {
       return (
         <Tabs defaultValue="one">
-          <Tabs.List aria-label="Views">
+          <Tabs.List
+            scrollLeftLabel="Scroll left"
+            scrollRightLabel="Scroll right"
+            aria-label="Views"
+          >
             <Tabs.Tab value="one">One</Tabs.Tab>
             <Tabs.Tab value="two">Two</Tabs.Tab>
           </Tabs.List>
@@ -120,7 +128,11 @@ describe('Tabs', () => {
     );
     render(
       <Tabs defaultValue="one">
-        <Tabs.List aria-label="Bereiche">
+        <Tabs.List
+          scrollLeftLabel="Scroll left"
+          scrollRightLabel="Scroll right"
+          aria-label="Bereiche"
+        >
           <Tabs.Tab onKeyDown={onKeyDown} onRemove={onRemove} value="one">
             Eins
           </Tabs.Tab>
@@ -145,7 +157,7 @@ describe('Tabs', () => {
     );
     render(
       <Tabs defaultValue="removable">
-        <Tabs.List aria-label="Views">
+        <Tabs.List scrollLeftLabel="Scroll left" scrollRightLabel="Scroll right" aria-label="Views">
           <Tabs.Tab onRemove={onRemove} value="removable">
             Removable
           </Tabs.Tab>
@@ -171,7 +183,7 @@ describe('Tabs', () => {
     const user = userEvent.setup();
     const contents = (reverse: boolean) => (
       <Tabs defaultValue="one">
-        <Tabs.List aria-label="Order">
+        <Tabs.List scrollLeftLabel="Scroll left" scrollRightLabel="Scroll right" aria-label="Order">
           {(reverse ? ['one', 'three', 'two'] : ['one', 'two', 'three']).map((value) => (
             <Tabs.Tab key={value} value={value}>
               {value}
@@ -195,7 +207,7 @@ describe('Tabs', () => {
   it('retains the appearance default and shared panel relationships', () => {
     const { container, rerender } = render(
       <Tabs defaultValue="one">
-        <Tabs.List>
+        <Tabs.List scrollLeftLabel="Scroll left" scrollRightLabel="Scroll right">
           <Tabs.Tab value="one">One</Tabs.Tab>
         </Tabs.List>
         <Tabs.Panel value="one">Content</Tabs.Panel>
@@ -204,7 +216,7 @@ describe('Tabs', () => {
     expect(container.firstChild).toHaveClass('chayns-tabs--attached');
     rerender(
       <Tabs appearance="underline" defaultValue="one">
-        <Tabs.List>
+        <Tabs.List scrollLeftLabel="Scroll left" scrollRightLabel="Scroll right">
           <Tabs.Tab value="one">One</Tabs.Tab>
         </Tabs.List>
         <Tabs.Panel value="one">Content</Tabs.Panel>
@@ -222,7 +234,7 @@ describe('Tabs', () => {
     const onRemove = vi.fn();
     render(
       <Tabs defaultValue="one">
-        <Tabs.List>
+        <Tabs.List scrollLeftLabel="Scroll left" scrollRightLabel="Scroll right">
           <Tabs.Tab value="one" onRemove={onRemove}>
             One
           </Tabs.Tab>
@@ -244,7 +256,7 @@ describe('Tabs', () => {
     const ref = vi.fn(() => cleanup);
     const { unmount } = render(
       <Tabs defaultValue="one">
-        <Tabs.List>
+        <Tabs.List scrollLeftLabel="Scroll left" scrollRightLabel="Scroll right">
           <Tabs.Tab value="one" ref={ref}>
             One
           </Tabs.Tab>
@@ -270,7 +282,7 @@ it('automatically adopts the first enabled tab and recovers from removal', () =>
   const onValueChange = vi.fn();
   const { rerender } = render(
     <Tabs onValueChange={onValueChange}>
-      <Tabs.List>
+      <Tabs.List scrollLeftLabel="Scroll left" scrollRightLabel="Scroll right">
         <Tabs.Tab disabled value="disabled">
           Disabled
         </Tabs.Tab>
@@ -283,7 +295,7 @@ it('automatically adopts the first enabled tab and recovers from removal', () =>
   expect(onValueChange).toHaveBeenCalledExactlyOnceWith('one');
   rerender(
     <Tabs onValueChange={onValueChange}>
-      <Tabs.List>
+      <Tabs.List scrollLeftLabel="Scroll left" scrollRightLabel="Scroll right">
         <Tabs.Tab value="two">Two</Tabs.Tab>
       </Tabs.List>
     </Tabs>,
@@ -297,7 +309,7 @@ it('proposes a controlled tab once in StrictMode and waits for parent confirmati
   const { rerender } = render(
     <StrictMode>
       <Tabs value="missing" onValueChange={onValueChange}>
-        <Tabs.List>
+        <Tabs.List scrollLeftLabel="Scroll left" scrollRightLabel="Scroll right">
           <Tabs.Tab value="one">One</Tabs.Tab>
         </Tabs.List>
       </Tabs>
@@ -309,7 +321,7 @@ it('proposes a controlled tab once in StrictMode and waits for parent confirmati
   rerender(
     <StrictMode>
       <Tabs value="one" onValueChange={onValueChange}>
-        <Tabs.List>
+        <Tabs.List scrollLeftLabel="Scroll left" scrollRightLabel="Scroll right">
           <Tabs.Tab value="one">One</Tabs.Tab>
         </Tabs.List>
       </Tabs>
@@ -322,14 +334,14 @@ it('proposes a controlled tab once in StrictMode and waits for parent confirmati
 it('clears semantic selection when every tab becomes disabled', () => {
   const { rerender } = render(
     <Tabs defaultValue="one">
-      <Tabs.List>
+      <Tabs.List scrollLeftLabel="Scroll left" scrollRightLabel="Scroll right">
         <Tabs.Tab value="one">One</Tabs.Tab>
       </Tabs.List>
     </Tabs>,
   );
   rerender(
     <Tabs defaultValue="one">
-      <Tabs.List>
+      <Tabs.List scrollLeftLabel="Scroll left" scrollRightLabel="Scroll right">
         <Tabs.Tab value="one" disabled>
           One
         </Tabs.Tab>

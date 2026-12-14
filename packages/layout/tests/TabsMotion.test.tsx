@@ -24,7 +24,7 @@ function Example({
 }) {
   return (
     <Tabs value={value}>
-      <Tabs.List aria-label="Views">
+      <Tabs.List scrollLeftLabel="Scroll left" scrollRightLabel="Scroll right" aria-label="Views">
         {['one', 'two', 'three'].map((entry) => (
           <Tabs.Tab key={entry} value={entry}>
             {entry}
@@ -96,7 +96,11 @@ describe('Tabs panel crossfade', () => {
     vi.stubGlobal('cancelAnimationFrame', vi.fn());
     render(
       <Tabs appearance="underline" defaultValue="one">
-        <Tabs.List aria-label="Unavailable views">
+        <Tabs.List
+          scrollLeftLabel="Scroll left"
+          scrollRightLabel="Scroll right"
+          aria-label="Unavailable views"
+        >
           <Tabs.Tab value="one" disabled>
             One
           </Tabs.Tab>

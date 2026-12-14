@@ -55,7 +55,11 @@ export default function EditableTabs({
 
   return (
     <Tabs {...props} appearance={appearance} defaultValue={defaultValue}>
-      <Tabs.List aria-label="Arbeitsbereiche">
+      <Tabs.List
+        scrollLeftLabel="Scroll left"
+        scrollRightLabel="Scroll right"
+        aria-label="Arbeitsbereiche"
+      >
         {entries.map((entry) => (
           <Tabs.Tab
             {...(entry.isRemovable ? { onRemove: handleRemove } : {})}

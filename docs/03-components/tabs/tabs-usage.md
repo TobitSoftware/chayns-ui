@@ -23,7 +23,7 @@ import '@chayns-ui/layout/tabs.css';
 import { Tabs, TabsAppearances } from '@chayns-ui/layout';
 
 <Tabs appearance={TabsAppearances.Underline} defaultValue="details">
-  <Tabs.List aria-label="Bereiche">
+  <Tabs.List scrollLeftLabel="Nach links scrollen" scrollRightLabel="Nach rechts scrollen" aria-label="Bereiche">
     <Tabs.Tab value="details">Details</Tabs.Tab>
     <Tabs.Tab value="history">Verlauf</Tabs.Tab>
   </Tabs.List>
@@ -43,7 +43,13 @@ Darstellungen ohne zusätzlichen Icon-Wrapper im Verbrauchscode.
 
 ## Besonderheiten
 
-Die Tab-Leiste zeigt keine Scrollbar; bei Überlauf bleibt sie horizontal scrollbar.
+Die Tab-Leiste zeigt keine Scrollbar; bei Überlauf ermöglichen Chevron-Buttons
+das Scrollen. `scrollLeftLabel` und `scrollRightLabel` sind verpflichtende,
+lokalisierte Namen dieser Buttons. Sie müssen auch bei bestehenden Verwendungen
+ergänzt werden. Jeder Klick scrollt zum nächsten teilweise oder vollständig
+verdeckten Tab, ohne die Auswahl zu ändern. Verschwindet ein fokussierter
+Scroll-Button am Rand, erhält der gegenüberliegende Button den Fokus; die
+Scrollposition bleibt erhalten. Ausgeblendete Buttons belegen keinen Platz.
 Auch die Tastaturnavigation erreicht Tabs außerhalb des sichtbaren Bereichs.
 
 Optionales Umordnen wird mit `onReorder`, `onReorderError` und `reorderLabels`

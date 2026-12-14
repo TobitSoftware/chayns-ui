@@ -40,7 +40,11 @@ export const Workspace: Story = {
       />
       <AppLayout.Content>
         <Tabs defaultValue="inbox">
-          <Tabs.List aria-label="Workspace tabs">
+          <Tabs.List
+            scrollLeftLabel="Scroll left"
+            scrollRightLabel="Scroll right"
+            aria-label="Workspace tabs"
+          >
             <Tabs.Tab value="inbox">
               <span>Inbox</span>
             </Tabs.Tab>

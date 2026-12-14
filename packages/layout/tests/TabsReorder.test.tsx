@@ -32,7 +32,7 @@ function Example({
         return Promise.resolve(true);
       }}
     >
-      <Tabs.List aria-label="Views">
+      <Tabs.List scrollLeftLabel="Scroll left" scrollRightLabel="Scroll right" aria-label="Views">
         {values.map((value) => (
           <Tabs.Tab key={value} value={value}>
             {value}
@@ -83,7 +83,12 @@ describe('Tabs reordering', () => {
     const reorder = vi.fn(() => Promise.resolve(false));
     render(
       <Tabs defaultValue="one" reorderLabels={labels} onReorderError={vi.fn()} onReorder={reorder}>
-        <Tabs.List aria-label="Views" style={{ borderLeft: '1px solid' }}>
+        <Tabs.List
+          scrollLeftLabel="Scroll left"
+          scrollRightLabel="Scroll right"
+          aria-label="Views"
+          style={{ borderLeft: '1px solid' }}
+        >
           {['one', 'two', 'three'].map((value) => (
             <Tabs.Tab key={value} value={value}>
               {value}
@@ -135,7 +140,7 @@ describe('Tabs reordering', () => {
         onReorderError={onError}
         onReorder={() => Promise.reject(error)}
       >
-        <Tabs.List>
+        <Tabs.List scrollLeftLabel="Scroll left" scrollRightLabel="Scroll right">
           <Tabs.Tab value="one">one</Tabs.Tab>
           <Tabs.Tab value="two">two</Tabs.Tab>
         </Tabs.List>
@@ -167,7 +172,7 @@ describe('Tabs reordering', () => {
         onReorderError={vi.fn()}
         onReorder={onReorder}
       >
-        <Tabs.List>
+        <Tabs.List scrollLeftLabel="Scroll left" scrollRightLabel="Scroll right">
           {values.map((value) => (
             <Tabs.Tab key={value} value={value}>
               {value}

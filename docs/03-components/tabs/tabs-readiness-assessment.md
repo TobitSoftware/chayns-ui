@@ -130,3 +130,22 @@ The checked references, states, token mapping, Reduced Motion and required new
 Storybook evidence are recorded there. No unresolved design-review item remains
 within this scope. READY authorizes implementation, not a release claim; browser,
 keyboard, screenreader and visual verification remain mandatory.
+
+## Overflow scroll actions — 2026-12-14
+
+READY for the bounded scroll-action contract in the specification. The user
+confirmed the interaction, localization API, focus fallback, overflow controls
+and `Tabs.Add` visual reference. Its existing tokens, target size,
+icon states, focus ring and Reduced Motion treatment are mapped in the
+specification. Bodywork returned 404 on 2026-12-14; no design-review point remains
+within this user-confirmed scope. Storybook `ScrollableWithoutScrollbar` exercises
+both appearances and `Tabs.Add`; `ScrollableOversizedTab` covers oversized content
+and resizing. Browser, keyboard, screenreader and visual
+verification remain required before release.
+
+The user clarified that a disappearing focused scroll button transfers focus to
+the opposite visible scroll button, avoiding a jump back to an off-screen selected
+tab. If no opposite button exists, the documented tab or tablist fallback applies.
+The user subsequently requested releasing the space of hidden buttons; READY
+includes this correction with the existing focus, sizing and scroll contracts.
+Storybook `ScrollableSmallOverflow` covers small overflows and both boundaries.

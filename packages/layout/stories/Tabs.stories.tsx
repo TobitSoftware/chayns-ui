@@ -62,7 +62,11 @@ export const Underline: Story = {
   parameters: { docs: { source: { type: 'dynamic' } } },
   render: (args) => (
     <Tabs {...args}>
-      <Tabs.List aria-label="Arbeitsbereiche">
+      <Tabs.List
+        scrollLeftLabel="Scroll left"
+        scrollRightLabel="Scroll right"
+        aria-label="Arbeitsbereiche"
+      >
         <Tabs.Tab value="inbox">Inbox</Tabs.Tab>
         <Tabs.Tab value="calendar">Calendar</Tabs.Tab>
         <Tabs.Tab value="tasks">Tasks</Tabs.Tab>
@@ -91,7 +95,11 @@ export const UnderlineWithEnlargedText: Story = {
   render: (args) => (
     <div style={{ zoom: 1.5, maxInlineSize: 320, '--fs-body': '2rem' } as CSSProperties}>
       <Tabs {...args}>
-        <Tabs.List aria-label="Ansichten">
+        <Tabs.List
+          scrollLeftLabel="Scroll left"
+          scrollRightLabel="Scroll right"
+          aria-label="Ansichten"
+        >
           <Tabs.Tab value="inbox">Posteingang</Tabs.Tab>
           <Tabs.Tab value="calendar">Kalender</Tabs.Tab>
           <Tabs.Tab value="tasks">Offene Aufgaben</Tabs.Tab>
@@ -180,7 +188,11 @@ export const AttachedWithIcons: Story = {
   parameters: { docs: { source: { type: 'dynamic' } } },
   render: (args) => (
     <Tabs {...args}>
-      <Tabs.List aria-label="Arbeitsbereiche">
+      <Tabs.List
+        scrollLeftLabel="Scroll left"
+        scrollRightLabel="Scroll right"
+        aria-label="Arbeitsbereiche"
+      >
         <Tabs.Tab value="inbox" icon="fa-inbox">
           <span className="chayns-tabs__label">Inbox</span>
         </Tabs.Tab>
@@ -243,13 +255,18 @@ export const ScrollableWithoutScrollbar: Story = {
           }}
         >
           <Tabs appearance={appearance} defaultValue="one">
-            <Tabs.List aria-label={appearance}>
+            <Tabs.List
+              scrollLeftLabel="Scroll left"
+              scrollRightLabel="Scroll right"
+              aria-label={appearance}
+            >
               {['one', 'two', 'three', 'four', 'five'].map((value) => (
                 <Tabs.Tab key={value} value={value}>
                   {`Tab ${value}`}
                 </Tabs.Tab>
               ))}
             </Tabs.List>
+            <Tabs.Add aria-label="Add tab">+</Tabs.Add>
             {['one', 'two', 'three', 'four', 'five'].map((value) => (
               <Tabs.Panel key={value} value={value}>
                 {`Content ${value}`}
@@ -268,14 +285,187 @@ export const ScrollableWithoutScrollbar: Story = {
       await expect(getComputedStyle(list).scrollbarWidth).toBe('none');
       await expect(getComputedStyle(list, '::-webkit-scrollbar').display).toBe('none');
       await expect(list.scrollWidth).toBeGreaterThan(list.clientWidth);
+      const shell = list.parentElement;
+      if (!shell) throw new Error('Tabs list shell is missing.');
+      const controls = within(shell);
+      await waitFor(
+        async () =>
+          await expect(controls.getByRole('button', { name: 'Scroll right' })).toBeVisible(),
+      );
+      const add = within(shell.parentElement!).getByRole('button', { name: 'Add tab' });
+      const rightBounds = controls
+        .getByRole('button', { name: 'Scroll right' })
+        .getBoundingClientRect();
+      await expect(rightBounds.left).toBeGreaterThanOrEqual(list.getBoundingClientRect().right - 1);
+      await expect(rightBounds.right).toBeLessThanOrEqual(add.getBoundingClientRect().left + 1);
+      await expect(controls.queryByRole('button', { name: 'Scroll left' })).toBeNull();
+      await expect(
+        Math.abs(list.getBoundingClientRect().left - shell.getBoundingClientRect().left),
+      ).toBeLessThan(1);
+      await userEvent.click(controls.getByRole('button', { name: 'Scroll right' }));
+      await waitFor(async () => await expect(list.scrollLeft).toBeGreaterThan(0));
+      await waitFor(
+        async () =>
+          await expect(controls.getByRole('button', { name: 'Scroll left' })).toBeVisible(),
+      );
+      await expect(within(list).getByRole('tab', { name: 'Tab one' })).toHaveAttribute(
+        'aria-selected',
+        'true',
+      );
+      const first = within(list).getByRole('tab', { name: 'Tab one' });
+      await userEvent.click(controls.getByRole('button', { name: 'Scroll left' }));
+      await waitFor(
+        async () =>
+          await expect(controls.getByRole('button', { name: 'Scroll right' })).toHaveFocus(),
+      );
+      await expect(first.getBoundingClientRect().left).toBeGreaterThanOrEqual(
+        list.getBoundingClientRect().left +
+          (appearance === TabsAppearances.Underline
+            ? parseFloat(getComputedStyle(list).paddingLeft)
+            : 0) -
+          1,
+      );
       list.scrollLeft = list.scrollWidth;
       await expect(list.scrollLeft).toBeGreaterThan(0);
-      const first = within(list).getByRole('tab', { name: 'Tab one' });
+      await waitFor(
+        async () =>
+          await expect(controls.queryByRole('button', { name: 'Scroll right' })).toBeNull(),
+      );
+      await expect(
+        Math.abs(list.getBoundingClientRect().right - add.getBoundingClientRect().left),
+      ).toBeLessThan(1);
+      await expect(controls.getByRole('button', { name: 'Scroll left' })).toBeVisible();
       first.focus();
       await userEvent.keyboard('{End}');
       await expect(within(list).getByRole('tab', { name: 'Tab five' })).toHaveFocus();
+      list.scrollLeft = 5;
+      await waitFor(
+        async () =>
+          await expect(controls.getByRole('button', { name: 'Scroll left' })).toBeVisible(),
+      );
+      await userEvent.click(controls.getByRole('button', { name: 'Scroll left' }));
+      await waitFor(
+        async () =>
+          await expect(controls.getByRole('button', { name: 'Scroll right' })).toHaveFocus(),
+      );
+      await expect(list.scrollLeft).toBeLessThan(1);
+      await expect(within(list).getByRole('tab', { name: 'Tab five' })).toHaveAttribute(
+        'aria-selected',
+        'true',
+      );
+      await userEvent.click(first);
+      list.scrollLeft = list.scrollWidth - list.clientWidth - 40;
+      await waitFor(
+        async () =>
+          await expect(controls.getByRole('button', { name: 'Scroll right' })).toBeVisible(),
+      );
+      await userEvent.click(controls.getByRole('button', { name: 'Scroll right' }));
+      await waitFor(
+        async () =>
+          await expect(controls.getByRole('button', { name: 'Scroll left' })).toHaveFocus(),
+      );
+      await waitFor(
+        async () =>
+          await expect(controls.queryByRole('button', { name: 'Scroll right' })).toBeNull(),
+      );
+      await expect(
+        within(list).getByRole('tab', { name: 'Tab five' }).getBoundingClientRect().right,
+      ).toBeLessThanOrEqual(list.getBoundingClientRect().right + 1);
+      await expect(first).toHaveAttribute('aria-selected', 'true');
       await waitForTabPanels(canvasElement);
     }
+  },
+};
+
+export const ScrollableOversizedTab: Story = {
+  args: { children: null },
+  render: () => (
+    <div data-testid="sizing" style={{ width: 240, background: 'var(--accent)' }}>
+      <Tabs defaultValue="one">
+        <Tabs.List
+          aria-label="Oversized"
+          scrollLeftLabel="Scroll left"
+          scrollRightLabel="Scroll right"
+        >
+          <Tabs.Tab value="one" style={{ boxSizing: 'border-box', width: 600 }}>
+            Wide tab
+          </Tabs.Tab>
+        </Tabs.List>
+        <Tabs.Panel value="one">Content</Tabs.Panel>
+      </Tabs>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const sizing = canvas.getByTestId('sizing');
+    const list = canvas.getByRole('tablist', { name: 'Oversized' });
+    const controls = within(list.parentElement!);
+    const right = await controls.findByRole('button', { name: 'Scroll right' });
+    const tab = within(list).getByRole('tab', { name: 'Wide tab' });
+    list.scrollLeft = 10;
+    const before = tab.getBoundingClientRect().left;
+    await controls.findByRole('button', { name: 'Scroll left' });
+    await expect(Math.abs(tab.getBoundingClientRect().left - before)).toBeLessThan(1);
+    list.scrollLeft = 0;
+    await waitFor(
+      async () => await expect(controls.queryByRole('button', { name: 'Scroll left' })).toBeNull(),
+    );
+    await userEvent.click(right);
+    await waitFor(async () => await expect(list.scrollLeft).toBeGreaterThan(1));
+    const first = list.scrollLeft;
+    await userEvent.click(right);
+    await waitFor(async () => await expect(list.scrollLeft).toBeGreaterThan(first + 1));
+    sizing.style.width = '800px';
+    await waitFor(
+      async () => await expect(controls.queryByRole('button', { name: 'Scroll right' })).toBeNull(),
+    );
+    await expect(controls.queryByRole('button', { name: 'Scroll left' })).toBeNull();
+    sizing.style.width = '60px';
+    await waitFor(async () => await expect(list.clientWidth).toBeLessThan(64));
+    await expect(controls.queryByRole('button', { name: 'Scroll right' })).toBeNull();
+    await expect(controls.queryByRole('button', { name: 'Scroll left' })).toBeNull();
+  },
+};
+
+export const ScrollableSmallOverflow: Story = {
+  args: { children: null },
+  render: () => (
+    <div style={{ width: 200, background: 'var(--accent)' }}>
+      <Tabs defaultValue="one">
+        <Tabs.List
+          aria-label="Small overflow"
+          scrollLeftLabel="Scroll left"
+          scrollRightLabel="Scroll right"
+        >
+          <Tabs.Tab value="one" style={{ boxSizing: 'border-box', width: 205 }}>
+            Wide tab
+          </Tabs.Tab>
+        </Tabs.List>
+        <Tabs.Panel value="one">Content</Tabs.Panel>
+      </Tabs>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const list = canvas.getByRole('tablist');
+    const shell = list.parentElement!;
+    const controls = within(shell);
+    await userEvent.click(await controls.findByRole('button', { name: 'Scroll right' }));
+    await waitFor(
+      async () => await expect(controls.queryByRole('button', { name: 'Scroll right' })).toBeNull(),
+    );
+    await expect(controls.getByRole('button', { name: 'Scroll left' })).toHaveFocus();
+    await expect(
+      Math.abs(list.getBoundingClientRect().right - shell.getBoundingClientRect().right),
+    ).toBeLessThan(1);
+    await userEvent.click(controls.getByRole('button', { name: 'Scroll left' }));
+    await waitFor(
+      async () => await expect(controls.queryByRole('button', { name: 'Scroll left' })).toBeNull(),
+    );
+    await expect(controls.getByRole('button', { name: 'Scroll right' })).toHaveFocus();
+    await expect(
+      Math.abs(list.getBoundingClientRect().left - shell.getBoundingClientRect().left),
+    ).toBeLessThan(1);
   },
 };
 
@@ -311,7 +501,11 @@ function ReorderExample({ appearance }: { appearance: TabsAppearances }) {
           return Promise.resolve(true);
         }}
       >
-        <Tabs.List aria-label="Arbeitsbereiche">
+        <Tabs.List
+          scrollLeftLabel="Scroll left"
+          scrollRightLabel="Scroll right"
+          aria-label="Arbeitsbereiche"
+        >
           {values.map((value) => (
             <Tabs.Tab key={value} value={value}>
               {value}

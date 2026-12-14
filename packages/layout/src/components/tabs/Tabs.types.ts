@@ -30,7 +30,11 @@ export interface TabsProps extends Omit<ComponentPropsWithRef<'div'>, 'children'
   onReorderError?: (error: unknown, value: string, index: number) => void;
   reorderLabels?: TabsReorderLabels;
 }
-export type TabsListProps = ComponentPropsWithRef<'div'>;
+export interface TabsListProps extends ComponentPropsWithRef<'div'> {
+  /** Non-empty localized names for the overflow scroll actions. */
+  scrollLeftLabel: string;
+  scrollRightLabel: string;
+}
 export interface TabsTabProps extends Omit<
   ComponentPropsWithRef<'button'>,
   'aria-controls' | 'aria-selected' | 'children' | 'role' | 'tabIndex' | 'type'

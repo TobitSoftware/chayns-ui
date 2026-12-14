@@ -24,6 +24,8 @@
     "Layout/Tabs:Underline",
     "Layout/Tabs:UnderlineWithEnlargedText",
     "Layout/Tabs:ScrollableWithoutScrollbar",
+    "Layout/Tabs:ScrollableOversizedTab",
+    "Layout/Tabs:ScrollableSmallOverflow",
     "Layout/Tabs:Reorderable",
     "Layout/Tabs:UnderlineReorderable",
     "Layout/Tabs:UnderlineEditable",
@@ -451,3 +453,64 @@ rejections, supersession, target disappearance, handler cancellation and regress
 Browser verification must cover pointer/touch cancellation, scrolling, forced
 colors, contrast, zoom/reflow and reduced motion. Keyboard and screenreader checks
 are required before release; automated checks alone are insufficient.
+
+## Overflow scroll actions — requested 2026-12-14
+
+The user requests small tab-like controls with left and right chevrons for
+scrolling an overflowing tab strip. A button is shown only when tab content is
+clipped in its direction, including a partially visible oversized tab; activation
+scrolls to the next tab that is not fully visible. Both Attached and Underline
+are in scope (user clarifications
+2026-12-14). Applications must provide both localized accessible names via
+required `scrollLeftLabel` and `scrollRightLabel` string props on `Tabs.List`;
+both names must be nonempty and invalid names throw. This requires updating
+existing usages. If a focused scroll button disappears, focus moves to the other
+scroll button when visible, preserving the scroll position at either boundary.
+Otherwise focus moves to the selected enabled tab, or the enabled keyboard-entry
+tab if no selected enabled tab exists; if neither exists, focus moves to the
+tablist (user clarification 2026-12-14). Scrolling uses the browser's native smooth-scroll timing and curve,
+or is immediate with Reduced Motion. Repeated clicks advance to successive tabs;
+the animation continues from the current position. The existing small `Tabs.Add` button in
+each appearance is the chosen visual reference for the chevrons. When `Tabs.Add`
+is present, the right scroll button sits between the tabs and Add. Scroll controls
+reserve space outside the scrolling tab area and do not overlap tabs. Underline
+calculations include the existing `--k6` focus/indicator extension so that it
+is not clipped. Only visible buttons occupy space; when a button appears or
+disappears, keep the visible content at the same screen position where possible
+without scrolling beyond either boundary (user correction 2026-12-14). Scroll only
+as far as necessary to reveal the target tab; an oversized tab is traversed by
+one visible strip width per click, or the remaining distance at its end. At narrow
+widths the scroll buttons retain their minimum size and the remaining tab area may
+become very narrow. If the necessary controls themselves no longer fit, hide the
+scroll buttons while retaining native scrolling and keyboard navigation.
+
+The controls are independent native buttons outside the `tablist`, accessible
+through Tab and activated with Enter or Space. They do not select a tab. Hidden
+buttons are excluded from focus and the accessibility tree. When focus falls
+back to the tablist it must be programmatically focusable without adding a normal
+Tab stop. The list retains its native props, event owners and forwarded ref.
+
+The user-selected `Tabs.Add` reference maps to `--k32` inline size, `--k42`
+block size, `--sp-2` inline padding, `--k12` top radii, transparent background,
+`--on-accent` in Attached and `--text` in Underline. The existing focus-ring
+tokens and Regular/Solid hover and active icon behavior apply. Each control
+retains the Add target dimensions at all densities; in forced colors, focus uses
+the Core Button `ButtonText` outline and `--focus-ring-size`. No additional transition is
+introduced; native smooth scrolling is disabled by Reduced Motion.
+
+Acceptance covers both appearances, no overflow, both boundaries, oversized tabs,
+dynamic content and container resizing, repeated clicks, pointer, touch, keyboard,
+focus fallback, `Tabs.Add`, native list props/ref, reordering and underline,
+reduced motion, zoom, forced colors and narrow containers. `ScrollableWithoutScrollbar`
+is the Storybook evidence for both appearances and exercises the buttons and
+`Tabs.Add`; `ScrollableOversizedTab` covers oversized content and resizing.
+`ScrollableSmallOverflow` exercises boundary visibility when only a few pixels
+overflow, including the space released by hidden controls.
+Keyboard, screenreader, visual and contrast checks remain required for release.
+
+The user authorized the implementer to decide and document purely technical
+details such as measurement, observers and ref composition within the confirmed
+contract on 2026-12-14; this does not authorize new interaction or design decisions.
+
+Bodywork returned 404 when checked on 2026-12-14. The user chose the existing
+`Tabs.Add` button as the visual reference for this extension.
