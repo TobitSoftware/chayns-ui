@@ -115,12 +115,72 @@
   }
 
   .chayns-day-agenda__event-title {
+    display: flex;
+    align-items: center;
+    gap: var(--k5);
     font-size: var(--fs-body);
     font-weight: 600;
   }
 
   .chayns-day-agenda__event-title a {
     color: inherit;
+  }
+
+  /* CAL-010: the title button's hit area covers the whole card. */
+  .chayns-day-agenda__event[data-selectable] {
+    position: relative;
+  }
+
+  .chayns-day-agenda__event-title button {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    text-align: start;
+  }
+
+  .chayns-day-agenda__event-title button::after {
+    position: absolute;
+    inset: 0;
+    border-start-end-radius: 10px;
+    border-end-end-radius: 10px;
+    content: '';
+  }
+
+  .chayns-day-agenda__event-title button:focus-visible {
+    outline: none;
+  }
+
+  .chayns-day-agenda__event-title button:focus-visible::after {
+    outline: var(--focus-ring-size) solid var(--focus-ring-color, Highlight);
+    outline-offset: 1px;
+  }
+
+  /* CAL-003 status treatments. */
+  .chayns-day-agenda__event[data-tentative] {
+    background: repeating-linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--chayns-agenda-source, var(--accent)) 12%, var(--surface-2)) 0
+        var(--k4),
+      var(--surface-2) var(--k4) var(--k8)
+    );
+  }
+
+  .chayns-day-agenda__event[data-declined],
+  .chayns-day-agenda__event[data-cancelled] {
+    color: var(--text-3);
+  }
+
+  .chayns-day-agenda__event[data-cancelled] .chayns-day-agenda__event-title {
+    text-decoration: line-through;
+  }
+
+  .chayns-day-agenda__event[data-needs-action] {
+    border: 1px dashed var(--chayns-agenda-source, var(--accent));
+    border-inline-start: 3px solid var(--chayns-agenda-source, var(--accent));
   }
 
   .chayns-day-agenda__event-details {

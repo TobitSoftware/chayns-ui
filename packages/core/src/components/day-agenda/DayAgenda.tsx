@@ -1,25 +1,59 @@
 import { forwardRef } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 
 import Icon from '../icon/Icon.js';
 import IconButton from '../icon-button/IconButton.js';
 import type { AgendaEvent, DayAgendaProps } from './DayAgenda.types.js';
 
+type AgendaEventCardProps = AgendaEvent & { recurringLabel?: string | undefined };
+type AgendaEventStyle = CSSProperties & Record<'--chayns-agenda-source', string>;
+
 function AgendaEventCard({
+  id,
   title,
   sourceLabel,
   timeLabel,
   kind = 'event',
   sourceTone = 'work',
+  location,
+  color,
+  status,
+  response,
+  statusLabel,
+  isRecurring,
   href,
-}: AgendaEvent) {
-  const name = href ? <a href={href}>{title}</a> : title;
+  onSelect,
+  recurringLabel,
+}: AgendaEventCardProps) {
+  let name: ReactNode = title;
+  if (href) name = <a href={href}>{title}</a>;
+  else if (onSelect)
+    name = (
+      <button type="button" onClick={() => onSelect(id)}>
+        {title}
+      </button>
+    );
+  const details = [timeLabel, location, sourceLabel, statusLabel].filter(Boolean).join(' · ');
   return (
-    <li className="chayns-day-agenda__event" data-kind={kind} data-tone={sourceTone}>
+    <li
+      className="chayns-day-agenda__event"
+      data-kind={kind}
+      data-tone={sourceTone}
+      data-selectable={!href && onSelect ? '' : undefined}
+      data-tentative={status === 'tentative' || response === 'tentative' ? '' : undefined}
+      data-cancelled={status === 'cancelled' ? '' : undefined}
+      data-declined={response === 'declined' ? '' : undefined}
+      data-needs-action={response === 'needsAction' ? '' : undefined}
+      style={color ? ({ '--chayns-agenda-source': color } as AgendaEventStyle) : undefined}
+    >
       <div>
-        <div className="chayns-day-agenda__event-title">{name}</div>
-        <div className="chayns-day-agenda__event-details">
-          {timeLabel} · {sourceLabel}
+        <div className="chayns-day-agenda__event-title">
+          {isRecurring ? (
+            <Icon icon="fa-arrows-rotate" interactive={false} aria-label={recurringLabel} />
+          ) : null}
+          {name}
         </div>
+        <div className="chayns-day-agenda__event-details">{details}</div>
       </div>
       {kind === 'focus' ? <Icon icon="fa-lock" interactive={false} /> : null}
       {kind === 'suggestion' ? <Icon icon="fa-sparkles" interactive={false} /> : null}
@@ -29,7 +63,7 @@ function AgendaEventCard({
 AgendaEventCard.displayName = 'AgendaEventCard';
 
 const DayAgenda = forwardRef<HTMLDivElement, DayAgendaProps>(function DayAgenda(
-  { dayLabel, groups, allDay, sources, previous, next, className, ...rootProps },
+  { dayLabel, groups, allDay, sources, previous, next, recurringLabel, className, ...rootProps },
   ref,
 ) {
   return (
@@ -76,7 +110,7 @@ const DayAgenda = forwardRef<HTMLDivElement, DayAgendaProps>(function DayAgenda(
             <span className="chayns-day-agenda__time">{allDay.label}</span>
             <ul>
               {allDay.events.map((event) => (
-                <AgendaEventCard key={event.id} {...event} />
+                <AgendaEventCard key={event.id} {...event} recurringLabel={recurringLabel} />
               ))}
             </ul>
           </div>
@@ -86,7 +120,7 @@ const DayAgenda = forwardRef<HTMLDivElement, DayAgendaProps>(function DayAgenda(
             <span className="chayns-day-agenda__time">{timeLabel}</span>
             <ul>
               {events.map((event) => (
-                <AgendaEventCard key={event.id} {...event} />
+                <AgendaEventCard key={event.id} {...event} recurringLabel={recurringLabel} />
               ))}
             </ul>
           </div>

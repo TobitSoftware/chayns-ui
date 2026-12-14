@@ -104,6 +104,22 @@
     color: var(--text);
   }
 
+  /* CAL-011: Bodywork .calw-strip range band behind the day buttons. */
+  .chayns-calendar-date-picker__weeks [data-in-range] {
+    background: var(--surface-alt);
+    background-clip: content-box;
+  }
+
+  .chayns-calendar-date-picker__weeks [data-range-start] {
+    border-start-start-radius: 999px;
+    border-end-start-radius: 999px;
+  }
+
+  .chayns-calendar-date-picker__weeks [data-range-end] {
+    border-start-end-radius: 999px;
+    border-end-end-radius: 999px;
+  }
+
   .chayns-calendar-date-picker [data-outside],
   .chayns-calendar-date-picker button:disabled {
     color: var(--text-3);

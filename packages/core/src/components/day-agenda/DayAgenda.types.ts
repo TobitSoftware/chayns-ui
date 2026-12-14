@@ -1,5 +1,10 @@
 import type { ComponentPropsWithRef } from 'react';
 
+import type {
+  CalendarEventResponse,
+  CalendarEventStatus,
+} from '../calendar-time-grid/CalendarTimeGrid.types.js';
+
 export enum AgendaEventKinds {
   Event = 'event',
   Focus = 'focus',
@@ -23,8 +28,22 @@ export interface AgendaEvent {
   timeLabel: string;
   kind?: AgendaEventKind;
   sourceTone?: AgendaSourceTone;
+  /** Localized location shown in the detail line. */
+  location?: string;
+  /** Free CSS colour of the calendar; overrides the `sourceTone` stripe colour. */
+  color?: string;
+  status?: CalendarEventStatus;
+  response?: CalendarEventResponse;
+  /** Localized visible status text, for example "Abgesagt"; status styles alone are not announced. */
+  statusLabel?: string;
+  /** Shows the recurrence icon, named by DayAgenda `recurringLabel`. */
+  isRecurring?: boolean;
+  /** Navigates to the event. Takes precedence over `onSelect`. */
   href?: string;
+  /** Opens the event inside the app; the title becomes a native button covering the card. */
+  onSelect?: (id: string) => void;
 }
+
 export interface AgendaGroup {
   id: string;
   timeLabel: string;
@@ -38,4 +57,6 @@ export interface DayAgendaProps extends Omit<ComponentPropsWithRef<'div'>, 'chil
   sources?: readonly { label: string; tone: AgendaSourceTone }[];
   previous?: { label: string; navigate: () => void };
   next?: { label: string; navigate: () => void };
+  /** Localized name of the recurrence icon, for example "Serientermin". */
+  recurringLabel?: string;
 }

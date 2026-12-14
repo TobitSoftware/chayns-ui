@@ -1,0 +1,63 @@
+@import url('../checkbox/checkbox.css');
+@import url('../list/list.css');
+
+/* CAL-014: Bodywork .cal-account dot beside the standard Checkbox. */
+@layer chayns.components {
+  .chayns-calendar-source-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--k16);
+    color: var(--text);
+  }
+
+  .chayns-calendar-source-list__group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--k4);
+  }
+
+  .chayns-calendar-source-list__heading {
+    color: var(--text);
+    font-size: var(--fs-body);
+    font-weight: 500;
+  }
+
+  .chayns-calendar-source-list__row {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: var(--k8);
+    min-inline-size: 0;
+  }
+
+  .chayns-calendar-source-list__row > .chayns-checkbox {
+    flex: 1;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .chayns-calendar-source-list__dot {
+    inline-size: 8px;
+    block-size: 8px;
+    flex: none;
+    border-radius: 50%;
+    background: var(--chayns-calendar-source-color, var(--muted));
+  }
+
+  .chayns-calendar-source-list__action {
+    display: inline-flex;
+    flex: none;
+  }
+
+  .chayns-calendar-source-list__footer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--k8);
+  }
+
+  @media (forced-colors: active) {
+    .chayns-calendar-source-list__dot {
+      background: CanvasText;
+    }
+  }
+}

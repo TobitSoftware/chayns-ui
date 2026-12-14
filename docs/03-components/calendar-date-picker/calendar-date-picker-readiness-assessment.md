@@ -8,3 +8,8 @@ and narrow layout. Bounds, focus, keyboard, reduced motion, names and the
 native grid/ref contract are fixed in the specification. Core/CalendarDatePicker
 DateSelection and SundayFirst verify selection, localization, week-start and
 bounds. No blocking design review for this inline scope.
+
+**READY — 2026-12-14, highlighted range.** CAL-011 takes the band from Bodywork
+`#/muster/kalender` `.calw-strip`, checked 2026-12-14. Storybook `WeekRange`
+covers it. Week numbers, markers, holiday tone and outside-month selection stay
+BLOCKED by CAL-012.

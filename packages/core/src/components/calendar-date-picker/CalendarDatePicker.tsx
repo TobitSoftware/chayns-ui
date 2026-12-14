@@ -23,6 +23,7 @@ const CalendarDatePicker = forwardRef<HTMLDivElement, CalendarDatePickerProps>(
       firstWeekday,
       minDate,
       maxDate,
+      highlightedRange,
       onChange,
       onKeyDown,
       className,
@@ -39,6 +40,8 @@ const CalendarDatePicker = forwardRef<HTMLDivElement, CalendarDatePickerProps>(
     const firstCell = changeDay(first, -weekdayOffset(first, firstWeekday));
     const selectedTime = value ? civilDate(value).getTime() : undefined;
     const todayTime = civilDate(today).getTime();
+    const rangeStart = highlightedRange ? civilDate(highlightedRange.start).getTime() : NaN;
+    const rangeEnd = highlightedRange ? civilDate(highlightedRange.end).getTime() : NaN;
     const dayRef = useRef<HTMLButtonElement>(null);
     const focusOnCommit = useRef(false);
 
@@ -116,9 +119,17 @@ const CalendarDatePicker = forwardRef<HTMLDivElement, CalendarDatePickerProps>(
                     const date = changeDay(firstCell, week * 7 + day);
                     const time = date.getTime();
                     const inMonth = isSameMonth(date, monthDate);
+                    const inRange = time >= rangeStart && time <= rangeEnd;
+                    const range = inRange
+                      ? {
+                          'data-in-range': '',
+                          'data-range-start': time === rangeStart || day === 0 ? '' : undefined,
+                          'data-range-end': time === rangeEnd || day === 6 ? '' : undefined,
+                        }
+                      : {};
                     if (!inMonth)
                       return (
-                        <div key={day} role="gridcell" data-outside>
+                        <div key={day} role="gridcell" data-outside {...range}>
                           {date.getDate()}
                         </div>
                       );
@@ -130,6 +141,7 @@ const CalendarDatePicker = forwardRef<HTMLDivElement, CalendarDatePickerProps>(
                         key={day}
                         role="gridcell"
                         aria-selected={selected}
+                        {...range}
                       >
                         <button
                           type="button"

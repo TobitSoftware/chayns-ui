@@ -37,6 +37,11 @@ export interface CalendarDatePickerProps extends Omit<
   value: Date | null;
   minDate?: Date;
   maxDate?: Date;
+  /**
+   * Visual-only band for inclusive local dates, for example the week shown in a
+   * time grid. It does not change selection or keyboard behaviour.
+   */
+  highlightedRange?: { start: Date; end: Date };
   labels: CalendarDatePickerLabels;
   onChange: (value: Date) => void;
 }

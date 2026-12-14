@@ -74,3 +74,17 @@ export const SundayFirst: Story = {
     value: null,
   },
 };
+export const WeekRange: Story = {
+  args: {
+    today: new Date(2026, 11, 14),
+    value: new Date(2026, 11, 14),
+    highlightedRange: { start: new Date(2026, 11, 14), end: new Date(2026, 11, 20) },
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const monday = canvas.getByRole('button', { name: /14. Dezember 2026/ });
+    await expect(monday.closest('[role=gridcell]')).toHaveAttribute('data-range-start');
+    const sunday = canvas.getByRole('button', { name: /20. Dezember 2026/ });
+    await expect(sunday.closest('[role=gridcell]')).toHaveAttribute('data-range-end');
+  },
+};

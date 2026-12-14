@@ -9,8 +9,8 @@
   "alternatives": ["DateTimePicker"],
   "combinations": ["Card"],
   "sourceReferences": ["https://tappqa.tobit.com/Bodywork/Designsystem/#/komponenten/picker", "../bodywork-implementation-decisions-2026-12-03.md"],
-  "checkedOn": "2026-12-03",
-  "stories": ["Core/CalendarDatePicker:DateSelection", "Core/CalendarDatePicker:SundayFirst"]
+  "checkedOn": "2026-12-14",
+  "stories": ["Core/CalendarDatePicker:DateSelection", "Core/CalendarDatePicker:SundayFirst", "Core/CalendarDatePicker:WeekRange"]
 }
 ---
 # CalendarDatePicker
@@ -55,3 +55,10 @@ are dur-micro/ease-enter and turn off with reduced motion.
 Use the keyboard and pointer against the selected, current, outside month,
 disabled, week-start and month-boundary Storybook states. Check density,
 zoom, localized month/day names, native forwarding and year rollover.
+
+`highlightedRange` (CAL-011, 2026-12-14) marks inclusive local dates, for
+example the week shown in a CalendarTimeGrid, with the Bodywork `.calw-strip`
+band: `--surface-alt` behind the day buttons with pill-shaped ends at the range
+and row boundaries. It is visual only and changes neither selection, focus nor
+keyboard behaviour. Week numbers, event markers, a holiday tone and selectable
+outside-month days are in DESIGN REVIEW (CAL-012).

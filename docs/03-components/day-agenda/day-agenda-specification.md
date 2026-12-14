@@ -14,11 +14,13 @@
   "combinations": [],
   "sourceReferences": [
     "https://tappqa.tobit.com/Bodywork/Designsystem/#/muster/kalender",
-    "../bodywork-implementation-decisions-2026-12-03.md"
+    "../bodywork-implementation-decisions-2026-12-03.md",
+    "../../01-decisions/ui-decision-register.md"
   ],
-  "checkedOn": "2026-12-03",
+  "checkedOn": "2026-12-14",
   "stories": [
-    "Core/DayAgenda:Day"
+    "Core/DayAgenda:Day",
+    "Core/DayAgenda:MultiDayList"
   ]
 }
 ---
@@ -37,3 +39,19 @@ source stripe and 10px end radius over surface-2. Focus time uses tint
 and lock. Suggestions use dashed 1.5px accent and no solid background.
 Multiple event columns use the same event geometry and can wrap on narrow
 viewports without losing time text. No motion.
+
+## Calendar extension — 2026-12-14
+
+CAL-010 adds optional, backwards-compatible event fields. `onSelect(id)` turns
+the title into a native button whose `::after` hit area covers the card; the
+focus ring is drawn on that area. `href` keeps precedence and renders the
+existing link. `color` overrides the source stripe colour; `location` and the
+visible `statusLabel` extend the detail line to `time · location · source ·
+status`. `status` and `response` apply the CAL-003 treatments: tentative stripes
+of a 12% source tint and `--surface-2` in `--k4` widths, cancelled title
+strike-through with `--text-3`, declined `--text-3`, needsAction 1px dashed
+border in the source colour with the 3px stripe kept solid. `isRecurring`
+shows the Regular `fa-arrows-rotate` icon before the title, named by the
+DayAgenda `recurringLabel` prop. A multi-day list stacks DayAgendas without
+`previous`/`next`. Storybook `MultiDayList` covers the extension; unit tests
+cover link precedence, selection, details, status attributes and colour.
