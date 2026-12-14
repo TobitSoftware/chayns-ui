@@ -1,0 +1,73 @@
+---
+id: html-email-editor-usage
+type: submodule-design
+status: active
+parent: html-email-editor-component
+title: HtmlEmailEditor Storybook Usage Guide
+---
+
+# HtmlEmailEditor — Verwendung
+
+## Einsatz
+
+Für den Inhalt einer HTML-E-Mail mit voller Formatierung: Schriftart, Absatzformat, Größe, Farben, Ausrichtung, Listen, Einzug sowie Einfügen von Link, Bild, Tabelle, Trennlinie, Zitat und Anhang.
+
+## Nicht geeignet
+
+Nicht für Markdown-Werte (MarkdownEditor), einfachen Klartext (TextArea) oder Dokumente mit Erwähnungen (RichTextEditor).
+
+## Alternativen
+
+- MarkdownEditor für Markdown mit kleiner Toolbar.
+- TextArea für unformatierten Text.
+- RichTextEditor für strukturierte Dokumente mit Erwähnungen.
+
+## Gut kombinierbar
+
+Die Anwendung bestimmt die Höhe des Editors; der Inhalt scrollt darin. Bild-Upload, Anhänge und KI-Funktionen liefert die Anwendung über Callbacks. Versenden und Speichern bleiben Aufgaben der Anwendung.
+
+## Verwendung
+
+HtmlEmailEditor ist controlled: `value` ist ein HTML-String. Zum Versenden liefert `ref.current.getEmailHTML()` ein HTML-Fragment mit Inline-Styles für Standard-Schrift, -Größe und Hintergrundfarbe.
+
+```tsx
+import '@chayns-ui/core/styles.css';
+import '@chayns-ui/business/styles.css';
+import { useRef, useState } from 'react';
+import { HtmlEmailEditor } from '@chayns-ui/business';
+import type { HtmlEmailEditorRef } from '@chayns-ui/business';
+
+function ReplyEditor() {
+  const [html, setHtml] = useState('');
+  const [background, setBackground] = useState<string | undefined>();
+  const editorRef = useRef<HtmlEmailEditorRef>(null);
+
+  return (
+    <div style={{ blockSize: 480 }}>
+      <HtmlEmailEditor
+        ref={editorRef}
+        aria-label="Antwort verfassen"
+        placeholder="Schreib deine Antwort …"
+        value={html}
+        onValueChange={setHtml}
+        backgroundColor={background}
+        onBackgroundColorChange={setBackground}
+        onAiClick={() => undefined}
+        onInsertImage={() => Promise.resolve({ src: 'https://example.com/a.png', alt: 'Logo' })}
+        onAttachmentClick={() => undefined}
+      />
+      <button type="button" onClick={() => console.log(editorRef.current?.getEmailHTML())}>
+        Senden
+      </button>
+    </div>
+  );
+}
+```
+
+Alle Texte lassen sich über `labels` überschreiben; ohne Angabe gelten deutsche Standardtexte (`htmlEmailEditorDefaultLabels`). `fontFamilies`, `defaultFontFamily` (Segoe UI), `fontSizes` und `defaultFontSize` (11 pt) passen die Auswahllisten an. KI, Bild, Anhang und Hintergrundfarbe erscheinen nur, wenn der jeweilige Callback gesetzt ist.
+
+[Editierbare Bereiche ansehen](?path=/story/business-htmlemaileditor--editable-regions).
+
+## Besonderheiten
+
+Eingelesenes HTML wird bereinigt: Nur bekannte Elemente und Attribute bleiben erhalten, unsichere Links und Bildquellen werden entfernt. Mit `<div data-editable-region="id">` lassen sich bearbeitbare Bereiche markieren; `restrictToEditableRegions` sperrt alles außerhalb. Die Markierungen bleiben in `value` erhalten und werden in `getEmailHTML()` entfernt. Der Editor kann von Nutzenden nicht in der Größe verändert werden.

@@ -19,6 +19,18 @@ export type {
   MarkdownEditorToolbarButtonItem,
   MarkdownEditorLinkLabels,
 } from './components/markdown-editor/MarkdownEditor.types.js';
+export {
+  default as HtmlEmailEditor,
+  htmlEmailEditorDefaultFontFamilies,
+  htmlEmailEditorDefaultFontSizes,
+  htmlEmailEditorDefaultLabels,
+} from './components/html-email-editor/HtmlEmailEditor.js';
+export type {
+  HtmlEmailEditorImage,
+  HtmlEmailEditorLabels,
+  HtmlEmailEditorProps,
+  HtmlEmailEditorRef,
+} from './components/html-email-editor/HtmlEmailEditor.types.js';
 export { SideKickSelectionKinds } from './components/sidekick-input/SideKickInput.types.js';
 export type {
   SideKickSelection,

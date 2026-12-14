@@ -1,0 +1,87 @@
+import { useRef, useState } from 'react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { HtmlEmailEditor } from '@chayns-ui/business';
+import type { HtmlEmailEditorProps, HtmlEmailEditorRef } from '@chayns-ui/business';
+import '@chayns-ui/business/styles.css';
+import './html-email-editor.stories.css';
+import usage from '../../../docs/03-components/html-email-editor/html-email-editor-usage.md?raw';
+
+const templateValue = `<p>Hallo,</p>
+<div data-editable-region="intro"><p>hier steht Ihr persönlicher Text.</p></div>
+<p>Ihre Bestellung wird in den nächsten Tagen versendet.</p>
+<div data-editable-region="signature"><p>Viele Grüße<br>Ihr Team</p></div>`;
+
+function ControlledHtmlEmailEditor(props: Partial<HtmlEmailEditorProps>) {
+  const [value, setValue] = useState(props.value ?? '');
+  const [backgroundColor, setBackgroundColor] = useState<string | undefined>();
+  const [emailHtml, setEmailHtml] = useState('');
+  const editorRef = useRef<HtmlEmailEditorRef>(null);
+
+  return (
+    <div className="chayns-storybook-example-html-email-editor">
+      <HtmlEmailEditor
+        aria-label="E-Mail verfassen"
+        placeholder="Schreib deine Antwort …"
+        onAiClick={() => undefined}
+        onInsertImage={() =>
+          Promise.resolve({
+            src: 'https://picsum.photos/320/160',
+            alt: 'Beispielbild',
+          })
+        }
+        onAttachmentClick={() => undefined}
+        backgroundColor={backgroundColor}
+        onBackgroundColorChange={setBackgroundColor}
+        {...props}
+        ref={editorRef}
+        className="chayns-storybook-example-html-email-editor__editor"
+        value={value}
+        onValueChange={setValue}
+      />
+      <div className="chayns-storybook-example-html-email-editor__output">
+        <button type="button" onClick={() => setEmailHtml(editorRef.current?.getEmailHTML() ?? '')}>
+          E-Mail-HTML auslesen
+        </button>
+        <pre aria-label="E-Mail-HTML">{emailHtml || '(noch nicht ausgelesen)'}</pre>
+      </div>
+    </div>
+  );
+}
+
+const meta = {
+  title: 'Business/HtmlEmailEditor',
+  component: HtmlEmailEditor,
+  tags: ['autodocs'],
+  args: {
+    value: '',
+    onValueChange: () => undefined,
+  },
+  parameters: {
+    docs: { description: { component: usage } },
+  },
+  render: (args) => <ControlledHtmlEmailEditor {...args} />,
+} satisfies Meta<typeof HtmlEmailEditor>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {};
+
+export const Formatted: Story = {
+  args: {
+    value:
+      '<h2>Neuigkeiten</h2><p><span style="font-family: Georgia; font-size: 14pt">Sehr geehrte Damen und Herren,</span></p><p style="text-align: center"><strong>fett</strong>, <em>kursiv</em>, <mark data-color="#fff3a3" style="background-color: #fff3a3">markiert</mark> und <span style="color: #c0392b">farbig</span>.</p><ul><li><p>Punkt eins</p></li><li><p>Punkt zwei</p></li></ul><blockquote><p>Ein Zitat</p></blockquote>',
+  },
+};
+
+export const EditableRegions: Story = {
+  args: { value: templateValue, restrictToEditableRegions: true },
+};
+
+export const ReadOnly: Story = {
+  args: { value: '<p>Nur lesbar</p>', readOnly: true },
+};
+
+export const Disabled: Story = {
+  args: { value: '<p>Deaktiviert</p>', disabled: true },
+};

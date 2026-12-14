@@ -1,0 +1,223 @@
+@import url('@chayns-ui/core/icon.css');
+@import url('@chayns-ui/core/context-menu.css');
+
+.chayns-html-email-editor {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-block-size: 0;
+  border: 1px solid var(--border-soft);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.chayns-html-email-editor__toolbar {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-1);
+  box-sizing: border-box;
+  inline-size: 100%;
+  padding: var(--sp-2) var(--sp-3);
+  border-block-end: 1px solid var(--border-soft);
+  background: var(--surface-2);
+}
+
+.chayns-html-email-editor__button {
+  position: relative;
+  display: inline-flex;
+  inline-size: 32px;
+  block-size: 32px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-2);
+  font: inherit;
+  cursor: pointer;
+  appearance: none;
+}
+
+.chayns-html-email-editor__button--menu {
+  inline-size: auto;
+  gap: var(--sp-1);
+  padding-inline: var(--sp-2);
+}
+
+.chayns-html-email-editor__button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.chayns-html-email-editor__icon {
+  display: inline-flex;
+  inline-size: 1em;
+  block-size: 1em;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.chayns-html-email-editor__chevron {
+  font-size: var(--fs-micro);
+  pointer-events: none;
+}
+
+.chayns-html-email-editor__color-input {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.chayns-html-email-editor__select {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  border-radius: 10px;
+}
+
+.chayns-html-email-editor__select select {
+  block-size: 32px;
+  box-sizing: border-box;
+  padding-block: 0;
+  padding-inline: var(--sp-3) calc(var(--sp-3) + 1em);
+  border: 1px solid var(--input-border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-body);
+  cursor: pointer;
+  appearance: none;
+}
+
+.chayns-html-email-editor__select .chayns-html-email-editor__chevron {
+  position: absolute;
+  inset-inline-end: var(--sp-3);
+}
+
+.chayns-html-email-editor__select--font select {
+  inline-size: 126px;
+}
+
+.chayns-html-email-editor__select--format select {
+  inline-size: 136px;
+}
+
+.chayns-html-email-editor__select--size select {
+  inline-size: 80px;
+}
+
+.chayns-html-email-editor__separator {
+  display: inline-block;
+  inline-size: 1px;
+  block-size: 20px;
+  margin-inline: var(--sp-1);
+  background: var(--border);
+}
+
+.chayns-html-email-editor__content {
+  position: relative;
+  flex: 1 1 auto;
+  min-block-size: 0;
+  overflow: auto;
+  padding: var(--sp-4);
+  background: #fff;
+  color: #000;
+}
+
+.chayns-html-email-editor__content [contenteditable] {
+  min-block-size: 100%;
+  outline: none;
+  overflow-wrap: break-word;
+  white-space: pre-wrap;
+}
+
+.chayns-html-email-editor__content [contenteditable] > :first-child {
+  margin-block-start: 0;
+}
+
+.chayns-html-email-editor__placeholder {
+  position: absolute;
+  inset-block-start: var(--sp-4);
+  inset-inline-start: var(--sp-4);
+  color: inherit;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.chayns-html-email-editor__content table {
+  border-collapse: collapse;
+}
+
+.chayns-html-email-editor__content td,
+.chayns-html-email-editor__content th {
+  min-inline-size: 3em;
+  padding: var(--sp-1);
+  border: 1px solid currentcolor;
+  vertical-align: top;
+}
+
+.chayns-html-email-editor__content img {
+  max-inline-size: 100%;
+}
+
+.chayns-html-email-editor__content [class~='ProseMirror-selectednode'] {
+  outline: 2px solid rgb(var(--focus-ring-rgb));
+}
+
+.chayns-html-email-editor__content [data-editable-region] {
+  margin-block: var(--sp-1);
+  padding: var(--sp-1) var(--sp-2);
+  border: 1px dashed var(--accent);
+  border-radius: 6px;
+}
+
+.chayns-html-email-editor__link-popup {
+  inline-size: min(22rem, calc(100vw - 2rem));
+}
+
+.chayns-html-email-editor__link-form {
+  display: grid;
+  gap: var(--sp-3);
+}
+
+.chayns-html-email-editor__link-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--sp-2);
+}
+
+.chayns-html-email-editor__button:focus-visible,
+.chayns-html-email-editor__select:focus-within {
+  outline: 2px solid rgb(var(--focus-ring-rgb));
+  outline-offset: 1px;
+}
+
+.chayns-html-email-editor__select select:focus-visible {
+  outline: none;
+}
+
+.chayns-html-email-editor__button:not(:disabled):hover {
+  background: var(--hover);
+}
+
+.chayns-html-email-editor__button[aria-pressed='true'],
+.chayns-html-email-editor__button[aria-expanded='true'] {
+  background: var(--surface-alt);
+}
+
+.chayns-html-email-editor__select select:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
