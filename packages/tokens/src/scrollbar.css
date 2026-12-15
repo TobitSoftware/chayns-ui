@@ -1,6 +1,6 @@
 @layer chayns.components {
   :where(*) {
-    scrollbar-gutter: stable;
+    scrollbar-gutter: auto;
   }
 
   @media (hover: hover) and (forced-colors: none) {
