@@ -1,5 +1,11 @@
 # @chayns-ui/tokens
 
+## 0.12.0
+
+### Minor Changes
+
+- 5ce68c3: Add global native scrollbar styles to the baseline: reserve stable gutter space and reveal thin scrollbars on hover or focus, while preserving native appearance on touch devices and in forced-colors mode.
+
 ## 0.11.0
 
 ### Minor Changes
