@@ -1,0 +1,14 @@
+.chayns-storybook-example-html-email-editor {
+  display: grid;
+  gap: var(--sp-4);
+}
+
+.chayns-storybook-example-html-email-editor__editor {
+  block-size: 480px;
+}
+
+.chayns-storybook-example-html-email-editor__output pre {
+  max-block-size: 200px;
+  overflow: auto;
+  white-space: pre-wrap;
+}

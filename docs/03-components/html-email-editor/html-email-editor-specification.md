@@ -1,0 +1,235 @@
+---
+{"id": "html-email-editor-component", "type": "module-design", "title": "HtmlEmailEditor Component Specification", "name": "HtmlEmailEditor", "package": "@chayns-ui/business", "category": "Business", "status": "implemented", "useWhen": ["A controlled HTML email body with full formatting toolbar, insert menu and optional editable template regions is needed."], "doNotUseWhen": ["Use MarkdownEditor for Markdown values, TextArea for plain text or RichTextEditor for structured mention documents."], "alternatives": ["MarkdownEditor", "TextArea", "RichTextEditor"], "combinations": [], "sourceReferences": ["./html-email-editor-usage.md", "./html-email-editor-readiness-assessment.md"], "checkedOn": "2026-12-14", "stories": ["Business/HtmlEmailEditor:Default", "Business/HtmlEmailEditor:Formatted", "Business/HtmlEmailEditor:EditableRegions", "Business/HtmlEmailEditor:ReadOnly", "Business/HtmlEmailEditor:Disabled"], "references": ["html-email-editor-usage"]}
+---
+
+# HtmlEmailEditor – Component Specification
+
+## Metadata
+
+- Component Name: HtmlEmailEditor
+- Component Category: Business
+- Specification Status: IMPLEMENTED (manual accessibility and visual review pending)
+- Owner / Responsible Area: chayns UI Business
+- Design Reference: toolbar reference image supplied by the user on 2026-12-14; Bodywork has no mail editor (see Bodywork audit 2026-12-03)
+- Relevant Decision IDs: HTMLMAIL-001–011, MARKDOWN-001 (link popup)
+- Foundation Dependencies: React, Tiptap 3.33.0 (HTMLMAIL-006), Core Icon/Popup/TextField/Button, context-menu CSS
+- Related Components: MarkdownEditor
+- Last Reviewed: 2026-12-14
+- Consumer Guide: [html-email-editor-usage.md](./html-email-editor-usage.md)
+
+## Purpose
+
+Controlled editing of an HTML email body. The component owns formatting, the insert menu, link editing, sanitizing parse and the send-ready email HTML. It does not own uploads, attachments, AI features, sending or persistence; those are consumer callbacks.
+
+## Use When
+
+The application owns an HTML string that is sent as email and users need word-processor formatting.
+
+## Do Not Use When
+
+Use MarkdownEditor for Markdown, TextArea for plain text and RichTextEditor for mention documents.
+
+## Related Components and Selection Boundaries
+
+MarkdownEditor returns Markdown and has a reduced toolbar. HtmlEmailEditor returns HTML and has the full email toolbar.
+
+## Anatomy
+
+Root frame (1px `--border-soft`), toolbar (`--surface-2`, bottom border `--border-soft`), scrollable content canvas. Toolbar order per HTMLMAIL-002:
+
+1. AI (only with `onAiClick`), font family select, block format select, Bold, Italic, Underline, Strike, font size select, text color, highlight color, superscript, subscript, clear formatting
+2. separator, align left/center/right/justify
+3. separator, ordered list, bullet list, indent, outdent
+4. separator, insert menu (`+` with chevron), spell check toggle, background color (only with `onBackgroundColorChange`)
+5. separator, undo, redo
+
+The toolbar wraps onto further lines. The editor has no user resize handle; the consumer sets the block size and the content canvas scrolls.
+
+## Semantic Contract
+
+- Content: ProseMirror contenteditable with `role="textbox"`, `aria-multiline="true"`, accessible name from `aria-label`/`aria-labelledby` (required, throws otherwise) and `aria-placeholder` when a placeholder is set.
+- Toolbar: `role="toolbar"` with localized name. All actions are native buttons with localized `aria-label` and `title`; toggles expose `aria-pressed`. Selects are native `<select>` elements with localized names.
+- Color controls are buttons opening a native `<input type="color">` that is hidden from the accessibility tree.
+- Insert menu: Core Popup trigger with `aria-haspopup="menu"`; content is `role="menu"` with `menuitem` buttons (context-menu styling and keyboard pattern). Link entry switches the same popup to the MARKDOWN-001 link form.
+
+## Variants
+
+No component variants.
+
+## Local Size Variants
+
+None. Density is global.
+
+## States
+
+Default, read-only, disabled, empty (placeholder), active formatting (`aria-pressed`, select values), locked selection (restricted mode, selection outside editable region), undo/redo unavailable.
+
+## State Priority and Combination Matrix
+
+Disabled and read-only disable every action, including AI, spell check and background color. Locked selection disables formatting and insert actions but keeps AI, spell check, background color and undo/redo.
+
+## Public API Contract
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `value` | `string` | required | Controlled HTML. Parsed through the editor schema (sanitized). |
+| `onValueChange` | `(html: string) => void` | required | Called with `getHTML()` after user changes. |
+| `aria-label` / `aria-labelledby` | `string` | one required | Name of the textbox. |
+| `placeholder` | `string` | – | Shown while the document is empty. |
+| `readOnly`, `disabled` | `boolean` | `false` | See states. |
+| `labels` | `Partial<HtmlEmailEditorLabels>` | German defaults (`htmlEmailEditorDefaultLabels`) | All visible and accessible texts. |
+| `fontFamilies` | `readonly string[]` | `htmlEmailEditorDefaultFontFamilies` | HTMLMAIL-005. |
+| `defaultFontFamily` | `string` | `'Segoe UI'` | Canvas font and email wrapper font. |
+| `fontSizes` | `readonly number[]` | `htmlEmailEditorDefaultFontSizes` (pt) | |
+| `defaultFontSize` | `number` | `11` | pt. |
+| `backgroundColor` / `onBackgroundColorChange` | `string` / callback | – | Controlled email background; toolbar control shown with callback. |
+| `onAiClick` | `() => void` | – | Shows the AI button. |
+| `onInsertImage` | `() => Promise<{src, alt} \| null>` | – | Shows the image entry; unsafe `src` is ignored. |
+| `onAttachmentClick` | `() => void` | – | Shows the attachment entry. |
+| `defaultSpellCheck` | `boolean` | `true` | Initial spell check state. |
+| `restrictToEditableRegions` | `boolean` | `false` | Locks content outside editable regions. |
+
+Compatible native div props go to the root; `children`, `onChange`, `role` and `spellCheck` are excluded. The ref (`HtmlEmailEditorRef`) exposes `getHTML()`, `getEmailHTML()`, `getRegionContents()` and `focus()`. `getRegionContents()` returns `Record<string, string>`: the email-ready content of every editable region keyed by its `data-editable-region` ID, without wrapper and marker (HTMLMAIL-010). IDs must be unique; a later duplicate overwrites an earlier one.
+
+## Composition
+
+No compound parts. Optional features appear through callbacks.
+
+## Context Dependencies
+
+None.
+
+## State Ownership
+
+Consumer owns `value` and `backgroundColor`. Tiptap owns selection and history. Spell check state, menu state, link draft and hover state are local UI state.
+
+## Design Tokens
+
+Frame `--border-soft`; toolbar `--surface-2`; separators `--border`; button hover `--hover`; pressed/expanded `--surface-alt`; select border `--input-border`, background `--surface`; icon color `--text-2`; placeholder inherits the canvas text color at 0.6 opacity (MarkdownEditor precedent); focus ring `--focus-ring-rgb`; spacing `--sp-1`–`--sp-4`. Buttons are 32px circles (pill radius 999px); selects use the documented MD radius (10px). The content canvas is white with black text because it previews the email, not the app theme. Editable regions use a 1px dashed `--accent` border with 6px (SM) radius.
+
+## Density Contract
+
+No local density prop.
+
+## Color and Theme Contract
+
+Toolbar follows the theme tokens. The email canvas is theme-independent (white/black) unless the consumer sets `backgroundColor`.
+
+## Typography Contract
+
+Toolbar text uses `--fs-body`. Canvas uses `defaultFontFamily` and `defaultFontSize`; formatting marks override per selection.
+
+## Accessibility Contract
+
+Required accessible name, localized labels for every control, native buttons/selects, `aria-pressed` for toggles, visible focus ring, normal Tab order (no roving tabindex), menu keyboard pattern (Arrow keys, Home, End, Escape). Locked template content remains readable and navigable with the caret; only edits are rejected.
+
+## Keyboard Contract
+
+Native contenteditable behavior plus Tiptap defaults (Ctrl/Cmd+B/I/U, Ctrl/Cmd+Z/Y, Tab moves between table cells and adds a row at the end). With `restrictToEditableRegions`, Ctrl/Cmd+A inside a region selects only that region's content (HTMLMAIL-011). Insert menu: focus moves to the first item; ArrowUp/ArrowDown/Home/End move; Escape closes. Link form per MARKDOWN-001.
+
+## Focus Contract
+
+Toolbar buttons keep editor focus (mousedown prevented). Selects and color pickers restore editor focus when applying. `ref.focus()` focuses the editor.
+
+## Motion Contract
+
+No component motion.
+
+## Internationalization and Content Contract
+
+All texts come through `labels`; German defaults exist for parity with MarkdownEditor. Font sizes are rendered as `<n>pt`.
+
+## Responsive and Layout Behavior
+
+Toolbar wraps; content scrolls inside the consumer-set height. No user resizing.
+
+## Container Interaction
+
+Consumer sets size and outer spacing.
+
+## Loading and Async Contract
+
+`onInsertImage` is awaited; the image is inserted at the current selection when it resolves with a safe `src`. No loading indicator is shown.
+
+## Error Contract
+
+Missing accessible name throws. Unsafe URLs are rejected silently (link form shows `invalidUrl`).
+
+## Sanitizing and Email Output
+
+- Parse keeps only schema-known nodes and marks; scripts, event handlers and unknown attributes are dropped.
+- Links reject `javascript:`, `data:` and `vbscript:` (also with embedded control characters).
+- Images accept `http(s):`, `cid:`, relative URLs and `data:image/(png|jpeg|gif|webp)`.
+- `getEmailHTML()` returns `<div style="font-family; font-size; background-color">…</div>` with inline styles only, removes `data-editable-region`, adds `border-collapse` to tables and `border: 1px solid; padding: 4px` to cells, and gives empty paragraphs a `<br>`.
+
+## Editable Regions
+
+`<div data-editable-region="id">` parses into an isolating block node. Regions are authored in the HTML only; there is no toolbar entry. They are shown with a dashed frame. With `restrictToEditableRegions`, any transaction whose steps touch content outside a region is rejected; controlled value replacement is always allowed. If the document has no region, nothing is locked. The lock and the client-side sanitizing are not a security boundary: console access or direct requests bypass them. Consumers must sanitize on the server and should assemble the email from a trusted template plus `getRegionContents()` (HTMLMAIL-010).
+
+## Performance Characteristics
+
+The editor rerenders the toolbar on transactions. Changing `restrictToEditableRegions` recreates the editor.
+
+## Dependencies
+
+HTMLMAIL-006 packages plus existing Tiptap packages; Core Icon, Popup, TextField, Button and context-menu CSS.
+
+## Non-Goals
+
+Emoji insertion, uploads, attachment handling, AI features, sending, HTML source view, table row/column menus, user resizing.
+
+## Escape Hatches and Overrides
+
+`labels`, font lists, defaults and callbacks. No custom toolbar items.
+
+## Examples
+
+See [the Usage Guide](./html-email-editor-usage.md).
+
+## Do / Don't
+
+- Do keep `value` controlled and send `getEmailHTML()`.
+- Do localize `labels`.
+- Don't rely on the editor to upload images or attachments.
+
+## Test Contract
+
+Unit tests cover accessible name requirement, roles/names, optional actions, controlled parsing, sanitizing, spell check toggle, disabled state, insert menu entries, link form, image callback, table insertion, block format, text color, list indentation, editable region markers, rejected edits outside regions, region contents, region-scoped select all, controlled replacement in restricted mode, email HTML output and URL validation. Browser checks (Storybook) covered typing, toolbar formatting, selects, indent, table, link form, color input event, region locking and the dark theme.
+
+## Visual Verification Contract
+
+Compare the Default story with the reference image: toolbar order, pill selects with chevrons, circular icon buttons, pressed fill on active alignment, separators, wrapping into a second row at narrow widths.
+
+## AI Usage Contract
+
+### Use when
+
+An HTML email body with formatting toolbar is needed.
+
+### Do not use when
+
+Markdown, plain text or mention documents are required.
+
+### Required context
+
+Controlled HTML value, accessible name, consumer callbacks for image/attachment/AI.
+
+### Forbidden assumptions
+
+Do not assume built-in uploads, emoji picker, sending or a themed email canvas.
+
+### Related decisions
+
+HTMLMAIL-001–011, MARKDOWN-001.
+
+## Open Decisions
+
+None. HTMLMAIL-009 (region frame, no-region behavior, keyboard, image source allowlist, white canvas, placeholder position) was confirmed by the user on 2026-12-14.
+
+## Readiness Assessment
+
+See [readiness assessment](./html-email-editor-readiness-assessment.md).
+
+## Specification Change Rules
+
+Changes to value format, toolbar order, callbacks, sanitizing, email output or editable region behavior require a specification and decision register update.
