@@ -80,6 +80,7 @@ export async function verifyUsageExamples(root, guides) {
       '@chayns-ui/core': [resolve(root, 'packages/core/src/index.ts')],
       '@chayns-ui/layout': [resolve(root, 'packages/layout/src/index.ts')],
       '@chayns-ui/business': [resolve(root, 'packages/business/src/index.ts')],
+      '@chayns-ui/tokens': [resolve(root, 'packages/tokens/src/index.ts')],
     },
   };
   if (!guides.length) return 0;
