@@ -1,5 +1,11 @@
 # @chayns-ui/tokens
 
+## 0.12.2
+
+### Patch Changes
+
+- 22b11dc: Avoid reserving scrollbar gutter space in containers that do not overflow.
+
 ## 0.12.1
 
 ### Patch Changes
