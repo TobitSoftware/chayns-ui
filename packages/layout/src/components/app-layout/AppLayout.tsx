@@ -34,6 +34,7 @@ interface LayoutState {
 interface LayoutMotionSnapshot {
   rects: Map<string, DOMRect>;
   columns: string;
+  splitButtonWidth: number | null;
 }
 const LayoutContext = createContext<LayoutState | null>(null);
 const NavigationContext = createContext<'navigation' | 'footer' | null>(null);
@@ -367,6 +368,9 @@ const Root = forwardRef<HTMLDivElement, AppLayoutProps>(function Root(
   const [internal, setInternal] = useState(defaultCollapsed);
   const rootElement = useRef<HTMLDivElement>(null);
   const motionSnapshot = useRef<LayoutMotionSnapshot | null>(null);
+  const motionAnimations = useRef<{ sidebar: Animation; splitButton: Animation | null } | null>(
+    null,
+  );
   useImperativeHandle(ref, () => {
     if (!rootElement.current) throw new Error('AppLayout root is not mounted.');
     return rootElement.current;
@@ -382,6 +386,12 @@ const Root = forwardRef<HTMLDivElement, AppLayoutProps>(function Root(
     motionSnapshot.current = {
       rects,
       columns: root ? window.getComputedStyle(root).gridTemplateColumns : '',
+      splitButtonWidth:
+        root
+          ?.querySelector<HTMLElement>(
+            '.chayns-app-layout__split-button .chayns-split-button__primary',
+          )
+          ?.getBoundingClientRect().width ?? null,
     };
     const next = !isCollapsed;
     if (collapsed === undefined) setInternal(next);
@@ -392,6 +402,9 @@ const Root = forwardRef<HTMLDivElement, AppLayoutProps>(function Root(
     const snapshot = motionSnapshot.current;
     motionSnapshot.current = null;
     if (!root || !snapshot) return;
+    motionAnimations.current?.sidebar.cancel();
+    motionAnimations.current?.splitButton?.cancel();
+    motionAnimations.current = null;
     const reduceMotion =
       typeof window.matchMedia === 'function' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -410,14 +423,37 @@ const Root = forwardRef<HTMLDivElement, AppLayoutProps>(function Root(
         .getComputedStyle(document.documentElement)
         .getPropertyValue('--spring-default')
         .trim() || 'ease-out';
+    const splitButton = root.querySelector<HTMLElement>(
+      '.chayns-app-layout__split-button .chayns-split-button__primary',
+    );
+    const splitButtonWidth = splitButton?.getBoundingClientRect().width;
+    let sidebarAnimation: Animation | null = null;
     if (snapshot.columns) {
-      root.animate(
+      sidebarAnimation = root.animate(
         [
           { gridTemplateColumns: snapshot.columns },
           { gridTemplateColumns: window.getComputedStyle(root).gridTemplateColumns },
         ],
         { duration, easing },
       );
+    }
+    let splitButtonAnimation: Animation | null = null;
+    if (
+      splitButton &&
+      typeof splitButton.animate === 'function' &&
+      splitButtonWidth !== undefined &&
+      snapshot.splitButtonWidth !== null
+    ) {
+      splitButtonAnimation = splitButton.animate(
+        [
+          { flex: '0 0 auto', inlineSize: `${snapshot.splitButtonWidth}px` },
+          { flex: '0 0 auto', inlineSize: `${splitButtonWidth}px` },
+        ],
+        { duration, easing },
+      );
+    }
+    if (sidebarAnimation) {
+      motionAnimations.current = { sidebar: sidebarAnimation, splitButton: splitButtonAnimation };
     }
     root.querySelectorAll<HTMLElement>('[data-footer-motion-key]').forEach((node) => {
       const key = node.dataset.footerMotionKey;

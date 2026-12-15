@@ -169,6 +169,34 @@ describe('AppLayout', () => {
     }
   });
 
+  it('does not animate the navigation split button when reduced motion is requested', async () => {
+    vi.stubGlobal(
+      'matchMedia',
+      vi.fn(() => ({ matches: true })),
+    );
+    try {
+      render(
+        <AppLayout>
+          <AppLayout.Navigation
+            splitButton={
+              <SplitButton icon="fa-plus" items={[]} variant="primary">
+                Create
+              </SplitButton>
+            }
+          />
+          <AppLayout.CollapseToggle collapseLabel="Collapse" expandLabel="Expand" />
+        </AppLayout>,
+      );
+      const primary = screen.getAllByRole('button', { name: 'Create' })[0]!;
+      const animate = vi.fn();
+      Object.defineProperty(primary, 'animate', { value: animate });
+      await userEvent.click(screen.getByRole('button', { name: 'Collapse' }));
+      expect(animate).not.toHaveBeenCalled();
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it('renders named semantic parts', () => {
     render(<Example />);
     expect(screen.getByRole('navigation', { name: 'Hauptnavigation' })).toBeInTheDocument();

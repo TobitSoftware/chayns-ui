@@ -1,5 +1,15 @@
 # AppLayout — Component Implementation Readiness Gate
 
+## Navigation SplitButton motion correction — 2026-12-15
+
+**READY** for the user-requested timing correction: the primary action's width
+follows the sidebar column's progress in both directions, using its existing
+`--dur-spring` and `--spring-default`. Reduced Motion switches immediately.
+The previously checked Bodywork reference was unavailable (HTTP 404); the user
+specified this correction. `Layout/AppLayout:NavigationSplitButton` checks
+intermediate widths against sidebar progress. Manual visual and accessibility
+checks remain required before release. No design-review point remains open.
+
 ## Navigation SplitButton height and collapse radius — 2026-12-15
 
 **READY** for the user-requested correction: both SplitButton actions match the

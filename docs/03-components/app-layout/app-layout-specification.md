@@ -80,6 +80,13 @@ This user correction on 2026-12-15 reuses the existing navigation height and
 pill radius; Bodywork was unavailable (HTTP 404). Storybook evidence:
 `Layout/AppLayout:NavigationSplitButton`.
 
+The primary action's width interpolates between its expanded and collapsed
+widths in step with the sidebar column, using the same spring duration and
+easing in both directions. Reduced Motion switches directly to the target
+width. This is the user's timing correction on 2026-12-15; the previously
+checked Bodywork reference and token mapping remain unchanged. Storybook
+evidence: `Layout/AppLayout:NavigationSplitButton`.
+
 Navigation.Item has a required `label` for its own native action, optional `isHidden` to omit it entirely, and optional `children` containing recursive Navigation.Item elements. Items with children expose a separately labelled disclosure button; every disclosure starts closed and independent branches may remain open together. An `href` renders a link, otherwise Item renders a button. `isActive` sets `aria-current="page"`. The label supplies a native `title` unless the consumer provides one; rich ReactNode labels use their text content when available. Logo defaults to `alt=""`; collapsed labels remain accessible. Parts outside their documented parent throw in development.
 
 Navigation.Item optionally accepts `badge`, containing the existing Core `Badge`. It remains after the label at the inline end of the item; for expandable items it precedes the separate disclosure control. The supplied Badge owns its content, tone and accessible semantics; AppLayout disables its decorative hover effect. Both sidebar states use the compact count geometry: minimum `--k18` square, `--k4` inline padding, `--fs-caption`, weight 700 and the existing Badge pill radius. A single digit is round; longer content forms a pill. In the collapsed sidebar the Badge moves to the item's upper-end corner and extends `--k3` past its edge, while remaining inside the visible sidebar; content too wide for the item is visually ellipsized without changing its accessible text. Its position follows a straight path between both states with the existing AppLayout spring using `transform` only; the label retains its inline-start position while it is hidden and revealed. Reduced motion removes the transition. Nested Navigation.Items use the same contract. Storybook evidence: `Layout/AppLayout:NavigationBadges`.

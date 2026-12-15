@@ -39,6 +39,48 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+async function checkSplitButtonMotion(
+  root: HTMLElement,
+  primary: HTMLElement,
+  expectedStart: number,
+  expectedEnd: number,
+) {
+  const sidebarAnimation = root.getAnimations()[0];
+  const buttonAnimation = primary.getAnimations().find((animation) => {
+    const effect = animation.effect;
+    return (
+      effect instanceof KeyframeEffect && effect.getKeyframes().some((frame) => frame.inlineSize)
+    );
+  });
+  await expect(sidebarAnimation).toBeDefined();
+  await expect(buttonAnimation).toBeDefined();
+  const sidebarEffect = sidebarAnimation!.effect as KeyframeEffect;
+  const buttonEffect = buttonAnimation!.effect as KeyframeEffect;
+  const sidebarFrames = sidebarEffect.getKeyframes();
+  const buttonFrames = buttonEffect.getKeyframes();
+  const startColumn = Number.parseFloat(String(sidebarFrames[0]!.gridTemplateColumns));
+  const endColumn = Number.parseFloat(String(sidebarFrames.at(-1)!.gridTemplateColumns));
+  const startWidth = Number.parseFloat(String(buttonFrames[0]!.inlineSize));
+  const endWidth = Number.parseFloat(String(buttonFrames.at(-1)!.inlineSize));
+  await expect(Math.abs(startWidth - expectedStart)).toBeLessThan(1);
+  await expect(Math.abs(endWidth - expectedEnd)).toBeLessThan(1);
+  const duration = Number(sidebarEffect.getTiming().duration);
+  await expect(buttonEffect.getTiming().duration).toBe(duration);
+  await expect(buttonEffect.getTiming().easing).toBe(sidebarEffect.getTiming().easing);
+  sidebarAnimation!.pause();
+  buttonAnimation!.pause();
+  for (const fraction of [0, 0.2, 0.5, 0.8, 1]) {
+    sidebarAnimation!.currentTime = duration * fraction;
+    buttonAnimation!.currentTime = duration * fraction;
+    const column = Number.parseFloat(getComputedStyle(root).gridTemplateColumns);
+    const progress = (column - startColumn) / (endColumn - startColumn);
+    const expectedWidth = startWidth + progress * (endWidth - startWidth);
+    await expect(Math.abs(primary.getBoundingClientRect().width - expectedWidth)).toBeLessThan(1);
+  }
+  sidebarAnimation!.finish();
+  buttonAnimation!.finish();
+}
+
 export const NavigationSplitButton: Story = {
   args: { children: null },
   decorators: [
@@ -106,16 +148,12 @@ export const NavigationSplitButton: Story = {
     await expect(within(navigation).getAllByRole('button', { name: 'Create' })).toHaveLength(1);
     await expect(primary!.getBoundingClientRect().width).toBeLessThanOrEqual(expandedWidth + 1);
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const animation = canvasElement.querySelector('.chayns-app-layout')?.getAnimations()[0];
-      await expect(animation).toBeDefined();
-      animation!.pause();
-      animation!.currentTime = 0;
-      const startWidth = primary!.getBoundingClientRect().width;
-      animation!.currentTime = Number(animation!.effect!.getTiming().duration) * 0.2;
-      const intermediateWidth = primary!.getBoundingClientRect().width;
-      await expect(Math.abs(startWidth - expandedWidth)).toBeLessThan(1);
-      await expect(intermediateWidth).toBeLessThan(startWidth);
-      await expect(intermediateWidth).toBeGreaterThan(itemHeight);
+      await checkSplitButtonMotion(
+        canvasElement.querySelector('.chayns-app-layout')!,
+        primary!,
+        expandedWidth,
+        itemHeight,
+      );
       await expect(getComputedStyle(primary!).borderTopLeftRadius).toBe('999px');
       await expect(getComputedStyle(primary!).borderTopRightRadius).toBe('999px');
       await expect(Math.abs(primary!.getBoundingClientRect().height - itemHeight)).toBeLessThan(1);
@@ -124,7 +162,6 @@ export const NavigationSplitButton: Story = {
           icon.getBoundingClientRect().left - primary!.getBoundingClientRect().left - iconOffset,
         ),
       ).toBeLessThan(1);
-      animation!.finish();
     }
     await waitFor(async () => {
       const bounds = primary!.getBoundingClientRect();
@@ -134,25 +171,47 @@ export const NavigationSplitButton: Story = {
         Math.abs(icon.getBoundingClientRect().left - bounds.left - iconOffset),
       ).toBeLessThan(1);
     });
-    const collapsedWidth = primary!.getBoundingClientRect().width;
     await userEvent.click(canvas.getByRole('button', { name: 'Expand navigation' }));
     await expect(within(navigation).getAllByRole('button', { name: 'Create' })).toHaveLength(2);
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const animation = canvasElement.querySelector('.chayns-app-layout')?.getAnimations()[0];
-      await expect(animation).toBeDefined();
-      animation!.pause();
-      animation!.currentTime = 0;
-      const startWidth = primary!.getBoundingClientRect().width;
-      animation!.currentTime = Number(animation!.effect!.getTiming().duration) * 0.2;
-      const intermediateWidth = primary!.getBoundingClientRect().width;
-      await expect(startWidth).toBeGreaterThanOrEqual(collapsedWidth - 1);
-      await expect(intermediateWidth).toBeGreaterThan(startWidth);
+      await checkSplitButtonMotion(
+        canvasElement.querySelector('.chayns-app-layout')!,
+        primary!,
+        itemHeight,
+        expandedWidth,
+      );
       await expect(
         Math.abs(
           icon.getBoundingClientRect().left - primary!.getBoundingClientRect().left - iconOffset,
         ),
       ).toBeLessThan(1);
-      animation!.finish();
+
+      const root = canvasElement.querySelector<HTMLElement>('.chayns-app-layout')!;
+      await userEvent.click(canvas.getByRole('button', { name: 'Collapse navigation' }));
+      const sidebarAnimation = root.getAnimations()[0]!;
+      const buttonAnimation = primary!.getAnimations()[0]!;
+      sidebarAnimation.pause();
+      buttonAnimation.pause();
+      sidebarAnimation.currentTime = Number(sidebarAnimation.effect!.getTiming().duration) / 2;
+      buttonAnimation.currentTime = Number(buttonAnimation.effect!.getTiming().duration) / 2;
+      const interruptedColumn = Number.parseFloat(getComputedStyle(root).gridTemplateColumns);
+      const interruptedWidth = primary!.getBoundingClientRect().width;
+      await userEvent.click(canvas.getByRole('button', { name: 'Expand navigation' }));
+      const nextSidebarEffect = root.getAnimations()[0]!.effect as KeyframeEffect;
+      const nextButtonEffect = primary!.getAnimations()[0]!.effect as KeyframeEffect;
+      await expect(
+        Math.abs(
+          Number.parseFloat(String(nextSidebarEffect.getKeyframes()[0]!.gridTemplateColumns)) -
+            interruptedColumn,
+        ),
+      ).toBeLessThan(1);
+      await expect(
+        Math.abs(
+          Number.parseFloat(String(nextButtonEffect.getKeyframes()[0]!.inlineSize)) -
+            interruptedWidth,
+        ),
+      ).toBeLessThan(1);
+      await checkSplitButtonMotion(root, primary!, interruptedWidth, expandedWidth);
     }
   },
 };
