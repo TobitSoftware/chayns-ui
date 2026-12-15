@@ -21,8 +21,8 @@ transparent track. Devices
 with a coarse pointer, including hybrid touch devices, and forced-colors modes
 retain native scrollbar appearance. The document scrollbar becomes visible
 when the pointer is over the page or focus is within it.
-`scrollbar-gutter: stable` reserves space for classic scrollbars, including on
-`overflow: auto` elements without overflow and `overflow: hidden` elements.
+With `scrollbar-gutter: auto`, containers using `overflow: auto` reserve space
+for classic scrollbars only when their content overflows.
 Overlay scrollbars do not reserve space; unsupported browsers keep their native
 behavior. Component styles that explicitly hide scrollbars still take precedence.
 

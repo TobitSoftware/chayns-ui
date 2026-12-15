@@ -45,7 +45,7 @@ describe('generated token CSS', () => {
   it('includes the global scrollbar rules in the baseline', async () => {
     const baseline = await readFile(resolve(packageDirectory, 'dist/baseline.css'), 'utf8');
 
-    expect(baseline).toContain('scrollbar-gutter: stable;');
+    expect(baseline).toContain('scrollbar-gutter: auto;');
     expect(baseline).toContain('@media (hover: hover) and (forced-colors: none)');
     expect(baseline).toContain('scrollbar-width: thin;');
     expect(baseline).toContain('scrollbar-color: transparent transparent;');

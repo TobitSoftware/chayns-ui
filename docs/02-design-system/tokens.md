@@ -188,9 +188,9 @@ Vollständige S/M/L-Zuordnung in `density.md`, ohne unbestätigte Werte. Status:
 
 ## Global native scrollbars — 2026-12-15
 
-The user supplied the `.ds-scroll` hover/focus and stable-gutter reference. The
-global baseline applies `scrollbar-gutter: stable` to all elements, including
-`overflow: hidden` and not-yet-overflowing `overflow: auto` containers. Native
+Since tokens 0.12.2 (22b11dc), the baseline applies `scrollbar-gutter: auto`.
+Containers using `overflow: auto` reserve space for classic scrollbars only
+when their content overflows. Native
 overlay scrollbars do not reserve space. On hover-capable devices outside
 forced-colors mode, `scrollbar-width: thin` and transparent scrollbar colors
 hide the scrollbar until the container is hovered or contains focus. At that

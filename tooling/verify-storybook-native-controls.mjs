@@ -7,6 +7,10 @@ export async function verifyNativeControls(page, origin) {
     });
   }
 
+  // Synthetic DOM events cannot trigger CSS :hover or the browser's End-key scrolling.
+  await story('tokens-scrollbars--native-scrollbars');
+  await verifyScrollbars(page);
+
   await story('core-rangeslider--coincident-handles');
   const lower = page.getByRole('slider', { name: 'Mindestpreis' });
   const upper = page.getByRole('slider', { name: 'Höchstpreis' });
@@ -155,4 +159,58 @@ export async function verifyNativeControls(page, origin) {
     assert.notEqual(boxShadow, 'none');
     assert.equal(transform, 'none');
   }
+}
+
+async function verifyScrollbars(page) {
+  const region = page.getByRole('region', { name: 'Scrollbarer Bereich' });
+  await region.waitFor();
+  const button = region.getByRole('button');
+  const leave = () => page.mouse.move(0, 0);
+  await leave();
+  const initial = await region.evaluate((node) => {
+    const style = globalThis.getComputedStyle(node);
+    const probe = node.ownerDocument.createElement('span');
+    node.append(probe);
+    const colors = (value) => {
+      probe.style.scrollbarColor = value;
+      return globalThis.getComputedStyle(probe).scrollbarColor;
+    };
+    const hidden = colors('transparent transparent');
+    const visible = colors('var(--border) transparent');
+    probe.remove();
+    return {
+      hidden,
+      visible,
+      width: node.clientWidth,
+      overflowing: node.scrollHeight > node.clientHeight,
+      gutter: style.scrollbarGutter,
+      scrollbarWidth: style.scrollbarWidth,
+      desktop: globalThis.matchMedia(
+        '(hover: hover) and (forced-colors: none) and (not (any-pointer: coarse))',
+      ).matches,
+    };
+  });
+  assert.ok(initial.overflowing);
+  assert.equal(initial.gutter, 'auto');
+  if (initial.desktop) {
+    const color = () => region.evaluate((node) => globalThis.getComputedStyle(node).scrollbarColor);
+    const width = () => region.evaluate((node) => node.clientWidth);
+    assert.equal(initial.scrollbarWidth, 'thin');
+    assert.notEqual(initial.hidden, initial.visible);
+    assert.equal(await color(), initial.hidden);
+    await region.hover();
+    assert.equal(await color(), initial.visible);
+    assert.equal(await width(), initial.width);
+    await button.focus();
+    await leave();
+    assert.ok(await button.evaluate((node) => node.ownerDocument.activeElement === node));
+    assert.equal(await color(), initial.visible);
+    await button.blur();
+    assert.equal(await color(), initial.hidden);
+    assert.equal(await width(), initial.width);
+  }
+  await region.press('End');
+  await page.waitForFunction(
+    () => globalThis.document.querySelector('#storybook-root [role="region"]').scrollTop > 0,
+  );
 }
