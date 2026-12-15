@@ -257,6 +257,17 @@ function contrastRatio(first: string, second: string): number {
   return (lighter + 0.05) / (darker + 0.05);
 }
 
+/** WCAG contrast check for two opaque #RRGGBB colors. */
+export function hasColorContrast(foreground: string, background: string, minimum: number): boolean {
+  if (!HEX_COLOR_PATTERN.test(foreground) || !HEX_COLOR_PATTERN.test(background)) {
+    throw new TypeError('Colors must be #RRGGBB hex colors.');
+  }
+  if (!Number.isFinite(minimum) || minimum < 1 || minimum > 21) {
+    throw new RangeError('Contrast threshold must be between 1 and 21.');
+  }
+  return contrastRatio(foreground, background) >= minimum;
+}
+
 function calibratedAccent(
   color: Oklch,
   surface: string,

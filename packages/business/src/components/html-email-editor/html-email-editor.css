@@ -11,6 +11,10 @@
   color: var(--text);
 }
 
+.chayns-composer-frame__content > .chayns-html-email-editor {
+  border: 0;
+}
+
 .chayns-html-email-editor__toolbar {
   display: flex;
   flex: none;

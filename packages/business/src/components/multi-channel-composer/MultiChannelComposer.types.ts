@@ -1,4 +1,5 @@
-import type { ComposerFrameProps, FileUploadItem, SearchBoxItem } from '@chayns-ui/core';
+import type { ComposerFrameProps, FileUploadItem, IconName, SearchBoxItem } from '@chayns-ui/core';
+import type { ReactNode } from 'react';
 
 export enum DeliveryStates {
   Pending = 'pending',
@@ -15,12 +16,17 @@ export interface MessageRecipient {
   channelId: string;
   channelLabel: string;
   email: boolean;
+  personId?: string;
+  channelIcon?: IconName;
+  channelColor?: string;
 }
 
 export interface MultiChannelDraft {
   id: string;
   revision: string;
   recipients: SearchBoxItem<MessageRecipient>[];
+  cc?: SearchBoxItem<MessageRecipient>[];
+  bcc?: SearchBoxItem<MessageRecipient>[];
   subject: string;
   body: string;
 }
@@ -41,6 +47,10 @@ export interface MultiChannelComposerAdapter {
   draft: MultiChannelDraft;
   query: string;
   suggestions: SearchBoxItem<MessageRecipient>[];
+  addressing?: {
+    cc: RecipientLookup;
+    bcc: RecipientLookup;
+  };
   replyChannelId?: string;
   saveStatus?: string;
   conflict?: string;
@@ -59,6 +69,12 @@ export interface MultiChannelComposerAdapter {
   decideProposal?: (id: string, accepted: boolean) => void;
 }
 
+export interface RecipientLookup {
+  query: string;
+  suggestions: SearchBoxItem<MessageRecipient>[];
+  changeQuery: (value: string) => void;
+}
+
 export interface MultiChannelComposerLabels {
   heading: string;
   recipients: string;
@@ -72,11 +88,28 @@ export interface MultiChannelComposerLabels {
   requestProposal: string;
   acceptProposal: string;
   rejectProposal: string;
+  addressing?: {
+    to: string;
+    toPlaceholder: string;
+    cc: string;
+    ccPlaceholder: string;
+    bcc: string;
+    bccPlaceholder: string;
+    subjectPlaceholder: string;
+  };
 }
 export interface MultiChannelComposerProps extends Omit<
   ComposerFrameProps,
-  'children' | 'heading' | 'status' | 'actions' | 'footerLeading'
+  | 'children'
+  | 'heading'
+  | 'status'
+  | 'actions'
+  | 'footerLeading'
+  | 'fields'
+  | 'beforeContent'
+  | 'edgeContent'
 > {
   adapter: MultiChannelComposerAdapter;
   labels: MultiChannelComposerLabels;
+  children?: ReactNode;
 }

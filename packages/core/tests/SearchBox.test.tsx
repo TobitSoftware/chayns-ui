@@ -28,6 +28,7 @@ function ControlledSearchBox({
       getItemLabel={(item) => item.name}
       getRemoveItemLabel={(item) => `${item.name} entfernen`}
       inputValue={inputValue}
+      inputPlaceholder="Empfänger hinzufügen"
       {...(maxItems === undefined ? {} : { maxItems })}
       onInputValueChange={setInputValue}
       onRemove={onRemove}
@@ -43,6 +44,15 @@ function ControlledSearchBox({
 }
 
 describe('SearchBox', () => {
+  it('retains the leading label alongside the native input placeholder', () => {
+    render(<ControlledSearchBox />);
+    expect(screen.getByText('An:')).toBeVisible();
+    expect(screen.getByRole('combobox', { name: 'Empfänger suchen' })).toHaveAttribute(
+      'placeholder',
+      'Empfänger hinzufügen',
+    );
+  });
+
   it('opens suggestions, filters through its controlled input, and preserves selected suggestions', async () => {
     const user = userEvent.setup();
 

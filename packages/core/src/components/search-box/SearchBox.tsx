@@ -31,6 +31,7 @@ function SearchBoxInner<T>(
     getRemoveItemLabel,
     id,
     inputValue,
+    inputPlaceholder,
     maxItems,
     onBlur,
     onChange,
@@ -269,6 +270,7 @@ function SearchBoxInner<T>(
         onChange={handleChange}
         onFocus={handleFocus}
         onKeyDown={handleKeyDown}
+        placeholder={inputPlaceholder}
         readOnly={readOnly || itemLimitReached}
         ref={setInputRef}
         role="combobox"

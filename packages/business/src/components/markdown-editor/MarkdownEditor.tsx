@@ -7,6 +7,7 @@ import {
   forwardRef,
   useEffect,
   useImperativeHandle,
+  useLayoutEffect,
   useRef,
   useState,
   type FormEvent,
@@ -20,6 +21,8 @@ import type {
   MarkdownEditorShortcut,
   MarkdownEditorToolbarItem,
 } from './MarkdownEditor.types.js';
+
+const useClientLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
 const defaultLinkLabels: MarkdownEditorLinkLabels = {
   text: 'Text',
@@ -349,7 +352,7 @@ const MarkdownEditor = forwardRef<MarkdownEditorRef, MarkdownEditorProps>(functi
     },
   });
 
-  useEffect(() => {
+  useClientLayoutEffect(() => {
     if (!editor || value === valueRef.current) return;
     valueRef.current = value;
     editor.commands.setContent(value, { emitUpdate: false, contentType: 'markdown' });

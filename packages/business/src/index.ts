@@ -85,6 +85,7 @@ export type {
   ChannelDelivery,
   DeliveryRequest,
   DeliveryState,
+  RecipientLookup,
 } from './components/multi-channel-composer/MultiChannelComposer.types.js';
 export { default as ContactDossier } from './components/contact-dossier/ContactDossier.js';
 export type {

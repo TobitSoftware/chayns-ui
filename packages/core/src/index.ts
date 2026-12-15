@@ -68,6 +68,11 @@ export type {
 
 export { default as SearchBox } from './components/search-box/SearchBox.js';
 export type { SearchBoxItem, SearchBoxProps } from './components/search-box/SearchBox.types.js';
+export { default as ComposerAddressFields } from './components/composer-frame/ComposerAddressFields.js';
+export type {
+  ComposerAddressFieldsProps,
+  ComposerAddressRow,
+} from './components/composer-frame/ComposerAddressFields.js';
 
 export { default as TextField } from './components/text-field/TextField.js';
 export type { TextFieldProps } from './components/text-field/TextField.types.js';

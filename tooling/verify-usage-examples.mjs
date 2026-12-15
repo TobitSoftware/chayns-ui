@@ -35,6 +35,7 @@ const sharedStyles = {
   'task-board': ['@chayns-ui/core/styles.css'],
   'team-talk-thread': ['@chayns-ui/core/styles.css'],
   'multi-channel-composer': ['@chayns-ui/core/styles.css'],
+  'composer-address-fields': ['@chayns-ui/core/composer-frame.css'],
   'contact-dossier': ['@chayns-ui/core/styles.css'],
   'schedule-planner': ['@chayns-ui/core/styles.css'],
   'knowledge-notes': ['@chayns-ui/core/styles.css'],

@@ -33,3 +33,7 @@ mode classes. `resolveThemeColors` calibrates accent colors in OKLCH against the
 returns the mode-specific accent, hover and active CSS variables. `scale.css` defaults to density M;
 `.theme-density-s` and `.theme-density-l` override only `--sf`. `cssVar` accepts only exported,
 known token names, providing autocomplete and type checking in TypeScript-aware IDEs.
+
+`hasColorContrast(foreground, background, minimum)` checks opaque `#RRGGBB`
+colors against a WCAG contrast threshold from 1 to 21. Invalid values throw; the
+caller supplies the resolved surface and chooses a suitable fallback color.

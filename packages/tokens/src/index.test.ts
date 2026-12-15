@@ -1,6 +1,20 @@
 import { describe, expect, it } from 'vitest';
 
-import { cssVar, resolveThemeColors } from './index.js';
+import { cssVar, hasColorContrast, resolveThemeColors } from './index.js';
+
+describe('hasColorContrast', () => {
+  it('uses the requested exact contrast threshold', () => {
+    expect(hasColorContrast('#000000', '#ffffff', 21)).toBe(true);
+    expect(hasColorContrast('#777777', '#ffffff', 4.5)).toBe(false);
+    expect(hasColorContrast('#767676', '#ffffff', 4.5)).toBe(true);
+    expect(hasColorContrast('#25d366', '#e9f0f2', 3)).toBe(false);
+  });
+  it('rejects invalid colors and thresholds', () => {
+    expect(() => hasColorContrast('red', '#ffffff', 3)).toThrow(TypeError);
+    expect(() => hasColorContrast('#000000', '#ffffff', NaN)).toThrow(RangeError);
+    expect(() => hasColorContrast('#000000', '#ffffff', 22)).toThrow(RangeError);
+  });
+});
 
 describe('cssVar', () => {
   it('returns a CSS variable reference for a known token', () => {

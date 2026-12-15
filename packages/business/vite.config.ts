@@ -18,6 +18,7 @@ export default defineConfig({
     rollupOptions: {
       external: [
         '@chayns-ui/core',
+        '@chayns-ui/tokens',
         'react',
         'react/jsx-runtime',
         '@tiptap/core',

@@ -6,12 +6,26 @@ import Icon from '../icon/Icon.js';
 export interface ComposerFrameProps extends ComponentPropsWithRef<'div'> {
   heading: string;
   status?: string;
+  fields?: ReactNode;
+  beforeContent?: ReactNode;
+  edgeContent?: ReactNode;
   footerLeading?: ReactNode;
   actions?: ReactNode;
 }
 
 const ComposerFrame = forwardRef<HTMLDivElement, ComposerFrameProps>(function ComposerFrame(
-  { heading, status, footerLeading, actions, children, className, ...rootProps },
+  {
+    heading,
+    status,
+    fields,
+    beforeContent,
+    edgeContent,
+    footerLeading,
+    actions,
+    children,
+    className,
+    ...rootProps
+  },
   ref,
 ) {
   return (
@@ -28,7 +42,14 @@ const ComposerFrame = forwardRef<HTMLDivElement, ComposerFrameProps>(function Co
           {status}
         </span>
       </div>
-      <div className="chayns-composer-frame__body">{children}</div>
+      {fields}
+      <div className="chayns-composer-frame__body">
+        {beforeContent}
+        {edgeContent != null ? (
+          <div className="chayns-composer-frame__content">{edgeContent}</div>
+        ) : null}
+        {children}
+      </div>
       {footerLeading || actions ? (
         <div className="chayns-composer-frame__footer">
           {footerLeading}

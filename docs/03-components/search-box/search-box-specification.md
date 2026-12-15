@@ -58,6 +58,9 @@ The input uses the editable ARIA combobox pattern: `role="combobox"`, `aria-auto
 
 `aria-label` or `aria-labelledby` is required. SearchBox throws when neither is present. The placeholder and the optional visible suggestions heading do not supply the input name. Native input semantics remain primary; SearchBox does not use positive `tabIndex` or a live region. The consumer's rendered content must not contain independent interactive controls.
 
+The optional `inputPlaceholder` supplies native placeholder text inside the input;
+the existing `placeholder` remains the persistent visible leading label. Native input semantics remain primary; SearchBox does not use positive `tabIndex` or a live region. The consumer's rendered content must not contain independent interactive controls.
+
 ArrowDown and ArrowUp open and cyclically move the active option. Enter selects a non-selected active option. Escape, Tab, and outside press close the popup; Tab and outside press retain normal focus behavior. Selecting calls `onSelect`, closes the popup immediately, clears the active option, and returns focus to the input. A selected suggestion stays visible with `aria-selected="true"` and is not activatable. Backspace with an empty input calls `onRemove` for the last selected item. Each remove button is independently keyboard reachable and calls `onRemove`.
 
 ## Public API contract
@@ -82,6 +85,7 @@ interface SearchBoxProps<T>
     | 'onChange'
   > {
   inputValue: string;
+  inputPlaceholder?: string;
   onInputValueChange: (value: string) => void;
   selectedItems: SearchBoxItem<T>[];
   maxItems?: number;

@@ -62,6 +62,18 @@ Das UI Decision Register ist die zentrale, kompakte Übersicht konkreter Entsche
 | PROG-005 | PROGRESS | Progress rundet endliche Dezimalwerte auf die nächste ganze Zahl und begrenzt anschließend auf 0 bis 100. `NaN` wird als 0 behandelt; positive und negative Unendlichkeit werden auf 100 beziehungsweise 0 begrenzt. | CONFIRMED | User decision, 2026-09-24 | |
 | PROG-006 | PROGRESS | Progress füllt die verfügbare Breite. Der Balken ist 8px hoch, vollständig gerundet, verwendet `--surface-alt` als Track und `--accent` als Füllung. Wertänderungen werden nicht animiert. Die Label-Zeile nutzt `display: flex`, `justify-content: space-between`, `font-size: var(--fs-meta)`, `color: var(--muted)` und `margin-bottom: 7px`. | CONFIRMED | User decision, 2026-09-24; Bodywork CSS | |
 
+## MultiChannelComposer
+
+| ID | Category | Decision | Status | Source | Follow-up |
+|---|---|---|---|---|---|
+| COMPOSER-001 | BUSINESS | An/Cc/Bcc-Erweiterung gemäß spezifiziertem Adapter- und Core-Darstellungsvertrag. Der Node-Engine-Unterschied der Tokens-Abhängigkeit wird auf ausdrücklichen Nutzerwunsch vorerst zurückgestellt. | CONFIRMED | Nutzerentscheidungen, 2026-12-15; bereitgestelltes Bodywork-HTML und CSS | [Readiness](../03-components/multi-channel-composer/multi-channel-composer-readiness-assessment.md). |
+| COMPOSER-002 | BUSINESS | Cc und Bcc sind unabhängig vom Kanal verfügbar. Beim Ausblenden werden die Empfänger der jeweiligen Zeile entfernt; beim Einblenden bleibt der Fokus auf dem Button. | CONFIRMED | Nutzerentscheidungen, 2026-12-15 | Sichtbarkeit und kontrollierten Draft-Vertrag spezifizieren. |
+| COMPOSER-003 | BUSINESS | An, Cc und Bcc akzeptieren dieselben kanalübergreifenden Empfänger und zählen gleichermaßen für Versandkanäle und Betreff-Sichtbarkeit. Eine Person darf nur in einer Zeile stehen; ihre stabile Personen-ID kommt von der Anwendung. | CONFIRMED | Nutzerentscheidungen, 2026-12-15 | Verhalten bei widersprüchlichen Draft-Daten spezifizieren. |
+| COMPOSER-004 | BUSINESS | Die Anwendung kann für jede Empfängerzeile Suchtext und Vorschläge unabhängig liefern. Technische Details dürfen rückwärtskompatibel innerhalb der bestätigten Anforderungen spezifiziert werden. | CONFIRMED | Nutzerentscheidungen, 2026-12-15 | Adapter- und Suchvertrag spezifizieren. |
+| COMPOSER-005 | BUSINESS | Bestehende Aufrufer behalten ohne Personen-IDs die bisherige gemeinsame Empfängersuche. Die Erweiterung für An/Cc/Bcc wird erst mit Personen-IDs aktiviert. | CONFIRMED | Nutzerentscheidung, 2026-12-15 | Aktivierungs- und Migrationsvertrag spezifizieren. |
+| COMPOSER-006 | BUSINESS | Die Anwendung liefert Kanal-Icon und -Farbe je Empfänger. Bei unzureichendem Kontrast wird die Farbe durch eine kontrastreiche Systemfarbe ersetzt. | CONFIRMED | Nutzerentscheidungen, 2026-12-15 | Typ-, Darstellungs- und Accessibility-Vertrag sowie die zentrale Kontrastprüfung spezifizieren. |
+| COMPOSER-007 | TOKENS | Für die Kontrastprüfung der Kanalfarbe wird ein zentraler Farbprüfer in `@chayns-ui/tokens` ergänzt. Die Anwendung liefert die Kanalfarbe als `#RRGGBB`. | CONFIRMED | Nutzerentscheidungen, 2026-12-15 | Hintergrund-, Theme-Wechsel-, Fehler- und Fallback-Vertrag vor Implementierung spezifizieren. |
+
 ## SideKick activity
 
 | ID | Category | Decision | Status | Source | Follow-up |
