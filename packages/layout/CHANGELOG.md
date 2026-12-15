@@ -1,5 +1,17 @@
 # @chayns-ui/layout
 
+## 1.1.0
+
+### Minor Changes
+
+- 77fce85: Add a collapsible SplitButton mode and an AppLayout navigation slot for a SplitButton, with sidebar-specific appearance, sizing and focus handling.
+
+### Patch Changes
+
+- Updated dependencies [77fce85]
+- Updated dependencies [1682116]
+  - @chayns-ui/core@0.26.0
+
 ## 1.0.1
 
 ### Patch Changes
