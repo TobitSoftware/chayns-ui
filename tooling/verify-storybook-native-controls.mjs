@@ -11,6 +11,17 @@ export async function verifyNativeControls(page, origin) {
   await story('tokens-scrollbars--native-scrollbars');
   await verifyScrollbars(page);
 
+  for (const id of ['layout-tabs--workspace-tabs', 'layout-tabs--underline-editable']) {
+    await story(id);
+    const tasks = page.getByRole('tab', { name: 'Tasks' });
+    await tasks.waitFor();
+    await page.locator('body:not(.sb-preparing-story)').waitFor();
+    await page.evaluate(() => globalThis.document.fonts.ready);
+    await verifyRemoveHover(tasks, '--on-accent');
+    await tasks.click();
+    await verifyRemoveHover(tasks, '--accent');
+  }
+
   await story('core-rangeslider--coincident-handles');
   const lower = page.getByRole('slider', { name: 'Mindestpreis' });
   const upper = page.getByRole('slider', { name: 'Höchstpreis' });
@@ -213,4 +224,35 @@ async function verifyScrollbars(page) {
   await page.waitForFunction(
     () => globalThis.document.querySelector('#storybook-root [role="region"]').scrollTop > 0,
   );
+}
+
+async function verifyRemoveHover(tab, color) {
+  assert.equal(await tab.getAttribute('aria-selected'), String(color === '--accent'));
+  const remove = tab.locator('[data-tabs-remove]');
+  await remove.hover();
+  await tab.locator('[data-tabs-remove]:hover').waitFor();
+  const result = await remove.evaluate((node, token) => {
+    const probe = node.ownerDocument.createElement('span');
+    probe.style.position = 'fixed';
+    probe.style.pointerEvents = 'none';
+    probe.style.inlineSize = 'calc(var(--icon) + 2 * var(--k2))';
+    probe.style.backgroundColor = `color-mix(in srgb, var(${token}) 14%, transparent)`;
+    node.parentElement.append(probe);
+    const style = globalThis.getComputedStyle(node);
+    const bounds = node.getBoundingClientRect();
+    const values = {
+      background: style.backgroundColor,
+      expectedBackground: globalThis.getComputedStyle(probe).backgroundColor,
+      radius: style.borderRadius,
+      width: bounds.width,
+      height: bounds.height,
+      expectedWidth: probe.getBoundingClientRect().width,
+    };
+    probe.remove();
+    return values;
+  }, color);
+  assert.equal(result.background, result.expectedBackground);
+  assert.equal(result.radius, '4px');
+  assert.ok(Math.abs(result.width - result.height) < 0.05);
+  assert.ok(Math.abs(result.width - result.expectedWidth) < 0.05);
 }

@@ -43,32 +43,6 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-async function verifyRemoveHover(tab: HTMLElement, color: '--accent' | '--on-accent') {
-  const remove = tab.querySelector<HTMLElement>('[data-tabs-remove]');
-  if (!remove) throw new Error('Removable tab is missing its remove affordance.');
-  const probe = document.createElement('span');
-  probe.style.position = 'fixed';
-  probe.style.pointerEvents = 'none';
-  probe.style.inlineSize = 'calc(var(--icon) + 2 * var(--k2))';
-  probe.style.blockSize = '0';
-  probe.style.backgroundColor = `color-mix(in srgb, var(${color}) 14%, transparent)`;
-  tab.append(probe);
-  try {
-    await userEvent.hover(remove);
-    await waitFor(async () => {
-      const style = getComputedStyle(remove);
-      const bounds = remove.getBoundingClientRect();
-      await expect(style.backgroundColor).toBe(getComputedStyle(probe).backgroundColor);
-      await expect(style.borderRadius).toBe('4px');
-      await expect(bounds.width).toBeCloseTo(bounds.height, 1);
-      await expect(bounds.width).toBeCloseTo(probe.getBoundingClientRect().width, 1);
-    });
-  } finally {
-    await userEvent.unhover(remove);
-    probe.remove();
-  }
-}
-
 export const WorkspaceTabs: Story = {
   args: { children: null, defaultValue: 'inbox' },
   parameters: { docs: { source: { type: 'code', code: editableSource } } },
@@ -76,9 +50,7 @@ export const WorkspaceTabs: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const calendar = canvas.getByRole('tab', { name: 'Calendar' });
-    await verifyRemoveHover(calendar, '--on-accent');
     await userEvent.click(calendar);
-    await verifyRemoveHover(calendar, '--accent');
     await checkTabPanelExit(canvasElement);
     await expect(canvas.getByRole('tabpanel')).toHaveTextContent('Your calendar');
     await waitForTabPanels(canvasElement);
@@ -183,9 +155,7 @@ export const UnderlineEditable: Story = {
     const inbox = canvas.getByRole('tab', { name: 'Inbox' });
     const calendar = canvas.getByRole('tab', { name: 'Calendar' });
     await expect(inbox.querySelector('[data-tabs-remove]')).toBeNull();
-    await verifyRemoveHover(calendar, '--on-accent');
     await userEvent.click(calendar);
-    await verifyRemoveHover(calendar, '--accent');
     await userEvent.click(inbox);
     await userEvent.keyboard('{Delete}');
     await expect(inbox).toHaveAttribute('aria-selected', 'true');
