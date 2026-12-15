@@ -372,3 +372,5 @@ export type {
   ActivityDisclosureProps,
   ActivityAction,
 } from './components/activity-disclosure/ActivityDisclosure.js';
+export { default as ActivityStatus } from './components/activity-status/ActivityStatus.js';
+export type { ActivityStatusProps } from './components/activity-status/ActivityStatus.js';

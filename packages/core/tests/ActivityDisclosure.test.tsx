@@ -1,10 +1,11 @@
 import { createRef } from 'react';
-import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { renderToString } from 'react-dom/server';
 import ActivityDisclosure from '../src/components/activity-disclosure/ActivityDisclosure.js';
-import { rotation } from '../src/components/activity-disclosure/rotation.js';
-import { stars } from '../src/components/activity-disclosure/stars.js';
+import ActivityStatus from '../src/components/activity-status/ActivityStatus.js';
+import { rotation } from '../src/components/activity-status/rotation.js';
+import { stars } from '../src/components/activity-status/stars.js';
 
 const actions = [
   { id: 'a', label: 'Kalender geprüft' },
@@ -54,56 +55,94 @@ it('visits each of the 15 stars once per round, including boundary collisions', 
   }
 });
 
-it('renders an empty, single or complete sequence with localized status', () => {
-  const { container, rerender } = render(<ActivityDisclosure actions={[]} />);
-  expect(container).toBeEmptyDOMElement();
-  const single = actions.slice(0, 1);
-  rerender(<ActivityDisclosure actions={single} />);
-  expect(screen.getByRole('button')).toBeDisabled();
-  expect(screen.getByRole('status')).toHaveTextContent('Kalender geprüft');
-  rerender(<ActivityDisclosure actions={single} completedLabel="1 Aktion ausgeführt" />);
-  const trigger = screen.getByRole('button', { name: '1 Aktion ausgeführt' });
-  fireEvent.click(trigger);
-  expect(screen.getByRole('listitem')).toHaveTextContent('Kalender geprüft');
-  expect(document.getElementById(trigger.getAttribute('aria-controls')!)).toContainElement(
-    screen.getByRole('list'),
+it('renders only the current status with no control or history', () => {
+  const ref = createRef<HTMLDivElement>();
+  const { container } = render(<ActivityStatus action={actions[1]!} ref={ref} id="work" />);
+  expect(screen.getByRole('status')).toBe(ref.current);
+  expect(ref.current).toHaveAttribute('id', 'work');
+  expect(screen.getByRole('status')).toHaveTextContent('Suche');
+  expect(container.querySelector('button, ol, [aria-expanded]')).toBeNull();
+  expect(() => renderToString(<ActivityStatus action={{ id: 'a', label: ' ' }} />)).toThrow(
+    /nonempty/,
   );
 });
 
-it('preserves the button, open state, history and focus on completion', async () => {
-  const ref = createRef<HTMLButtonElement>();
-  const { rerender, container } = render(
-    <ActivityDisclosure actions={actions.slice(0, 2)} id="work" ref={ref} />,
+it('keeps an empty history invisible and a single completed step expandable without stars', () => {
+  const { container, rerender } = render(
+    <ActivityDisclosure actions={[]} completedLabel="Keine Schritte" />,
   );
-  const button = ref.current!;
-  expect(button.id).toBe('work');
-  button.focus();
-  fireEvent.click(button);
-  const first = screen.getByRole('listitem');
-  rerender(<ActivityDisclosure actions={actions} ref={ref} />);
-  expect(screen.getAllByRole('listitem')[0]).toBe(first);
-  expect(screen.getAllByRole('listitem')).toHaveLength(2);
-  rerender(
-    <ActivityDisclosure actions={actions} completedLabel="3 Aktionen ausgeführt" ref={ref} />,
-  );
-  expect(button).toHaveFocus();
-  expect(button).toHaveAccessibleName('3 Aktionen ausgeführt');
-  expect(within(screen.getByRole('list')).getAllByRole('listitem')).toHaveLength(3);
-  await advance(1000);
-  expect(container.querySelector('.chayns-activity__label')).toHaveTextContent(
-    '3 Aktionen ausgeführt',
-  );
-  expect(container.querySelector('.chayns-activity__shimmer')).toBeNull();
+  expect(container).toBeEmptyDOMElement();
+  rerender(<ActivityDisclosure actions={actions.slice(0, 1)} completedLabel="1 Arbeitsschritt" />);
+  const trigger = screen.getByRole('button', { name: '1 Arbeitsschritt' });
+  expect(trigger).toHaveAttribute('aria-expanded', 'false');
+  expect(container.querySelector('img, [role=status]')).toBeNull();
+  fireEvent.click(trigger);
+  expect(screen.getByRole('listitem')).toHaveTextContent('Kalender geprüft');
+  expect(screen.getAllByRole('button')).toHaveLength(1);
   expect(vi.getTimerCount()).toBe(0);
 });
 
+it('preserves independent details by ID and excludes closed panels from interaction', () => {
+  const ref = createRef<HTMLButtonElement>();
+  const steps = [
+    actions[0]!,
+    { ...actions[1]!, details: <a href="/source">Quelle</a> },
+    { ...actions[2]!, details: <code>42</code> },
+  ];
+  const { rerender } = render(
+    <ActivityDisclosure actions={steps} completedLabel="3 Schritte" id="work" ref={ref} />,
+  );
+  const button = ref.current!;
+  expect(button.id).toBe('work');
+  const panel = (control: HTMLElement) =>
+    document.getElementById(control.getAttribute('aria-controls')!)!;
+  expect(panel(button)).toHaveAttribute('inert');
+  button.focus();
+  fireEvent.click(button);
+  expect(button).toHaveFocus();
+  const search = screen.getByRole('button', { name: 'Suche' });
+  const answer = screen.getByRole('button', { name: 'Antwort' });
+  expect(panel(search)).toHaveAttribute('inert');
+  expect(panel(search)).not.toBe(panel(answer));
+  fireEvent.click(search);
+  fireEvent.click(answer);
+  expect(screen.getByRole('link')).toHaveTextContent('Quelle');
+  expect(screen.getByRole('code')).toHaveTextContent('42');
+  fireEvent.click(answer);
+  expect(screen.queryByRole('code')).toBeNull();
+  fireEvent.click(button);
+  expect(screen.queryByRole('link')).toBeNull();
+  expect(panel(button)).toHaveAttribute('inert');
+  rerender(
+    <ActivityDisclosure
+      actions={[...steps].reverse()}
+      completedLabel="3 Schritte · 11 Sek."
+      ref={ref}
+    />,
+  );
+  fireEvent.click(button);
+  expect(button).toHaveAccessibleName('3 Schritte · 11 Sek.');
+  expect(search).toHaveAttribute('aria-expanded', 'true');
+  expect(panel(search)).not.toHaveAttribute('inert');
+  expect(answer).toHaveAttribute('aria-expanded', 'false');
+  expect(screen.getByRole('link')).toBeVisible();
+});
+
 it('honors consumer click cancellation and rejects ambiguous labels and IDs', () => {
-  render(<ActivityDisclosure actions={actions} onClick={(event) => event.preventDefault()} />);
+  render(
+    <ActivityDisclosure
+      actions={actions}
+      completedLabel="3 Schritte"
+      onClick={(event) => event.preventDefault()}
+    />,
+  );
   fireEvent.click(screen.getByRole('button'));
   expect(screen.queryByRole('list')).toBeNull();
-  expect(() => renderToString(<ActivityDisclosure actions={[actions[0]!, actions[0]!]} />)).toThrow(
-    /unique/,
-  );
+  expect(() =>
+    renderToString(
+      <ActivityDisclosure actions={[actions[0]!, actions[0]!]} completedLabel="2 Schritte" />,
+    ),
+  ).toThrow(/unique/);
   expect(() => renderToString(<ActivityDisclosure actions={actions} completedLabel=" " />)).toThrow(
     /nonempty/,
   );
@@ -111,16 +150,14 @@ it('honors consumer click cancellation and rejects ambiguous labels and IDs', ()
 
 it('does not restart a star on updates, shimmers after reveal, then advances and cleans up', async () => {
   vi.spyOn(Math, 'random').mockReturnValue(0);
-  const { container, rerender, unmount } = render(
-    <ActivityDisclosure actions={actions.slice(0, 2)} />,
-  );
+  const { container, rerender, unmount } = render(<ActivityStatus action={actions[1]!} />);
   await vi.dynamicImportSettled();
   const img = container.querySelector('img')!;
   const src = img.src;
   expect(src).toContain('#cycle-1');
   await advance(700);
   expect(container.querySelector('.chayns-activity__shimmer')).toHaveTextContent('Suche');
-  rerender(<ActivityDisclosure actions={actions} />);
+  rerender(<ActivityStatus action={actions[2]!} />);
   expect(img.src).toBe(src);
   expect(container.querySelector('.chayns-activity__exit')).toBeInTheDocument();
   await advance(220);
@@ -134,11 +171,9 @@ it('does not restart a star on updates, shimmers after reveal, then advances and
 });
 
 it('handles reduced motion changes including a pending transition without splitting graphemes', async () => {
-  const { container, rerender } = render(
-    <ActivityDisclosure actions={[{ id: '1', label: '👩‍💻é' }]} />,
-  );
+  const { container, rerender } = render(<ActivityStatus action={{ id: '1', label: '👩‍💻é' }} />);
   expect(container.querySelectorAll('.chayns-activity__enter')).toHaveLength(2);
-  rerender(<ActivityDisclosure actions={actions} />);
+  rerender(<ActivityStatus action={actions[2]!} />);
   act(() => {
     media.matches = true;
     media.dispatchEvent(new Event('change'));
@@ -148,15 +183,13 @@ it('handles reduced motion changes including a pending transition without splitt
   expect(container.querySelector('.chayns-activity__shimmer')).toBeNull();
   expect(container.querySelector('img')!.src).not.toContain('#cycle');
   expect(vi.getTimerCount()).toBe(0);
-  rerender(<ActivityDisclosure actions={actions} completedLabel="Erledigt" />);
-  expect(container.querySelector('.chayns-activity__label')).toHaveTextContent('Erledigt');
 });
 
 it('finishes one fade even when actions arrive faster than the transition', async () => {
-  const { rerender, container } = render(<ActivityDisclosure actions={actions.slice(0, 1)} />);
-  rerender(<ActivityDisclosure actions={actions.slice(0, 2)} />);
+  const { rerender, container } = render(<ActivityStatus action={actions[0]!} />);
+  rerender(<ActivityStatus action={actions[1]!} />);
   await advance(180);
-  rerender(<ActivityDisclosure actions={actions} />);
+  rerender(<ActivityStatus action={actions[2]!} />);
   await advance(40);
   expect(container.querySelector('.chayns-activity__label')).toHaveTextContent('Antwort');
   expect(container.querySelector('.chayns-activity__exit')).toBeNull();
@@ -164,7 +197,7 @@ it('finishes one fade even when actions arrive faster than the transition', asyn
 
 it('keeps long and joining text intact and transitions to a single shimmer element', async () => {
   const text = 'تتم الآن مراجعة المستندات';
-  const { container } = render(<ActivityDisclosure actions={[{ id: 'one', label: text }]} />);
+  const { container } = render(<ActivityStatus action={{ id: 'one', label: text }} />);
   expect(container.querySelectorAll('.chayns-activity__enter')).toHaveLength(1);
   await advance(500);
   expect(container.querySelector('.chayns-activity__shimmer')).toHaveTextContent(text);

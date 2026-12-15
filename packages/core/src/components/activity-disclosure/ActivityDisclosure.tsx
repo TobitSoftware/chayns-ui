@@ -1,96 +1,107 @@
-import { forwardRef, useId, useState, useSyncExternalStore } from 'react';
-import type { ComponentPropsWithoutRef } from 'react';
+import { forwardRef, useId, useState, version } from 'react';
+import type { ComponentPropsWithoutRef, ReactNode } from 'react';
 import Icon from '../icon/Icon.js';
-import ActivityLabel from './ActivityLabel.js';
-import ActivityStars from './ActivityStars.js';
 
 export interface ActivityAction {
   id: string;
   label: string;
+  /** Optional content disclosed below the completed step. */
+  details?: ReactNode;
 }
 
 export interface ActivityDisclosureProps extends Omit<
   ComponentPropsWithoutRef<'button'>,
   'type' | 'children' | 'aria-expanded' | 'aria-controls' | 'dangerouslySetInnerHTML'
 > {
-  /** Oldest first. The last entry is current while running. */
+  /** Completed steps, oldest first. */
   actions: readonly ActivityAction[];
-  /** Localized summary including the count. Its presence completes the sequence. */
-  completedLabel?: string;
+  /** Localized count, optionally including the duration. */
+  completedLabel: string;
 }
 
-const motion = '(prefers-reduced-motion: reduce)';
-function subscribe(notify: () => void) {
-  const media = window.matchMedia(motion);
-  media.addEventListener('change', notify);
-  return () => media.removeEventListener('change', notify);
+// React 18 drops boolean inert on native elements.
+const inertProps = version.startsWith('18.')
+  ? ({ inert: '' } as unknown as { inert: boolean })
+  : { inert: true };
+
+function Panel({ id, open, children }: { id: string; open: boolean; children: ReactNode }) {
+  return (
+    <div id={id} className="chayns-activity__panel" aria-hidden={!open} {...(!open && inertProps)}>
+      <div className="chayns-activity__clip">{children}</div>
+    </div>
+  );
 }
-const prefersReducedMotion = () => window.matchMedia(motion).matches;
-const serverSnapshot = () => true;
+Panel.displayName = 'Panel';
+
+function Step({ action }: { action: ActivityAction }) {
+  const [open, setOpen] = useState(false);
+  const id = useId();
+  const { label, details } = action;
+  if (details == null || typeof details === 'boolean' || details === '') {
+    return (
+      <li>
+        <span className="chayns-activity__step">{label}</span>
+      </li>
+    );
+  }
+  return (
+    <li>
+      <button
+        type="button"
+        className="chayns-activity__trigger"
+        aria-expanded={open}
+        aria-controls={id}
+        onClick={() => setOpen(!open)}
+      >
+        <span>{label}</span>
+        <Icon icon="fa-chevron-down" className="chayns-activity__chevron" />
+      </button>
+      <Panel id={id} open={open}>
+        <div className="chayns-activity__details">{details}</div>
+      </Panel>
+    </li>
+  );
+}
+Step.displayName = 'Step';
 
 const ActivityDisclosure = forwardRef<HTMLButtonElement, ActivityDisclosureProps>(
-  function ActivityDisclosure(
-    { actions, completedLabel, className, disabled, onClick, ...props },
-    ref,
-  ) {
-    const [expanded, setExpanded] = useState(false);
-    const reduced = useSyncExternalStore(subscribe, prefersReducedMotion, serverSnapshot);
+  function ActivityDisclosure({ actions, completedLabel, className, onClick, ...props }, ref) {
+    const [open, setOpen] = useState(false);
     const panelId = useId();
-    const last = actions.at(-1);
-    if (!last) return null;
+    if (!actions.length) return null;
     if (
       new Set(actions.map((action) => action.id)).size !== actions.length ||
       actions.some((action) => !action.id.trim() || !action.label.trim()) ||
-      completedLabel?.trim() === ''
+      !completedLabel?.trim()
     ) {
       throw new Error(
         'ActivityDisclosure requires unique, nonempty action IDs and nonempty labels.',
       );
     }
-    const complete = completedLabel !== undefined;
-    const text = completedLabel ?? last.label;
-    const history = complete ? actions : actions.slice(0, -1);
-    const available = history.length > 0;
-    const open = available && expanded;
     return (
       <div className="chayns-activity">
         <button
           {...props}
           type="button"
           ref={ref}
-          disabled={!available || disabled}
           className={['chayns-activity__trigger', className].filter(Boolean).join(' ')}
-          aria-label={props['aria-label'] ?? text}
-          aria-controls={available ? panelId : undefined}
-          aria-expanded={available ? open : undefined}
+          aria-controls={panelId}
+          aria-expanded={open}
           onClick={(event) => {
             onClick?.(event);
-            if (!event.defaultPrevented) setExpanded(!open);
+            if (!event.defaultPrevented) setOpen(!open);
           }}
         >
-          <ActivityStars running={!complete && !reduced} />
-          <ActivityLabel
-            text={text}
-            identity={complete ? 'done' : 'action:' + last.id}
-            complete={complete}
-            reduced={reduced}
-          />
-          {available && <Icon icon="fa-chevron-down" className="chayns-activity__chevron" />}
+          <span>{completedLabel}</span>
+          <Icon icon="fa-chevron-down" className="chayns-activity__chevron" />
         </button>
-        <span role="status" aria-atomic="true" className="chayns-activity__status">
-          {text}
-        </span>
-        <div id={panelId} className="chayns-activity__panel" aria-hidden={!open}>
-          <div className="chayns-activity__clip">
-            <ol className="chayns-activity__history">
-              {history.map((action) => (
-                <li key={action.id}>
-                  <span>{action.label}</span>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </div>
+        <Panel id={panelId} open={open}>
+          <ol className="chayns-activity__history">
+            {actions.map((action) => (
+              <Step key={action.id} action={action} />
+            ))}
+          </ol>
+        </Panel>
       </div>
     );
   },

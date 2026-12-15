@@ -1,0 +1,34 @@
+# ActivityStatus
+
+## Einsatz
+
+Während der Vorbereitung einer Antwort den aktuellen Schritt anzeigen.
+
+## Nicht geeignet
+
+Kein Verlauf, keine Steuerung und keine Prozentanzeige.
+
+## Alternativen
+
+Progress für messbaren Fortschritt, ActivityDisclosure für erledigte Arbeit.
+
+## Gut kombinierbar
+
+Vor der Antwort anzeigen und bei Abschluss durch die Nachricht mit Verlauf ersetzen.
+
+## Verwendung
+
+Die aktuelle Aktion mit stabiler ID und lokalisiertem Text übergeben.
+
+```tsx
+import { ActivityStatus } from '@chayns-ui/core';
+import '@chayns-ui/core/activity-status.css';
+
+<ActivityStatus action={{ id: 'report', label: 'Daten werden ausgewertet' }} />;
+```
+
+## Besonderheiten
+
+Die Komponente bei einem Wechsel der Aktion montiert lassen, damit das Logo
+weiterläuft. Bei reduzierter Bewegung steht das Logo still. Der aktuelle
+Volltext wird unabhängig vom visuellen Übergang höflich angekündigt.

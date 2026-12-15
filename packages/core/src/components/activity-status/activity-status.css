@@ -1,0 +1,92 @@
+@layer chayns.components {
+  .chayns-activity-status {
+    display: flex;
+    align-items: center;
+    min-inline-size: 0;
+    gap: var(--k10);
+    min-block-size: var(--k44);
+    padding: var(--k6) var(--sp-2);
+    color: var(--text);
+    font-size: var(--fs-bodyl);
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+
+  .chayns-activity__stars {
+    flex: none;
+    inline-size: var(--k26);
+    block-size: var(--k26);
+  }
+
+  .chayns-activity__status {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .chayns-activity__label {
+    min-inline-size: 0;
+    position: relative;
+    white-space: pre-wrap;
+  }
+
+  .chayns-activity__word {
+    display: inline-block;
+    max-inline-size: 100%;
+  }
+
+  @keyframes chayns-activity-enter {
+    from {
+      opacity: 0;
+      transform: translateY(var(--k5));
+    }
+  }
+
+  @keyframes chayns-activity-exit {
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes chayns-activity-shine {
+    from {
+      background-position: 100% 0;
+    }
+
+    to {
+      background-position: 0 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .chayns-activity__exit {
+      display: block;
+      animation: chayns-activity-exit 200ms ease both;
+    }
+
+    .chayns-activity__enter {
+      display: inline-block;
+      animation: chayns-activity-enter var(--dur-spring) cubic-bezier(0.2, 0.7, 0.3, 1) both;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    @supports (background-clip: text) {
+      .chayns-activity__shimmer {
+        background: linear-gradient(
+          100deg,
+          var(--text) 40%,
+          color-mix(in srgb, var(--accent) 75%, var(--text)) 50%,
+          var(--text) 60%
+        );
+        background-size: 250% 100%;
+        background-clip: text;
+        color: transparent;
+        animation: chayns-activity-shine 2.2s linear infinite;
+      }
+    }
+  }
+}

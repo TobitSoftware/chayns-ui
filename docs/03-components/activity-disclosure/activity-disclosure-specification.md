@@ -4,69 +4,57 @@
  "package":"@chayns-ui/core",
  "category":"Core",
  "status":"implemented",
- "useWhen":["Show the current SideKick action and disclose earlier actions."],
+ "useWhen":["Disclose completed steps and optional details below a response."],
  "doNotUseWhen":["A percentage, editable workflow or application data source is needed."],
  "alternatives":["Progress","Accordion"],
  "combinations":["MessageBubble"],
  "sourceReferences":["design-review.md","activity-disclosure-readiness-assessment.md"],
  "checkedOn":"2026-12-15",
- "stories":["Core/ActivityDisclosure:Running","Core/ActivityDisclosure:Completed","Core/ActivityDisclosure:Sequence","Core/ActivityDisclosure:LongLabels"]
+ "stories":["Core/ActivityDisclosure:Completed","Core/ActivityDisclosure:Sequence","Core/ActivityDisclosure:Details"]
 }
 ---
 
 # ActivityDisclosure
 
-ACTIVITY-001 und -002. Der am 15.12.2026 bestätigte [Entwurf](design-review.md)
-und die dort verlinkte SideKick-Galerie ersetzen die fehlende Bodywork-Vorlage.
-Die Komponente zeigt Daten an. Sie verarbeitet keine Anfragen oder fachlichen
-Ereignisse. Keine Compound Parts, lokalen Größen oder Ereignistypen.
+ACTIVITY-002 bis -004. Der [Designabgleich](design-review.md) und die
+Nutzerentscheidung vom 15.12.2026 ersetzen die kombinierte Fassung.
 
 ## API und Zustand
 
-`actions: readonly ActivityAction[]` enthält chronologisch sortierte Einträge
-mit eindeutiger stabiler `id: string` und aufgelöstem `label: string`.
-Der letzte Eintrag ist aktuell, die davor stehen in einer geordneten Liste.
-Mit `completedLabel?: string` liefert die Anwendung den vollständig übersetzten
-Abschlusstext einschließlich Anzahl und Pluralform. Dann stehen alle Aktionen
-in der Liste, die Sterne ruhen und der Shimmer endet. Die Anwendung entscheidet
-über Abschluss, Abbruch, Fehler und Texte. Leere Liste ergibt keine Ausgabe.
-Keine leeren Labels oder doppelten IDs. Neue Sequenz per React-Key.
+`actions: readonly ActivityAction[]` enthält abgeschlossene Schritte in Zeitfolge.
+Eindeutige stabile `id: string` und aufgelöstes `label: string` sind Pflicht.
+`completedLabel: string` ist die vollständige lokalisierte Zusammenfassung
+inklusive Plural und optionaler Dauer. Keine leeren IDs oder Labels. Leere Liste
+ergibt keine Ausgabe. Die Anwendung verantwortet Platzierung, Zeit und Fehler.
 
-Der intern geschlossene Aufklapper behält beim Ergänzen und Abschließen den
-Öffnungszustand. Ohne Historie bleibt die Zeile ohne Chevron und ohne
-Bedienung. Der native Button ist das primäre Control für Ref, className,
-id, Events, disabled und kompatible native Props. Type, children, HTML,
-aria-expanded und aria-controls gehören der Komponente. Consumer-onClick
-zuerst, preventDefault bricht ab. Die umgebende div dient nur dem Layout.
-Enter und Leertaste schalten um, keine Fokusbewegung. Die Liste enthält
-nur Text und ist geschlossen aria-hidden. Der aktuelle Volltext ist als
-zugänglicher Name und höfliche Statusmeldung verfügbar. Keine Ankündigung
-von Einzelbuchstaben, Verlauf, Shimmer oder Sternen.
+`details?: ReactNode` liegt unter dem jeweiligen Text außerhalb des Buttons.
+Ohne Inhalt (null, undefined, Boolean oder leerer String) bleibt der Schritt
+reiner Text. Sonst schaltet sein Text mit Chevron den Detailbereich wie ein
+eigenständiges Accordion. Kein Auswerten oder Formatieren der Inhalte.
+Die Anwendung verantwortet Semantik, Fokus und Reflow ihres Inhalts.
+Alle Schalter sind initial geschlossen. Die Schritte bleiben über ihre IDs
+unabhängig geöffnet, auch beim Schließen und Wiederöffnen des Verlaufs.
+Neue Nachricht per neuem React-Key. Keine öffentlichen Compound Parts.
 
-## Darstellung und Motion
+## Semantik und Bedienung
 
-Die Zeile nutzt --k26 für das Logo, --k10 Abstand, --k44 Mindesthöhe,
---fs-bodyl, --text und --accent, die History --fs-body und --text-2.
-Dichte global über --u. Umbruch auch in langen Wörtern, keine Breitenmessung.
-Hover mit --hover, Radius 10, Fokus über sichtbare Outline. Chevron wie bei
-ExpandableContent mit --dur-spring und --spring-default. Dynamische Höhe
-über grid-template-rows, Opacity mit --dur-short und --ease-enter.
-Neue Listeneinträge erscheinen an ihrer Position, vorhandene IDs bleiben
-stabil. Vollständige Liste bei erneutem Öffnen ohne gestaffelte Wiederholung.
+Der native Zusammenfassungsbutton erhält Ref und kompatible Button-Props
+inklusive disabled. type, children, dangerouslySetInnerHTML, aria-expanded
+und aria-controls sind intern. onClick zuerst, preventDefault bricht ab.
+Alle Schalter haben type=button, aria-expanded und aria-controls mit eigener ID.
+Enter, Leertaste oder Klick schalten um. Der Fokus bleibt am auslösenden
+Button. DOM-Reihenfolge zuerst Zusammenfassung, dann geordnete Liste mit
+Schaltern und Inhalten. Geschlossene Panels sind inert und aria-hidden.
+Keine Live-Region. Ohne Sterne und Shimmer.
 
-Referenz für den Kopf ist textB der Galerie mit Ausblenden, 28 ms Versatz
-je Graphem, 450 ms Eintritt aus 5 px und anschließender Lichtwelle
-(100 Grad, 40/50/60 %, 250 %, 2,2 s linear). Keine animierte Breite oder
-Unschärfe. Der Shimmer verwendet die referenzierte Hintergrundbewegung
-als spezifische Ausnahme mit lesbaren Theme-Farben. Bei schnellen Änderungen
-gewinnt der neueste Stand. Der Abschluss blendet ohne Shimmer ein.
-Die 15 unveränderten isolierten SVGs inklusive SMIL folgen der bestätigten
-Galerie. Motiv und Wiederholungszahl hängen nicht vom Aktionstext ab.
-Reduced Motion unterbindet alle Übergänge und zeigt das statische Logo.
-Forced Colors erhält lesbaren Text ohne Verlaufseffekt.
+## Darstellung
 
-Beim Eintritt hält ein temporärer Wortcontainer zusammengehörige Zeichen in
-derselben Zeile, solange Platz ist. Für verbundene arabische und syrische
-Schrift, mehr als 80 UTF-16-Codeeinheiten oder fehlenden Intl.Segmenter
-erscheint das Label als Ganzes. Der Shimmer bleibt aktiv. Bei einer laufenden
-Ausblendung ersetzt ein neuer Stand das Ziel ohne die Wartezeit zu verlängern.
+Die Liste steht optisch über der Zusammenfassung. Body und --text für Schritte,
+--fs-meta und --text-2 für die Zusammenfassung. Bestehende Achse mit --k13,
+--sp-2, --k24, --border und --k6-Punkten in --accent an der ersten Zeile.
+Zeilenabstand über --k6, Schalter mindestens 24 CSS-Pixel, Umbruch auch in
+langen Wörtern. Globale Dichte. Kein Rahmen. Dezenter Hover mit --hover,
+Radius 10, sichtbarer Fokus über --focus-ring-size und --accent.
+Beide Ebenen nutzen die bisherige Chevron-Drehung mit --dur-spring und
+--spring-default sowie grid-template-rows und opacity mit --dur-short und
+--ease-enter. Reduced Motion deaktiviert alle Übergänge.

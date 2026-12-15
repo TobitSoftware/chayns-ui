@@ -1,0 +1,48 @@
+---
+{
+ "name":"ActivityStatus",
+ "package":"@chayns-ui/core",
+ "category":"Core",
+ "status":"implemented",
+ "useWhen":["Show the current SideKick action while preparing a response."],
+ "doNotUseWhen":["A percentage, editable workflow or application data source is needed."],
+ "alternatives":["Progress","Accordion"],
+ "combinations":["MessageBubble"],
+ "sourceReferences":["../activity-disclosure/design-review.md","activity-status-readiness-assessment.md"],
+ "checkedOn":"2026-12-15",
+ "stories":["Core/ActivityStatus:Running","Core/ActivityStatus:LongLabels"]
+}
+---
+
+# ActivityStatus
+
+ACTIVITY-001 bis -004. Nur der aktuelle Schritt während der Vorbereitung.
+`action: { id: string, label: string }` übernimmt die stabile ID und den
+vollständig lokalisierten Text der bisherigen Aktion. Beide sind nicht leer.
+Keine Chronik, kein Abschlusszustand, keine Bedienung und kein Tab-Stopp.
+Ein div mit role=status und aria-atomic=true erhält Ref und native Props außer
+role, aria-atomic, children und dangerouslySetInnerHTML. Der Volltext wird
+höflich angesagt, die animierte Kopie und das Bild sind dekorativ.
+
+Der [Designabgleich](../activity-disclosure/design-review.md) bestätigt die
+bisherige Statuszeile mit --k26, --k10, --k44, --k6, --sp-2, --fs-bodyl,
+--text und --accent in globaler Dichte. Keine lokale Größe. Gemischte Runden
+ohne direkte Wiederholung mit zwei bis vier Durchläufen je Motiv. Neue Texte
+starten die Sterne nicht neu. Beim Entfernen enden alle Timer.
+
+Referenz für den Kopf ist textB der Galerie mit Ausblenden, 28 ms Versatz
+je Graphem, 450 ms Eintritt aus 5 px und anschließender Lichtwelle
+(100 Grad, 40/50/60 %, 250 %, 2,2 s linear). Keine animierte Breite oder
+Unschärfe. Der Shimmer verwendet die referenzierte Hintergrundbewegung
+als spezifische Ausnahme mit lesbaren Theme-Farben. Bei schnellen Änderungen
+gewinnt der neueste Stand.
+Die 15 unveränderten isolierten SVGs inklusive SMIL folgen der bestätigten
+Galerie. Motiv und Wiederholungszahl hängen nicht vom Aktionstext ab.
+Reduced Motion unterbindet alle Übergänge und zeigt das statische Logo.
+Forced Colors erhält lesbaren Text ohne Verlaufseffekt.
+
+Beim Eintritt hält ein temporärer Wortcontainer zusammengehörige Zeichen in
+derselben Zeile, solange Platz ist. Für verbundene arabische und syrische
+Schrift, mehr als 80 UTF-16-Codeeinheiten oder fehlenden Intl.Segmenter
+erscheint das Label als Ganzes. Der Shimmer bleibt aktiv. Bei einer laufenden
+Ausblendung ersetzt ein neuer Stand das Ziel ohne die Wartezeit zu verlängern.

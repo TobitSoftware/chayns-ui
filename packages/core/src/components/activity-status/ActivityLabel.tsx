@@ -3,7 +3,6 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 interface LabelProps {
   text: string;
   identity: string;
-  complete: boolean;
   reduced: boolean;
 }
 
@@ -58,31 +57,27 @@ function IncomingLabel({ text }: { text: string }) {
 }
 IncomingLabel.displayName = 'IncomingLabel';
 
-function ActivityLabel({ text, identity, complete, reduced }: LabelProps) {
-  const [shown, setShown] = useState({ identity, text, complete });
+function ActivityLabel({ text, identity, reduced }: LabelProps) {
+  const [shown, setShown] = useState({ identity, text });
   const changing = shown.identity !== identity || shown.text !== text;
   const latest = useRef(shown);
   useEffect(() => {
-    latest.current = { identity, text, complete };
-  }, [identity, text, complete]);
+    latest.current = { identity, text };
+  }, [identity, text]);
   // Fade the actual visible label. Rapid snapshots replace the pending destination.
   useEffect(() => {
     if (!changing || reduced) return;
     const timer = setTimeout(() => setShown(latest.current), 220);
     return () => clearTimeout(timer);
   }, [changing, reduced]);
-  if (reduced && changing) setShown({ identity, text, complete });
+  if (reduced && changing) setShown({ identity, text });
   return (
     <span aria-hidden="true" className="chayns-activity__label">
       {reduced ? (
         text
       ) : (
         <span className={changing ? 'chayns-activity__exit' : undefined}>
-          {shown.complete ? (
-            <span className="chayns-activity__enter">{shown.text}</span>
-          ) : (
-            <IncomingLabel key={JSON.stringify([shown.identity, shown.text])} text={shown.text} />
-          )}
+          <IncomingLabel key={JSON.stringify([shown.identity, shown.text])} text={shown.text} />
         </span>
       )}
     </span>

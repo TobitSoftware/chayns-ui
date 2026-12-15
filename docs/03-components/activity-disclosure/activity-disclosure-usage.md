@@ -2,42 +2,43 @@
 
 ## Einsatz
 
-Den aktuellen SideKick-Arbeitsschritt anzeigen und den bisherigen Ablauf
-auf Wunsch aufklappen. Die Anwendung liefert die Aktionen in Zeitfolge.
+Am Ende einer fertigen Antwort die erledigten Schritte zusammenfassen.
+Die Liste öffnet oberhalb des Schalters.
 
 ## Nicht geeignet
 
-Keine Prozentanzeige und keine Steuerung des eigentlichen Vorgangs.
+Für den aktuellen Schritt während der Vorbereitung ActivityStatus verwenden.
 
 ## Alternativen
 
-Progress für messbaren Fortschritt, Accordion für beliebige Inhalte.
+Accordion für beliebige Abschnitte außerhalb eines Verlaufs.
 
 ## Gut kombinierbar
 
-Neben einer MessageBubble kann die Zeile die Schritte vor der Antwort zeigen.
+Unter dem Antworttext in einer MessageBubble platzieren. Die Anwendung
+kann in den Details Quellen, Code, Text oder eigene Komponenten einsetzen.
 
 ## Verwendung
 
-Der letzte Eintrag ist aktiv. Nach Abschluss ergänzt die Anwendung
-`completedLabel`, zum Beispiel „2 Aktionen ausgeführt“.
+Die Anwendung liefert die abgeschlossenen Schritte in Zeitfolge sowie
+eine lokalisierte Zusammenfassung mit Anzahl und optionaler Dauer.
 
 ```tsx
 import { ActivityDisclosure } from '@chayns-ui/core';
 import '@chayns-ui/core/activity-disclosure.css';
 
 <ActivityDisclosure
+  completedLabel="2 Arbeitsschritte · 11 Sek."
   actions={[
-    { id: 'calendar', label: 'Kalender geprüft' },
-    { id: 'answer', label: 'Antwort wird generiert' },
+    { id: 'read', label: 'Kampagnen_2026.xlsx gelesen' },
+    { id: 'sum', label: 'Daten ausgewertet', details: <code>sum(umsatz)</code> },
   ]}
 />;
 ```
 
 ## Besonderheiten
 
-Stabile IDs auch bei wiederholten Texten verwenden. Die Anwendung kann
-die Texte abgeschlossener Aktionen aktualisieren und liefert den lokalisierten
-Abschlusstext passend zur Gesamtzahl. Bei einer neuen Anfrage einen neuen
-React-Key setzen. Ohne frühere Schritte ist die laufende Zeile nicht bedienbar.
-Bei reduzierter Bewegung steht das Logo still.
+Nur Schritte mit Details sind selbst aufklappbar. Stabile IDs erhalten ihren
+Zustand auch bei neuer Reihenfolge. Eine neue Nachricht bekommt einen neuen
+React-Key. Bei der Migration laufende Aufrufe ohne completedLabel durch
+ActivityStatus mit der aktuellen Aktion ersetzen und dessen CSS importieren.
