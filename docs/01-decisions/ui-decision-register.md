@@ -62,6 +62,14 @@ Das UI Decision Register ist die zentrale, kompakte Übersicht konkreter Entsche
 | PROG-005 | PROGRESS | Progress rundet endliche Dezimalwerte auf die nächste ganze Zahl und begrenzt anschließend auf 0 bis 100. `NaN` wird als 0 behandelt; positive und negative Unendlichkeit werden auf 100 beziehungsweise 0 begrenzt. | CONFIRMED | User decision, 2026-09-24 | |
 | PROG-006 | PROGRESS | Progress füllt die verfügbare Breite. Der Balken ist 8px hoch, vollständig gerundet, verwendet `--surface-alt` als Track und `--accent` als Füllung. Wertänderungen werden nicht animiert. Die Label-Zeile nutzt `display: flex`, `justify-content: space-between`, `font-size: var(--fs-meta)`, `color: var(--muted)` und `margin-bottom: 7px`. | CONFIRMED | User decision, 2026-09-24; Bodywork CSS | |
 
+## SideKick activity
+
+| ID | Category | Decision | Status | Source | Follow-up |
+| --- | --- | --- | --- | --- | --- |
+| ACTIVITY-001 | UI | Der aktuelle Arbeitsschritt lässt sich aufklappen, um frühere Aktionen anzuzeigen. Alle Schritte verwenden dieselben 15 SideKick-Sternanimationen, mit zufälligem Start und zufälliger Folge, jeweils zwei bis vier vollständige Durchläufe. | CONFIRMED | Nutzerauftrag, 2026-12-15 | [Originale und Entwurf](../03-components/activity-disclosure/design-review.md) |
+| ACTIVITY-002 | UI | Der bestätigte Entwurf mischt alle 15 Motive je Runde ohne direkte Wiederholung. Öffnen, Hover und Aktionswechsel in Kopf und Liste werden animiert. Der laufende Text schimmert wie in der SideKick-Vorlage. Nach Abschluss bleibt die vollständige Liste unter der lokalisierten Anzahl aufklappbar. | CONFIRMED | Nutzerauftrag, 2026-12-15 | [Scope und Motion](../03-components/activity-disclosure/activity-disclosure-specification.md) |
+| ACTIVITY-003 | CORE | ActivityDisclosure erhält chronologische Aktionen mit stabiler ID und lokalisiertem Text. Letzte Aktion aktuell, lokalisierter Abschlusstext durch Anwendung. Ruhende Sterne nach Abschluss, dezenter Hover, Chevron und Höhenübergang, Textwechsel mit Umbruch ohne Breitenanimation. | CONFIRMED | Nutzerentscheidung, 2026-12-15 | [Vertrag](../03-components/activity-disclosure/activity-disclosure-specification.md) |
+
 ## Typewriter
 
 | ID | Category | Decision | Status | Source | Follow-up |

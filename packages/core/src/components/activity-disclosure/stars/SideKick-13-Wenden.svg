@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1024 1024" role="img" aria-label="SideKick – Wenden" data-dauer="3300">
+<title>SideKick – Wenden</title>
+<style>
+path,use{fill:#208092}use{transform-box:fill-box;transform-origin:center}
+.k2,.r2,.u1{transform:translate(305px,-214px) scale(.5)}.k3,.r3,.u2{transform:translate(304px,219px) scale(.5)}
+@keyframes we1{0%{transform:scaleX(1)}8.48%{transform:scaleX(1)}33.94%{transform:scaleX(-1)}50.91%{transform:scaleX(-1)}76.36%{transform:scaleX(1)}84.85%{transform:scaleX(1)}100%{transform:scaleX(1)}}@keyframes we2{0%{transform:scaleX(1)}7.58%{transform:scaleX(1)}16.06%{transform:scaleX(1)}41.52%{transform:scaleX(-1)}58.48%{transform:scaleX(-1)}83.94%{transform:scaleX(1)}92.42%{transform:scaleX(1)}100%{transform:scaleX(1)}}@keyframes we3{0%{transform:scaleX(1)}15.15%{transform:scaleX(1)}23.64%{transform:scaleX(1)}49.09%{transform:scaleX(-1)}66.06%{transform:scaleX(-1)}91.52%{transform:scaleX(1)}100%{transform:scaleX(1)}}
+use{animation:3.3s cubic-bezier(.65,0,.35,1) infinite}.s1{animation-name:we1}.s2{animation-name:we2}.s3{animation-name:we3}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs><path id="sk1" d="M442,266C439,258 431,254 423,254C414,254 406,258 403,266L332,419L178,491C170,494 166,502 166,510C166,519 170,527 178,530L332,601L403,755C406,763 414,767 423,767C431,767 439,763 442,755L514,601L667,530C675,527 679,519 679,510C679,502 675,494 667,491L514,419L442,266L442,266Z"/><path id="sk2" d="M608,282C602,284 598,290 598,296C598,303 603,309 608,311L685,339L713,416C716,423 721,426 728,426C734,426 740,422 742,416L770,339L847,311C854,309 857,303 857,296C857,290 853,284 847,282L770,254L742,177C740,171 734,167 728,167C721,167 716,171 713,177L685,254C685,254 608,282 608,282Z"/><path id="sk3" d="M684,685L607,713C600,715 597,721 597,728C597,734 602,740 607,742L684,770L712,847C716,855 724,859 732,856C736,855 740,851 741,847L769,770L846,742C853,740 856,734 856,728C856,721 852,716 846,713L769,685L741,608C739,601 733,598 727,598C720,598 714,603 712,608L684,685Z"/></defs>
+<use href="#sk1" xlink:href="#sk1" class="s1"/><use href="#sk2" xlink:href="#sk2" class="s2"/><use href="#sk3" xlink:href="#sk3" class="s3"/>
+</svg>

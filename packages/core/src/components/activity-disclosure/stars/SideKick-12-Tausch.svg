@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1024 1024" role="img" aria-label="SideKick – Tausch" data-dauer="4500">
+<title>SideKick – Tausch</title>
+<style>
+path,use{fill:#208092}use{transform-box:fill-box;transform-origin:center}
+.k2,.r2,.u1{transform:translate(305px,-214px) scale(.5)}.k3,.r3,.u2{transform:translate(304px,219px) scale(.5)}
+use{animation:rt 4.5s cubic-bezier(.65,0,.35,1) infinite}.r2{animation-delay:-1.5s}.r3{animation-delay:-3s}
+@keyframes rt{0%,22%{transform:none}33%,55%{transform:translate(305px,-214px) scale(.5)}66%,88%{transform:translate(304px,219px) scale(.5)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs><path id="sk1" d="M442,266C439,258 431,254 423,254C414,254 406,258 403,266L332,419L178,491C170,494 166,502 166,510C166,519 170,527 178,530L332,601L403,755C406,763 414,767 423,767C431,767 439,763 442,755L514,601L667,530C675,527 679,519 679,510C679,502 675,494 667,491L514,419L442,266L442,266Z"/><path id="sk2" d="M608,282C602,284 598,290 598,296C598,303 603,309 608,311L685,339L713,416C716,423 721,426 728,426C734,426 740,422 742,416L770,339L847,311C854,309 857,303 857,296C857,290 853,284 847,282L770,254L742,177C740,171 734,167 728,167C721,167 716,171 713,177L685,254C685,254 608,282 608,282Z"/><path id="sk3" d="M684,685L607,713C600,715 597,721 597,728C597,734 602,740 607,742L684,770L712,847C716,855 724,859 732,856C736,855 740,851 741,847L769,770L846,742C853,740 856,734 856,728C856,721 852,716 846,713L769,685L741,608C739,601 733,598 727,598C720,598 714,603 712,608L684,685Z"/></defs>
+<use href="#sk1" xlink:href="#sk1" class="r1"/><use href="#sk1" xlink:href="#sk1" class="r2"/><use href="#sk1" xlink:href="#sk1" class="r3"/>
+</svg>

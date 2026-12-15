@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="SideKick – Hüpfen" data-dauer="1400">
+<title>SideKick – Hüpfen</title>
+<style>
+path{fill:#208092;transform-box:fill-box;transform-origin:center}
+@keyframes wab{0%{transform:none}21.6%{transform:translateY(-24%)}51.43%{transform:none}100%{transform:none}}@keyframes wac{0%{transform:none}10%{transform:none}31.6%{transform:translateY(-24%)}61.43%{transform:none}100%{transform:none}}@keyframes waa{0%{transform:none}20%{transform:none}41.6%{transform:translateY(-24%)}71.43%{transform:none}100%{transform:none}}.a,.b,.c{animation:1.4s cubic-bezier(.45,0,.55,1) infinite}.b{animation-name:wab}.c{animation-name:wac}.a{animation-name:waa}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<g><path class="a" d="M683.77,684.78l-76.78,28.52c-6.57,2.19-9.87,7.67-9.87,14.26s4.39,12.06,9.87,14.26l76.78,28.52,28.52,76.78c3.29,7.67,12.06,12.06,19.75,8.77,4.39-1.1,7.67-4.39,8.77-8.77l28.52-76.78,76.78-28.52c6.59-2.2,9.87-7.67,9.87-14.26s-4.39-12.06-9.87-14.26l-76.78-28.52-28.52-76.78c-2.2-6.59-7.67-9.87-14.26-9.87s-12.06,4.39-14.26,9.87l-28.52,76.78Z"/><path class="b" d="M442.46,265.78c-3.29-7.67-10.97-12.06-19.75-12.06s-16.45,4.39-19.75,12.06l-71.29,153.56-153.56,71.29c-7.67,3.29-12.06,10.97-12.06,19.75s4.39,16.45,12.06,19.75l153.56,71.29,71.29,153.56c3.29,7.67,10.97,12.06,19.75,12.06s16.45-4.39,19.75-12.06l71.29-153.56,153.56-71.29c7.67-3.29,12.06-10.97,12.06-19.75s-4.39-16.45-12.06-19.75l-153.56-71.29-71.29-153.56h0Z"/><path class="c" d="M608.09,282.24c-6.57,2.2-9.87,7.67-9.87,14.26s4.39,12.06,9.87,14.26l76.78,28.52,28.52,76.78c2.2,6.59,7.67,9.87,14.26,9.87s12.06-4.39,14.26-9.87l28.52-76.78,76.78-28.52c6.59-2.2,9.87-7.67,9.87-14.26s-4.39-12.06-9.87-14.26l-76.78-28.52-28.52-76.78c-2.2-5.49-7.67-9.87-14.26-9.87s-12.06,4.39-14.26,9.87l-28.52,76.78s-76.78,28.52-76.78,28.52Z"/></g>
+</svg>

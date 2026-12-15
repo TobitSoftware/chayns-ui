@@ -346,3 +346,8 @@ export type {
 } from './components/command-palette/CommandPalette.types.js';
 export { default as Typewriter } from './components/typewriter/Typewriter.js';
 export type { TypewriterProps } from './components/typewriter/Typewriter.js';
+export { default as ActivityDisclosure } from './components/activity-disclosure/ActivityDisclosure.js';
+export type {
+  ActivityDisclosureProps,
+  ActivityAction,
+} from './components/activity-disclosure/ActivityDisclosure.js';

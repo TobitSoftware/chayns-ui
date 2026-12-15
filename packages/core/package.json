@@ -55,6 +55,7 @@
     "./range-slider.css": "./dist/range-slider.css",
     "./animated-number.css": "./dist/animated-number.css",
     "./typewriter.css": "./dist/typewriter.css",
+    "./activity-disclosure.css": "./dist/activity-disclosure.css",
     "./image-gallery.css": "./dist/image-gallery.css",
     "./tag.css": "./dist/tag.css",
     "./reaction-chip.css": "./dist/reaction-chip.css",
