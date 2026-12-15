@@ -1,5 +1,11 @@
 # @chayns-ui/business
 
+## 0.5.0
+
+### Minor Changes
+
+- 36230fa: Add HtmlEmailEditor: a controlled HTML email editor with font, block format, size, color, highlight, alignment, list, indent and insert toolbar, sanitized parsing, send-ready inline-styled email HTML and optional locked editable template regions.
+
 ## 0.4.2
 
 ### Patch Changes
