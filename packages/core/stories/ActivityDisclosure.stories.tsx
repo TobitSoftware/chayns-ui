@@ -44,7 +44,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 export const Completed: Story = {};
 export const Details: Story = {
-  args: { completedLabel: '4 Arbeitsschritte · 11 Sek.' },
+  args: { durationLabel: '11 Sek.' },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const trigger = canvas.getByRole('button', { name: '4 Arbeitsschritte · 11 Sek.' });

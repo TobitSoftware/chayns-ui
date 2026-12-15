@@ -16,7 +16,7 @@
 
 # ActivityStatus
 
-ACTIVITY-001 bis -004. Nur der aktuelle Schritt während der Vorbereitung.
+ACTIVITY-001 bis -005. Nur der aktuelle Schritt während der Vorbereitung.
 `action: { id: string, label: string }` übernimmt die stabile ID und den
 vollständig lokalisierten Text der bisherigen Aktion. Beide sind nicht leer.
 Keine Chronik, kein Abschlusszustand, keine Bedienung und kein Tab-Stopp.
@@ -25,7 +25,7 @@ role, aria-atomic, children und dangerouslySetInnerHTML. Der Volltext wird
 höflich angesagt, die animierte Kopie und das Bild sind dekorativ.
 
 Der [Designabgleich](../activity-disclosure/design-review.md) bestätigt die
-bisherige Statuszeile mit --k26, --k10, --k44, --k6, --sp-2, --fs-bodyl,
+Statuszeile mit 1em großen Sternen, --k10, --k44, --k6, --sp-2, --fs-body Regular,
 --text und --accent in globaler Dichte. Keine lokale Größe. Gemischte Runden
 ohne direkte Wiederholung mit zwei bis vier Durchläufen je Motiv. Neue Texte
 starten die Sterne nicht neu. Beim Entfernen enden alle Timer.

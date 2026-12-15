@@ -16,7 +16,7 @@
 
 # ActivityDisclosure
 
-ACTIVITY-002 bis -004. Der [Designabgleich](design-review.md) und die
+ACTIVITY-002 bis -005. Der [Designabgleich](design-review.md) und die
 Nutzerentscheidung vom 15.12.2026 ersetzen die kombinierte Fassung.
 
 ## API und Zustand
@@ -24,7 +24,9 @@ Nutzerentscheidung vom 15.12.2026 ersetzen die kombinierte Fassung.
 `actions: readonly ActivityAction[]` enthält abgeschlossene Schritte in Zeitfolge.
 Eindeutige stabile `id: string` und aufgelöstes `label: string` sind Pflicht.
 `completedLabel: string` ist die vollständige lokalisierte Zusammenfassung
-inklusive Plural und optionaler Dauer. Keine leeren IDs oder Labels. Leere Liste
+inklusive Plural. Optionales durationLabel (string) enthält die bereits
+lokalisierte Dauer. Leere oder fehlende Dauer entfällt, sonst trennt ein
+Mittelpunkt wie in der Referenz. Beides gehört zum Button-Namen. Keine leeren IDs oder Labels. Leere Liste
 ergibt keine Ausgabe. Die Anwendung verantwortet Platzierung, Zeit und Fehler.
 
 `details?: ReactNode` liegt unter dem jeweiligen Text außerhalb des Buttons.
@@ -49,12 +51,16 @@ Keine Live-Region. Ohne Sterne und Shimmer.
 
 ## Darstellung
 
-Die Liste steht optisch über der Zusammenfassung. Body und --text für Schritte,
---fs-meta und --text-2 für die Zusammenfassung. Bestehende Achse mit --k13,
---sp-2, --k24, --border und --k6-Punkten in --accent an der ersten Zeile.
-Zeilenabstand über --k6, Schalter mindestens 24 CSS-Pixel, Umbruch auch in
-langen Wörtern. Globale Dichte. Kein Rahmen. Dezenter Hover mit --hover,
-Radius 10, sichtbarer Fokus über --focus-ring-size und --accent.
+Der Kopf öffnet nach unten. --fs-caption, --k16 Zeilenhöhe, --text-3,
+bei Hover --hover und --text für die Anzahl, Dauer immer --text-3.
+Radius 10, --sp-1 und --sp-2 Innenabstand. Links steht der --k10 Chevron
+auf --k12 Breite mit --k6 Abstand, Drehung von rechts nach unten.
+Zeitleiste darunter in --fs-meta, --k20 Zeilenhöhe und --text-2.
+Achse mittig unter dem Chevron, --k7 Punkte an der ersten Zeile in --accent
+(Fallback der Referenz), Verbindung mit 35 % Deckkraft. --k8 Zeilenabstand
+inklusive der vergrößerten Klickflächen. Detail-Chevrons bleiben rechts.
+Alle Schalter mindestens 24 CSS-Pixel, Umbruch auch in langen Wörtern.
+Globale Dichte. Kein Rahmen. Fokus über --focus-ring-size und --accent.
 Beide Ebenen nutzen die bisherige Chevron-Drehung mit --dur-spring und
 --spring-default sowie grid-template-rows und opacity mit --dur-short und
 --ease-enter. Reduced Motion deaktiviert alle Übergänge.

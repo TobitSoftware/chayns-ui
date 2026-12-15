@@ -1,6 +1,6 @@
 # activity-disclosure · READY · 15.12.2026
 
-ACTIVITY-001 bis -004 sind bestätigt. [Bodywork SideKick und Galerie](../activity-disclosure/design-review.md)
+ACTIVITY-001 bis -005 sind bestätigt. [Bodywork SideKick und Galerie](../activity-disclosure/design-review.md)
 sowie die direkte Nutzerentscheidung bestimmen die Zustände und das Verhalten.
 Die [Specification](activity-disclosure-specification.md) dokumentiert Tokens, Semantik und
 Reduced Motion. Keine offenen Designentscheidungen im beschriebenen Umfang.

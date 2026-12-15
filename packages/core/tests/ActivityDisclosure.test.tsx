@@ -202,3 +202,11 @@ it('keeps long and joining text intact and transitions to a single shimmer eleme
   await advance(500);
   expect(container.querySelector('.chayns-activity__shimmer')).toHaveTextContent(text);
 });
+
+it('only adds a separator when the localized duration is present', () => {
+  const props = { actions, completedLabel: '3 Schritte' };
+  const { rerender } = render(<ActivityDisclosure {...props} durationLabel="11 Sek." />);
+  const button = screen.getByRole('button', { name: '3 Schritte · 11 Sek.' });
+  rerender(<ActivityDisclosure {...props} durationLabel="  " />);
+  expect(button).toHaveAccessibleName('3 Schritte');
+});

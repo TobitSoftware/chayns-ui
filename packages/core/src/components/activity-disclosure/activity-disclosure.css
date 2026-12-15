@@ -4,8 +4,9 @@
   .chayns-activity {
     display: flex;
     flex-direction: column;
-    color: var(--text);
-    font-size: var(--fs-body);
+    color: var(--text-2);
+    font-size: var(--fs-meta);
+    line-height: var(--k20);
     min-inline-size: 0;
     overflow-wrap: anywhere;
   }
@@ -13,14 +14,14 @@
   .chayns-activity__trigger {
     display: flex;
     align-items: center;
-    gap: var(--k10);
+    gap: var(--k6);
     max-inline-size: 100%;
     min-block-size: max(24px, var(--k24));
-    padding: var(--k6) var(--sp-2);
+    padding: var(--sp-1) var(--sp-2);
     border: 0;
     border-radius: 10px;
     background: transparent;
-    color: var(--text);
+    color: inherit;
     font: inherit;
     text-align: start;
     overflow-wrap: anywhere;
@@ -28,13 +29,17 @@
   }
 
   .chayns-activity > .chayns-activity__trigger {
-    order: 1;
     align-self: flex-start;
-    font-size: var(--fs-meta);
-    color: var(--text-2);
+    font-size: var(--fs-caption);
+    line-height: var(--k16);
+    color: var(--text-3);
   }
 
-  .chayns-activity__trigger > span:first-child {
+  .chayns-activity__duration {
+    color: var(--text-3);
+  }
+
+  .chayns-activity__trigger > span {
     min-inline-size: 0;
   }
 
@@ -50,6 +55,7 @@
   @media (hover: hover) {
     .chayns-activity__trigger:enabled:hover {
       background: var(--hover);
+      color: var(--text);
     }
   }
 
@@ -60,6 +66,15 @@
 
   .chayns-activity__trigger[aria-expanded='true'] .chayns-activity__chevron {
     transform: rotate(180deg);
+  }
+
+  .chayns-activity > .chayns-activity__trigger .chayns-activity__chevron {
+    inline-size: var(--k12);
+    font-size: var(--k10);
+  }
+
+  .chayns-activity > .chayns-activity__trigger[aria-expanded='true'] .chayns-activity__chevron {
+    transform: rotate(90deg);
   }
 
   .chayns-activity__panel {
@@ -80,24 +95,29 @@
   }
 
   .chayns-activity__history {
-    padding: 0;
+    --chayns-activity-step-height: max(24px, var(--k24));
+
+    padding: var(--k6) var(--sp-2) var(--k2);
     margin: 0;
-    margin-inline-start: calc(var(--sp-2) + var(--k13));
     list-style: none;
   }
 
   .chayns-activity__history > li {
     position: relative;
-    padding-inline-start: var(--k24);
+    padding-inline-start: var(--k18);
+  }
+
+  .chayns-activity__history > li + li {
+    margin-block-start: var(--k4);
+  }
+
+  .chayns-activity__step,
+  .chayns-activity__history .chayns-activity__trigger {
+    padding: calc((var(--chayns-activity-step-height) - var(--k20)) / 2) 0;
   }
 
   .chayns-activity__step {
     display: block;
-    padding-block: var(--k6);
-  }
-
-  .chayns-activity__history .chayns-activity__trigger {
-    padding-inline: 0;
   }
 
   .chayns-activity__details {
@@ -105,33 +125,27 @@
     padding-block: var(--k6);
   }
 
-  .chayns-activity__history > li::before,
-  .chayns-activity__history > li::after {
+  .chayns-activity__history > li::after,
+  .chayns-activity__history > li:not(:last-child)::before {
     content: '';
     position: absolute;
-    inset-inline-start: 0;
+    inset-inline-start: var(--k6);
+    inset-block-start: calc(var(--chayns-activity-step-height) / 2);
+    background: var(--accent);
   }
 
-  .chayns-activity__history > li::before {
-    inset-block: 0;
-    border-inline-start: 1px solid var(--border);
-  }
-
-  .chayns-activity__history > li:first-child::before {
-    inset-block-start: calc(var(--k6) + 0.5lh);
-  }
-
-  .chayns-activity__history > li:last-child::before {
-    inset-block-end: calc(100% - var(--k6) - 0.5lh);
+  .chayns-activity__history > li:not(:last-child)::before {
+    margin-inline-start: -0.5px;
+    inline-size: 1px;
+    block-size: calc(100% + var(--k4));
+    opacity: 0.35;
   }
 
   .chayns-activity__history > li::after {
-    inset-inline-start: calc(-1 * var(--k3));
-    inset-block-start: calc(var(--k6) + 0.5lh - var(--k3));
-    inline-size: var(--k6);
-    block-size: var(--k6);
+    margin: calc(var(--k7) / -2);
+    inline-size: var(--k7);
+    block-size: var(--k7);
     border-radius: 50%;
-    background: var(--accent);
   }
 
   @media (prefers-reduced-motion: no-preference) {

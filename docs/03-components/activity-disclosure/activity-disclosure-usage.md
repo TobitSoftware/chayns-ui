@@ -3,7 +3,7 @@
 ## Einsatz
 
 Am Ende einer fertigen Antwort die erledigten Schritte zusammenfassen.
-Die Liste öffnet oberhalb des Schalters.
+Die Liste öffnet unterhalb des Schalters.
 
 ## Nicht geeignet
 
@@ -28,7 +28,8 @@ import { ActivityDisclosure } from '@chayns-ui/core';
 import '@chayns-ui/core/activity-disclosure.css';
 
 <ActivityDisclosure
-  completedLabel="2 Arbeitsschritte · 11 Sek."
+  completedLabel="2 Arbeitsschritte"
+  durationLabel="11 Sek."
   actions={[
     { id: 'read', label: 'Kampagnen_2026.xlsx gelesen' },
     { id: 'sum', label: 'Daten ausgewertet', details: <code>sum(umsatz)</code> },

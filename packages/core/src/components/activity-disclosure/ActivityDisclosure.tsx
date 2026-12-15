@@ -15,8 +15,10 @@ export interface ActivityDisclosureProps extends Omit<
 > {
   /** Completed steps, oldest first. */
   actions: readonly ActivityAction[];
-  /** Localized count, optionally including the duration. */
+  /** Localized count. */
   completedLabel: string;
+  /** Optional localized duration displayed beside the count. */
+  durationLabel?: string;
 }
 
 // React 18 drops boolean inert on native elements.
@@ -65,7 +67,10 @@ function Step({ action }: { action: ActivityAction }) {
 Step.displayName = 'Step';
 
 const ActivityDisclosure = forwardRef<HTMLButtonElement, ActivityDisclosureProps>(
-  function ActivityDisclosure({ actions, completedLabel, className, onClick, ...props }, ref) {
+  function ActivityDisclosure(
+    { actions, completedLabel, durationLabel, className, onClick, ...props },
+    ref,
+  ) {
     const [open, setOpen] = useState(false);
     const panelId = useId();
     if (!actions.length) return null;
@@ -92,8 +97,13 @@ const ActivityDisclosure = forwardRef<HTMLButtonElement, ActivityDisclosureProps
             if (!event.defaultPrevented) setOpen(!open);
           }}
         >
-          <span>{completedLabel}</span>
-          <Icon icon="fa-chevron-down" className="chayns-activity__chevron" />
+          <Icon icon="fa-chevron-right" className="chayns-activity__chevron" />
+          <span>
+            {completedLabel}{' '}
+            {durationLabel?.trim() && (
+              <span className="chayns-activity__duration">· {durationLabel}</span>
+            )}
+          </span>
         </button>
         <Panel id={panelId} open={open}>
           <ol className="chayns-activity__history">

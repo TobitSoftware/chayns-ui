@@ -25,7 +25,7 @@ Anzahl gemäß Auftrag. Der Prototyp zeigt in diesem Sonderfall den Schrittnamen
 Keine zusätzliche Zeitmessung in Core. Keine Uhrzeit oder eigene Nachrichtenblase.
 
 Ein nativer Button mit aria-expanded und aria-controls schaltet per Klick,
-Enter oder Leertaste die chronologische Liste darüber um. Der Fokus bleibt
+Enter oder Leertaste die chronologische Liste darunter um. Der Fokus bleibt
 am Schalter. Geschlossene Inhalte sind für Tastatur und Screenreader verborgen.
 Linie und Punkte sind dekorativ. Bei mehrzeiligen Einträgen und Quellen
 gehört der Punkt zur ersten Textzeile. Die vier Domains der Referenz sind
@@ -35,8 +35,22 @@ beim separaten Abruf HTTP 404. Aus dem Screenshot wurden keine Pixelwerte abgele
 Die ergänzende Entscheidung vom 15.12.2026 ersetzt die fest dargestellten
 Quellen durch frei befüllbare Details. Jeder Schritt mit Details verwendet
 den gleichen Chevron und das gleiche Öffnungsverhalten wie der Verlauf.
-Die Token-Zuordnung folgt der bestätigten Übernahme der bestehenden
-Aktivitätsanzeige mit Body für die Schritte und Meta für den Abschluss.
+
+## Aktualisierter Designabgleich · 15.12.2026
+
+Der SideKick-Prototyp (app.js 20261215q, app.css 20261215r) und der neue
+Designerentwurf ersetzen die bisherige Öffnungsrichtung. Der Kopf bleibt
+oben. Der linke Chevron zeigt geschlossen nach rechts und offen nach unten.
+Der Hover liegt nur hinter dem Inhalt des Kopfes und hebt die Anzahl hervor.
+Die Dauer bleibt im Prototyp dezent. Geprüft wurden workHTML, .work-head,
+.work-body, .work-list, .ws und .ws-i. Die Referenz verwendet einen Kopf
+mit 12 px Schrift und 16 px Zeilenhöhe sowie Schritte mit 13 px und 20 px.
+Die globale Dichte der Library bleibt maßgeblich.
+
+Bestätigt sind der separate Dauerzusatz und die Standardschrift mit 1em
+hohen Sternen für ActivityStatus. Die Schriftrollen folgen der Referenz.
+Die Schalter bleiben vollständig umbrechbar und mindestens 24 px hoch.
+Keine negativen Außenabstände oder Kürzung. Keine offenen Designpunkte.
 
 ## Originale aus den Kacheln
 

@@ -7,15 +7,15 @@
     min-block-size: var(--k44);
     padding: var(--k6) var(--sp-2);
     color: var(--text);
-    font-size: var(--fs-bodyl);
-    font-weight: 500;
+    font-size: var(--fs-body);
+    font-weight: normal;
     overflow-wrap: anywhere;
   }
 
   .chayns-activity__stars {
     flex: none;
-    inline-size: var(--k26);
-    block-size: var(--k26);
+    inline-size: 1em;
+    block-size: 1em;
   }
 
   .chayns-activity__status {
