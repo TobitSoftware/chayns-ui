@@ -11,11 +11,14 @@ export async function verifyNativeControls(page, origin) {
   await story('tokens-scrollbars--native-scrollbars');
   await verifyScrollbars(page);
 
-  for (const id of ['layout-tabs--workspace-tabs', 'layout-tabs--underline-editable']) {
+  for (const [id, finalTab] of [
+    ['layout-tabs--workspace-tabs', 'Calendar'],
+    ['layout-tabs--underline-editable', 'New view 1'],
+  ]) {
     await story(id);
+    // The editable story removes Calendar during play, moving Tasks under the pointer.
+    await page.getByRole('tab', { name: finalTab, selected: true }).waitFor();
     const tasks = page.getByRole('tab', { name: 'Tasks' });
-    await tasks.waitFor();
-    await page.locator('body:not(.sb-preparing-story)').waitFor();
     await page.evaluate(() => globalThis.document.fonts.ready);
     await verifyRemoveHover(tasks, '--on-accent');
     await tasks.click();
