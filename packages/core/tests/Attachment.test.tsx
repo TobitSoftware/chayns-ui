@@ -218,6 +218,7 @@ describe('Attachment', () => {
     ).toThrow('Attachment requires a localized downloadLabel when onDownload is set.');
     expect(() =>
       render(
+        // @ts-expect-error intentionally missing required remove label
         <Attachment
           locale="en-US"
           mimeType="application/pdf"
