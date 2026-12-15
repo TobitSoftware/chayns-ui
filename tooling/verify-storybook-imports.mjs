@@ -96,8 +96,14 @@ try {
     try {
       const page = await context.newPage();
       const errors = [];
+      // Navigation can cancel a previous story's lazy imports after the next check starts.
+      // Track request identities because different stories load the same asset URLs.
+      let storyRequests = new WeakSet();
+      page.on('request', (request) => storyRequests.add(request));
       page.on('pageerror', (error) => errors.push(error.message));
       page.on('requestfailed', (request) => {
+        if (!storyRequests.has(request) && /cancelled|aborted/i.test(request.failure()?.errorText))
+          return;
         if (request.url().startsWith(origin) && new URL(request.url()).pathname.endsWith('.js'))
           errors.push(`${request.url()}: ${request.failure()?.errorText}`);
       });
@@ -107,6 +113,7 @@ try {
       });
       for (const story of stories) {
         errors.length = 0;
+        storyRequests = new WeakSet();
         await page.goto(`${origin}/iframe.html?id=${encodeURIComponent(story.id)}&viewMode=story`, {
           waitUntil: 'domcontentloaded',
         });
