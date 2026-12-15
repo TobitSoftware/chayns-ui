@@ -134,6 +134,13 @@ The user chose to retain this explicit Add composition instead of introducing Li
 No new public API, geometry, token or focus behavior is introduced. Controlled and
 uncontrolled selection remain available; callbacks do not mutate consumer entries.
 
+The inline `onRemove` affordance has an independent pointer-hover surface using
+`color-mix(in srgb, var(--on-accent) 14%, transparent)` on inactive tabs and
+`color-mix(in srgb, var(--accent) 14%, transparent)` on the active tab. Its
+square area is `calc(var(--icon) + 2 * var(--k2))` on each side, with 4px corner
+rounding; the hover does not create another focus stop or alter tab removal
+semantics.
+
 Storybook `Underline` shows a fixed collection. `UnderlineEditable` shows optional
 per-item removal (Inbox stays fixed), working addition/removal and replacement
 selection after removal. Existing consumer event cancellation remains in force.

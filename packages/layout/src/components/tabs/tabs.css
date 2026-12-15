@@ -156,14 +156,27 @@
   }
 
   .chayns-tabs__remove {
+    box-sizing: border-box;
     display: inline-flex;
     flex: none;
     align-items: center;
     justify-content: center;
-    inline-size: var(--icon);
-    block-size: var(--icon);
+    inline-size: calc(var(--icon) + 2 * var(--k2));
+    block-size: calc(var(--icon) + 2 * var(--k2));
+    aspect-ratio: 1;
     margin-inline-start: var(--k2);
+    border-radius: 4px;
     color: inherit;
+  }
+
+  @media (hover: hover) {
+    .chayns-tabs__remove:hover {
+      background: color-mix(in srgb, var(--on-accent) 14%, transparent);
+    }
+
+    .chayns-tabs__tab--active .chayns-tabs__remove:hover {
+      background: color-mix(in srgb, var(--accent) 14%, transparent);
+    }
   }
 
   .chayns-tabs__remove .chayns-tabs__icon {

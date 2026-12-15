@@ -150,6 +150,15 @@ The user subsequently requested releasing the space of hidden buttons; READY
 includes this correction with the existing focus, sizing and scroll contracts.
 Storybook `ScrollableSmallOverflow` covers small overflows and both boundaries.
 
+## Independent tab remove hover — 2026-12-15
+
+READY for the user-confirmed remove-affordance visual correction: its own pointer
+hover surface uses a 14% `--on-accent` mix on inactive tabs and 14% `--accent`
+on active tabs. The square area is `--icon` plus `--k2` on each side, with 4px
+rounded corners. It remains part of the native tab rather than becoming an
+independent control or focus stop. `WorkspaceTabs` and `UnderlineEditable`
+check both hover colors, the exact 1:1 geometry and corner radius.
+
 ## AppLayout attached panel corner — 2026-12-14
 
 READY for the user-confirmed AppLayout-specific corner correction. The
