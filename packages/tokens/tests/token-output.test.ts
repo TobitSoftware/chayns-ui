@@ -49,6 +49,7 @@ describe('generated token CSS', () => {
     expect(baseline).toContain('@media (hover: hover) and (forced-colors: none)');
     expect(baseline).toContain('scrollbar-width: thin;');
     expect(baseline).toContain('scrollbar-color: transparent transparent;');
+    expect(baseline).toContain('scrollbar-color: var(--border) transparent;');
     expect(baseline).toContain('and (any-pointer: coarse)');
     expect(baseline).toContain('scrollbar-width: auto;');
     expect(baseline).toContain('scrollbar-color: auto;');

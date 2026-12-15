@@ -194,9 +194,11 @@ global baseline applies `scrollbar-gutter: stable` to all elements, including
 overlay scrollbars do not reserve space. On hover-capable devices outside
 forced-colors mode, `scrollbar-width: thin` and transparent scrollbar colors
 hide the scrollbar until the container is hovered or contains focus. At that
-point `scrollbar-color: auto` uses native system colors instead of the supplied
-low-contrast `--border`; this and native appearance on touch/forced-colors
-devices were explicitly confirmed by the user. Any coarse pointer restores the
+point the thumb uses `--border` and the track remains transparent, as requested
+by the user. This color has approximately 1.2:1 contrast against `--surface` in
+the light theme; it must not be relied on as the only way to operate the
+scrollable area. Native appearance on touch/forced-colors devices was also
+confirmed. Any coarse pointer restores the
 native appearance, including on hybrid devices. On the document element, hover
 means hovering anywhere in the viewport and focus-within includes page focus.
 Browsers without support retain their native behavior. Component-specific

@@ -16,7 +16,8 @@ const buttonPadding = cssVar('--btn-py');
 
 The baseline also applies global native scrollbar styles. On hover-capable devices
 outside forced-colors mode, thin scrollbars are transparent until the scroll
-container is hovered or contains focus, then use native system colors. Devices
+container is hovered or contains focus, then use `--border` for the thumb and a
+transparent track. Devices
 with a coarse pointer, including hybrid touch devices, and forced-colors modes
 retain native scrollbar appearance. The document scrollbar becomes visible
 when the pointer is over the page or focus is within it.

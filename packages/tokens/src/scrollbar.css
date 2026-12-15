@@ -10,7 +10,7 @@
     }
 
     :where(*):where(:hover, :focus-within) {
-      scrollbar-color: auto;
+      scrollbar-color: var(--border) transparent;
     }
 
     @media (any-pointer: coarse) {

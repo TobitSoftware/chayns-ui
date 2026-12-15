@@ -38,16 +38,25 @@ export const NativeScrollbars: Story = {
       await expect(style().scrollbarWidth).toBe('thin');
       await expect(style().scrollbarColor).toContain('rgba(0, 0, 0, 0)');
       const width = region.clientWidth;
-      await userEvent.hover(region);
-      await waitFor(() => expect(style().scrollbarColor).toBe('auto'));
-      await expect(region.clientWidth).toBe(width);
-      button.focus();
-      await userEvent.unhover(region);
-      await expect(button).toHaveFocus();
-      await waitFor(() => expect(style().scrollbarColor).toBe('auto'));
-      button.blur();
-      await waitFor(() => expect(style().scrollbarColor).toContain('rgba(0, 0, 0, 0)'));
-      await expect(region.clientWidth).toBe(width);
+      const probe = document.createElement('span');
+      probe.style.scrollbarColor = 'var(--border) transparent';
+      region.append(probe);
+      try {
+        const visibleColors = getComputedStyle(probe).scrollbarColor;
+        await expect(visibleColors).toContain('rgba(0, 0, 0, 0)');
+        await userEvent.hover(region);
+        await waitFor(() => expect(style().scrollbarColor).toBe(visibleColors));
+        await expect(region.clientWidth).toBe(width);
+        button.focus();
+        await userEvent.unhover(region);
+        await expect(button).toHaveFocus();
+        await waitFor(() => expect(style().scrollbarColor).toBe(visibleColors));
+        button.blur();
+        await waitFor(() => expect(style().scrollbarColor).toContain('rgba(0, 0, 0, 0)'));
+        await expect(region.clientWidth).toBe(width);
+      } finally {
+        probe.remove();
+      }
     }
 
     region.focus();
