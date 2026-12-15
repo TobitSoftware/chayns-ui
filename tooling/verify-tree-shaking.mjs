@@ -5,7 +5,7 @@ import { prepareConsumer, run } from './package-utils.mjs';
 
 run('corepack', ['pnpm', 'build']);
 const consumerDirectory = prepareConsumer();
-run('corepack', ['pnpm', 'install', '--ignore-workspace', '--no-frozen-lockfile'], {
+run('corepack', ['pnpm', 'install', '--no-frozen-lockfile'], {
   cwd: consumerDirectory,
 });
 

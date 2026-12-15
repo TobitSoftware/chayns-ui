@@ -8,7 +8,7 @@ import { prepareConsumer, run } from './package-utils.mjs';
 
 run('corepack', ['pnpm', 'build']);
 const consumerDirectory = prepareConsumer();
-run('corepack', ['pnpm', 'install', '--ignore-workspace', '--no-frozen-lockfile'], {
+run('corepack', ['pnpm', 'install', '--no-frozen-lockfile'], {
   cwd: consumerDirectory,
 });
 run('corepack', ['pnpm', 'typecheck'], { cwd: consumerDirectory });
@@ -85,7 +85,7 @@ Object.assign(consumerManifest.devDependencies, {
   '@types/react-dom': '18.3.7',
 });
 writeFileSync(consumerManifestPath, `${JSON.stringify(consumerManifest, null, 2)}\n`);
-run('corepack', ['pnpm', 'install', '--ignore-workspace', '--no-frozen-lockfile'], {
+run('corepack', ['pnpm', 'install', '--no-frozen-lockfile'], {
   cwd: consumerDirectory,
 });
 run('corepack', ['pnpm', 'typecheck'], { cwd: consumerDirectory });

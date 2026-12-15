@@ -55,6 +55,11 @@ export function prepareConsumer() {
   manifest.dependencies['@chayns-ui/business'] = `file:./packages/${basename(businessTarball)}`;
   manifest.dependencies['@chayns-ui/core'] = `file:./packages/${basename(coreTarball)}`;
   manifest.dependencies['@chayns-ui/tokens'] = `file:./packages/${basename(tokensTarball)}`;
+  // Business must use the same local tokens build before that version exists on npm.
+  writeFileSync(
+    join(directory, 'pnpm-workspace.yaml'),
+    `overrides:\n  '@chayns-ui/tokens': '${manifest.dependencies['@chayns-ui/tokens']}'\n`,
+  );
   writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
   const consumerTypesPath = join(directory, 'tsconfig.json');
   const consumerTypes = JSON.parse(readFileSync(consumerTypesPath, 'utf8'));

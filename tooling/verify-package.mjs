@@ -12,6 +12,10 @@ const packages = [
     directory: 'packages/core',
     expected: [
       'package/dist/usage/button.md',
+      'package/dist/usage/activity-status.md',
+      'package/dist/usage/activity-disclosure.md',
+      'package/dist/activity-status.css',
+      'package/dist/activity-disclosure.css',
       'package/dist/index.js',
       'package/dist/index.d.ts',
       'package/dist/button.css',
@@ -146,6 +150,7 @@ const businessManifest = JSON.parse(
   readFileSync(`${repositoryRoot}/packages/business/package.json`, 'utf8'),
 );
 const approvedBusinessDependencies = {
+  '@chayns-ui/tokens': 'workspace:^',
   '@tiptap/core': '3.33.0',
   '@tiptap/markdown': '3.33.0',
   '@tiptap/react': '3.33.0',
@@ -167,7 +172,7 @@ if (
     JSON.stringify(Object.entries(approvedBusinessDependencies).sort())
 )
   throw new Error(
-    'Business runtime dependencies must exactly match the approved Tiptap integration',
+    'Business runtime dependencies must exactly match the approved tokens and Tiptap dependencies',
   );
 run('corepack', [
   'pnpm',
@@ -179,6 +184,16 @@ run('corepack', [
   '--pack=false',
 ]);
 if (!businessTarball) throw new Error('Business tarball was not created');
+// The consumer fixture resolves tokens locally, so also check the public npm range.
+const packedBusiness = JSON.parse(
+  execFileSync('tar', ['-xOzf', businessTarball, 'package/package.json'], { encoding: 'utf8' }),
+);
+const tokensManifest = JSON.parse(
+  readFileSync(`${repositoryRoot}/packages/tokens/package.json`, 'utf8'),
+);
+if (packedBusiness.dependencies['@chayns-ui/tokens'] !== `^${tokensManifest.version}`) {
+  throw new Error('Packed Business must depend on the matching tokens release');
+}
 run('corepack', [
   'pnpm',
   'exec',
