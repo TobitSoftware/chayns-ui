@@ -175,3 +175,111 @@ describe('Popup composition', () => {
     expect(publicRef).toHaveBeenLastCalledWith(null);
   });
 });
+
+it('renders disclosures and multiple separators but closes generic content on Tab', async () => {
+  const user = userEvent.setup();
+  render(
+    <Popup>
+      <Popup.Trigger>Account</Popup.Trigger>
+      <Popup.Content>
+        <details>
+          <summary>Workspace</summary>Marketing
+        </details>
+        <hr />
+        <details>
+          <summary>Server</summary>Studio Nord
+        </details>
+        <hr />
+        <button type="button">Sign out</button>
+      </Popup.Content>
+    </Popup>,
+  );
+  const trigger = screen.getByRole('button', { name: 'Account' });
+  await user.click(trigger);
+  expect(trigger).toHaveFocus();
+  expect(screen.getAllByRole('separator')).toHaveLength(2);
+  await user.click(screen.getByText('Workspace'));
+  expect(screen.getByText('Marketing')).toHaveAttribute('open');
+  await user.tab();
+  expect(trigger).toHaveAttribute('aria-expanded', 'false');
+  expect(screen.queryByText('Server')).toBeNull();
+});
+
+describe('interactive Popup', () => {
+  it('supports disclosures, named non-modal semantics and free forward and reverse tabbing', async () => {
+    const user = userEvent.setup();
+    render(
+      <Popup interactiveContent>
+        <Popup.Trigger>Account</Popup.Trigger>
+        <Popup.Content aria-label="Account options">
+          <button disabled>Disabled</button>
+          <button hidden>Hidden</button>
+          <details>
+            <summary>Workspace</summary>
+            <button>Switch</button>
+          </details>
+          <hr />
+          <button>Settings</button>
+          <hr />
+          <button>Logout</button>
+        </Popup.Content>
+      </Popup>,
+    );
+    const trigger = screen.getByRole('button', { name: 'Account' });
+    expect(trigger).toHaveAttribute('aria-haspopup', 'dialog');
+    await user.click(trigger);
+    expect(screen.getByRole('dialog', { name: 'Account options' })).toHaveAttribute(
+      'aria-modal',
+      'false',
+    );
+    expect(screen.getByText('Workspace')).toHaveFocus();
+    await user.keyboard('{Enter}');
+    await user.tab();
+    expect(screen.getByText('Switch')).toHaveFocus();
+    await user.tab({ shift: true });
+    expect(screen.getByText('Workspace')).toHaveFocus();
+    await user.keyboard('{Escape}');
+    expect(trigger).toHaveFocus();
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+  it('falls back to the surface and restores focus on a controlled close', () => {
+    const view = (open: boolean) => (
+      <Popup interactiveContent open={open}>
+        <Popup.Trigger>Account</Popup.Trigger>
+        <Popup.Content aria-labelledby="usage">
+          <strong id="usage">Usage</strong>
+        </Popup.Content>
+      </Popup>
+    );
+    const { rerender } = render(view(true));
+    expect(screen.getByRole('dialog', { name: 'Usage' })).toHaveFocus();
+    rerender(view(false));
+    expect(screen.getByRole('button')).toHaveFocus();
+  });
+  it('rejects unnamed dialogs', () => {
+    expect(() =>
+      render(
+        <Popup interactiveContent defaultOpen>
+          <Popup.Content>Data</Popup.Content>
+        </Popup>,
+      ),
+    ).toThrow(/aria-label/);
+  });
+  it('closes on leaving via Tab without stealing focus', async () => {
+    const user = userEvent.setup();
+    render(
+      <>
+        <button>After portal</button>
+        <Popup interactiveContent defaultOpen>
+          <Popup.Trigger>Account</Popup.Trigger>
+          <Popup.Content aria-label="Actions">
+            <button>Action</button>
+          </Popup.Content>
+        </Popup>
+      </>,
+    );
+    await user.tab();
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(screen.getByText('Account')).not.toHaveFocus();
+  });
+});

@@ -6,6 +6,8 @@ export interface PopupProps {
   open?: boolean;
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
+  /** Non-modal dialog with keyboard navigation. Provide an accessible name on Popup.Content. */
+  interactiveContent?: boolean;
   closeOnEscape?: boolean;
   closeOnOutsidePress?: boolean;
 }

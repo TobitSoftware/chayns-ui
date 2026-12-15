@@ -12,3 +12,19 @@
 | Tokens, visual layout and tests | PASS | Portal placement, z-layer and verification matrix are explicit. |
 
 Popup is READY for only the linked contract.
+
+## POPUP-009 · READY · 15.12.2026
+
+Nutzerfreigabe für die bestehende HoverAction-Fokusführung als explizite
+Popup-Option. Die Bodywork-Referenz der Specification vom 06.10.2026 gilt
+für die unveränderte Oberfläche, Positionierung, --surface, --shadow-pop
+und --z-popover. Keine neue visuelle Variante oder zusätzliche Animation.
+Standard und Menü bleiben erhalten. Name, Fokus, Tab, Escape und Ref-Ziele
+sind in der Specification festgelegt. Storybook-Abnahme über AccountPanel
+und die bisherigen Popup-Stories. Keine offene Designfrage in diesem Umfang.
+
+AccountPanel und fünf bisherige Popup-Stories liefen in Chromium.
+Die interaktive Fläche fokussierte den Workspace-Aufklapper. Tab erreichte
+Server und Escape gab den Fokus zurück. Die Unit-Tests umfassen außerdem
+Shift+Tab, Fallback-Fokus, kontrolliertes Schließen, mehrere Trennlinien und
+den unveränderten generischen Tab-Vertrag.

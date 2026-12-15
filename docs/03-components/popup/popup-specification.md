@@ -17,12 +17,13 @@
   "sourceReferences": [
     "https://tappqa.tobit.com/Bodywork/DesignSystem/"
   ],
-  "checkedOn": "2026-10-06",
+  "checkedOn": "2026-12-15",
   "stories": [
     "Core/Popup:ActionList",
     "Core/Popup:KeyboardNavigation",
     "Core/Popup:BaseComposition",
-    "Core/Popup:LongLocalizedItems"
+    "Core/Popup:LongLocalizedItems",
+    "Core/Popup:AccountPanel"
   ],
   "combinations": [
     "PopupList",
@@ -51,7 +52,7 @@ Alternatives: Tooltip, modal dialog (not implemented).
 
 Popup is a controlled or uncontrolled non-modal overlay. `Popup.Trigger` owns native button props and renders a native `button`; `Popup.Content` owns native div props and renders the portalled surface. Both are valid only below Popup. Popup exposes `open`, `defaultOpen`, `onOpenChange`, `closeOnEscape` and `closeOnOutsidePress`. Its root has no DOM node or ref.
 
-Trigger fixes `type="button"`, `aria-expanded` and `aria-controls`; Content owns its id and position. Trigger click first calls the consumer handler, then toggles unless cancelled. Content gets no implicit role and never moves focus. Escape and a programmatic close restore focus to Trigger; outside press and Tab close without restoration. The surface is portalled to body, starts 4px below the trigger, flips and clamps to viewport, and uses `--z-popover`.
+Trigger fixes `type="button"`, `aria-expanded` and `aria-controls`; Content owns its id and position. Trigger click first calls the consumer handler, then toggles unless cancelled. By default Content gets no implicit role and never moves focus. Escape and a programmatic close restore focus to Trigger; outside press and Tab close without restoration. The surface is portalled to body, starts 4px below the trigger, flips and clamps to viewport, and uses `--z-popover`.
 
 PopupList is the menu-specific composition: it owns `role="menu"`, focuses its first menu item on open, closes after menu activation with focus restoration, wraps Arrow keys and supports Home/End. Tab closes with normal flow. Generic Popup never supplies menu ARIA.
 
@@ -74,3 +75,26 @@ its child click handler first, then the wrapper handler, then toggles; preventDe
 stops subsequent steps. Child and public refs retain their lifecycle. Surfaces
 reposition on scroll, resize and geometry changes and clamp to the viewport.
 Menu-action dismissal only applies to the owning surface and honors cancellation.
+
+## Interactive content · 2026-12-15 · POPUP-009
+
+Expose the existing HoverAction mode via optional `interactiveContent` on
+Popup (default false). Trigger owns aria-haspopup="dialog" in this mode.
+Content owns role="dialog", tabIndex=-1 and nonmodal semantics. Supply a
+localized aria-label or aria-labelledby on Content. Missing names are errors.
+The existing div, portal, refs, native event order, scale, surface, shadow,
+viewport positioning and dismissal switches remain unchanged. No new variant
+of PopupList, menu keyboard behavior or visual arrow is introduced.
+
+Opening focuses the first enabled, visible tabbable descendant, including a
+disclosure summary, falling back to Content. Tab and Shift+Tab move freely
+between controls. Leaving the surface closes without redirecting focus.
+Escape closes and restores trigger focus unless cancelled or disabled.
+A controlled programmatic close while focus is inside restores focus.
+Outside presses preserve the pointer destination. Activating a disclosure
+or another nested control does not close the surface. The consumer controls
+closure on a final action. Native horizontal rules separate content groups.
+
+AccountPanel exercises two disclosures, usage, separators and an action.
+Check keyboard opening, both Tab directions, escape, fallback, controlled
+close, localized naming and narrow viewports. No additional motion.

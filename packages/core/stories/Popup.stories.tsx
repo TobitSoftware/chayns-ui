@@ -1,3 +1,7 @@
+import { useState } from 'react';
+import Accordion from '../src/components/accordion/Accordion.js';
+import Progress from '../src/components/progress/Progress.js';
+import Button from '../src/components/button/Button.js';
 import { PopupRoot } from './docs/PopupRoot.js';
 import { PopupTrigger } from './docs/PopupTrigger.js';
 import { PopupContent } from './docs/PopupContent.js';
@@ -137,4 +141,50 @@ export const LongLocalizedItems: Story = {
       }
     />
   ),
+};
+
+function AccountPanelExample() {
+  const [open, setOpen] = useState(false);
+  return (
+    <Popup interactiveContent open={open} onOpenChange={setOpen}>
+      <Popup.Trigger className="chayns-button chayns-button--outline">Marketing</Popup.Trigger>
+      <Popup.Content aria-label="Konto und Nutzung">
+        <Accordion title="Workspace">
+          <Accordion.Content>Marketing</Accordion.Content>
+        </Accordion>
+        <Accordion title="Server">
+          <Accordion.Content>Studio Nord</Accordion.Content>
+        </Accordion>
+        <hr />
+        <strong>Nutzung</strong>
+        <Progress label="Du" value={25} />
+        <Progress label="Workspace" value={31} />
+        <Progress label="Server" value={42} />
+        <hr />
+        <Button variant="outline" onClick={() => setOpen(false)}>
+          Einstellungen
+        </Button>
+        <hr />
+        <Button variant="primary" onClick={() => setOpen(false)}>
+          Abmelden
+        </Button>
+      </Popup.Content>
+    </Popup>
+  );
+}
+AccountPanelExample.displayName = 'AccountPanelExample';
+export const AccountPanel: Story = {
+  render: AccountPanelExample,
+  play: async ({ canvasElement }) => {
+    const trigger = within(canvasElement).getByRole('button', { name: 'Marketing' });
+    await userEvent.click(trigger);
+    const panel = within(within(document.body).getByRole('dialog', { name: 'Konto und Nutzung' }));
+    await expect(panel.getAllByRole('separator')).toHaveLength(3);
+    await expect(panel.getByRole('button', { name: 'Workspace' })).toHaveFocus();
+    await userEvent.keyboard('{Enter}');
+    await userEvent.tab();
+    await expect(panel.getByRole('button', { name: 'Server' })).toHaveFocus();
+    await userEvent.keyboard('{Escape}');
+    await expect(trigger).toHaveFocus();
+  },
 };

@@ -31,3 +31,31 @@ import { Popup } from '@chayns-ui/core';
 ## Besonderheiten
 
 Escape und Außenklick schließen standardmäßig; beide Verhaltensweisen sind abschaltbar. Content wird in einem Portal positioniert. Das generische Popup setzt keinen Menüfokus und keine Menürolle: Für ein Aktionsmenü PopupList verwenden. Trigger- und Content-Props sowie Refs adressieren ihre jeweiligen nativen Elemente.
+
+Für mehrere Aufklapper, Nutzungsanzeigen und Aktionen `interactiveContent`
+setzen und der Fläche einen lokalisierten Namen geben. Der Fokus springt
+zum ersten bedienbaren Element, ersatzweise auf die Fläche selbst. Tab und
+Shift+Tab bewegen sich durch die Inhalte. Beim Verlassen schließt die Fläche.
+Escape setzt den Fokus zurück. Aktionen innerhalb der Fläche schließen diese
+nur auf Veranlassung der Anwendung, etwa über einen kontrollierten Open-State.
+Trennlinien lassen sich als native `hr` zwischen Gruppen einfügen.
+
+```tsx
+import { Accordion, Popup, Progress } from '@chayns-ui/core';
+import '@chayns-ui/core/popup.css';
+import '@chayns-ui/core/accordion.css';
+import '@chayns-ui/core/progress.css';
+
+<Popup interactiveContent>
+  <Popup.Trigger>Marketing</Popup.Trigger>
+  <Popup.Content aria-label="Konto">
+    <Accordion title="Workspace">
+      <Accordion.Content>Marketing</Accordion.Content>
+    </Accordion>
+    <hr />
+    <Progress label="Nutzung" value={25} />
+    <hr />
+    <a href="/settings">Einstellungen</a>
+  </Popup.Content>
+</Popup>;
+```

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
 import IconButton from '../icon-button/IconButton.js';
-import { PopupBase } from '../popup/Popup.js';
+import Popup from '../popup/Popup.js';
 import { TooltipBase } from '../tooltip/Tooltip.js';
 import type { HoverActionDefinition } from './HoverAction.types.js';
 
@@ -23,11 +23,9 @@ function HoverAction({ action }: { action: HoverActionDefinition }) {
   if (!action.popup) return button;
 
   return (
-    <PopupBase interactiveContent open={open} onOpenChange={setOpen}>
-      <PopupBase.Trigger asChild aria-haspopup="dialog">
-        {button}
-      </PopupBase.Trigger>
-      <PopupBase.Content aria-label={action.title}>
+    <Popup interactiveContent open={open} onOpenChange={setOpen}>
+      <Popup.Trigger asChild>{button}</Popup.Trigger>
+      <Popup.Content aria-label={action.title}>
         {open
           ? action.popup({
               close: () => {
@@ -36,8 +34,8 @@ function HoverAction({ action }: { action: HoverActionDefinition }) {
               },
             })
           : null}
-      </PopupBase.Content>
-    </PopupBase>
+      </Popup.Content>
+    </Popup>
   );
 }
 HoverAction.displayName = 'HoverAction';
