@@ -1,5 +1,11 @@
 # @chayns-ui/core
 
+## 0.24.0
+
+### Minor Changes
+
+- 2812e98: Add the optional `showAvatar` prop to MessageBubble to hide the avatar and its spacing while retaining identity props. Improve the Tabs remove affordance with a larger square hover area and colors adapted to active and inactive tabs.
+
 ## 0.23.1
 
 ### Patch Changes
