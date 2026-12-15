@@ -67,6 +67,15 @@ entry (60ms delay plus 160ms fade), and near-half opacity at 92ms.
 Check interrupted switches, immediate focus and selection, and Reduced Motion.
 No token or public API changes. No outstanding design review for this timing.
 
+## Underline width and alignment — 2026-12-15
+
+READY for the user-requested full-width bar with a centered, width-limited
+panel. The specification reuses the 48rem Storybook reference for the panel
+limit and the existing Underline spacing. The change follows the user's
+layout correction. See Underline for wide layout and ScrollableWithoutScrollbar
+for narrow layout, reachability and focus. Selection and Reduced Motion follow
+the existing contract.
+
 ## Centered focus and exit endpoint correction — 2026-10-07
 
 READY for the user's shorter centered focus and stable outgoing fade. The

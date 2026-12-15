@@ -154,6 +154,17 @@ props, token geometry, native events and focus ownership remain unchanged. The
 [icon rule review](../icon-rule-review-2026-10-06.md) records owner-specific findings
 and consumer-content boundaries.
 
+## Underline width and alignment — 2026-12-15
+
+The user requests a full-width Underline tab bar above a narrower panel.
+The bar spans the Tabs root. The tabs are centered when they fit in the
+scrolling area, with the existing space for scroll and Add controls.
+When they overflow, alignment starts at the inline edge so the first tab
+remains reachable. Panels share the existing grid cell and are centered
+at up to 48rem, reusing the previous Storybook example width as the panel
+limit. At narrower widths the panels shrink to the available space.
+The root's parent defines the available width.
+
 ## Underline focus and dark contrast correction — 2026-10-07
 
 Confirmed user reference: the supplied pseudo-element CSS replaces the original

@@ -98,5 +98,6 @@ body {
 }
 
 .chayns-storybook-example-tabs--underline {
+  max-inline-size: none;
   background: var(--surface);
 }

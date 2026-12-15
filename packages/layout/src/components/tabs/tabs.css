@@ -229,6 +229,7 @@
   }
 
   .chayns-tabs--underline .chayns-tabs__list {
+    justify-content: safe center;
     gap: var(--k30);
     block-size: auto;
     overflow-y: hidden;
@@ -331,6 +332,10 @@
   }
 
   .chayns-tabs--underline .chayns-tabs__panel {
+    box-sizing: border-box;
+    justify-self: center;
+    inline-size: 100%;
+    max-inline-size: 48rem;
     border: 0;
     background: transparent;
   }
