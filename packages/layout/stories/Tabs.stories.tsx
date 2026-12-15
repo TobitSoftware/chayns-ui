@@ -361,6 +361,9 @@ export const ScrollableWithoutScrollbar: Story = {
       );
       await userEvent.click(first);
       list.scrollLeft = list.scrollWidth - list.clientWidth - 40;
+      // The right button was already visible at the start. Wait for the left
+      // button to mount and the list to compensate for its width before clicking.
+      await controls.findByRole('button', { name: 'Scroll left' });
       await waitFor(
         async () =>
           await expect(controls.getByRole('button', { name: 'Scroll right' })).toBeVisible(),
