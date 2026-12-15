@@ -179,7 +179,23 @@ test('implemented examples still undergo actual public-type checking', async (t)
   });
   await mkdir(resolve(root, 'packages/core/stories'), { recursive: true });
   await symlink(resolve(repository, 'node_modules'), resolve(root, 'node_modules'), 'dir');
+  for (const name of ['core', 'layout', 'business']) {
+    const directory = resolve(root, 'packages', name);
+    await mkdir(directory, { recursive: true });
+    await writeFile(
+      resolve(directory, 'package.json'),
+      JSON.stringify({
+        name: `@chayns-ui/${name}`,
+        exports: name === 'core' ? { './example.css': './dist/example.css' } : {},
+      }),
+    );
+  }
+  const typedUsage = usage.replace(
+    '<Example />;',
+    "import '@chayns-ui/core/example.css';\n<Example />;",
+  );
   await Promise.all([
+    writeFile(resolve(root, 'docs/03-components/example/example-usage.md'), typedUsage),
     writeFile(
       resolve(root, 'packages/core/stories/Example.stories.tsx'),
       "import 'example/example-usage.md?raw';\nexport const Basic: object = {};\n",
@@ -212,7 +228,7 @@ test('implemented examples still undergo actual public-type checking', async (t)
 
   await writeFile(
     resolve(root, 'docs/03-components/example/example-usage.md'),
-    usage.replace('<Example />;', '<Example illegal />;'),
+    typedUsage.replace('<Example />;', '<Example illegal />;'),
   );
   const invalid = check(root);
   assert.notEqual(invalid.status, 0);
