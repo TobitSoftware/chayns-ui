@@ -14,6 +14,17 @@ const buttonPadding = cssVar('--btn-py');
 
 `baseline.css` (also exported as `token.css`) includes the scale, motion, color and font stylesheets. It loads Roboto 300/400/500/700 and Font Awesome 7 from `https://api.chayns-static.space` and sets the inherited root font family and body size (S 12.6px, M 14px, L 15.75px). Applications with a Content Security Policy include the CDN in `style-src` and `font-src`. `fonts.css` alone registers the fonts without setting the document size. Their individual exports are available for selective use. Load component CSS separately.
 
+The baseline also applies global native scrollbar styles. On hover-capable devices
+outside forced-colors mode, thin scrollbars are transparent until the scroll
+container is hovered or contains focus, then use native system colors. Devices
+with a coarse pointer, including hybrid touch devices, and forced-colors modes
+retain native scrollbar appearance. The document scrollbar becomes visible
+when the pointer is over the page or focus is within it.
+`scrollbar-gutter: stable` reserves space for classic scrollbars, including on
+`overflow: auto` elements without overflow and `overflow: hidden` elements.
+Overlay scrollbars do not reserve space; unsupported browsers keep their native
+behavior. Component styles that explicitly hide scrollbars still take precedence.
+
 The application sets the returned CSS variables and one of `.theme-light`, `.theme-dark`, or
 `.theme-auto` on `html`. `.theme-auto` uses `prefers-color-scheme` to select Light or Dark mode.
 It can be combined with `.theme-high-contrast` and `.theme-color-deficiency` like the explicit

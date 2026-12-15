@@ -1,0 +1,23 @@
+@layer chayns.components {
+  :where(*) {
+    scrollbar-gutter: stable;
+  }
+
+  @media (hover: hover) and (forced-colors: none) {
+    :where(*) {
+      scrollbar-width: thin;
+      scrollbar-color: transparent transparent;
+    }
+
+    :where(*):where(:hover, :focus-within) {
+      scrollbar-color: auto;
+    }
+
+    @media (any-pointer: coarse) {
+      :where(*) {
+        scrollbar-width: auto;
+        scrollbar-color: auto;
+      }
+    }
+  }
+}

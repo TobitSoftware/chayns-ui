@@ -186,6 +186,26 @@ Vollständige S/M/L-Zuordnung in `density.md`, ohne unbestätigte Werte. Status:
 
 Öffentliche Policy für direkte Consumer-Overrides. Status: **OPEN**, sofern der Registereintrag nicht konkreter wird.
 
+## Global native scrollbars — 2026-12-15
+
+The user supplied the `.ds-scroll` hover/focus and stable-gutter reference. The
+global baseline applies `scrollbar-gutter: stable` to all elements, including
+`overflow: hidden` and not-yet-overflowing `overflow: auto` containers. Native
+overlay scrollbars do not reserve space. On hover-capable devices outside
+forced-colors mode, `scrollbar-width: thin` and transparent scrollbar colors
+hide the scrollbar until the container is hovered or contains focus. At that
+point `scrollbar-color: auto` uses native system colors instead of the supplied
+low-contrast `--border`; this and native appearance on touch/forced-colors
+devices were explicitly confirmed by the user. Any coarse pointer restores the
+native appearance, including on hybrid devices. On the document element, hover
+means hovering anywhere in the viewport and focus-within includes page focus.
+Browsers without support retain their native behavior. Component-specific
+hidden-scrollbar rules retain precedence. No list-specific `both-edges` or
+padding is imposed globally. No transitions or new design tokens are introduced.
+The `Tokens/Scrollbars:NativeScrollbars` story exercises a scrollable region,
+focus, hover, scrolling and stable content width. Manual device, theme and
+forced-colors checks remain required.
+
 ## Component-specific token catalogue
 
 Vollständige Liste ausdrücklich definierter Component-specific Tokens. Status: **TECH REVIEW**.
