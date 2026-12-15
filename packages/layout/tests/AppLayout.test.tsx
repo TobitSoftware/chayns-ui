@@ -1,7 +1,7 @@
 import { createRef } from 'react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { Badge } from '@chayns-ui/core';
+import { Badge, SplitButton } from '@chayns-ui/core';
 import { describe, expect, it, vi } from 'vitest';
 import { AppLayout } from '../src/components/app-layout/AppLayout.js';
 
@@ -30,6 +30,145 @@ function Example({
   );
 }
 describe('AppLayout', () => {
+  it('places a controlled split button before navigation items and preserves its primary action', async () => {
+    const user = userEvent.setup();
+    const primaryClick = vi.fn();
+    const alternativeClick = vi.fn();
+    const button = (
+      <SplitButton
+        data-testid="split"
+        icon="fa-plus"
+        items={[{ icon: 'fa-clock', onClick: alternativeClick, text: 'Later' }]}
+        onClick={primaryClick}
+        variant="primary"
+      >
+        Create
+      </SplitButton>
+    );
+    const renderLayout = (collapsed: boolean) => (
+      <AppLayout collapsed={collapsed}>
+        <AppLayout.Navigation aria-label="Main" splitButton={button}>
+          <AppLayout.Navigation.Item label="Inbox" />
+        </AppLayout.Navigation>
+      </AppLayout>
+    );
+    const { rerender } = render(renderLayout(false));
+    const navigation = screen.getByRole('navigation', { name: 'Main' });
+    const split = screen.getByTestId('split');
+    expect(navigation.firstElementChild).toContainElement(split);
+    const [primary, trigger] = screen.getAllByRole('button', { name: 'Create' });
+    await user.click(trigger!);
+    expect(screen.getByRole('menuitem', { name: 'Later' })).toHaveFocus();
+    rerender(renderLayout(true));
+    expect(primary).toHaveFocus();
+    expect(screen.queryByRole('menu')).not.toBeInTheDocument();
+    expect(screen.getAllByRole('button', { name: 'Create' })).toEqual([primary]);
+    await user.click(primary!);
+    expect(primaryClick).toHaveBeenCalledOnce();
+    rerender(renderLayout(false));
+    await user.click(screen.getAllByRole('button', { name: 'Create' })[1]!);
+    await user.click(screen.getByRole('menuitem', { name: 'Later' }));
+    expect(alternativeClick).toHaveBeenCalledOnce();
+  });
+
+  it('requires an icon in the navigation split button slot', () => {
+    expect(() =>
+      render(
+        <AppLayout>
+          <AppLayout.Navigation
+            splitButton={
+              <SplitButton items={[]} variant="primary">
+                Create
+              </SplitButton>
+            }
+          />
+        </AppLayout>,
+      ),
+    ).toThrow('AppLayout.Navigation splitButton requires a SplitButton with an icon.');
+  });
+
+  it('rejects a ghost navigation split button because its sidebar contrast is insufficient', () => {
+    expect(() =>
+      render(
+        <AppLayout>
+          <AppLayout.Navigation
+            splitButton={
+              <SplitButton icon="fa-plus" items={[]} variant="ghost">
+                Create
+              </SplitButton>
+            }
+          />
+        </AppLayout>,
+      ),
+    ).toThrow('AppLayout.Navigation does not support a ghost SplitButton.');
+  });
+
+  it('uses the collapse toggle as fallback when the focused split button becomes disabled', async () => {
+    const user = userEvent.setup();
+    const fallback = vi.fn();
+    const firstRef = createRef<HTMLDivElement>();
+    const nextRef = createRef<HTMLDivElement>();
+    const layout = (
+      collapsed: boolean,
+      disabled: boolean,
+      ref: typeof firstRef,
+      showToggle = true,
+    ) => (
+      <AppLayout collapsed={collapsed} ref={ref}>
+        <AppLayout.Navigation
+          splitButton={
+            <SplitButton
+              disabled={disabled}
+              icon="fa-plus"
+              items={[{ icon: 'fa-clock', text: 'Later', onClick: vi.fn() }]}
+              onCollapseFocusFallback={fallback}
+              variant="primary"
+            >
+              Create
+            </SplitButton>
+          }
+        />
+        {showToggle ? (
+          <AppLayout.CollapseToggle collapseLabel="Collapse" expandLabel="Expand" />
+        ) : null}
+      </AppLayout>
+    );
+    const { rerender } = render(layout(false, false, firstRef));
+    expect(firstRef.current).toHaveClass('chayns-app-layout');
+    await user.click(screen.getAllByRole('button', { name: 'Create' })[1]!);
+    expect(screen.getByRole('menuitem', { name: 'Later' })).toHaveFocus();
+    rerender(layout(true, true, nextRef));
+    expect(fallback).toHaveBeenCalledOnce();
+    expect(screen.getByRole('button', { name: 'Expand' })).toHaveFocus();
+    expect(screen.getByRole('button', { name: 'Create' })).toBeDisabled();
+    expect(firstRef.current).toBeNull();
+    expect(nextRef.current).toHaveClass('chayns-app-layout');
+
+    rerender(layout(false, false, nextRef, false));
+    await user.click(screen.getAllByRole('button', { name: 'Create' })[1]!);
+    rerender(layout(true, true, nextRef, false));
+    expect(fallback).toHaveBeenCalledTimes(2);
+    expect(document.body).toHaveFocus();
+  });
+
+  it('does not animate the sidebar when reduced motion is requested', async () => {
+    const user = userEvent.setup();
+    vi.stubGlobal(
+      'matchMedia',
+      vi.fn(() => ({ matches: true })),
+    );
+    try {
+      render(<Example />);
+      const root = document.querySelector<HTMLElement>('.chayns-app-layout')!;
+      const animate = vi.fn();
+      Object.defineProperty(root, 'animate', { value: animate });
+      await user.click(screen.getByRole('button', { name: 'Einklappen' }));
+      expect(animate).not.toHaveBeenCalled();
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it('renders named semantic parts', () => {
     render(<Example />);
     expect(screen.getByRole('navigation', { name: 'Hauptnavigation' })).toBeInTheDocument();

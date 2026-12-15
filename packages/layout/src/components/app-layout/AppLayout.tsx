@@ -6,11 +6,13 @@ import {
   isValidElement,
   useContext,
   useId,
+  useImperativeHandle,
   useLayoutEffect,
   useRef,
   useState,
 } from 'react';
 import type { ComponentPropsWithRef, ReactNode, Ref } from 'react';
+import { SplitButton } from '@chayns-ui/core';
 import type {
   AppLayoutCollapseToggleProps,
   AppLayoutContentProps,
@@ -26,6 +28,7 @@ import AppLayoutIcon from './app-layout-icon/AppLayoutIcon.js';
 
 interface LayoutState {
   collapsed: boolean;
+  focusCollapseToggle: () => void;
   toggle: () => void;
 }
 interface LayoutMotionSnapshot {
@@ -80,10 +83,16 @@ const Logo = forwardRef<HTMLImageElement, AppLayoutLogoProps>(function Logo(
   );
 });
 const Navigation = forwardRef<HTMLElement, AppLayoutNavigationProps>(function Navigation(
-  { children, className, ...props },
+  { children, className, splitButton, ...props },
   ref,
 ) {
-  useLayout('Navigation');
+  const { collapsed, focusCollapseToggle } = useLayout('Navigation');
+  if (splitButton && (splitButton.type !== SplitButton || !splitButton.props.icon)) {
+    throw new Error('AppLayout.Navigation splitButton requires a SplitButton with an icon.');
+  }
+  if (splitButton && Object.is(splitButton.props.variant, 'ghost')) {
+    throw new Error('AppLayout.Navigation does not support a ghost SplitButton.');
+  }
   return (
     <NavigationContext.Provider value="navigation">
       <nav
@@ -91,6 +100,17 @@ const Navigation = forwardRef<HTMLElement, AppLayoutNavigationProps>(function Na
         className={['chayns-app-layout__navigation', className].filter(Boolean).join(' ')}
         ref={ref}
       >
+        {splitButton ? (
+          <div className="chayns-app-layout__split-button">
+            {cloneElement(splitButton, {
+              collapsed,
+              onCollapseFocusFallback: () => {
+                splitButton.props.onCollapseFocusFallback?.();
+                focusCollapseToggle();
+              },
+            })}
+          </div>
+        ) : null}
         <ul className="chayns-app-layout__list">{children}</ul>
       </nav>
     </NavigationContext.Provider>
@@ -347,6 +367,10 @@ const Root = forwardRef<HTMLDivElement, AppLayoutProps>(function Root(
   const [internal, setInternal] = useState(defaultCollapsed);
   const rootElement = useRef<HTMLDivElement>(null);
   const motionSnapshot = useRef<LayoutMotionSnapshot | null>(null);
+  useImperativeHandle(ref, () => {
+    if (!rootElement.current) throw new Error('AppLayout root is not mounted.');
+    return rootElement.current;
+  }, []);
   const isCollapsed = collapsed ?? internal;
   const toggle = () => {
     const root = rootElement.current;
@@ -419,17 +443,29 @@ const Root = forwardRef<HTMLDivElement, AppLayoutProps>(function Root(
   const sidebarPartSet = new Set(sidebarParts);
   const firstSidebar = childParts.find((child) => sidebarPartSet.has(child));
   return (
-    <LayoutContext.Provider value={{ collapsed: isCollapsed, toggle }}>
+    <LayoutContext.Provider
+      value={{
+        collapsed: isCollapsed,
+        focusCollapseToggle: () => {
+          const toggles = rootElement.current?.querySelectorAll<HTMLButtonElement>(
+            '.chayns-app-layout__collapse:not(:disabled)',
+          );
+          if (!toggles) return;
+          for (const toggle of toggles) {
+            if (toggle.closest('[hidden], [inert]')) continue;
+            toggle.focus();
+            if (toggle.ownerDocument.activeElement === toggle) break;
+          }
+        },
+        toggle,
+      }}
+    >
       <div
         {...props}
         className={['chayns-app-layout', isCollapsed && 'chayns-app-layout--collapsed', className]
           .filter(Boolean)
           .join(' ')}
-        ref={(node) => {
-          rootElement.current = node;
-          if (typeof ref === 'function') ref(node);
-          else if (ref) ref.current = node;
-        }}
+        ref={rootElement}
       >
         {childParts.map((child) => {
           if (sidebarPartSet.has(child)) {

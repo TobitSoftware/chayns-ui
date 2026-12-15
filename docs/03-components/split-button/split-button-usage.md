@@ -43,4 +43,11 @@ dekorativen Schatten. Farb-/Icon-Feedback, Druckskalierung und Fokusring bleiben
 Buttons. Farben, Icon-Wechsel, Chevron-Rotation und Druck-/Klick-Effekt
 bleiben unverändert.
 
+Mit `collapsed` und einem verpflichtenden `icon` bleibt nur die runde
+Hauptaktion sichtbar; ihr Label bleibt als zugänglicher Name erhalten. Das Menü
+wird geschlossen und ist bis zum Ausklappen nicht erreichbar. Bei Fokus auf
+Menü oder Menüauslöser übernimmt die Hauptaktion den Fokus.
+Wird die Hauptaktion gleichzeitig deaktiviert, kann
+`onCollapseFocusFallback` stattdessen ein geeignetes Fokusziel wählen.
+
 Ein Primary-SplitButton zählt als die Primary-Aktion des Bereichs. Hauptaktion und Menüauslöser sind separate native Buttons mit gemeinsamem Disabled-Zustand. Native Root-Props und Ref gehören zum umgebenden Container; PopupList übernimmt Menübedienung und Fokus-Rückkehr.

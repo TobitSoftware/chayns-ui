@@ -1,4 +1,10 @@
-import type { Badge as CoreBadge, BadgeProps } from '@chayns-ui/core';
+import type {
+  Badge as CoreBadge,
+  BadgeProps,
+  ButtonIcon,
+  ButtonVariant,
+  SplitButtonProps,
+} from '@chayns-ui/core';
 import type { ComponentPropsWithRef, ReactElement, ReactNode } from 'react';
 
 export interface AppLayoutProps extends Omit<ComponentPropsWithRef<'div'>, 'children'> {
@@ -9,7 +15,12 @@ export interface AppLayoutProps extends Omit<ComponentPropsWithRef<'div'>, 'chil
 }
 export type AppLayoutHeaderProps = ComponentPropsWithRef<'header'>;
 export type AppLayoutLogoProps = ComponentPropsWithRef<'img'>;
-export type AppLayoutNavigationProps = ComponentPropsWithRef<'nav'>;
+export interface AppLayoutNavigationProps extends ComponentPropsWithRef<'nav'> {
+  /** A non-ghost SplitButton with an icon; the sidebar controls its collapsed state. */
+  splitButton?: ReactElement<
+    SplitButtonProps & { icon: ButtonIcon; variant: Exclude<ButtonVariant, 'ghost'> }
+  >;
+}
 export interface NavigationItemContent {
   /** Leading FontAwesome icon; content and routing remain application-owned. */
   icon?: `fa-${string}`;

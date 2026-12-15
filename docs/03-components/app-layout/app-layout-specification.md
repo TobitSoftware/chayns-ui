@@ -46,6 +46,31 @@ Alternatives: native page structure.
 
 AppLayout uses named composition only: `Header` owns header props, `Logo` owns decorative img props, `Navigation` owns nav props, `Navigation.Item` owns its anchor-or-button props, `Content` owns main props, `Footer` owns native footer props and `CollapseToggle` owns button props. The root owns controlled/uncontrolled `collapsed`, `defaultCollapsed` and `onCollapsedChange` state.
 
+`Navigation` accepts an optional `splitButton` slot containing a Core `SplitButton`
+with an icon. It renders before the item list and fills the navigation width.
+AppLayout controls its `collapsed` state; the Core contract defines its native
+controls, icon-only state, popup dismissal and focus. The button follows the
+sidebar's existing spring-driven width change; Reduced Motion removes the
+animation. The Bodywork URL returned HTTP 404 on 2026-12-15; the user confirmed
+the existing Core Button/IconButton visuals and AppLayout motion as the reference.
+Storybook evidence: `Layout/AppLayout:NavigationSplitButton`.
+If the SplitButton is disabled in the same update that removes focused secondary
+content, AppLayout invokes the consumer's optional `onCollapseFocusFallback`
+first and then focuses an enabled CollapseToggle if one exists; otherwise it
+sets no replacement focus.
+
+For the navigation SplitButton only, the primary action is inline-start aligned.
+Its icon keeps the same inline position during sidebar motion and is centered in
+the final collapsed circle. Both halves of the `primary` variant use
+`color-mix(in srgb, var(--on-accent) 12%, transparent)` and `--on-accent`;
+outline and danger retain their existing colors. `ghost` is rejected in this
+slot: its existing text color has insufficient contrast on the default accent
+background. Hover does not change color,
+brightness, shadow or position, while the existing Regular-to-Solid icon change
+remains. Press, disabled, focus and reduced-motion behavior are unchanged. This
+is a user-confirmed correction on 2026-12-15; Bodywork returned HTTP 404 that
+day. Storybook evidence: `Layout/AppLayout:NavigationSplitButton`.
+
 Navigation.Item has a required `label` for its own native action, optional `isHidden` to omit it entirely, and optional `children` containing recursive Navigation.Item elements. Items with children expose a separately labelled disclosure button; every disclosure starts closed and independent branches may remain open together. An `href` renders a link, otherwise Item renders a button. `isActive` sets `aria-current="page"`. The label supplies a native `title` unless the consumer provides one; rich ReactNode labels use their text content when available. Logo defaults to `alt=""`; collapsed labels remain accessible. Parts outside their documented parent throw in development.
 
 Navigation.Item optionally accepts `badge`, containing the existing Core `Badge`. It remains after the label at the inline end of the item; for expandable items it precedes the separate disclosure control. The supplied Badge owns its content, tone and accessible semantics; AppLayout disables its decorative hover effect. Both sidebar states use the compact count geometry: minimum `--k18` square, `--k4` inline padding, `--fs-caption`, weight 700 and the existing Badge pill radius. A single digit is round; longer content forms a pill. In the collapsed sidebar the Badge moves to the item's upper-end corner and extends `--k3` past its edge, while remaining inside the visible sidebar; content too wide for the item is visually ellipsized without changing its accessible text. Its position follows a straight path between both states with the existing AppLayout spring using `transform` only; the label retains its inline-start position while it is hidden and revealed. Reduced motion removes the transition. Nested Navigation.Items use the same contract. Storybook evidence: `Layout/AppLayout:NavigationBadges`.

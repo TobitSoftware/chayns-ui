@@ -13,6 +13,23 @@
     border-end-end-radius: 0 !important;
   }
 
+  .chayns-split-button--collapsed .chayns-split-button__primary {
+    flex: none;
+    inline-size: calc(1.1em + 2 * var(--btn-py));
+    block-size: calc(1.1em + 2 * var(--btn-py));
+    padding: 0;
+    border-radius: 50% !important;
+  }
+
+  .chayns-split-button--collapsed .chayns-split-button__label {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
   .chayns-split-button__trigger {
     display: inline-flex;
     align-items: center;

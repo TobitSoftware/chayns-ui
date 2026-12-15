@@ -1,4 +1,6 @@
 @import url('@chayns-ui/core/icon.css');
+@import url('@chayns-ui/core/button.css');
+@import url('@chayns-ui/core/split-button.css');
 
 @layer chayns.components {
   .chayns-app-layout {
@@ -64,6 +66,61 @@
     min-block-size: 0;
     overflow: hidden auto;
     padding: 0 0 var(--sp-2);
+  }
+
+  .chayns-app-layout__split-button {
+    min-inline-size: 0;
+    margin-block-end: var(--sp-2);
+  }
+
+  .chayns-app-layout__split-button .chayns-split-button {
+    display: flex;
+    inline-size: 100%;
+  }
+
+  .chayns-app-layout__split-button .chayns-split-button__primary {
+    flex: 1 1 0;
+    justify-content: flex-start;
+    min-inline-size: calc(1.1em + 2 * var(--btn-py));
+    padding-inline-start: calc(var(--btn-py) + 0.05em);
+    text-align: start;
+  }
+
+  .chayns-app-layout__split-button .chayns-split-button--collapsed .chayns-split-button__primary {
+    flex: none;
+    inline-size: max(calc(1.1em + 2 * var(--btn-py)), calc(100% - 2 * var(--k14) - 1em - 1px));
+    padding-inline-start: calc(var(--btn-py) + 0.05em);
+  }
+
+  .chayns-app-layout__split-button .chayns-button--primary:not(:disabled, :active) {
+    background: color-mix(in srgb, var(--on-accent) 12%, transparent);
+    color: var(--on-accent);
+  }
+
+  @media (hover: hover) {
+    .chayns-app-layout__split-button .chayns-button:hover:not(:disabled, :active) {
+      filter: none;
+      transform: none;
+    }
+
+    .chayns-app-layout__split-button .chayns-button:hover:not(:disabled, :active, :focus-visible) {
+      box-shadow: none;
+    }
+
+    .chayns-app-layout__split-button
+      .chayns-button--primary:hover:not(:disabled, :active, :focus-visible) {
+      box-shadow: var(--shadow-btn);
+    }
+
+    .chayns-app-layout__split-button .chayns-button--outline:hover:not(:disabled, :active) {
+      background: var(--surface);
+      color: var(--accent);
+    }
+
+    .chayns-app-layout__split-button .chayns-button--danger:hover:not(:disabled, :active) {
+      background: var(--danger-bg);
+      color: var(--on-danger);
+    }
   }
 
   .chayns-app-layout__list {

@@ -8,8 +8,8 @@ import { AppLayoutFooterItem } from './docs/AppLayoutFooterItem.js';
 import { AppLayoutCollapseToggle } from './docs/AppLayoutCollapseToggle.js';
 import usage from '../../../docs/03-components/app-layout/app-layout-usage.md?raw';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, userEvent, waitFor, within } from 'storybook/test';
-import { Badge } from '@chayns-ui/core';
+import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
+import { Badge, BUTTON_VARIANTS, SplitButton } from '@chayns-ui/core';
 
 import { AppLayout } from '../src/components/app-layout/AppLayout.js';
 
@@ -38,6 +38,141 @@ const meta = {
 
 export default meta;
 type Story = StoryObj<typeof meta>;
+
+export const NavigationSplitButton: Story = {
+  args: { children: null },
+  decorators: [
+    (Story) => (
+      <div className="chayns-storybook-example-layout">
+        <Story />
+      </div>
+    ),
+  ],
+  render: (args) => (
+    <AppLayout {...args}>
+      <AppLayout.Header>
+        <AppLayout.Logo src={logo} />
+      </AppLayout.Header>
+      <AppLayout.Navigation
+        aria-label="Application navigation"
+        splitButton={
+          <SplitButton
+            icon="fa-plus"
+            items={[{ icon: 'fa-clock', text: 'Schedule', onClick: fn() }]}
+            variant="primary"
+          >
+            Create
+          </SplitButton>
+        }
+      >
+        <AppLayout.Navigation.Item icon="fa-inbox" label="Inbox" />
+      </AppLayout.Navigation>
+      <AppLayout.Footer>
+        <AppLayout.CollapseToggle
+          collapseLabel="Collapse navigation"
+          expandLabel="Expand navigation"
+        />
+      </AppLayout.Footer>
+      <AppLayout.Content>Workspace</AppLayout.Content>
+    </AppLayout>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const navigation = canvas.getByRole('navigation', { name: 'Application navigation' });
+    const [primary, trigger] = within(navigation).getAllByRole('button', { name: 'Create' });
+    const split = primary!.parentElement!;
+    const icon = primary!.querySelector<HTMLElement>('.chayns-icon')!;
+    const expectedBackground = document.createElement('span');
+    expectedBackground.style.background = 'color-mix(in srgb, var(--on-accent) 12%, transparent)';
+    navigation.appendChild(expectedBackground);
+    const background = getComputedStyle(expectedBackground).backgroundColor;
+    expectedBackground.remove();
+    await expect(getComputedStyle(primary!).backgroundColor).toBe(background);
+    await expect(getComputedStyle(trigger!).backgroundColor).toBe(background);
+    const expandedWidth = primary!.getBoundingClientRect().width;
+    const iconOffset = icon.getBoundingClientRect().left - primary!.getBoundingClientRect().left;
+    await expect(navigation.firstElementChild).toContainElement(split);
+    await expect(
+      Math.abs(split.getBoundingClientRect().width - navigation.clientWidth),
+    ).toBeLessThan(1);
+    await userEvent.click(trigger!);
+    await expect(within(document.body).getByRole('menuitem', { name: 'Schedule' })).toBeVisible();
+    await userEvent.click(canvas.getByRole('button', { name: 'Collapse navigation' }));
+    await expect(within(document.body).queryByRole('menu')).not.toBeInTheDocument();
+    await expect(within(navigation).getAllByRole('button', { name: 'Create' })).toHaveLength(1);
+    await expect(primary!.getBoundingClientRect().width).toBeLessThanOrEqual(expandedWidth + 1);
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const animation = canvasElement.querySelector('.chayns-app-layout')?.getAnimations()[0];
+      await expect(animation).toBeDefined();
+      animation!.pause();
+      animation!.currentTime = 0;
+      const startWidth = primary!.getBoundingClientRect().width;
+      animation!.currentTime = Number(animation!.effect!.getTiming().duration) * 0.2;
+      const intermediateWidth = primary!.getBoundingClientRect().width;
+      await expect(Math.abs(startWidth - expandedWidth)).toBeLessThan(1);
+      await expect(intermediateWidth).toBeLessThan(startWidth);
+      await expect(
+        Math.abs(
+          icon.getBoundingClientRect().left - primary!.getBoundingClientRect().left - iconOffset,
+        ),
+      ).toBeLessThan(1);
+      animation!.finish();
+    }
+    await waitFor(async () => {
+      const bounds = primary!.getBoundingClientRect();
+      await expect(Math.abs(bounds.width - bounds.height)).toBeLessThan(1);
+      await expect(
+        Math.abs(icon.getBoundingClientRect().left - bounds.left - iconOffset),
+      ).toBeLessThan(1);
+    });
+    const collapsedWidth = primary!.getBoundingClientRect().width;
+    await userEvent.click(canvas.getByRole('button', { name: 'Expand navigation' }));
+    await expect(within(navigation).getAllByRole('button', { name: 'Create' })).toHaveLength(2);
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const animation = canvasElement.querySelector('.chayns-app-layout')?.getAnimations()[0];
+      await expect(animation).toBeDefined();
+      animation!.pause();
+      animation!.currentTime = 0;
+      const startWidth = primary!.getBoundingClientRect().width;
+      animation!.currentTime = Number(animation!.effect!.getTiming().duration) * 0.2;
+      const intermediateWidth = primary!.getBoundingClientRect().width;
+      await expect(startWidth).toBeGreaterThanOrEqual(collapsedWidth - 1);
+      await expect(intermediateWidth).toBeGreaterThan(startWidth);
+      await expect(
+        Math.abs(
+          icon.getBoundingClientRect().left - primary!.getBoundingClientRect().left - iconOffset,
+        ),
+      ).toBeLessThan(1);
+      animation!.finish();
+    }
+  },
+};
+
+export const NavigationSplitButtonHover: Story = {
+  args: { children: null },
+  render: () => (
+    <div className="chayns-storybook-example-layout">
+      <AppLayout>
+        {BUTTON_VARIANTS.filter((variant) => variant !== 'ghost').map((variant) => (
+          <AppLayout.Navigation
+            aria-label={variant}
+            key={variant}
+            splitButton={
+              <SplitButton
+                icon="fa-plus"
+                items={[{ icon: 'fa-clock', text: 'Schedule', onClick: fn() }]}
+                variant={variant}
+              >
+                Create
+              </SplitButton>
+            }
+          />
+        ))}
+        <AppLayout.Content>Workspace</AppLayout.Content>
+      </AppLayout>
+    </div>
+  ),
+};
 
 export const MailWorkspace: Story = {
   args: { children: null },

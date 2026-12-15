@@ -35,6 +35,25 @@
 ---
 # SplitButton — Component Specification
 
+## Collapsed mode — 2026-12-15
+
+The optional controlled `collapsed` boolean defaults to false. When true, `icon`
+is required and only the primary action is visually shown as the round existing
+IconButton style. Its label remains the accessible name, its native button,
+handler and disabled state remain unchanged, and the secondary action is
+unavailable. The popup closes on collapse. If focus was on its trigger or in its
+menu, focus moves to the primary action; otherwise focus is not moved. On
+expansion the regular SplitButton returns. AppLayout controls this mode in its
+navigation slot; the parent owns width motion. With Reduced Motion it changes
+immediately. Bodywork returned HTTP 404 on 2026-12-15; the user confirmed existing
+SplitButton and IconButton visuals as the reference. Storybook evidence:
+`Layout/AppLayout:NavigationSplitButton`.
+
+When the same update disables the primary action, it cannot receive focus. In
+this case the optional `onCollapseFocusFallback` callback runs only if the
+removed trigger or menu had focus; without a callback no replacement focus is
+set. AppLayout uses this callback to focus its enabled CollapseToggle.
+
 READY correction, BUTTON-024 (2026-12-09): all variants match Ghost outer
 height and width for identical content/density. The text half uses the shared
 Ghost padding; Outline paints the border inside both halves without affecting layout.

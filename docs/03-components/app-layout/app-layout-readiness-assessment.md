@@ -1,5 +1,59 @@
 # AppLayout — Component Implementation Readiness Gate
 
+## Navigation SplitButton appearance correction — 2026-12-15
+
+**READY** for the user-confirmed sidebar-specific correction: the primary
+action's icon and text start at the inline-start edge; the icon stays in place
+as the sidebar changes width and is centered in the final collapsed circle.
+Only the `primary` variant uses
+`color-mix(in srgb, var(--on-accent) 12%, transparent)` for both halves, with
+the existing `--on-accent` foreground. Outline and danger retain their colors.
+The user explicitly excluded `ghost` from the navigation slot after automated
+checking found a 1.65:1 text contrast on the default accent background; the slot
+rejects it rather than rendering an inaccessible combination.
+Hover must not change position, brightness, background, foreground or shadow;
+the existing Regular-to-Solid icon feedback remains on hover and press. Active,
+disabled, focus, menu and Reduced Motion behavior otherwise remain unchanged.
+
+Bodywork was unavailable on 2026-12-15 (HTTP 404); this correction is an explicit
+user decision. The existing IconButton size (`--btn-py` and `1.1em`) and icon
+width (`1em`) determine the inline inset; no new token is introduced.
+Storybook evidence: `Layout/AppLayout:NavigationSplitButton` verifies geometry and
+the specified background; `NavigationSplitButtonHover` exposes supported variants.
+Actual-pointer Chromium checks cover both actions of all supported variants. Manual
+keyboard, screenreader, contrast and visual accessibility checks remain required
+before release. No design-review point remains open for this correction.
+
+## SplitButton in navigation — 2026-12-15
+
+**READY** for the following user-confirmed extension: `Navigation` accepts an
+optional existing Core `SplitButton` in a `splitButton` slot before its items.
+The supplied icon is required. Expanded, the SplitButton fills the navigation
+width; collapsed, only the round primary icon action remains. Secondary actions
+are unavailable and an open menu closes. If focus was in the disappearing
+secondary control or menu, it moves to the primary action; otherwise focus
+remains unchanged. The SplitButton follows the sidebar width as it changes, with
+label and menu trigger hidden in the collapsed state. Reduced Motion switches
+without animation. Core's `collapsed` mode is authorized for this integration.
+If the SplitButton becomes disabled in the same update, the primary action
+cannot receive focus. The user confirmed that AppLayout instead focuses an
+available enabled CollapseToggle; if none exists, it does not set replacement
+focus. The user authorized an optional Core fallback-focus callback for this.
+
+Bodywork was checked on 2026-12-15 but returned HTTP 404. The user explicitly
+accepted the existing SplitButton and IconButton styles and AppLayout spring as
+the reference instead. Existing `--btn-py`, `--fs-body`, `--ctrl-h`, `--sp-2`,
+`--k14`, `--dur-spring` and `--spring-default` provide the size, spacing and
+motion mapping. `Layout/AppLayout:NavigationSplitButton` covers expanded and
+collapsed geometry, motion and popup integration; unit tests cover focus,
+disabled behavior and Reduced Motion. Manual keyboard, screenreader and visual
+accessibility checks remain required before release.
+No design-review point remains open for the confirmed scope.
+Before publishing this extension, the layout package's Core peer range must
+require a released Core version containing SplitButton's `collapsed` and
+`onCollapseFocusFallback` support; the current `>=0.24.0` range also permits
+older versions without that contract.
+
 ## Navigation label fade correction — 2026-12-10
 
 The user confirmed that labels start fading `--dur-micro` after collapse begins, rather than after `--dur-spring`. The existing `--dur-micro` transition duration and `--ease-exit` easing are unchanged; expansion remains immediate and reduced motion disables the animation. The footer reference checked 2026-11-26 remains applicable except for this user-confirmed timing correction. Storybook evidence: `Layout/AppLayout:NavigationBadges`. No unresolved design-review point remains.

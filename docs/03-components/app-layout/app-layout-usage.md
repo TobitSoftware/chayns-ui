@@ -22,11 +22,23 @@ Die Header-, Navigation- und Content-Parts unter AppLayout zusammensetzen. Navig
 import '@chayns-ui/layout/app-layout.css';
 import '@chayns-ui/core/badge.css';
 import { AppLayout } from '@chayns-ui/layout';
-import { Badge } from '@chayns-ui/core';
+import { Badge, SplitButton } from '@chayns-ui/core';
 
 <AppLayout>
   <AppLayout.Header>Meine Anwendung</AppLayout.Header>
-  <AppLayout.Navigation aria-label="Hauptnavigation">
+  <AppLayout.Navigation
+    aria-label="Hauptnavigation"
+    splitButton={
+      <SplitButton
+        icon="fa-plus"
+        items={[{ icon: 'fa-clock', text: 'Später erstellen', onClick: schedule }]}
+        onClick={save}
+        variant="primary"
+      >
+        Erstellen
+      </SplitButton>
+    }
+  >
     <AppLayout.Navigation.Item
       href="/projects"
       label="Projekte"
@@ -49,3 +61,7 @@ import { Badge } from '@chayns-ui/core';
 Die Anwendung liefert Ziele und `isActive`. Ohne `href` ist ein Navigation.Item eine Aktion oder ein Disclosure für Untereinträge. `Footer.Item` verwendet dieselbe Link-/Button-API im Footer; dort wird das Label als zugänglicher Name und natives `title` bereitgestellt, visuell erscheint nur das optionale Icon. `isHidden` blendet ein Item unabhängig vom Zustand vollständig aus. Footer-Items stehen ausgefahren nebeneinander und eingeklappt untereinander; der CollapseToggle wechselt vom rechten Rand unter die Items. `onCollapsedChange` meldet beide Richtungen. `collapsed` steuert kontrolliert, `defaultCollapsed` setzt den Anfangszustand. Ein CollapseToggle benötigt lokalisierte `expandLabel`-/`collapseLabel`-Texte. Routing und Persistenz bleiben in der Anwendung.
 
 Ein optionales `badge` enthält eine Core-`Badge`. Die Anwendung verantwortet Inhalt, Farbe und Accessible Name; AppLayout deaktiviert deren Hover-Effekt und stellt sie in beiden Sidebar-Zuständen kompakt dar. Einzelne Ziffern erscheinen rund, längere Inhalte als Kapsel. Im eingeklappten Zustand werden zu breite Inhalte visuell gekürzt, bleiben aber für Screenreader vollständig erhalten.
+
+Der optionale `splitButton`-Slot zeigt vor den Navigationseinträgen einen Core-`SplitButton` mit verpflichtendem Icon. AppLayout steuert dessen eingeklappten Zustand: Dann bleibt nur die Hauptaktion sichtbar und die weiteren Aktionen sind erst nach dem Ausklappen wieder erreichbar. Ein geöffnetes Menü wird geschlossen; liegt der Fokus auf dessen Auslöser oder Inhalt, wechselt er zur Hauptaktion. Wird diese gleichzeitig deaktiviert, übernimmt stattdessen ein verfügbarer CollapseToggle den Fokus.
+
+Die Hauptaktion ist linksbündig und ihr Icon bleibt beim Ein- und Ausklappen an derselben Stelle. Die `primary`-Variante erhält auf der Sidebar einen transparenten `--on-accent`-Hintergrund. Beim Hover ändern sich ausschließlich die Icon-Gewichte; `outline` und `danger` behalten ihre Farben. `ghost` ist im Slot wegen unzureichenden Kontrasts nicht zulässig.

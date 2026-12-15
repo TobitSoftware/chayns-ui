@@ -3,6 +3,23 @@
 - Component Specification: `split-button-specification.md`
 - Gate Result: READY
 
+READY extension 2026-12-15: the user authorized the controlled `collapsed`
+mode documented in the specification for AppLayout's navigation. It requires an
+icon, retains the primary native action and accessible label, closes the popup,
+and transfers focus only from the disappearing secondary trigger or menu. Existing
+SplitButton/IconButton geometry and styles and AppLayout's spring are the
+user-confirmed reference after Bodywork returned HTTP 404. Reduced Motion switches
+immediately. `Layout/AppLayout:NavigationSplitButton` is the required Storybook
+evidence; focus transfer and disabled behavior are covered by unit tests. Manual
+keyboard, screenreader and visual accessibility checks remain required before
+release. No design-review point remains open.
+
+The user additionally confirmed that simultaneous collapse and disabling moves
+focus from the disappearing secondary control or menu to an available enabled
+AppLayout CollapseToggle. The optional `onCollapseFocusFallback` callback
+provides this behavior without coupling Core to Layout; without a fallback,
+no replacement focus is set.
+
 READY correction 2026-12-09, BUTTON-024: every variant matches Ghost height
 and width through shared Button padding and Outline border compensation.
 Joined geometry, native owners, focus and popup behavior remain unchanged.

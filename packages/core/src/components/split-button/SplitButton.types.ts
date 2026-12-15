@@ -16,4 +16,8 @@ export interface SplitButtonProps extends Omit<
   disabled?: boolean;
   /** Suppresses hover translation on both controls, preserving press scaling. */
   disableHoverLift?: boolean;
+  /** Shows only the primary icon action; requires an icon. */
+  collapsed?: boolean;
+  /** Called when collapse removes focused secondary content and the primary is disabled. */
+  onCollapseFocusFallback?: () => void;
 }
