@@ -1,5 +1,22 @@
 # AppLayout — Component Implementation Readiness Gate
 
+## Navigation SplitButton height and collapse radius — 2026-12-15
+
+**READY** for the user-requested correction: both SplitButton actions match the
+navigation items' `--ctrl-h` height, and the collapsed primary action is a
+`--ctrl-h` square. During collapse its outer radius remains pill-shaped, rather
+than becoming an ellipse as the width shrinks. The icon remains fixed and
+centered in the final circle. Long labels use the navigation's existing
+single-line ellipsis behavior while retaining their accessible text. The existing
+sidebar spring and Reduced Motion behavior remain unchanged.
+
+Bodywork was unavailable on 2026-12-15 (HTTP 404); this geometry is the user's
+explicit correction and reuses `--ctrl-h`, the existing pill radius and the
+existing item overflow behavior. Storybook evidence:
+`Layout/AppLayout:NavigationSplitButton`. Manual keyboard, screenreader and
+visual accessibility checks remain required before release. No design-review
+point remains open for this correction.
+
 ## Navigation SplitButton appearance correction — 2026-12-15
 
 **READY** for the user-confirmed sidebar-specific correction: the primary
@@ -17,7 +34,8 @@ disabled, focus, menu and Reduced Motion behavior otherwise remain unchanged.
 
 Bodywork was unavailable on 2026-12-15 (HTTP 404); this correction is an explicit
 user decision. The existing IconButton size (`--btn-py` and `1.1em`) and icon
-width (`1em`) determine the inline inset; no new token is introduced.
+width (`1em`) originally determined the inline inset; the height correction
+above replaces the size with `--ctrl-h`. No new token is introduced.
 Storybook evidence: `Layout/AppLayout:NavigationSplitButton` verifies geometry and
 the specified background; `NavigationSplitButtonHover` exposes supported variants.
 Actual-pointer Chromium checks cover both actions of all supported variants. Manual

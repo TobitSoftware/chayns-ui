@@ -89,6 +89,10 @@ export const NavigationSplitButton: Story = {
     expectedBackground.remove();
     await expect(getComputedStyle(primary!).backgroundColor).toBe(background);
     await expect(getComputedStyle(trigger!).backgroundColor).toBe(background);
+    const item = within(navigation).getByRole('button', { name: 'Inbox' });
+    const itemHeight = item.getBoundingClientRect().height;
+    await expect(Math.abs(primary!.getBoundingClientRect().height - itemHeight)).toBeLessThan(1);
+    await expect(Math.abs(trigger!.getBoundingClientRect().height - itemHeight)).toBeLessThan(1);
     const expandedWidth = primary!.getBoundingClientRect().width;
     const iconOffset = icon.getBoundingClientRect().left - primary!.getBoundingClientRect().left;
     await expect(navigation.firstElementChild).toContainElement(split);
@@ -111,6 +115,10 @@ export const NavigationSplitButton: Story = {
       const intermediateWidth = primary!.getBoundingClientRect().width;
       await expect(Math.abs(startWidth - expandedWidth)).toBeLessThan(1);
       await expect(intermediateWidth).toBeLessThan(startWidth);
+      await expect(intermediateWidth).toBeGreaterThan(itemHeight);
+      await expect(getComputedStyle(primary!).borderTopLeftRadius).toBe('999px');
+      await expect(getComputedStyle(primary!).borderTopRightRadius).toBe('999px');
+      await expect(Math.abs(primary!.getBoundingClientRect().height - itemHeight)).toBeLessThan(1);
       await expect(
         Math.abs(
           icon.getBoundingClientRect().left - primary!.getBoundingClientRect().left - iconOffset,
@@ -121,6 +129,7 @@ export const NavigationSplitButton: Story = {
     await waitFor(async () => {
       const bounds = primary!.getBoundingClientRect();
       await expect(Math.abs(bounds.width - bounds.height)).toBeLessThan(1);
+      await expect(Math.abs(bounds.height - itemHeight)).toBeLessThan(1);
       await expect(
         Math.abs(icon.getBoundingClientRect().left - bounds.left - iconOffset),
       ).toBeLessThan(1);
@@ -172,6 +181,76 @@ export const NavigationSplitButtonHover: Story = {
       </AppLayout>
     </div>
   ),
+};
+
+export const NavigationSplitButtonDensity: Story = {
+  args: { children: null },
+  decorators: [
+    (Story) => (
+      <div className="chayns-storybook-example-layout">
+        <Story />
+      </div>
+    ),
+  ],
+  render: () => (
+    <AppLayout>
+      <AppLayout.Navigation
+        aria-label="Application navigation"
+        splitButton={
+          <SplitButton icon="fa-plus" items={[]} variant="primary">
+            Create a new localized application item
+          </SplitButton>
+        }
+      >
+        <AppLayout.Navigation.Item icon="fa-inbox" label="Inbox" />
+      </AppLayout.Navigation>
+      <AppLayout.CollapseToggle
+        collapseLabel="Collapse navigation"
+        expandLabel="Expand navigation"
+      />
+      <AppLayout.Content>Workspace</AppLayout.Content>
+    </AppLayout>
+  ),
+  play: async ({ canvasElement }) => {
+    const root = document.documentElement;
+    const densityClasses = ['theme-density-s', 'theme-density-m', 'theme-density-l'];
+    const original = densityClasses.filter((name) => root.classList.contains(name));
+    const canvas = within(canvasElement);
+    const navigation = canvas.getByRole('navigation', { name: 'Application navigation' });
+    const item = within(navigation).getByRole('button', { name: 'Inbox' });
+    try {
+      for (const density of densityClasses) {
+        root.classList.remove(...densityClasses);
+        root.classList.add(density);
+        const [primary, trigger] = within(navigation).getAllByRole('button', {
+          name: 'Create a new localized application item',
+        });
+        const label = primary!.querySelector<HTMLElement>('.chayns-split-button__label')!;
+        const itemHeight = item.getBoundingClientRect().height;
+        await expect(Math.abs(primary!.getBoundingClientRect().height - itemHeight)).toBeLessThan(
+          1,
+        );
+        await expect(Math.abs(trigger!.getBoundingClientRect().height - itemHeight)).toBeLessThan(
+          1,
+        );
+        await expect(label.scrollWidth).toBeGreaterThan(label.clientWidth);
+        await userEvent.click(canvas.getByRole('button', { name: 'Collapse navigation' }));
+        const animations = canvasElement.querySelector('.chayns-app-layout')!.getAnimations();
+        animations.forEach((animation) => animation.finish());
+        const bounds = primary!.getBoundingClientRect();
+        await expect(Math.abs(bounds.height - itemHeight)).toBeLessThan(1);
+        await expect(Math.abs(bounds.width - itemHeight)).toBeLessThan(1);
+        await userEvent.click(canvas.getByRole('button', { name: 'Expand navigation' }));
+        canvasElement
+          .querySelector('.chayns-app-layout')!
+          .getAnimations()
+          .forEach((animation) => animation.finish());
+      }
+    } finally {
+      root.classList.remove(...densityClasses);
+      root.classList.add(...original);
+    }
+  },
 };
 
 export const MailWorkspace: Story = {

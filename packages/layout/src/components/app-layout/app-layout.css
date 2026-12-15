@@ -81,15 +81,27 @@
   .chayns-app-layout__split-button .chayns-split-button__primary {
     flex: 1 1 0;
     justify-content: flex-start;
-    min-inline-size: calc(1.1em + 2 * var(--btn-py));
-    padding-inline-start: calc(var(--btn-py) + 0.05em);
+    box-sizing: border-box;
+    block-size: var(--ctrl-h);
+    min-inline-size: var(--ctrl-h);
+    padding-block: 0;
+    padding-inline-start: calc((var(--ctrl-h) - 1em) / 2);
     text-align: start;
+  }
+
+  .chayns-app-layout__split-button .chayns-split-button__label {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .chayns-app-layout__split-button .chayns-split-button--collapsed .chayns-split-button__primary {
     flex: none;
-    inline-size: max(calc(1.1em + 2 * var(--btn-py)), calc(100% - 2 * var(--k14) - 1em - 1px));
-    padding-inline-start: calc(var(--btn-py) + 0.05em);
+    inline-size: max(var(--ctrl-h), calc(100% - 2 * var(--k14) - 1em - 1px));
+    block-size: var(--ctrl-h);
+    padding-inline-start: calc((var(--ctrl-h) - 1em) / 2);
+    border-radius: 999px !important;
   }
 
   .chayns-app-layout__split-button .chayns-button--primary:not(:disabled, :active) {
