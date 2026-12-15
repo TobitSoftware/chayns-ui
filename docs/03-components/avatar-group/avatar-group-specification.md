@@ -14,7 +14,7 @@
     "List"
   ],
   "sourceReferences": [
-    "https://tappqa.tobit.com/Bodywork/DesignSystem/",
+    "https://tappqa.tobit.com/Bodywork/Designsystem/",
     "../avatar/avatar-specification.md"
   ],
   "checkedOn": "2026-12-03",

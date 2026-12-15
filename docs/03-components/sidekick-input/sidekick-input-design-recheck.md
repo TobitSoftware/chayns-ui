@@ -1,6 +1,6 @@
 # SideKick Input — live design recheck
 
-Checked: 2026-10-23. Reference: [Bodywork / Muster / KI & Sidekick](https://tappqa.tobit.com/Bodywork/DesignSystem/#/muster/ki-sidekick).
+Checked: 2026-10-23. Reference: [Bodywork / Muster / KI & Sidekick](https://tappqa.tobit.com/Bodywork/Designsystem/#/muster/ki-sidekick).
 
 This follow-up records defects in the initial implementation and the user's updated
 capture requirements. It does not claim completed visual acceptance. Existing

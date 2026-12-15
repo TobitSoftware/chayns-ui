@@ -15,7 +15,7 @@
     "modal dialog (not implemented)"
   ],
   "sourceReferences": [
-    "https://tappqa.tobit.com/Bodywork/DesignSystem/"
+    "https://tappqa.tobit.com/Bodywork/Designsystem/"
   ],
   "checkedOn": "2026-12-15",
   "stories": [

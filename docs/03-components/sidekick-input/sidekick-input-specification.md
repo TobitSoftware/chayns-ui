@@ -17,7 +17,7 @@
     "MessageComposer"
   ],
   "sourceReferences": [
-    "https://tappqa.tobit.com/Bodywork/DesignSystem/#/muster/ki-sidekick",
+    "https://tappqa.tobit.com/Bodywork/Designsystem/#/muster/ki-sidekick",
     "sidekick-input-contract-review.md",
     "sidekick-input-visual-contract.md",
     "sidekick-input-acceptance-plan.md"

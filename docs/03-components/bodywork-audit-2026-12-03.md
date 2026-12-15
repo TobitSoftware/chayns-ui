@@ -2,7 +2,7 @@
 
 ## Referenz und Verfahren
 
-Geprüft wurden die neun Foundation-, elf Komponenten- und neun Musterabschnitte der [Bodywork-Dokumentation](https://tappqa.tobit.com/Bodywork/DesignSystem/), der öffentliche Paketumfang und die 39 Komponentenspezifikationen. Die Referenz enthält sowohl CSS-Klassen als auch wirksame Inline-Regeln und zustandsabhängige Werte im HTML. Ein häufiger Unterschied sind konstante Pixelmaße neben dichteabhängigen k-Tokens im selben Control.
+Geprüft wurden die neun Foundation-, elf Komponenten- und neun Musterabschnitte der [Bodywork-Dokumentation](https://tappqa.tobit.com/Bodywork/Designsystem/), der öffentliche Paketumfang und die 39 Komponentenspezifikationen. Die Referenz enthält sowohl CSS-Klassen als auch wirksame Inline-Regeln und zustandsabhängige Werte im HTML. Ein häufiger Unterschied sind konstante Pixelmaße neben dichteabhängigen k-Tokens im selben Control.
 
 | Datei beim Abruf | SHA-256 |
 | --- | --- |

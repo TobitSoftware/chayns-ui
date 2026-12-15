@@ -13,7 +13,7 @@
   "alternatives": [],
   "combinations": [],
   "sourceReferences": [
-    "https://tappqa.tobit.com/Bodywork/DesignSystem/#/komponenten/daten",
+    "https://tappqa.tobit.com/Bodywork/Designsystem/#/komponenten/daten",
     "../bodywork-implementation-decisions-2026-12-03.md"
   ],
   "checkedOn": "2026-12-03",

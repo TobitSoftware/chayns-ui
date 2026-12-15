@@ -15,7 +15,7 @@
     "Tabs"
   ],
   "sourceReferences": [
-    "https://tappqa.tobit.com/Bodywork/DesignSystem/",
+    "https://tappqa.tobit.com/Bodywork/Designsystem/",
     "../accordion/accordion-specification.md"
   ],
   "checkedOn": "2026-10-07",

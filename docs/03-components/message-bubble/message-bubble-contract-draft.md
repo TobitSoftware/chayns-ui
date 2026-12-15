@@ -113,8 +113,8 @@ nicht Teil dieses Scopes; das ist kein allgemeiner Accessibility-Release-Nachwei
 Geprüft am 2026-12-08: Nutzer-Screenshot mit zwei fremden Nachrichten, Content-
 Buttons, Avatar, Uhrzeit und sichtbaren Hover-Icons; Nutzerentscheidungen im
 zugehörigen Gespräch. Der Screenshot ist keine verifizierte Token-/Geometriequelle.
-Die Bodywork-URLs `https://tappqa.tobit.com/Bodywork/DesignSystem/` und
-`https://tappqa.tobit.com/Bodywork/DesignSystem/index.html` lieferten HTTP 404.
+Die Bodywork-URLs `https://tappqa.tobit.com/Bodywork/Designsystem/` und
+`https://tappqa.tobit.com/Bodywork/Designsystem/index.html` lieferten HTTP 404.
 Es konnten keine Bodywork-Zustände oder CSS-Werte verifiziert werden.
 
 Die anschließenden Nutzerentscheidungen vom 2026-12-08 legen die oben genannten

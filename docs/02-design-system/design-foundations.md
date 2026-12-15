@@ -6,7 +6,7 @@ Die Design Foundations bilden die gemeinsame visuelle und interaktive Grundlage 
 
 Sie definieren keine Business-Logik, sondern ausschließlich systemweite Design-, Interaktions- und Accessibility-Regeln.
 
-Visuelle Referenz: [tappqa.tobit.com](https://tappqa.tobit.com/Bodywork/DesignSystem/).
+Visuelle Referenz: [tappqa.tobit.com](https://tappqa.tobit.com/Bodywork/Designsystem/).
 
 ---
 

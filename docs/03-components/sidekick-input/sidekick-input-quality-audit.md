@@ -5,7 +5,7 @@ SIDEKICK-025–030 and the user's renewed request for exact ordinary Bodywork ge
 hover/focus and interruptible motion. No public API, dependency or design token was
 added. Core still owns all visible UI; Business still composes Core exclusively.
 
-Reference: [Bodywork / Muster / KI & Sidekick](https://tappqa.tobit.com/Bodywork/DesignSystem/#/muster/ki-sidekick).
+Reference: [Bodywork / Muster / KI & Sidekick](https://tappqa.tobit.com/Bodywork/Designsystem/#/muster/ki-sidekick).
 Live DOM, CSS, source resize logic and computed styles were inspected with Playwright.
 Screenshots supplement the measurements; geometry was not inferred from screenshots.
 The [visual contract](sidekick-input-visual-contract.md) remains normative, including

@@ -14,7 +14,7 @@ Das gesamte geplante UI-System: Core UI, Layout Components, Business Components,
 
 ## Tobit.Software DesignSystem
 
-Die visuelle und konzeptionelle Designgrundlage. `chayns UI` übersetzt bestätigte Design- und UX-Regeln in technische Spezifikationen und wiederverwendbare Implementierungen. Referenz: [tappqa.tobit.com](https://tappqa.tobit.com/Bodywork/DesignSystem/).
+Die visuelle und konzeptionelle Designgrundlage. `chayns UI` übersetzt bestätigte Design- und UX-Regeln in technische Spezifikationen und wiederverwendbare Implementierungen. Referenz: [tappqa.tobit.com](https://tappqa.tobit.com/Bodywork/Designsystem/).
 
 ## Core UI
 

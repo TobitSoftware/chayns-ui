@@ -13,7 +13,7 @@ export enum ButtonVariants {
  * @description Supported visual emphasis levels for {@link ButtonProps} and
  * `IconButtonProps`. Milestone 1 supports exactly these four values; there is
  * no default variant and no fifth value.
- * @see {@link https://tappqa.tobit.com/Bodywork/DesignSystem/#buttons | DesignSystem — Buttons & Aktionen}
+ * @see {@link https://tappqa.tobit.com/Bodywork/Designsystem/#buttons | DesignSystem — Buttons & Aktionen}
  */
 export type ButtonVariant = 'primary' | 'outline' | 'ghost' | 'danger';
 

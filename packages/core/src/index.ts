@@ -236,6 +236,22 @@ export type {
   CalendarDatePickerLabels,
 } from './components/calendar-date-picker/CalendarDatePicker.types.js';
 
+export { default as CalendarTimeGrid } from './components/calendar-time-grid/CalendarTimeGrid.js';
+export {
+  CalendarEventStatuses,
+  CALENDAR_EVENT_STATUSES,
+  CalendarEventResponses,
+  CALENDAR_EVENT_RESPONSES,
+} from './components/calendar-time-grid/CalendarTimeGrid.types.js';
+export type {
+  CalendarDayHeader,
+  CalendarEventResponse,
+  CalendarEventStatus,
+  CalendarGridEvent,
+  CalendarTimeGridLabels,
+  CalendarTimeGridProps,
+} from './components/calendar-time-grid/CalendarTimeGrid.types.js';
+
 export { default as ExpandableContent } from './components/expandable-content/ExpandableContent.js';
 export type { ExpandableContentProps } from './components/expandable-content/ExpandableContent.js';
 export { default as Timeline } from './components/timeline/Timeline.js';

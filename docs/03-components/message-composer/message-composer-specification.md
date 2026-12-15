@@ -22,7 +22,7 @@
     "Spinner"
   ],
   "sourceReferences": [
-    "https://tappqa.tobit.com/Bodywork/DesignSystem/#/muster/ki-sidekick",
+    "https://tappqa.tobit.com/Bodywork/Designsystem/#/muster/ki-sidekick",
     "../sidekick-input/sidekick-input-contract-review.md",
     "../sidekick-input/sidekick-input-visual-contract.md",
     "../sidekick-input/sidekick-input-acceptance-plan.md"

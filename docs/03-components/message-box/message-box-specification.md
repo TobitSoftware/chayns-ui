@@ -4,7 +4,7 @@
  "useWhen":["Give contextual information within a page, panel or form."],
  "doNotUseWhen":["A region-wide status belongs in a Banner; field errors belong at the control."],
  "alternatives":["Banner"], "combinations":["Button"],
- "sourceReferences":["https://tappqa.tobit.com/Bodywork/DesignSystem/#/komponenten/status"],
+ "sourceReferences":["https://tappqa.tobit.com/Bodywork/Designsystem/#/komponenten/status"],
  "checkedOn":"2026-12-03", "stories":["Core/MessageBox:Neutral","Core/MessageBox:Admin","Core/MessageBox:Warning","Core/MessageBox:UrgentWarning"]
 }
 ---
