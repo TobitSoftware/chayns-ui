@@ -89,6 +89,9 @@ standardmäßig `true`; ausgeblendet wird auch kein Abstand für den Avatar
 reserviert. Systemnachrichten haben unabhängig davon kein Avatar.
 
 ```tsx
+import { MessageBubble } from '@chayns-ui/core';
+import '@chayns-ui/core/message-bubble.css';
+
 <MessageBubble
   id="message-without-avatar"
   type="other"
