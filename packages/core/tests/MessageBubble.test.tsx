@@ -70,6 +70,15 @@ describe('MessageBubble', () => {
     expect(screen.queryByRole('img')).not.toBeInTheDocument();
   });
 
+  it('hides the avatar when requested without changing message identity props', () => {
+    const { container } = render(
+      <MessageBubble {...base} userName="Anna" userImage="/anna.png" showAvatar={false} />,
+    );
+    expect(screen.queryByRole('img')).not.toBeInTheDocument();
+    expect(container.querySelector('.chayns-message-bubble__row')?.children).toHaveLength(1);
+    expect(container.querySelector('.chayns-message-bubble__surface')).toBeInTheDocument();
+  });
+
   it.each([
     { locale: '' },
     { locale: 'zz-ZZ' },

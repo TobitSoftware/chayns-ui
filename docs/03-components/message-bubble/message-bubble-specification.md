@@ -73,6 +73,9 @@ Types are `own | other | system | ai`, plus `MessageBubbleTypes` enum and runtim
 list. No default. `userName` enables the existing Avatar/initials fallback;
 `userImage` requires a nonempty name. System accepts neither image nor name.
 Without name/image there is no avatar or gap. Native root ID is not a business ID.
+`showAvatar?: boolean` defaults to `true`; `false` hides the avatar without
+discarding `userName`/`userImage` identity props or reserving avatar spacing.
+System messages remain avatar-free regardless of this prop.
 
 Optional `time: Date` is rendered in a native time element with ISO `dateTime`;
 required `locale` formats hour/minute with locale-selected hour cycle/day period,

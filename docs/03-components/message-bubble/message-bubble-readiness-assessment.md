@@ -85,3 +85,11 @@ acceptance remains release evidence.
 READY for the explicitly confirmed `--accent-102` background on other and AI
 bubbles, replacing `--accent-105`. Own/system colors and the existing dynamic
 time-contrast algorithm remain unchanged.
+# Avatar visibility — 2026-12-15
+
+READY extension confirmed by the user: `showAvatar?: boolean` defaults to `true`.
+When `false`, the avatar is omitted and no avatar gap is reserved, while
+`userName` and `userImage` remain available as message identity props. System
+messages remain avatar-free. No new tokens, layout rules or accessibility
+behavior are introduced; the contract, usage example, runtime test and type test
+cover the new prop.

@@ -34,6 +34,16 @@ export const missingActionBehavior = (
 export const valid = (
   <MessageBubble id="message" type="other" locale="de-DE" content="Hallo" userName="Anna" />
 );
+export const hiddenAvatar = (
+  <MessageBubble
+    id="message-with-hidden-avatar"
+    type="other"
+    locale="de-DE"
+    content="Hallo"
+    userName="Anna"
+    showAvatar={false}
+  />
+);
 
 export const missingName = (
   // @ts-expect-error An image requires a name for identity and fallback.

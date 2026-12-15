@@ -22,6 +22,8 @@ export interface MessageBubbleBaseProps extends Omit<
   id: string;
   /** Consumer-owned content, including any dynamic content actions. */
   content: ReactNode;
+  /** Hides the avatar while retaining the message identity props. Defaults to true. */
+  showAvatar?: boolean;
   time?: Date;
   /** Explicit formatting locale; the time uses the browser time zone. */
   locale: string;

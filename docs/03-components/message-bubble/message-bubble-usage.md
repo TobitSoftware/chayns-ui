@@ -83,6 +83,21 @@ Systemnachrichten maximal 80 %. AI-Nachrichten belegen immer 80 %, auch bei
 kurzem Inhalt und auf schmalen Ansichten; Avatar und Abstand sind darin enthalten.
 Systemnachrichten haben kein Avatar; ein Bild benötigt einen nichtleeren
 `userName`. Fehlende Bilder verwenden die vorhandenen Avatar-Initialen.
+Mit `showAvatar={false}` lässt sich der Avatar ausblenden, ohne
+`userName`/`userImage` als Identitätsdaten zu entfernen. Die Prop ist
+standardmäßig `true`; ausgeblendet wird auch kein Abstand für den Avatar
+reserviert. Systemnachrichten haben unabhängig davon kein Avatar.
+
+```tsx
+<MessageBubble
+  id="message-without-avatar"
+  type="other"
+  userName="Anna"
+  showAvatar={false}
+  locale="de-DE"
+  content="Der Termin steht fest."
+/>;
+```
 
 Mit Uhrzeit sind Own-, Other- und System-Bubbles auch bei sehr kurzem Inhalt
 mindestens so breit wie die formatierte Uhrzeit plus zweimal `k16` Innenabstand.

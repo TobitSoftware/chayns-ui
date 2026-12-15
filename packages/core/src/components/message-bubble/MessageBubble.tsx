@@ -13,6 +13,7 @@ const MessageBubble = forwardRef<HTMLDivElement, MessageBubbleProps>(function Me
     content,
     userName,
     userImage,
+    showAvatar = true,
     time,
     locale,
     hoverActions = [],
@@ -82,7 +83,7 @@ const MessageBubble = forwardRef<HTMLDivElement, MessageBubbleProps>(function Me
       }}
     >
       <div className="chayns-message-bubble__row">
-        {userName?.trim() ? (
+        {showAvatar && userName?.trim() ? (
           <Avatar
             name={userName}
             size="small"
