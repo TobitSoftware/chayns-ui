@@ -62,12 +62,12 @@ Das UI Decision Register ist die zentrale, kompakte Übersicht konkreter Entsche
 | PROG-005 | PROGRESS | Progress rundet endliche Dezimalwerte auf die nächste ganze Zahl und begrenzt anschließend auf 0 bis 100. `NaN` wird als 0 behandelt; positive und negative Unendlichkeit werden auf 100 beziehungsweise 0 begrenzt. | CONFIRMED | User decision, 2026-09-24 | |
 | PROG-006 | PROGRESS | Progress füllt die verfügbare Breite. Der Balken ist 8px hoch, vollständig gerundet, verwendet `--surface-alt` als Track und `--accent` als Füllung. Wertänderungen werden nicht animiert. Die Label-Zeile nutzt `display: flex`, `justify-content: space-between`, `font-size: var(--fs-meta)`, `color: var(--muted)` und `margin-bottom: 7px`. | CONFIRMED | User decision, 2026-09-24; Bodywork CSS | |
 
-## Typewriter (planned)
+## Typewriter
 
 | ID | Category | Decision | Status | Source | Follow-up |
 |---|---|---|---|---|---|
 | TYPEWRITER-001 | CORE | Typewriter erhält ReactNodes als Children und stellt Inhalte stückweise animiert dar; Inhalte können gestreamt eintreffen. Text soll beispielsweise wortweise mit Opacity statt schlicht zeichenweise erscheinen. | CONFIRMED | Nutzeranfrage, 2026-12-11 | Konkreten Vertrag und Referenzevidenz vor Implementierung abschließen. |
-| TYPEWRITER-002 | CORE | Der technische ReactNode-, Update-, DOM- und Accessibility-Vertrag ist trotz bestätigter Produktentscheidungen noch nicht vollständig spezifiziert und geprüft. | TECH REVIEW | Nutzeranfrage und Klärung, 2026-12-11 | [Klärungsentwurf](../03-components/typewriter/typewriter-contract-draft.md); keine Implementierung vor dokumentierter READY-Bewertung. |
+| TYPEWRITER-002 | CORE | Technischer Vertrag für Strukturpfade, Queue, Textläufe und Zugriff während der Einblendung festgelegt. | CONFIRMED | Technische Prüfung gemäß TYPEWRITER-024 und -055, 2026-12-15 | [Readiness und Grenzen](../03-components/typewriter/typewriter-readiness-assessment.md) |
 | TYPEWRITER-003 | CORE | Beim Streaming aktualisiert die Anwendung fortlaufend die vollständigen `children`. | CONFIRMED | Nutzerentscheidung, 2026-12-11 | Einzelheiten des Update-Vertrags bleiben offen. |
 | TYPEWRITER-004 | CORE | Direkt als Children zugänglicher Text wird wortweise animiert; React-Elemente, deren Text nicht direkt als Children zugänglich ist, etwa eigene Komponenten, werden als Ganzes eingeblendet. | CONFIRMED | Nutzerentscheidung, 2026-12-11 | TYPEWRITER-035 präzisiert, dass eigene Komponenten ohne Animation erscheinen. |
 | TYPEWRITER-005 | CORE | Beim Streaming wird ein unvollständiges Wort bis zur Wortgrenze zurückgehalten und dann vollständig animiert. | CONFIRMED | Nutzerentscheidung, 2026-12-11 | Stream-Ende siehe TYPEWRITER-006; Wortgrenzen spezifizieren. |

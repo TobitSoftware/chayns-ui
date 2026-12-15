@@ -1,0 +1,17 @@
+@layer chayns.components {
+  @keyframes chayns-typewriter-enter {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .chayns-typewriter-fade {
+      animation: chayns-typewriter-enter var(--dur-short) var(--ease-enter);
+    }
+  }
+}

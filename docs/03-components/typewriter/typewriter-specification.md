@@ -3,7 +3,7 @@
   "name": "Typewriter",
   "package": "@chayns-ui/core",
   "category": "Core",
-  "status": "blocked",
+  "status": "implemented",
   "useWhen": ["Consumer-owned text or synchronous React content should appear progressively, including during streaming."],
   "doNotUseWhen": ["Content must be present in server-rendered HTML or work without JavaScript."],
   "alternatives": [],
@@ -13,22 +13,24 @@
     "typewriter-technical-contract.md",
     "typewriter-readiness-assessment.md"
   ],
-  "checkedOn": "2026-12-11",
-  "stories": [],
-  "preImplementation": {
-    "plan": "typewriter-contract-draft.md",
-    "decision": "TYPEWRITER-055"
-  }
+  "checkedOn": "2026-12-15",
+  "stories": [
+    "Core/Typewriter:Static",
+    "Core/Typewriter:Streaming",
+    "Core/Typewriter:Composition",
+    "Core/Typewriter:SkipAndReducedMotion",
+    "Core/Typewriter:UpdatesAndFocus"
+  ]
 }
 ---
 
 # Typewriter
 
-**BLOCKED — nicht implementiert und nicht öffentlich exportiert.**
+**READY für Implementierung seit 15.12.2026.**
 Der [technische Vertrag](typewriter-technical-contract.md) und der
 [Klärungsentwurf](typewriter-contract-draft.md) sind Teil dieser Specification.
 TYPEWRITER-002 und die [Readiness-Bewertung](typewriter-readiness-assessment.md)
-benennen die verbleibenden implementierungsrelevanten technischen Prüfungen.
+beschreiben die technische Prüfung und Grenzen der Release-Abnahme.
 
 ## Purpose and composition
 
@@ -43,14 +45,14 @@ Marker und Fehlergrenzen. Es sind keine Compound Parts vorgesehen.
 
 ## API and ownership
 
-Der technische Vorschlag ist `children: ReactNode`, `locale: string`,
+Die API ist `children: ReactNode`, `locale: string`,
 `isStreaming?: boolean` und `instant?: boolean`; beide booleschen Props
 standardmäßig `false`. Der Root ist ein `div`; kompatible native Props und Ref
 gehen an diesen Root. `children` gehört dem Typewriter, und
 `dangerouslySetInnerHTML` ist am Root wegen dieser Kollision ausgeschlossen.
 Native Events werden unverändert durchgereicht. Es gibt keine eigene Rolle,
 Live-Region oder Fokusbewegung. Die Fehler-, Iterable-, Locale- und
-`contentEditable`-Verträge stehen im technischen Entwurf.
+`contentEditable`-Verträge stehen im technischen Vertrag.
 
 Die Anwendung signalisiert Stream-Ende, auch nach Fehler oder Abbruch. Ein
 neuer React-Key startet eine neue Nachricht. Beim Wechsel des editierbaren
@@ -99,8 +101,7 @@ Die Bodywork-Startseite lieferte am 2026-12-11 HTTP 404. Der Nutzer bestätigte
 die festgelegte Animation mit vorhandenen Motion-Tokens vorläufig als
 Typewriter-Referenz statt Bodywork; eine Prüfung weiterer Bodywork-Zustände oder
 Token-Mappings ist damit nicht behauptet. Die geplanten Stories und die
-Abnahmematrix stehen im Klärungsentwurf; es existieren noch keine
-Typewriter-Stories. TYPEWRITER-055 erlaubt diese Vorabplanung als Evidenz für
+Abnahmematrix stehen im Klärungsentwurf; die fünf Stories stehen in Typewriter.stories.tsx. TYPEWRITER-055 erlaubt diese Vorabplanung als Evidenz für
 die erste READY-Bewertung, sobald der technische Vertrag geklärt ist. Sie
 ersetzt keine ausgeführten Prüfungen zum Implementierungsabschluss.
 
@@ -114,7 +115,6 @@ skip ownership, stable React identities and atomic layout boundaries.
 stream source, unconfirmed wrappers or inferred Bodywork values.
 **Related decisions:** TYPEWRITER-001–082, CORE-007, CORE-010, MOTION-008.
 
-**BLOCKED:** Die allgemeine Reconciliation- und Accessibility-Umsetzbarkeit
-einschließlich verschachtelter ReactNodes und nachträglicher Graphemerweiterung
-ist nicht nachgewiesen. Die verbleibenden TECH-REVIEW-Punkte und die
-eingeschränkte Spike-Evidenz sind in der Readiness-Bewertung dokumentiert.
+Die technische Festlegung vom 15.12.2026 im Vertrag hat Vorrang vor den
+historischen Entwurfsständen. Die Freigabe umfasst ausschließlich die hier
+beschriebene Komponente und den Vorab-Plan gemäß TYPEWRITER-055.

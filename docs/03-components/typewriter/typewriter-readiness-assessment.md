@@ -1,5 +1,46 @@
 # Typewriter – Readiness-Bewertung
 
+**READY für Implementierung · 15.12.2026** gemäß TYPEWRITER-024 und -055.
+Verbindlich sind die [Specification](typewriter-specification.md), der
+[technische Vertrag](typewriter-technical-contract.md) und die fünf Stories
+und Prüfgruppen im [Vorab-Plan](typewriter-contract-draft.md).
+
+Der isolierte React-/jsdom-Versuch mit 18.3.1 und 19.2.8 prüfte leere
+Hydrierung, rekursive Zuordnung in Arrays, Set und keyed Fragment mit
+Leerpositionen, Umordnen neben Tabelle und Absatz, verschachtelten ID- und
+Label-Schutz, Label-Wechsel bei fokussiertem eigenem Input (derselbe Ref,
+DOM-Knoten und Wert), Whitespace und Ablehnung von Portal und Promise.
+Der Textlauf über strong und später ergänztes em blieb ein Wort. Die
+Grenzprüfung mit Intl.Segmenter erkannte Akzent, ZWJ, Flagge und
+Surrogatfortsetzung. Chromium bestätigte am nativen Input fehlenden Fokus
+und fehlenden AX-Knoten während inert sowie den Namen nach Freigabe.
+Die Versuche prüfen die technischen Bausteine, keine vollständige Queue.
+
+Designreferenz gemäß TYPEWRITER-030 nach Bodywork-404 vom 11.12.2026
+ist die bestätigte Wort- und Atom-Einblendung mit --dur-short, --ease-enter,
+--motion-stagger sowie Sofortausgabe bei Reduced Motion. Kein offener
+Designpunkt für diesen Umfang. Die Freigabe ist keine Release-Abnahme.
+Browser, Screenreader, Tastatur, Zoom, Kontrast und Storybook sind am
+integrierten Ergebnis zu prüfen.
+
+## Prüfung der Implementierung am 15.12.2026
+
+- Die fünf Stories Static, Streaming, Composition, SkipAndReducedMotion und
+  UpdatesAndFocus laufen in Chromium. Erst mit Inhalt gerenderte Container
+  vermeiden leere Tabellenköpfe während der Animation.
+- Chromium mit React 18.3.1 und 19.2.8, 320 CSS-Pixel Breite, lokale
+  Produktionsbundles. Die Web Animations API meldete 220 ms. Ein natives
+  Eingabefeld fehlte während inert im Accessibility-Tree und war anschließend
+  sichtbar. Fokus und Wert blieben bei neuer Textsequenz erhalten.
+  Bei Reduced Motion erschienen drei Wörter sofort ohne laufende Animation.
+- Bei 500 Wörtern erzeugte das Überspringen in einem ungeschützten Textlauf
+  keine Wort-Spans. Das ist eine lokale Stichprobe, keine Bildratenzusage.
+  Bei 40 ms Abstand beginnt das 500. Wort frühestens nach 19,96 Sekunden.
+  Zu prüfen bleiben reale Screenreader, visuelle Kontraste, Zoom und längere
+  Streams auf mobilen Geräten. Keine Release-Freigabe aus diesen Tests ableiten.
+
+## Historischer Prüfstand
+
 **NOT READY — 2026-12-11.** Die bestätigten Anforderungen und verbleibenden
 Punkte stehen im [Klärungsentwurf](typewriter-contract-draft.md) und im
 [technischen Vertragsentwurf](typewriter-technical-contract.md). Dieser

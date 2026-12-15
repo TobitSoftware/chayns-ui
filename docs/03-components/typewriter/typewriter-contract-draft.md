@@ -1,6 +1,6 @@
 # Typewriter – Klärungsentwurf
 
-2026-12-11 · **NOT READY**. Dieser Entwurf und der
+Historischer Stand vom 2026-12-11 · **NOT READY**. Dieser Entwurf und der
 [technische Vertragsentwurf](typewriter-technical-contract.md) sind keine
 vollständige Component Specification und geben keine Implementierung frei.
 
@@ -281,7 +281,7 @@ fokussiertes kontrolliertes Input mit React-Ref nach Label-Änderung sowie eine
 Der Baum wurde manuell konstruiert; es gibt keinen allgemeinen Transform,
 keine echte Animations-Queue und keine Browser- oder Screenreader-Prüfung.
 
-## Implementierungsblocker
+## Ehemalige Implementierungsblocker (Stand 11.12., siehe Readiness vom 15.12.)
 
 - **TECH REVIEW:** Den Positivlisten- und konkretisierten Strukturpfadvertrag im
   [technischen Vertragsentwurf](typewriter-technical-contract.md) insbesondere

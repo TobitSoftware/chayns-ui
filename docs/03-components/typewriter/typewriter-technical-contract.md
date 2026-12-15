@@ -1,6 +1,6 @@
-# Typewriter – Technischer Vertragsentwurf
+# Typewriter – Technischer Vertrag
 
-2026-12-11 · **TECH REVIEW, keine Implementierungsfreigabe.** Dieser Entwurf
+2026-12-15 · **READY für Implementierung.** Dieser Vertrag
 konkretisiert [TYPEWRITER-001–080](../../01-decisions/ui-decision-register.md)
 innerhalb des durch TYPEWRITER-024 freigegebenen technischen Rahmens. Der
 [Klärungsentwurf](typewriter-contract-draft.md) und die
@@ -9,7 +9,7 @@ innerhalb des durch TYPEWRITER-024 freigegebenen technischen Rahmens. Der
 ## Eingaben und Verantwortlichkeiten
 
 `children` enthält stets den gesamten aktuellen synchronen Inhalt. Der
-technische API-Vorschlag umfasst die erforderliche `locale`, den optionalen
+technische Vertrag umfasst die erforderliche `locale`, den optionalen
 Stream-Status `isStreaming` und den optionalen Sofortmodus `instant`; beide
 booleschen Eingaben sind standardmäßig `false`. Der Root ist ein `div`; Ref und
 kompatible native Props adressieren ihn. `dangerouslySetInnerHTML` ist am Root
@@ -73,8 +73,7 @@ empfangene Einheiten sofort.
 
 Die Traversierung verwendet eine explizite Positivliste nativer HTML-Elemente;
 alle nicht ausdrücklich freigegebenen oder unbekannten Elemente bleiben
-atomar. Der folgende technische Vorschlag ist noch auf HTML-Inhaltsmodelle und
-React-Reconciliation zu prüfen:
+atomar. Es gilt folgende Liste:
 
 - Strukturelle Container: `article`, `aside`, `main`, `nav`, `section`,
   `header`, `footer`, `address`, `div`, `blockquote`, `figure`, `figcaption`,
@@ -112,8 +111,7 @@ ausdrücklichen Fehler. Der gleiche Fehlervertrag gilt für ungültige direkte
 Textknoten in `select`- und `optgroup`-Strukturen, sofern sie nicht bereits
 durch eine atomare Grenze abgedeckt sind. Whitespace bedeutet hier
 HTML-ASCII-Whitespace: Tab, Zeilenvorschub, Form Feed, Wagenrücklauf und
-Leerzeichen; etwa `&nbsp;` zählt nicht dazu. Die Positivliste bleibt bis zum
-Nachweis der Inhaltsmodelle und React-Reconciliation **TECH REVIEW**.
+Leerzeichen; etwa `&nbsp;` zählt nicht dazu. Die Einschränkung gilt auch innerhalb von Fragmenten.
 
 `br` und `hr` sind atomare Einheiten und belegen in Inhaltsreihenfolge jeweils
 einen 40-ms-Schritt.
@@ -164,7 +162,7 @@ Schlüssel der Consumer-Elemente austauschen.
 
 #### Strukturpfade und Queue-Zuordnung
 
-Für den technischen Vorschlag gelten folgende konkrete Regeln:
+Für die Implementierung gelten folgende konkrete Regeln:
 
 1. Arrays, andere synchrone Iterable und Fragmente werden rekursiv in ihrer ursprünglichen Struktur
    traversiert, nicht als neue DOM-Container gerendert. Ihre jeweiligen
@@ -282,9 +280,13 @@ Surrogat unverändert weitergereicht. Die Browserdarstellung eines isolierten
 Surrogats ist plattformabhängig. `instant` und Reduced Motion geben empfangenen
 Text entsprechend TYPEWRITER-016 und -043 sofort aus.
 
-Die praktische Umsetzbarkeit einer nahtlosen Erweiterung über verschachtelte
-Inline-Elemente hinweg bleibt **TECH REVIEW**, insbesondere wenn die
-CSS-Animation eines Wortfragments bereits beendet wurde.
+Die Zuordnung erfolgt über UTF-16-Intervalle im gemeinsamen Textlauf.
+Das Graphem an der bisherigen Grenze wird mit neuem Kontext geprüft.
+Erweiterungen erscheinen in ihren jeweiligen ursprünglichen Containern ohne
+neuen Takt. Das erhält auch bei beendeter Animation Zeichenfolge und Markup.
+Die Schriftform über Elementgrenzen bleibt browserabhängig. Typewriter
+verschiebt keine Codeeinheiten zwischen Elementen, auch nicht zur Reparatur
+von bereits im Quell-Markup getrennten Surrogathälften (TYPEWRITER-018, -078).
 
 Ein noch potenziell unvollständiges letztes Segment bleibt bei aktivem Stream
 bis zur folgenden Wort- beziehungsweise Elementgrenze oder zum Stream-Ende
@@ -352,7 +354,7 @@ Die Beispiele sind Abnahmeanforderungen, keine bereits ausgeführten
 Typewriter-Tests. Der vollständige Transform, die Strukturpfade und die
 Zerlegung bei Strukturänderungen benötigen weiterhin einen Nachweis.
 
-## Evidenz und Grenzen
+## Historische Evidenz und Grenzen vom 11.12.2026
 
 Der Nutzer bestätigte die Token-Animation als vorläufige Referenz, nachdem die
 Bodywork-Startseite am 2026-12-11 HTTP 404 lieferte. Geplante Stories, Tests und
@@ -384,3 +386,20 @@ Die verwendete Playwright-Rollensuche erkannte `inert` in diesem Fall nicht
 zuverlässig; der Nachweis erfolgte daher über Chromes Accessibility-Tree und
 einen Fokusversuch. Für spätere Tests darf eine Rollensuche allein nicht als
 Nachweis für `inert` genügen.
+
+## Verbindliche technische Festlegung vom 15.12.2026
+
+Die oben beschriebenen Strukturpfade, Positivliste und Abnahmebeispiele
+gelten verbindlich. Entwurfsvermerke zum Nachweis beziehen sich auf den
+11.12.2026. Lokale Keys sind von Indizes getrennt kodiert. Ein Textlauf
+ordnet seine Wortintervalle über Schnittmengen den Original-Textknoten zu.
+Ein durch Strukturwechsel nicht mehr identifizierbarer Schutzbereich wird
+über gleiche ID oder Label-Zuordnung wiedergefunden und sofort freigegeben.
+Bei fehlender eindeutiger Zuordnung greift TYPEWRITER-071.
+
+Nur neue Snapshots erfordern Traversierung und Segmentierung. Für laufende
+Schritte genügen ein Zeitgeber für die nächste Freigabe und das Ende aktiver
+Einblendungen. Keine Messung je Wort. CSS übernimmt die Opacity. Temporäres
+inert auf nativen atomaren Elementen wird in React 18 als leeres Attribut,
+in React 19 als Boolean gesetzt. Nach Ende gilt wieder die Consumer-Prop.
+Die Anwendung lädt die Komponentenstyles und Motion-Tokens.

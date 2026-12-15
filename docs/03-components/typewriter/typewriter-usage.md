@@ -1,7 +1,4 @@
-# Typewriter — geplanter Einsatz
-
-Typewriter ist **noch nicht implementiert oder exportiert**. Dieses Dokument
-beschreibt ausschließlich den blockierten Vertragsentwurf.
+# Typewriter
 
 ## Einsatz
 
@@ -27,15 +24,16 @@ oder Screenreader-Ankündigung.
 
 ## Verwendung
 
-Geplantes Beispiel, noch nicht als öffentlicher Import verfügbar:
+Die Anwendung lädt die globale Token-Baseline und den Komponentenstil.
 
 ```tsx
+import '@chayns-ui/core/typewriter.css';
 import { Typewriter } from '@chayns-ui/core';
 
 <Typewriter locale="de-DE">Hallo Welt</Typewriter>;
 ```
 
-Bei Streams signalisiert die Anwendung deren Ende über den geplanten
+Bei Streams signalisiert die Anwendung deren Ende über den
 `isStreaming`-Prop. Für eine neue Nachricht ist ein neuer React-Key vorgesehen.
 
 ## Besonderheiten
@@ -44,5 +42,9 @@ Locale, Accessible Names und erforderliche Ankündigungen verantwortet die
 Anwendung. Eigene React-Komponenten werden als Ganzes ohne Animation angezeigt;
 interaktive Controls und markierte kritische Layout-Container bleiben atomar.
 Bei Reduced Motion oder aktivem `instant` erscheinen empfangene Inhalte sofort.
-Das Zusammenspiel verschachtelter Inhalte ist noch Gegenstand der
-[Readiness-Prüfung](typewriter-readiness-assessment.md).
+Bei 40 ms pro Wort benötigen 500 Wörter knapp 20 Sekunden. Für lange
+Antworten eine zugängliche Aktion zum Überspringen anbieten. Vorhandene
+Nachrichten mit `instant` anzeigen. Die Anwendung liefert einen vollständigen
+Accessible Name ab Freigabe und setzt bei einem Wechsel von `contentEditable`
+einen neuen Key. Eigene Komponenten müssen synchron rendern. Einmalige
+Iteratoren vorher materialisieren. Portale und Promises sind nicht zulässig.

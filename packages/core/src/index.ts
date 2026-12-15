@@ -344,3 +344,5 @@ export type {
   CommandPaletteProps,
   PaletteCommand,
 } from './components/command-palette/CommandPalette.types.js';
+export { default as Typewriter } from './components/typewriter/Typewriter.js';
+export type { TypewriterProps } from './components/typewriter/Typewriter.js';
