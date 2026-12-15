@@ -1,5 +1,11 @@
 # @chayns-ui/tokens
 
+## 0.12.1
+
+### Patch Changes
+
+- 20dc8b5: Keep the scrollbar track transparent on hover and focus, using the border token for the visible thumb.
+
 ## 0.12.0
 
 ### Minor Changes
