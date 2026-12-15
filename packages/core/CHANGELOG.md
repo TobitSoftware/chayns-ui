@@ -1,5 +1,19 @@
 # @chayns-ui/core
 
+## 0.27.0
+
+### Minor Changes
+
+- e7e2a67: Add separate To, Cc and Bcc fields and customizable editor content to the
+  MultiChannelComposer, along with ComposerFrame slots and address fields,
+  SearchBox input placeholders, and a color contrast utility. Fix controlled
+  MarkdownEditor synchronization and embedded HtmlEmailEditor borders.
+
+  Synchronize the AppLayout navigation SplitButton width animation with the
+  sidebar, including interrupted transitions and reduced motion.
+
+- 7d8d907: Breaking change to the pre-1.0 activity API. Replace running `ActivityDisclosure` calls with `ActivityStatus` and pass the current step as `action`. Import `@chayns-ui/core/activity-status.css` when using individual styles. `ActivityDisclosure` now requires `completedLabel` and shows only completed steps, each with optional expandable React details.
+
 ## 0.26.0
 
 ### Minor Changes
