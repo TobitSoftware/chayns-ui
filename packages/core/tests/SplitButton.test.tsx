@@ -95,7 +95,8 @@ describe('SplitButton', () => {
       </SplitButton>,
     );
     const [primary, trigger] = screen.getAllByRole('button', { name: 'Create' });
-    trigger!.focus();
+    if (!primary || !trigger) throw new Error('Expected both SplitButton controls.');
+    trigger.focus();
     rerender(
       <SplitButton {...props} collapsed data-testid="split">
         Create
