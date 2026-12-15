@@ -49,13 +49,23 @@ requires its own confirmed contract before implementation.
 
 ## Confirmed motion extension — 2026-10-07
 
-READY for the user-selected parallel crossfade (200ms exit / 220ms entry) in both
+READY for the panel crossfade (timing revised below on 2026-12-15) in both
 appearances and the 220ms moving underline. Specification records Bodywork reference
 checked 2026-10-07, token/state mapping, private DOM ownership, outgoing inert/hidden
 semantics, bounded mount lifetime, interruption and Reduced Motion rules, geometry
 updates and acceptance criteria. Public API and keyboard selection stay unchanged.
 The earlier animation interpretation gap is resolved by the structured answers.
 Browser and lifecycle verification are required before marking this addition complete.
+
+## Text overlap during panel changes — 2026-12-15
+
+READY for the user-confirmed 60ms overlap in both appearances. The supplied
+recording shows overlapping headings with the original parallel timing.
+Keep the Bodywork curves checked on 2026-10-07 and the 220ms underline.
+Verify WorkspaceTabs and Underline with immediate exit (120ms), delayed
+entry (60ms delay plus 160ms fade), and near-half opacity at 92ms.
+Check interrupted switches, immediate focus and selection, and Reduced Motion.
+No token or public API changes. No outstanding design review for this timing.
 
 ## Centered focus and exit endpoint correction — 2026-10-07
 

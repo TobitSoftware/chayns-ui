@@ -55,7 +55,7 @@ Alternatives: native anchor, SegmentedControl, Accordion.
 
 Tabs is a value-paired compound control: `Tabs.List` owns `tablist` div props, `Tabs.Tab value` owns native button props, `Tabs.Panel value` owns panel div props and `Tabs.Add` owns native button props. Root owns `value`, `defaultValue` and `onValueChange`; stable values create tab/panel IDs. Children outside Tabs fail in development.
 
-Tabs use ARIA tab roles, roving focus, automatic cyclic Arrow activation and Home/End. `Tab` invokes an optional `onRemove` on Delete/Backspace; `Add` is an independent native button. Consumer handlers run before selection and may cancel it. The active panel is labelled by its Tab and is the only accessible/interactive panel. During the confirmed crossfade, at most one outgoing panel remains visually mounted for 200ms. Native attributes target their matching parts and component-owned role/relationship attributes are omitted.
+Tabs use ARIA tab roles, roving focus, automatic cyclic Arrow activation and Home/End. `Tab` invokes an optional `onRemove` on Delete/Backspace; `Add` is an independent native button. Consumer handlers run before selection and may cancel it. The active panel is labelled by its Tab and is the only accessible/interactive panel. During the confirmed crossfade, at most one outgoing panel remains visually mounted for 120ms. Native attributes target their matching parts and component-owned role/relationship attributes are omitted.
 
 The visual contract is a top-attached tab strip: the list itself is
 transparent and inherits its surrounding shell surface, while tabs are
@@ -186,11 +186,15 @@ uses a shared moving indicator. Public props, native part/ref owners and selecti
 callbacks stay unchanged. Bodywork Motion was rechecked live on 2026-10-07: short
 200–240ms transitions, faster exit than entry, entry curve
 `cubic-bezier(.22,.61,.36,1)` and exit curve `cubic-bezier(.4,0,.7,.2)`.
-The user confirmed 200ms exit and 220ms entry for this component-specific contract.
+On 2026-12-15 the user confirmed a staggered fade for both appearances.
+It replaces the simultaneous start and keeps the existing curves and 220ms total.
 
 Selection, roving focus and selected-tab ARIA update immediately. The new panel
-mounts immediately and fades from opacity 0 to its normal consumer opacity over
-220ms; the previous one fades to 0 over 200ms. The outgoing panel immediately
+is selected immediately. Its first keyframe holds opacity 0 (or the interrupted
+opacity on reactivation) for 60ms before a 160ms fade to the consumer opacity.
+The previous panel starts fading out immediately and reaches zero after 120ms.
+This leaves 60ms of overlap, with both panels near half opacity at 92ms for
+an uninterrupted switch between opaque panels. The outgoing panel immediately
 becomes inert, aria-hidden and untabbable, then becomes hidden on completion. The
 content of every panel is wrapped in React `Activity`: inactive panel content uses
 hidden mode, remains mounted and retains its local React state. The native panel

@@ -38,10 +38,11 @@ export default function usePanelMotion(
         { opacity: active ? opacity : '0' },
       ],
       {
-        duration: active ? 220 : 200,
+        delay: active ? 60 : 0,
+        duration: active ? 160 : 120,
         easing: active ? 'cubic-bezier(.22,.61,.36,1)' : 'cubic-bezier(.4,0,.7,.2)',
-        // React may unmount after the animation ends; keep the exit transparent until then.
-        fill: active ? 'none' : 'forwards',
+        // Hold the first frame during the delay and the transparent exit until React hides it.
+        fill: active ? 'backwards' : 'forwards',
       },
     );
     interruptedOpacity.current = undefined;

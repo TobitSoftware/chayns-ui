@@ -140,7 +140,7 @@ describe('Tabs panel crossfade', () => {
       </StrictMode>,
     );
     expect(screen.getByRole('tabpanel')).toHaveTextContent('two action');
-    expect(motions.some((motion) => motion.options.duration === 220)).toBe(true);
+    expect(motions.some((motion) => motion.options.duration === 160)).toBe(true);
   });
 
   it('keeps initial content immediate and hides the outgoing panel from interaction and AT', async () => {
@@ -153,7 +153,9 @@ describe('Tabs panel crossfade', () => {
     expect(outgoing).toHaveAttribute('inert');
     expect(outgoing).toHaveAttribute('aria-hidden', 'true');
     expect(outgoing).toHaveAttribute('tabindex', '-1');
-    expect(motions.map((motion) => motion.options.duration)).toEqual([200, 220]);
+    expect(motions[0]?.options).toMatchObject({ delay: 0, duration: 120, fill: 'forwards' });
+    expect(motions[1]?.options).toMatchObject({ delay: 60, duration: 160, fill: 'backwards' });
+    expect(motions[1]?.keyframes).toEqual([{ opacity: '0' }, { opacity: '1' }]);
     expect(motions[0]?.keyframes).toEqual([{ opacity: '1' }, { opacity: '0' }]);
     await finish(motions[0]!);
     expect(screen.getByText('one action').closest('[role=tabpanel]')).toHaveAttribute(
@@ -179,7 +181,7 @@ describe('Tabs panel crossfade', () => {
     expect(screen.getByText('two action')).toBeInTheDocument();
     await finish(
       motions.find(
-        (motion) => motion.node.textContent === 'two action' && motion.options.duration === 200,
+        (motion) => motion.node.textContent === 'two action' && motion.options.duration === 120,
       )!,
     );
     expect(screen.getByText('two action').closest('[role=tabpanel]')).toHaveAttribute(
@@ -206,7 +208,7 @@ describe('Tabs panel crossfade', () => {
     });
     rerender(<Example value="one" />);
     const entry = motions.find(
-      (motion) => motion.node === exit.node && motion.options.duration === 220,
+      (motion) => motion.node === exit.node && motion.options.duration === 160,
     )!;
     expect(entry.keyframes).toEqual([{ opacity: '0' }, { opacity: '1' }]);
     expect(exit.cancel).toHaveBeenCalled();
