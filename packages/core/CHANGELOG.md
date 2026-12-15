@@ -1,5 +1,13 @@
 # @chayns-ui/core
 
+## 0.25.0
+
+### Minor Changes
+
+- 92f7c33: Add ActivityDisclosure with animated SideKick status, expandable history and localized completion text.
+- ebf6267: Enable non-modal keyboard navigation in Popup with interactiveContent.
+- 54acf64: Add Typewriter for word-by-word reveals of streamed React content, with explicit locale, instant display and reduced motion support.
+
 ## 0.24.0
 
 ### Minor Changes
