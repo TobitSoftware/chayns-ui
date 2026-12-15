@@ -1,5 +1,14 @@
 # @chayns-ui/core
 
+## 0.26.0
+
+### Minor Changes
+
+- 77fce85: Add a collapsible SplitButton mode and an AppLayout navigation slot for a SplitButton, with sidebar-specific appearance, sizing and focus handling.
+- 1682116: Add `CalendarTimeGrid` for day, work-week and week views. `DayAgenda` events accept optional `onSelect`,
+  `color`, `status`, `response`, `statusLabel`, `isRecurring` and `location`, and
+  `CalendarDatePicker` accepts a visual `highlightedRange`.
+
 ## 0.25.0
 
 ### Minor Changes
