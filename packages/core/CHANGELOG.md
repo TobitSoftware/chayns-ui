@@ -1,5 +1,15 @@
 # @chayns-ui/core
 
+## 0.28.0
+
+### Minor Changes
+
+- c1b6f83: Add responsive Popup.Submenu sections for interactive dialogs with hover flyouts and inline touch disclosure.
+
+### Patch Changes
+
+- bb5654c: Add EntityPicker for local or asynchronous selection of people, sites and UAC groups. Show delayed SearchBox results only while suggestions are requested.
+
 ## 0.27.0
 
 ### Minor Changes

@@ -1,5 +1,17 @@
 # @chayns-ui/business
 
+## 0.7.0
+
+### Minor Changes
+
+- bb5654c: Add EntityPicker for local or asynchronous selection of people, sites and UAC groups. Show delayed SearchBox results only while suggestions are requested.
+
+### Patch Changes
+
+- Updated dependencies [bb5654c]
+- Updated dependencies [c1b6f83]
+  - @chayns-ui/core@0.28.0
+
 ## 0.6.0
 
 ### Minor Changes
