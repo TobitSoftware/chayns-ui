@@ -43,6 +43,7 @@ const sharedStyles = {
   'ai-approval': ['@chayns-ui/core/styles.css'],
   'sidekick-input': ['@chayns-ui/core/message-composer.css'],
   'markdown-editor': ['@chayns-ui/core/styles.css', '@chayns-ui/business/styles.css'],
+  'entity-picker': ['@chayns-ui/core/styles.css'],
   'team-talk-input': ['@chayns-ui/core/styles.css', '@chayns-ui/business/styles.css'],
 };
 

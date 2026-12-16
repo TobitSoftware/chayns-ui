@@ -223,6 +223,9 @@ Das UI Decision Register ist die zentrale, kompakte Übersicht konkreter Entsche
 | BUS-002 | BUS | Business entwickelt keine parallele eigene UI-Sprache. | CONFIRMED | Architecture, Philosophy | |
 | BUS-003 | BUS | Fehlende sichtbare Primitive werden zuerst auf allgemeine Core-Eignung geprüft. | CONFIRMED | Architecture | |
 | BUS-004 | BUS | PersonFinder ist konzeptionell Business und wird aus generischem Core aufgebaut. | CONFIRMED | Architecture, Vision | |
+| ENTITYPICKER-001 | BUSINESS | Auswahl von Personen, Sites und UAC-Gruppen über Core SearchBox und Avatar. Kontrollierte Liste mit value und onValueChange, maxItems für das Limit, nach Auswahl Suche leeren und schließen. | CONFIRMED | Nutzerentscheidung, 2026-12-16 | Referenz PersonFinder aus chayns-components. |
+| ENTITYPICKER-002 | BUSINESS | Lokale Suche in Name und ID oder externer Adapter für sortierte Vorschläge, Berechtigungen, Gruppen und Freundespriorität. Anfragen auf 500 ms drosseln, veraltete Antworten verwerfen, eigene und ausgeschlossene Einträge filtern. Lade-, Leer- und Fehlermeldungen lokalisiert. | CONFIRMED | Nutzerentscheidung, 2026-12-16 | Keine direkte API-Abhängigkeit. |
+| ENTITYPICKER-003 | BUSINESS | EntityPicker verwendet Typ und ID gemeinsam. Standardmäßig Personen und Sites, UAC-Gruppen explizit über kinds. Lokalisierter Typ bei Treffern und Chips. | CONFIRMED | Nutzerentscheidung, 2026-12-16 | [EntityPicker](../03-components/entity-picker/entity-picker-specification.md). |
 
 ## TeamTalkInput
 

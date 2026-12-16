@@ -108,3 +108,13 @@ export type {
   LinkedNote,
   KnowledgeDocument,
 } from './components/knowledge-notes/KnowledgeNotes.js';
+export { default as EntityPicker } from './components/entity-picker/EntityPicker.js';
+export { ENTITY_KINDS, EntityKinds } from './components/entity-picker/EntityPicker.types.js';
+export type {
+  EntityKind,
+  EntityIdentity,
+  EntityPickerEntry,
+  EntityPickerLabels,
+  EntitySearch,
+  EntityPickerProps,
+} from './components/entity-picker/EntityPicker.types.js';

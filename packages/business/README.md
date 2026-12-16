@@ -44,3 +44,12 @@ Anwendung kontrollierte Adapter. Diese Muster komponieren Core-Komponenten.
 Importiere `@chayns-ui/core/styles.css` sowie die globale Token-Baseline am
 Anwendungseinstieg. Die einzelnen Beispiele liegen im installierten Paket
 unter `dist/usage`.
+
+## EntityPicker
+
+Use EntityPicker for controlled single or multiple selection of people and chayns
+sites by default. Include `uac` in `kinds` to select UAC groups, or pass
+`ENTITY_KINDS` for all three. Supply either local `entries` or an authorized
+async `search` adapter. Each entry has a kind, ID (numeric for UAC, string for
+people and sites), name and optional image URL. See `dist/usage/entity-picker.md`
+for both typed examples, filtering, accessibility and localization.
