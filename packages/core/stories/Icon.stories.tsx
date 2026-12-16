@@ -46,3 +46,5 @@ export const Controlled: Story = {
   },
 };
 export const Brands: Story = { args: { icon: 'fab fa-github', 'aria-label': 'GitHub' } };
+
+export const StylePreview: Story = { args: { iconStyle: 'duotone' } };

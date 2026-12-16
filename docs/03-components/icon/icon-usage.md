@@ -37,3 +37,12 @@ Controls geben ihren Zustand über ihre bestehenden CSS-Verträge oder `active`
 weiter. Brands- und Custom-Icons wechseln nicht ihre verfügbare Darstellung.
 Es gibt keine eigene Größen- oder Farb-Prop; native `className`, `style`,
 Span-Props und Ref bleiben verfügbar.
+
+Für Font Awesome 7 ist `icon` der Symbolname wie `fa-user`. Die Komponente
+verwendet dafür die klassische Familie mit Regular (`far`) und Solid (`fas`).
+Für Marken verwende zum Beispiel `fab fa-github`. Über `active` lässt sich
+zwischen Regular und Solid wählen. Light, Duotone und Sharp sind über diese
+Prop nicht auswählbar. Eine zusätzliche Stilklasse am äußeren Span ist
+kein verlässlicher Ersatz, da die Schrift am inneren Icon gesetzt wird.
+
+Für eine Stilvorschau setze `iconStyle` auf regular, solid, light, duotone oder sharp. Die letzten beiden verwenden Solid. Diese feste Angabe hat Vorrang vor `active` und dem Hover-Wechsel. Verwende ein in der gewählten Familie verfügbares Symbol. Die Werte sind als `IconStyles` und `ICON_STYLES` exportiert.

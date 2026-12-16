@@ -16,3 +16,8 @@ cases. Unit/type/SSR and existing owner stories cover regression requirements;
 their presence does not claim successful execution. Manual screenreader,
 font, theme and zoom acceptance remain required before release.
 No open implementation-relevant product or design decision remains.
+
+
+### Administration · READY · 2026-12-16
+
+Explicit iconStyle wins over active and hover for a Classic glyph. Use FA7 regular, solid, light, duotone solid or sharp solid. Brands and custom glyphs keep their family. Existing labelled image or decorative semantics remain. Existing Bodywork mapping and reduced-motion rules remain in force. No new design review pending. Evidence: StylePreview.

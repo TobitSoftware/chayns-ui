@@ -38,6 +38,10 @@
     cursor: not-allowed;
   }
 
+  .chayns-combo-box__icon {
+    margin-inline-end: var(--k8);
+  }
+
   .chayns-combo-box__value {
     min-inline-size: 0;
     overflow: hidden;

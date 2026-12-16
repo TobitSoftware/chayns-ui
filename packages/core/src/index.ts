@@ -1,6 +1,7 @@
 export { default as Button } from './components/button/Button.js';
 export { default as Icon } from './components/icon/Icon.js';
-export type { IconName, IconProps } from './components/icon/Icon.types.js';
+export { ICON_STYLES, IconStyles } from './components/icon/Icon.types.js';
+export type { IconName, IconProps, IconStyle } from './components/icon/Icon.types.js';
 export { default as MessageBubble } from './components/message-bubble/MessageBubble.js';
 export {
   MESSAGE_BUBBLE_TYPES,

@@ -147,3 +147,22 @@ describe('ComboBox', () => {
     );
   });
 });
+it('repeats only the selected decorative icon and preserves option names', async () => {
+  const user = userEvent.setup();
+  render(
+    <ComboBox aria-label="Style" defaultValue="a">
+      <ComboBox.Option icon={<i>A</i>} value="a">
+        First
+      </ComboBox.Option>
+      <ComboBox.Option icon={<i>B</i>} value="b">
+        Second
+      </ComboBox.Option>
+    </ComboBox>,
+  );
+  const trigger = screen.getByRole('button', { name: 'Style' });
+  expect(trigger.querySelector('i')).toHaveTextContent('A');
+  await user.click(trigger);
+  expect(screen.getByRole('option', { name: 'Second' })).toBeVisible();
+  await user.keyboard('{ArrowDown}{Enter}');
+  expect(trigger.querySelector('i')).toHaveTextContent('B');
+});

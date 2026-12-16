@@ -85,3 +85,13 @@ describe('Icon', () => {
     expect(renderToString(<Icon icon="fa-user" />)).toContain('far fa-user');
   });
 });
+it.each(['regular', 'solid', 'light', 'duotone', 'sharp'] as const)(
+  'fixes the preview family %s',
+  (iconStyle) => {
+    const { container } = render(<Icon icon="fa-star" iconStyle={iconStyle} active />);
+    const icon = container.querySelector('i');
+    expect(icon).toHaveClass('fa-' + iconStyle);
+    if (iconStyle === 'duotone' || iconStyle === 'sharp') expect(icon).toHaveClass('fa-solid');
+    expect(icon?.parentElement).toHaveStyle({ display: 'inline-flex' });
+  },
+);

@@ -19,7 +19,7 @@
     "https://tappqa.tobit.com/Bodywork/Designsystem/"
   ],
   "checkedOn": "2026-10-06",
-  "stories": [
+  "stories": ["Core/ComboBox:IconOptions",
     "Core/ComboBox:SingleSelect",
     "Core/ComboBox:MultiSelect"
   ],
@@ -81,3 +81,8 @@ renderers use wrappers to remain stable under Font Awesome SVG replacement. Publ
 props, token geometry, native events and focus ownership remain unchanged. The
 [icon rule review](../icon-rule-review-2026-10-06.md) records owner-specific findings
 and consumer-content boundaries.
+
+
+### Administration · READY · 2026-12-16
+
+Optional icon ReactNode is decorative, noninteractive and never part of option text. Reuse k8 spacing and repeat only for single selection. Preserve option keyboard behavior and text search. Existing Bodywork mapping and reduced-motion rules remain in force. No new design review pending. Evidence: IconOptions.

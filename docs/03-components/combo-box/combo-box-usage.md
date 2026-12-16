@@ -31,3 +31,5 @@ import { ComboBox } from '@chayns-ui/core';
 ## Besonderheiten
 
 Einzelauswahl verwendet Strings in `value`/`defaultValue`/`onValueChange`; `multiple` verwendet Arrays von Option-Elementen. Nach jeder Auswahl schließt das Popup, auch bei Mehrfachauswahl. Pfeiltasten navigieren, Escape schließt und stellt Trigger-Fokus wieder her. Optionen werden nicht automatisch gefiltert; die Anwendung liefert Inhalt und Zustand.
+
+Ein dekoratives `icon` an ComboBox.Option erscheint vor dem Text sowie bei Einfachauswahl im Auslöser. Nutze zum Beispiel `icon={<Icon icon="fa-star" iconStyle="light" />}`. Keine Bedienelemente oder IDs im Slot. Der Text bleibt der Optionsname.

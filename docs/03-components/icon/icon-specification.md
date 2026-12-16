@@ -9,7 +9,7 @@
   "alternatives": ["IconButton", "native image"],
   "sourceReferences": ["../button/button-specification.md", "../icon-rule-review-2026-10-06.md"],
   "checkedOn": "2026-12-09",
-  "stories": ["Core/Icon:Default", "Core/Icon:Informative", "Core/Icon:Controlled", "Core/Icon:Brands"],
+  "stories": ["Core/Icon:StylePreview","Core/Icon:Default", "Core/Icon:Informative", "Core/Icon:Controlled", "Core/Icon:Brands"],
   "combinations": ["Button", "IconButton", "List", "Tabs", "AppLayout"]
 }
 ---
@@ -82,3 +82,8 @@ control stories/tests preserve control-wide states and SVG-replacement behavior.
 Manual screenreader, supported-font, theme/contrast and zoom checks remain
 release obligations. No unresolved component-specific DESIGN REVIEW blocks
 this user-confirmed bounded scope.
+
+
+### Administration · READY · 2026-12-16
+
+Explicit iconStyle wins over active and hover for a Classic glyph. Use FA7 regular, solid, light, duotone solid or sharp solid. Brands and custom glyphs keep their family. Existing labelled image or decorative semantics remain. Existing Bodywork mapping and reduced-motion rules remain in force. No new design review pending. Evidence: StylePreview.

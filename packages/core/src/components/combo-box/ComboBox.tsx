@@ -39,7 +39,7 @@ function getOptionElements(children: ComboBoxProps['children']) {
 }
 
 const Option = forwardRef<HTMLDivElement, ComboBoxOptionProps>(function Option(
-  { children, className, disabled = false, value, ...optionProps },
+  { children, icon, className, disabled = false, value, ...optionProps },
   ref,
 ) {
   const comboBox = useComboBoxContext();
@@ -86,6 +86,11 @@ const Option = forwardRef<HTMLDivElement, ComboBoxOptionProps>(function Option(
           data-checked={isSelected || undefined}
         />
       ) : null}
+      {icon && (
+        <span className="chayns-combo-box__icon" aria-hidden>
+          {icon}
+        </span>
+      )}
       {children}
       {!comboBox.multiple && isSelected ? (
         <span aria-hidden="true" className="chayns-combo-box__checkmark">
@@ -411,7 +416,14 @@ const ComboBoxRoot = forwardRef<HTMLButtonElement, ComboBoxProps>(
             ref={setTriggerElement}
             type="button"
           >
-            <span className="chayns-combo-box__value">{displayValue || placeholder}</span>
+            <span className="chayns-combo-box__value">
+              {!multiple && selectedOption?.props.icon && (
+                <span className="chayns-combo-box__icon" aria-hidden>
+                  {selectedOption.props.icon}
+                </span>
+              )}
+              {displayValue || placeholder}
+            </span>
             <span aria-hidden="true" className="chayns-combo-box__chevron">
               <Icon icon="fa-chevron-down" />
             </span>

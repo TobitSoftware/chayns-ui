@@ -3,12 +3,18 @@ import { forwardRef } from 'react';
 import type { IconProps } from './Icon.types.js';
 
 const Icon = forwardRef<HTMLSpanElement, IconProps>(function Icon(
-  { icon, interactive = true, active, className, ...spanProps },
+  { icon, iconStyle, interactive = true, active, className, ...spanProps },
   ref,
 ) {
   const plain = icon.startsWith('fab ') || icon.startsWith('fa-brands ') || icon.startsWith('ts-');
-  const fixed = active !== undefined || !interactive;
-  const solid = active ?? false;
+  const fixed = !!iconStyle || active !== undefined || !interactive;
+  const solid = !iconStyle && (active ?? false);
+  const family =
+    iconStyle === 'sharp' || iconStyle === 'duotone'
+      ? 'fa-' + iconStyle + ' fa-solid'
+      : iconStyle
+        ? 'fa-' + iconStyle
+        : 'far';
   const labelled =
     Boolean(spanProps['aria-label']?.trim()) || Boolean(spanProps['aria-labelledby']?.trim());
 
@@ -25,7 +31,7 @@ const Icon = forwardRef<HTMLSpanElement, IconProps>(function Icon(
         className="chayns-icon__weight"
         style={fixed ? { display: solid ? 'none' : 'inline-flex' } : undefined}
       >
-        <i className={plain ? icon : `far ${icon}`} />
+        <i className={plain ? icon : `${family} ${icon}`} />
       </span>
       <span
         aria-hidden="true"

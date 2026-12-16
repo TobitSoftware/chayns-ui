@@ -21,3 +21,8 @@ Bodywork `#inputs`, `.dialog-in` and `.dialog-out` define the entry,
 exit and reduced-motion states for the popup. COMBO-011 confirms the updated
 motion and existing portal geometry. Core/ComboBox SingleSelect and MultiSelect
 cover opening, selection, dismissal and focus.
+
+
+### Administration · READY · 2026-12-16
+
+Optional icon ReactNode is decorative, noninteractive and never part of option text. Reuse k8 spacing and repeat only for single selection. Preserve option keyboard behavior and text search. Existing Bodywork mapping and reduced-motion rules remain in force. No new design review pending. Evidence: IconOptions.

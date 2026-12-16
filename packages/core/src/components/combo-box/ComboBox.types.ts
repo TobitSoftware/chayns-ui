@@ -4,6 +4,7 @@ export interface ComboBoxOptionProps extends Omit<
   ComponentPropsWithRef<'div'>,
   'children' | 'role' | 'aria-selected' | 'tabIndex'
 > {
+  icon?: ReactNode;
   value: string;
   children: Exclude<ReactNode, boolean | null | undefined>;
   disabled?: boolean;
