@@ -25,14 +25,17 @@ role, aria-atomic, children und dangerouslySetInnerHTML. Der Volltext wird
 höflich angesagt, die animierte Kopie und das Bild sind dekorativ.
 
 Der [Designabgleich](../activity-disclosure/design-review.md) bestätigt die
-Statuszeile mit 1em großen Sternen, --k10, --k44, --k6, --sp-2, --fs-body Regular,
+Statuszeile mit --k10, --k44, --k6, --sp-2, --fs-body Regular,
 --text und --accent in globaler Dichte. Keine lokale Größe. Gemischte Runden
 ohne direkte Wiederholung mit zwei bis vier Durchläufen je Motiv. Neue Texte
 starten die Sterne nicht neu. Beim Entfernen enden alle Timer.
 
 Referenz für den Kopf ist textB der Galerie mit Ausblenden, 28 ms Versatz
 je Graphem, 450 ms Eintritt aus 5 px und anschließender Lichtwelle
-(100 Grad, 40/50/60 %, 250 %, 2,2 s linear). Keine animierte Breite oder
+(100 Grad, 250 %, 2,2 s linear). Die aktuelle Nutzerentscheidung erhöht die
+Sterne auf 1.5em und verstärkt die Lichtwelle mit `--text` bis 32 % und ab
+68 % sowie einer durchgehend sichtbaren `--accent`-Zone von 44 % bis 56 %.
+Keine animierte Breite oder
 Unschärfe. Der Shimmer verwendet die referenzierte Hintergrundbewegung
 als spezifische Ausnahme mit lesbaren Theme-Farben. Bei schnellen Änderungen
 gewinnt der neueste Stand.
