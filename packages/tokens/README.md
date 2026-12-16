@@ -37,3 +37,11 @@ known token names, providing autocomplete and type checking in TypeScript-aware 
 `hasColorContrast(foreground, background, minimum)` checks opaque `#RRGGBB`
 colors against a WCAG contrast threshold from 1 to 21. Invalid values throw; the
 caller supplies the resolved surface and chooses a suitable fallback color.
+
+## Embedded applications
+
+Use `@chayns-ui/tokens/scoped.css` instead of the baseline in a shared host.
+It resolves color, scale, typography and motion on the application element with
+`.chayns-ui` and its theme classes, and restricts scrollbar styling to that tree.
+Use Core ThemeScope to supply these classes and pass the result of
+`resolveThemeColors(accent)` as `themeColors`. Fonts are a separate host import.

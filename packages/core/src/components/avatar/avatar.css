@@ -22,12 +22,12 @@
 
   :is(.theme-dark, .chayns-theme--dark) .chayns-avatar,
   .chayns-theme--dark.chayns-avatar {
-    --chayns-avatar-initials-lightness: 70%;
+    --chayns-avatar-initials-lightness: var(--chayns-scope-avatar-lightness, 70%);
   }
 
   @media (prefers-color-scheme: dark) {
     .theme-auto .chayns-avatar {
-      --chayns-avatar-initials-lightness: 70%;
+      --chayns-avatar-initials-lightness: var(--chayns-scope-avatar-lightness, 70%);
     }
   }
 

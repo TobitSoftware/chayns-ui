@@ -1,3 +1,4 @@
+import { usePortalTarget } from '../theme-scope/ThemeScope.js';
 import { forwardRef, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { composeNativeRefs } from '../../utils/native-ref.js';
@@ -43,6 +44,7 @@ const DateTimePicker = forwardRef<HTMLButtonElement, DateTimePickerProps>(functi
   }
 
   const generatedId = useId();
+  const portalTarget = usePortalTarget();
   const triggerId = id ?? generatedId;
   const popupId = `${triggerId}-popup`;
   const rootRef = useRef<HTMLDivElement>(null);
@@ -254,7 +256,7 @@ const DateTimePicker = forwardRef<HTMLButtonElement, DateTimePickerProps>(functi
                 {wheelContent}
               </div>
             </div>,
-            document.body,
+            portalTarget ?? document.body,
           )
         : null}
     </div>

@@ -31,3 +31,5 @@ import { ContextMenu } from '@chayns-ui/core';
 ## Besonderheiten
 
 Destruktive Aktionen stehen am Ende. Die Anwendung liefert Texte, Aktionen und angezeigte Tastenkürzel.
+
+Über `contentProps` erreichst du die äußere Popup-Fläche einschließlich `className`, nativer Attribute und Ref. Der Name und die Tastatursteuerung bleiben am Menü.

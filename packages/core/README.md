@@ -143,3 +143,15 @@ Zeilenumbrüchen und atomaren Erwähnungen. MessageComposer ergänzt externe Ite
 Aktionen, Vorschläge und native Audioaufnahme. Lexical ist ein interner Adapter;
 Datenbeschaffung, Nachrichtentransport und Voice-Verbindung bleiben beim Consumer.
 Die fachliche Sidekick-Komposition ist in `@chayns-ui/business` enthalten.
+
+## Eingebettete Anwendungen
+
+Für ein Modul in einem fremden Dokument verwende am Einstieg
+`@chayns-ui/tokens/scoped.css` anstelle der globalen Baseline. Der Host
+stellt die Schriften bereit. Importiere `@chayns-ui/core/theme-scope.css`
+oder die gesammelten Komponentenstile. Ein `ThemeScope` ersetzt das
+Wrapper-div und stellt das Portalziel automatisch bereit. Siehe
+`dist/usage/theme-scope.md` für unabhängige App- und Dialog-Roots.
+
+Die zusätzlichen Einzelimporte für Farbauswahl, Bildzuschnitt und Stufenwerte
+sind `color-picker.css`, `image-crop.css` und `value-scale.css`.

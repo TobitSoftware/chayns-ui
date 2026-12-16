@@ -1,3 +1,4 @@
+import { usePortalTarget } from '../theme-scope/ThemeScope.js';
 import {
   Children,
   forwardRef,
@@ -114,6 +115,7 @@ const ComboBoxRoot = forwardRef<HTMLButtonElement, ComboBoxProps>(
       ...buttonProps
     } = props;
     const generatedId = useId();
+    const portalTarget = usePortalTarget();
     const triggerId = id ?? generatedId;
     const listboxId = `${triggerId}-listbox`;
     const labelId = `${triggerId}-label`;
@@ -449,7 +451,7 @@ const ComboBoxRoot = forwardRef<HTMLButtonElement, ComboBoxProps>(
                 >
                   {children}
                 </div>,
-                document.body,
+                portalTarget ?? document.body,
               )
             : null}
         </div>

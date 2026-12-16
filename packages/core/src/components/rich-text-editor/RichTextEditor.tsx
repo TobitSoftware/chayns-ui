@@ -1,3 +1,4 @@
+import { usePortalTarget } from '../theme-scope/ThemeScope.js';
 import { forwardRef, useId, useImperativeHandle, useMemo, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { CLEAR_HISTORY_COMMAND } from 'lexical';
@@ -45,6 +46,7 @@ const RichTextEditor = forwardRef<HTMLDivElement, RichTextEditorProps>(
       onBeforeInputCapture,
     });
     const generatedId = useId();
+    const portalTarget = usePortalTarget();
     const popupRef = useRef<HTMLDivElement>(null);
     const listId = `${generatedId}-mentions`;
     const statusId = `${generatedId}-status`;
@@ -168,7 +170,7 @@ const RichTextEditor = forwardRef<HTMLDivElement, RichTextEditorProps>(
                   </div>
                 ))}
               </div>,
-              document.body,
+              portalTarget ?? document.body,
             )
           : null}
       </div>

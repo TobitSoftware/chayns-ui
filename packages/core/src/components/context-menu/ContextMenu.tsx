@@ -7,7 +7,7 @@ import Popup from '../popup/Popup.js';
 import type { ContextMenuProps } from './ContextMenu.types.js';
 
 const ContextMenu = forwardRef<HTMLButtonElement, ContextMenuProps>(function ContextMenu(
-  { items, target, ...triggerProps },
+  { items, target, contentProps, ...triggerProps },
   ref,
 ) {
   const [open, setOpen] = useState(false);
@@ -57,7 +57,10 @@ const ContextMenu = forwardRef<HTMLButtonElement, ContextMenuProps>(function Con
             variant="ghost"
           />
         </Popup.Trigger>
-        <Popup.Content className="chayns-context-menu">
+        <Popup.Content
+          {...contentProps}
+          className={['chayns-context-menu', contentProps?.className].filter(Boolean).join(' ')}
+        >
           <div
             role="menu"
             aria-label={triggerProps['aria-label']}

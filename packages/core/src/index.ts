@@ -379,3 +379,16 @@ export type {
 } from './components/activity-disclosure/ActivityDisclosure.js';
 export { default as ActivityStatus } from './components/activity-status/ActivityStatus.js';
 export type { ActivityStatusProps } from './components/activity-status/ActivityStatus.js';
+
+export {
+  default as ThemeScope,
+  type ThemeScopeProps,
+} from './components/theme-scope/ThemeScope.js';
+export {
+  ThemeColorModes,
+  ThemeDensities,
+  ThemeAccessibilityModes,
+  type ThemeColorMode,
+  type ThemeDensity,
+  type ThemeAccessibilityMode,
+} from './components/theme-scope/ThemeScope.js';

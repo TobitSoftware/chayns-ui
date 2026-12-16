@@ -24,6 +24,7 @@
     },
     "./token.css": "./dist/baseline.css",
     "./fonts.css": "./dist/fonts.css",
+    "./scoped.css": "./dist/scoped.css",
     "./baseline.css": "./dist/baseline.css",
     "./color.css": "./dist/color.css",
     "./scale.css": "./dist/scale.css",

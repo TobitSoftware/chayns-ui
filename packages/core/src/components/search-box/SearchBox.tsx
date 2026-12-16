@@ -1,3 +1,4 @@
+import { usePortalTarget } from '../theme-scope/ThemeScope.js';
 import { forwardRef, useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import type { ChangeEvent, ForwardedRef, KeyboardEvent, MouseEvent, ReactElement } from 'react';
@@ -61,6 +62,7 @@ function SearchBoxInner<T>(
   }
 
   const generatedId = useId();
+  const portalTarget = usePortalTarget();
   const inputId = id ?? generatedId;
   const listboxId = `${inputId}-listbox`;
   const suggestionsLabelId = `${listboxId}-label`;
@@ -353,7 +355,7 @@ function SearchBoxInner<T>(
                   );
                 })}
               </div>,
-              document.body,
+              portalTarget ?? document.body,
             )
           : null
         : null}

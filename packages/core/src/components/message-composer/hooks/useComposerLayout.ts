@@ -1,3 +1,4 @@
+import { usePortalTarget } from '../../theme-scope/ThemeScope.js';
 import { useLayoutEffect, useState } from 'react';
 import type { RefObject } from 'react';
 
@@ -7,6 +8,7 @@ export function useComposerLayout(
   editor: RefObject<HTMLDivElement | null>,
   oneLine: boolean,
 ) {
+  const portalTarget = usePortalTarget();
   const [expanded, setExpanded] = useState(false);
 
   useLayoutEffect(() => {
@@ -29,7 +31,7 @@ export function useComposerLayout(
       maxHeight: 'none',
       boxSizing: 'border-box',
     });
-    document.body.append(probe);
+    (portalTarget ?? document.body).append(probe);
     let frame: number | undefined;
     let contentDirty = true;
     let previousWidth = -1;
@@ -92,7 +94,7 @@ export function useComposerLayout(
       if (frame !== undefined) cancelAnimationFrame(frame);
       probe.remove();
     };
-  }, [root, editor, oneLine]);
+  }, [root, editor, oneLine, portalTarget]);
 
   return oneLine && expanded;
 }

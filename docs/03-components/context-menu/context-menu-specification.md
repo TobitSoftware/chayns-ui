@@ -17,7 +17,7 @@
     "../bodywork-implementation-decisions-2026-12-03.md"
   ],
   "checkedOn": "2026-12-03",
-  "stories": [
+  "stories": ["Core/ContextMenu:ScopedContent",
     "Core/ContextMenu:SecondaryActions"
   ]
 }
@@ -44,3 +44,8 @@ commands and a 1px separator with 6px/4px margins. The focus background
 and border remain readable with forced colors. There is no separate gesture
 animation. Core/ContextMenu SecondaryActions covers visible, focus and
 ordered destructive states.
+
+
+### Administration · READY · 2026-12-16
+
+contentProps except children and dangerouslySetInnerHTML targets Popup.Content with merged class and its own ref. Inner menu retains focus, name and keyboard ownership. Existing Bodywork mapping and reduced-motion rules remain in force. No new design review pending. Evidence: ScopedContent.

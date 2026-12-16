@@ -1,3 +1,4 @@
+import { usePortalTarget } from '../../theme-scope/ThemeScope.js';
 import { useEffect, useId, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import type { KeyboardEvent } from 'react';
@@ -33,6 +34,7 @@ function ComposerMenu({
 }: ComposerMenuProps) {
   const ref = useRef<HTMLDivElement>(null);
   const id = useId();
+  const portalTarget = usePortalTarget();
   useComposerOverlayPosition(ref, trigger, true, alignEnd);
 
   function entries() {
@@ -167,7 +169,7 @@ function ComposerMenu({
         </button>
       ))}
     </div>,
-    document.body,
+    portalTarget ?? document.body,
   );
 }
 ComposerMenu.displayName = 'ComposerMenu';

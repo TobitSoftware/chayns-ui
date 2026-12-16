@@ -1,0 +1,27 @@
+@layer chayns.components {
+  .chayns-ui:is(.theme-light, .theme-auto) {
+    --chayns-scope-avatar-lightness: 25%;
+    --chayns-scope-active-text: var(--text);
+    --chayns-scope-tab: var(--accent);
+
+    color-scheme: light;
+  }
+
+  .chayns-ui.theme-dark {
+    --chayns-scope-avatar-lightness: 70%;
+    --chayns-scope-active-text: var(--on-accent);
+    --chayns-scope-tab: var(--text);
+
+    color-scheme: dark;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .chayns-ui.theme-auto {
+      --chayns-scope-avatar-lightness: 70%;
+      --chayns-scope-active-text: var(--on-accent);
+      --chayns-scope-tab: var(--text);
+
+      color-scheme: dark;
+    }
+  }
+}

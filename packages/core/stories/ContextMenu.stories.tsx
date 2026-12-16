@@ -32,3 +32,7 @@ export const SecondaryActions: Story = {
     await expect(trigger).toHaveFocus();
   },
 };
+
+export const ScopedContent: Story = {
+  args: { contentProps: { className: 'admin-menu', lang: 'de' } },
+};

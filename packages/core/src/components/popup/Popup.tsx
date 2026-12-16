@@ -1,3 +1,4 @@
+import { usePortalTarget } from '../theme-scope/ThemeScope.js';
 import {
   cloneElement,
   createContext,
@@ -213,6 +214,7 @@ const Content = forwardRef<HTMLDivElement, PopupContentProps>(function Content(
   ref,
 ) {
   const popup = usePopup('Content');
+  const portalTarget = usePortalTarget();
   const contentRef = useRef<HTMLDivElement>(null);
 
   useOverlayPosition(contentRef, popup.triggerElement, popup.open, 'bottom', 4);
@@ -275,7 +277,7 @@ const Content = forwardRef<HTMLDivElement, PopupContentProps>(function Content(
         children
       )}
     </div>,
-    document.body,
+    portalTarget ?? document.body,
   );
 });
 const Root = ({

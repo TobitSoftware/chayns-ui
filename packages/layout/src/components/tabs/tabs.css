@@ -307,13 +307,13 @@
 
   :where(.theme-dark) .chayns-tabs .chayns-tabs__tab--active,
   :where(.theme-dark) .chayns-tabs--underline .chayns-tabs__indicator {
-    color: var(--text);
+    color: var(--chayns-scope-tab, var(--text));
   }
 
   @media (prefers-color-scheme: dark) {
     :where(.theme-auto) .chayns-tabs .chayns-tabs__tab--active,
     :where(.theme-auto) .chayns-tabs--underline .chayns-tabs__indicator {
-      color: var(--text);
+      color: var(--chayns-scope-tab, var(--text));
     }
   }
 

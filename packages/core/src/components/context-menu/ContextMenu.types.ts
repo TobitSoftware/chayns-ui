@@ -17,5 +17,6 @@ export interface ContextMenuProps extends Omit<
   'aria-label': string;
   items: readonly ContextMenuItem[];
   /** A sibling target that can also open the anchored menu on right-click. */
+  contentProps?: Omit<ComponentPropsWithRef<'div'>, 'children' | 'dangerouslySetInnerHTML'>;
   target?: ReactNode;
 }

@@ -25,12 +25,12 @@
   }
 
   :where(.theme-dark) .chayns-list-item--active {
-    --chayns-list-active-text: var(--on-accent);
+    --chayns-list-active-text: var(--chayns-scope-active-text, var(--on-accent));
   }
 
   @media (prefers-color-scheme: dark) {
     :where(.theme-auto) .chayns-list-item--active {
-      --chayns-list-active-text: var(--on-accent);
+      --chayns-list-active-text: var(--chayns-scope-active-text, var(--on-accent));
     }
   }
 

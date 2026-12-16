@@ -4,10 +4,12 @@ import { readFileSync } from 'node:fs';
 import { repositoryRoot, run } from './package-utils.mjs';
 
 const baselinePath = `${repositoryRoot}/packages/tokens/dist/baseline.css`;
+const scopedPath = `${repositoryRoot}/packages/tokens/dist/scoped.css`;
 const patchPath = `${repositoryRoot}/packages/tokens/dist/patch.css`;
 const digest = () =>
   createHash('sha256')
     .update(readFileSync(baselinePath))
+    .update(readFileSync(scopedPath))
     .update(readFileSync(patchPath))
     .digest('hex');
 
@@ -17,6 +19,19 @@ run('corepack', ['pnpm', '--filter', '@chayns-ui/tokens', 'build']);
 if (digest() !== firstDigest) throw new Error('Token generation is not byte-identical');
 
 const baseline = readFileSync(baselinePath, 'utf8');
+const scoped = readFileSync(scopedPath, 'utf8');
+for (const selector of scoped.matchAll(/^\s*([^@{}\n]+)\s*\{/gm)) {
+  if (!selector[1].includes('.chayns-ui')) throw new Error('Unscoped selector: ' + selector[1]);
+}
+for (const token of [
+  '.chayns-ui.theme-dark',
+  '.chayns-ui.theme-auto',
+  '.chayns-ui.theme-density-s',
+  '--sf:',
+  '--theme-accent-light:',
+]) {
+  if (!scoped.includes(token)) throw new Error('Missing scoped mapping: ' + token);
+}
 const patch = readFileSync(patchPath, 'utf8');
 for (const selector of [
   ':root',

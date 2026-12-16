@@ -1,3 +1,4 @@
+import { usePortalTarget } from '../theme-scope/ThemeScope.js';
 import {
   cloneElement,
   forwardRef,
@@ -31,6 +32,7 @@ const TooltipBase = forwardRef<HTMLElement, TooltipBaseProps>(function TooltipBa
   ref,
 ) {
   const id = useId();
+  const portalTarget = usePortalTarget();
   const [trigger, setTrigger] = useState<HTMLElement | null>(null);
   const surface = useRef<HTMLSpanElement>(null);
   const interaction = useTooltipInteraction(trigger, surface);
@@ -120,7 +122,7 @@ const TooltipBase = forwardRef<HTMLElement, TooltipBaseProps>(function TooltipBa
             >
               {content}
             </span>,
-            document.body,
+            portalTarget ?? document.body,
           )
         : null}
     </>
