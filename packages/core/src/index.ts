@@ -109,7 +109,12 @@ export type {
 
 export { default as Popup } from './components/popup/Popup.js';
 export { default as PopupList } from './components/popup/PopupList.js';
-export type { PopupListItem, PopupListProps, PopupProps } from './components/popup/Popup.types.js';
+export type {
+  PopupListItem,
+  PopupListProps,
+  PopupProps,
+  PopupSubmenuProps,
+} from './components/popup/Popup.types.js';
 
 export { default as SplitButton } from './components/split-button/SplitButton.js';
 export type { SplitButtonProps } from './components/split-button/SplitButton.types.js';

@@ -11,6 +11,7 @@ import {
   useRef,
   useState,
 } from 'react';
+import PopupSubmenu, { PopupSections } from './PopupSubmenu.js';
 import { createPortal } from 'react-dom';
 import { composeNativeRefs } from '../../utils/native-ref.js';
 import { useOverlayPosition } from '../../hooks/useOverlayPosition.js';
@@ -18,6 +19,7 @@ import type { ComponentPropsWithRef, Ref } from 'react';
 import type { PopupContentProps, PopupProps, PopupTriggerProps } from './Popup.types.js';
 
 interface PopupContextValue {
+  dismissSubmenu: React.MutableRefObject<(() => void) | null>;
   contentId: string;
   open: boolean;
   setOpen: (open: boolean, restore?: boolean) => void;
@@ -267,7 +269,11 @@ const Content = forwardRef<HTMLDivElement, PopupContentProps>(function Content(
       ref={setRef}
       {...(popup.interactiveContent ? { role: 'dialog', tabIndex: -1, 'aria-modal': false } : {})}
     >
-      {children}
+      {popup.interactiveContent ? (
+        <PopupSections dismissRef={popup.dismissSubmenu}>{children}</PopupSections>
+      ) : (
+        children
+      )}
     </div>,
     document.body,
   );
@@ -284,6 +290,7 @@ const Root = ({
   const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen);
   const [triggerElement, setTriggerElement] = useState<HTMLButtonElement | null>(null);
   const contentId = useId();
+  const dismissSubmenu = useRef<(() => void) | null>(null);
   const isOpen = open ?? uncontrolledOpen;
   const restoreOnClose = useRef(true);
   const wasOpen = useRef(false);
@@ -317,6 +324,11 @@ const Root = ({
     let tabCheck: ReturnType<typeof setTimeout> | undefined;
     let tabbing = false;
     const key = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && !event.defaultPrevented && dismissSubmenu.current) {
+        event.preventDefault();
+        dismissSubmenu.current();
+        return;
+      }
       if (event.key === 'Escape' && closeOnEscape && !event.defaultPrevented) {
         event.preventDefault();
         setOpen(false);
@@ -381,6 +393,7 @@ const Root = ({
   return (
     <PopupContext.Provider
       value={{
+        dismissSubmenu,
         contentId,
         open: isOpen,
         setOpen,
@@ -397,4 +410,4 @@ Trigger.displayName = 'Popup.Trigger';
 Content.displayName = 'Popup.Content';
 Root.displayName = 'Popup';
 
-export default Object.assign(Root, { Trigger, Content });
+export default Object.assign(Root, { Trigger, Content, Submenu: PopupSubmenu });

@@ -36,3 +36,7 @@ export type PopupListProps = PopupListBaseProps &
     | { contextual: true; longPress?: boolean; menuLabel: string }
     | { contextual?: false; longPress?: never; menuLabel?: never }
   );
+
+export interface PopupSubmenuProps extends Omit<PopupTriggerProps, 'asChild'> {
+  label: ReactNode;
+}

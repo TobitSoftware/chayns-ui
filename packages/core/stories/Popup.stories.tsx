@@ -1,8 +1,12 @@
+import Avatar from '../src/components/avatar/Avatar.js';
+import Icon from '../src/components/icon/Icon.js';
+import './Popup.stories.css';
 import { useState } from 'react';
 import Accordion from '../src/components/accordion/Accordion.js';
 import Progress from '../src/components/progress/Progress.js';
 import Button from '../src/components/button/Button.js';
 import { PopupRoot } from './docs/PopupRoot.js';
+import { PopupSubmenu } from './docs/PopupSubmenu.js';
 import { PopupTrigger } from './docs/PopupTrigger.js';
 import { PopupContent } from './docs/PopupContent.js';
 import relatedUsage from '../../../docs/03-components/popup-list/popup-list-usage.md?raw';
@@ -26,6 +30,7 @@ const meta = {
     Popup: PopupRoot as never,
     'Popup.Trigger': PopupTrigger as never,
     'Popup.Content': PopupContent as never,
+    'Popup.Submenu': PopupSubmenu as never,
   },
   tags: ['autodocs'],
   args: {
@@ -186,5 +191,120 @@ export const AccountPanel: Story = {
     await expect(panel.getByRole('button', { name: 'Server' })).toHaveFocus();
     await userEvent.keyboard('{Escape}');
     await expect(trigger).toHaveFocus();
+  },
+};
+
+function AccountChoices({
+  label,
+  icon,
+  choices,
+  value,
+  onSelect,
+}: {
+  label: string;
+  icon: 'fa-server' | 'fa-briefcase';
+  choices: string[];
+  value: string;
+  onSelect: (name: string) => void;
+}) {
+  return (
+    <Popup.Submenu
+      label={
+        <>
+          <Icon icon={icon} />
+          {label}
+        </>
+      }
+    >
+      {choices.map((name) => (
+        <button
+          type="button"
+          className="chayns-popup-list__item"
+          key={name}
+          aria-pressed={name === value}
+          onClick={() => onSelect(name)}
+        >
+          <Icon icon={icon} />
+          {name}
+          {name === value && <Icon icon="fa-check" interactive={false} />}
+        </button>
+      ))}
+    </Popup.Submenu>
+  );
+}
+AccountChoices.displayName = 'AccountChoices';
+
+function ResponsiveAccountExample() {
+  const [server, setServer] = useState('tobit.com');
+  const [workspace, setWorkspace] = useState('Marketing');
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="account-example">
+      <Popup interactiveContent open={open} onOpenChange={setOpen}>
+        <Popup.Trigger className="chayns-button chayns-button--outline">
+          <Avatar name="Lea König" size="small" aria-hidden /> Persönlich{' '}
+          <Icon icon={open ? 'fa-chevron-up' : 'fa-chevron-down'} />
+        </Popup.Trigger>
+        <Popup.Content aria-label="Persönliches Konto" className="account-example__panel">
+          <button type="button" className="chayns-popup-list__item" onClick={() => setOpen(false)}>
+            <Icon icon="fa-user" />
+            Einstellungen
+          </button>
+          <AccountChoices
+            label="Server"
+            icon="fa-server"
+            choices={['tobit.com', 'tappqa.tobit.com']}
+            value={server}
+            onSelect={setServer}
+          />
+          <AccountChoices
+            label="Workspace"
+            icon="fa-briefcase"
+            choices={['Marketing', 'Studio Nord']}
+            value={workspace}
+            onSelect={setWorkspace}
+          />
+          <hr />
+          <section className="account-example__usage">
+            <div>
+              <strong>Nutzung</strong>
+              <small>Credits im Abrechnungszeitraum</small>
+            </div>
+            <Progress label="Du · 1.250 / 5.000" value={25} />
+            <Progress label="Workspace · 5.000 / 20.000" value={25} />
+            <Progress label="Server · 42.000 / 100.000" value={42} />
+          </section>
+          <hr />
+          <button type="button" className="chayns-popup-list__item" onClick={() => setOpen(false)}>
+            <Icon icon="fa-right-from-bracket" />
+            Abmelden
+          </button>
+        </Popup.Content>
+      </Popup>
+    </div>
+  );
+}
+ResponsiveAccountExample.displayName = 'ResponsiveAccountExample';
+
+export const ResponsiveAccount: Story = {
+  render: ResponsiveAccountExample,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const page = within(document.body);
+    await userEvent.click(canvas.getByRole('button', { name: 'Persönlich' }));
+    const server = page.getByRole('button', { name: 'Server' });
+    await userEvent.tab();
+    await expect(server).toHaveFocus();
+    await userEvent.keyboard('{Enter}');
+    await userEvent.tab();
+    await expect(page.getByRole('button', { name: 'tobit.com' })).toHaveFocus();
+    await userEvent.keyboard('{Escape}');
+    await expect(server).toHaveFocus();
+    await expect(server).toHaveAttribute('aria-expanded', 'false');
+    await userEvent.hover(server);
+    if (server.getAttribute('aria-expanded') === 'false') await userEvent.keyboard('{Enter}');
+    const choice = page.getByRole('button', { name: 'tappqa.tobit.com' });
+    await userEvent.click(choice);
+    await expect(choice).toHaveAttribute('aria-pressed', 'true');
   },
 };

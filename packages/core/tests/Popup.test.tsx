@@ -283,3 +283,95 @@ describe('interactive Popup', () => {
     expect(screen.getByText('Account')).not.toHaveFocus();
   });
 });
+
+describe('Popup.Submenu', () => {
+  function account() {
+    render(
+      <Popup interactiveContent defaultOpen>
+        <Popup.Trigger>Account</Popup.Trigger>
+        <Popup.Content aria-label="Account">
+          <button type="button">Settings</button>
+          <Popup.Submenu label="Server">
+            <button type="button">Alpha</button>
+          </Popup.Submenu>
+          <Popup.Submenu label="Workspace">
+            <button type="button">Beta</button>
+          </Popup.Submenu>
+          <Popup.Submenu label="Cancelled" onClick={(event) => event.preventDefault()}>
+            Never
+          </Popup.Submenu>
+        </Popup.Content>
+      </Popup>,
+    );
+    return screen.getByRole('button', { name: 'Server' });
+  }
+  it('keeps focus order and closes sections before the dialog', async () => {
+    const user = userEvent.setup();
+    const server = account();
+    await user.tab();
+    expect(server).toHaveFocus();
+    await user.keyboard(' ');
+    await user.tab();
+    expect(screen.getByRole('button', { name: 'Alpha' })).toHaveFocus();
+    await user.keyboard('{Escape}');
+    expect(server).toHaveFocus();
+    expect(server).toHaveAttribute('aria-expanded', 'false');
+    expect(document.getElementById(server.getAttribute('aria-controls')!)).toHaveAttribute('inert');
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+  it('supports exclusive inline selection and consumer cancellation', async () => {
+    const user = userEvent.setup();
+    const server = account();
+    await user.click(server);
+    await user.click(screen.getByRole('button', { name: 'Alpha' }));
+    expect(server).toHaveAttribute('aria-expanded', 'true');
+    await user.click(screen.getByRole('button', { name: 'Workspace' }));
+    expect(server).toHaveAttribute('aria-expanded', 'false');
+    await user.click(screen.getByRole('button', { name: 'Cancelled' }));
+    expect(screen.getByRole('button', { name: 'Cancelled' })).toHaveAttribute(
+      'aria-expanded',
+      'false',
+    );
+  });
+});
+
+it('opens a flyout on fine hover, reflows on resize and leaves focus in place', async () => {
+  const user = userEvent.setup();
+  vi.stubGlobal('matchMedia', () => ({
+    matches: true,
+    addEventListener: vi.fn(),
+    removeEventListener: vi.fn(),
+  }));
+  try {
+    render(
+      <Popup interactiveContent defaultOpen>
+        <Popup.Trigger>Account</Popup.Trigger>
+        <Popup.Content aria-label="Account" style={{ minInlineSize: '196px', paddingLeft: '8px' }}>
+          <button type="button">Settings</button>
+          <Popup.Submenu label="Server">
+            <button type="button">Alpha</button>
+          </Popup.Submenu>
+        </Popup.Content>
+      </Popup>,
+    );
+    const dialog = screen.getByRole('dialog');
+    const bounds = vi
+      .spyOn(dialog, 'getBoundingClientRect')
+      .mockReturnValue(new DOMRect(700, 20, 300, 300));
+    const server = screen.getByRole('button', { name: 'Server' });
+    vi.spyOn(server, 'getBoundingClientRect').mockReturnValue(new DOMRect(708, 40, 284, 42));
+    await user.hover(server);
+    const group = screen.getByRole('group', { name: 'Server' });
+    expect(group).toHaveAttribute('data-floating');
+    expect(group.style.left).toBe('496px');
+    expect(screen.getByRole('button', { name: 'Settings' })).toHaveFocus();
+    bounds.mockReturnValue(new DOMRect(0, 20, window.innerWidth, 300));
+    fireEvent(window, new Event('resize'));
+    expect(group).not.toHaveAttribute('data-floating');
+    await user.unhover(server);
+    expect(server).toHaveAttribute('aria-expanded', 'false');
+  } finally {
+    vi.unstubAllGlobals();
+  }
+});

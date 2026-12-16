@@ -1,0 +1,36 @@
+.account-example {
+  display: flex;
+  justify-content: flex-end;
+}
+.account-example__panel {
+  inline-size: min(100%, 21rem);
+}
+.account-example__panel hr {
+  border: 0;
+  border-block-start: 1px solid var(--border);
+}
+.account-example__panel .chayns-popup-list__item[aria-pressed='true'] > :last-child {
+  margin-inline-start: auto;
+  color: var(--accent);
+}
+.account-example__usage {
+  display: grid;
+  gap: var(--sp-3);
+  padding: var(--sp-2) var(--sp-4);
+}
+.account-example__usage > div:first-child {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+}
+.account-example__usage small {
+  color: var(--text-2);
+  font-size: var(--fs-caption);
+}
+.account-example__panel > button:last-child {
+  color: var(--danger);
+}
+.account-example__panel .chayns-popup-list__item:focus-visible {
+  outline: var(--focus-ring-size) solid var(--accent);
+}

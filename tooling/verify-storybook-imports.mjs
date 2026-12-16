@@ -62,6 +62,7 @@ const compoundDocs = {
     Popup: ['open', 'onOpenChange', 'children'],
     'Popup.Trigger': ['asChild', 'disabled', 'children'],
     'Popup.Content': ['children'],
+    'Popup.Submenu': ['label', 'disabled', 'children'],
   },
   'core-radiogroup': { 'RadioGroup.Radio': ['value', 'description', 'disabled'] },
   'core-segmentedcontrol': { 'SegmentedControl.Segment': ['value', 'icon', 'disabled'] },
@@ -162,7 +163,7 @@ try {
             }
           }
         }
-        console.log(`${name}: verified populated prop tables for all 32 public compound parts.`);
+        console.log(`${name}: verified populated prop tables for all 33 public compound parts.`);
       } finally {
         await docsPage.close();
       }

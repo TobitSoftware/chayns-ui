@@ -23,7 +23,8 @@
     "Core/Popup:KeyboardNavigation",
     "Core/Popup:BaseComposition",
     "Core/Popup:LongLocalizedItems",
-    "Core/Popup:AccountPanel"
+    "Core/Popup:AccountPanel",
+    "Core/Popup:ResponsiveAccount"
   ],
   "combinations": [
     "PopupList",
@@ -98,3 +99,23 @@ closure on a final action. Native horizontal rules separate content groups.
 AccountPanel exercises two disclosures, usage, separators and an action.
 Check keyboard opening, both Tab directions, escape, fallback, controlled
 close, localized naming and narrow viewports. No additional motion.
+
+## Responsive account sections · POPUP-010/011 · 2026-12-16
+
+Only inside interactive Popup.Content, Popup.Submenu takes a label (noninteractive
+button content) and children (free controls). The native button receives compatible
+props and ref, owns type, aria-expanded and aria-controls. The panel is a labelled
+group. One section per dialog can be expanded. No recursive levels. Consumers
+own selection, checked states, localization and final close. Native click handlers
+run first and can cancel the toggle. Disabled rows cannot expand.
+
+A fine hover pointer opens without focus transfer on the roomier side if the
+existing Popup minimum width and gap fit. Bridge the pointer gap, keep the panel
+within the viewport and reevaluate on scroll and resize. Touch and narrow layouts
+use inline disclosure. Click, Space and Enter toggle. Preserve DOM Tab order.
+Escape dismisses the inner section first, restoring focus from inside it to its
+button. Close on leaving with both pointer and focus. Closed panels are inert.
+Use PopupList row geometry and Popup tokens, focus ring, right chevron turning
+down inline, Accordion disclosure motion with reduced motion disabled. Long text
+wraps, tall surfaces scroll. Test keyboard, cancellation, exclusivity, viewport
+fallback, hover continuity, selection and existing dismissal behavior.

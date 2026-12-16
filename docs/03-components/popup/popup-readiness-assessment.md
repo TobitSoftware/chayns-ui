@@ -28,3 +28,16 @@ Die interaktive Fläche fokussierte den Workspace-Aufklapper. Tab erreichte
 Server und Escape gab den Fokus zurück. Die Unit-Tests umfassen außerdem
 Shift+Tab, Fallback-Fokus, kontrolliertes Schließen, mehrere Trennlinien und
 den unveränderten generischen Tab-Vertrag.
+
+## POPUP-010/011 · READY · 2026-12-16
+
+User-approved desktop and mobile references supplement the checked Bodywork
+Popup and PopupList mapping of 2026-10-06. Reuse --surface, --surface-alt,
+--shadow-pop, --ctrl-h, --sp-2, --sp-4 and --focus-ring-size for both modes.
+Core/Popup:ResponsiveAccount covers placement, inline expansion, active item,
+separators and usage. Scope and accessibility tests per specification. No
+unresolved design review in this scope.
+
+Chromium, 2026-12-16: ResponsiveAccount at 920px retained the flyout across
+the pointer gap, updated selection and skipped collapsed controls on Tab
+after Escape. At 375px touch activated the inline group. Both views inspected.

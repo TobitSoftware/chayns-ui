@@ -1,5 +1,6 @@
-import { forwardRef, useId, useState, version } from 'react';
+import { forwardRef, useId, useState } from 'react';
 import type { ComponentPropsWithoutRef, ReactNode } from 'react';
+import { inertProps } from '../../utils/inert.js';
 import Icon from '../icon/Icon.js';
 
 export interface ActivityAction {
@@ -20,11 +21,6 @@ export interface ActivityDisclosureProps extends Omit<
   /** Optional localized duration displayed beside the count. */
   durationLabel?: string;
 }
-
-// React 18 drops boolean inert on native elements.
-const inertProps = version.startsWith('18.')
-  ? ({ inert: '' } as unknown as { inert: boolean })
-  : { inert: true };
 
 function Panel({ id, open, children }: { id: string; open: boolean; children: ReactNode }) {
   return (

@@ -59,3 +59,29 @@ import '@chayns-ui/core/progress.css';
   </Popup.Content>
 </Popup>;
 ```
+
+### Verschachtelte Kontobereiche
+
+In einem benannten interaktiven Dialog öffnet `Popup.Submenu` eine Gruppe von
+Bedienelementen. Auf schmalen Geräten und bei Touch bleibt sie in der Liste.
+Verwende einen nicht interaktiven Titel. Markiere die aktuelle Auswahl etwa mit
+`aria-pressed` und einem Häkchen. Die Anwendung entscheidet nach Auswahl über
+das Schließen. Siehe Core/Popup → ResponsiveAccount.
+
+```tsx
+import '@chayns-ui/core/popup.css';
+import { Popup } from '@chayns-ui/core';
+
+export function Account() {
+  return (
+    <Popup interactiveContent>
+      <Popup.Trigger>Konto</Popup.Trigger>
+      <Popup.Content aria-label="Konto">
+        <Popup.Submenu label="Server">
+          <a href="/server">Server verwalten</a>
+        </Popup.Submenu>
+      </Popup.Content>
+    </Popup>
+  );
+}
+```
