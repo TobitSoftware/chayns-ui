@@ -1,6 +1,15 @@
 @import url('../button/button.css');
 
 @layer chayns.components {
+  .chayns-data-table__action-label {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
   .chayns-data-table {
     container-type: inline-size;
     overflow: clip;

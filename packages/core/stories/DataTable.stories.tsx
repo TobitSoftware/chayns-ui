@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, within } from 'storybook/test';
 import {
+  Switch,
   Avatar,
   Button,
   IconButton,
@@ -183,4 +184,25 @@ export const Compact: Story = {
     await expect(canvas.getByText('Redaktion · Aktiv · hinzugefügt am 18. Mai')).toBeVisible();
     await expect(canvas.getByRole('table', { name: 'Teammitglieder' })).toBeVisible();
   },
+};
+
+export const ModelActions: Story = {
+  render: () => (
+    <DataTable
+      caption="Modelle"
+      columns={[
+        { id: 'model', label: 'Modell', width: '1fr', priority: 'primary' },
+        { id: 'cost', label: 'Kosten', width: '1fr', priority: 'secondary' },
+      ]}
+      actionLabel="Aktiv"
+      rows={[
+        {
+          id: 'gpt',
+          cells: { model: 'GPT-5', cost: '€€€' },
+          detail: 'Kosten – €€€',
+          action: <Switch hideLabel>Aktiv – GPT-5</Switch>,
+        },
+      ]}
+    />
+  ),
 };

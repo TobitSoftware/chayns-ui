@@ -30,3 +30,5 @@ import { Switch } from '@chayns-ui/core';
 ## Besonderheiten
 
 Native Checkbox-Props wie `checked`/`defaultChecked`, `disabled` und `onChange` bleiben erhalten; Leertaste schaltet das fokussierte Control. Die Komponente bildet die Switch-Semantik ab, speichert aber keine Einstellung. Die Anwendung verantwortet die tatsächliche Wirkung und gegebenenfalls Rückmeldung bei Fehlern.
+
+In einer eindeutig beschrifteten Tabellenaktion darf `hideLabel` den Text visuell verbergen. Gib weiterhin einen vollständigen lokalisierten Namen mit Zeilenbezug als Kind an. Der optionale Beschreibungstext wird ebenfalls visuell verborgen.

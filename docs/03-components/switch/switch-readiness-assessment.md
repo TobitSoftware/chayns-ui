@@ -25,3 +25,8 @@ Switch is READY for only the linked contract.
 ## Bodywork review, 2026-12-03
 
 Checked #picker switches; 42 × 24 CSS-pixel track, k3 inset, white k18 knob, 18px travel and spring translation. The component stories listed in the specification are the runtime examples. The [December audit](../bodywork-audit-2026-12-03.md) distinguishes property comparisons from manual acceptance.
+
+
+### Administration · READY · 2026-12-16
+
+Exception for named table actions. hideLabel clips the content including optional description using the native checkbox hiding pattern. Keep required text, label association, focus and Space. Existing Bodywork mapping and reduced-motion rules remain in force. No new design review pending. Evidence: HiddenLabel.

@@ -10,6 +10,7 @@
     cursor: pointer;
   }
 
+  .chayns-switch__content[data-hidden],
   .chayns-switch__input {
     position: absolute;
     inline-size: 1px;

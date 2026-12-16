@@ -23,3 +23,7 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
 export const Enabled: Story = { args: { defaultChecked: true } };
 export const Disabled: Story = { args: { defaultChecked: true, disabled: true } };
+
+export const HiddenLabel: Story = {
+  args: { children: 'Aktiv – GPT-5', hideLabel: true, description: null },
+};

@@ -40,3 +40,27 @@ import { DataTable } from '@chayns-ui/core';
 ## Besonderheiten
 
 Sortierung und Auswahl sind kontrolliert. Beim Sortierwechsel setzt die Anwendung die Seite zurück. Die Kopfcheckbox ändert nur IDs der geladenen Seite. Die Anwendung liefert Seitentext, Navigation und Texte für alle Controls. Eine fehlende Seitennavigation deaktiviert den jeweiligen Button. Der Tabellen-Ref und kompatible native Props erreichen das table-Element. [Interaktives Beispiel](?path=/story/core-datatable--team-members).
+
+### Modelle bei wenig Platz
+
+Die Breite des Tabellencontainers entscheidet. Setze Name und Anbieter in die
+primäre Zelle, Hosting auf `secondary` und Kosten auf `status`. Über 760 px
+erscheinen alle drei Spalten. Bis einschließlich 760 px bleibt neben der
+Identität die Statusspalte stehen, bis einschließlich 520 px nur die Identität.
+`row.action` bleibt in allen drei Ansichten erreichbar. Gib für `row.detail`
+eine von der Anwendung lokalisierte Zusammenfassung der ausgeblendeten
+Angaben einschließlich Kosten mit. Diese eine Zusammenfassung wird in
+beiden schmalen Ansichten verwendet. Im mittleren Bereich können die Kosten
+dadurch zweimal sichtbar sein.
+
+Für eine stabile Reihenfolge halte die geordnete Liste der Modell-IDs
+getrennt von den aktuellen Werten. Ändere beim Umschalten nur den Datensatz
+zur ID. Erzeuge die Reihenfolge erst beim expliziten Sortieren neu, bei
+gleichen Sortierwerten in bisheriger Reihenfolge. Übergib dieselben
+`row.id`-Werte, damit React den fokussierten Schalter erhalten kann.
+
+Wenn keine Dopplung erwünscht ist, markiere Hosting und Kosten beide als
+`secondary` und lasse die optionale Statusspalte weg. So erscheinen ab
+760 px abwärts beide Werte nur in der Detailzeile.
+
+Übergib `actionLabel="Aktiv"` für die Aktionsspalte und in `row.action` etwa `<Switch hideLabel>Aktiv – GPT-5</Switch>`. Der Name des Schalters bleibt auch ohne sichtbaren Tabellenkopf vollständig.

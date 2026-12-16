@@ -3,14 +3,14 @@ import { forwardRef } from 'react';
 import type { SwitchProps } from './Switch.types.js';
 
 const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
-  { children, className, description, ...inputProps },
+  { children, className, hideLabel, description, ...inputProps },
   ref,
 ) {
   const inputClassName = ['chayns-switch__input', className].filter(Boolean).join(' ');
 
   return (
     <label className="chayns-switch">
-      <span className="chayns-switch__content">
+      <span className="chayns-switch__content" data-hidden={hideLabel ? true : undefined}>
         <span className="chayns-switch__label">{children}</span>
         {description !== undefined ? (
           <span className="chayns-switch__description">{description}</span>

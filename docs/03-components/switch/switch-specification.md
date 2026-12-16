@@ -18,7 +18,7 @@
     "https://tappqa.tobit.com/Bodywork/Designsystem/"
   ],
   "checkedOn": "2026-12-03",
-  "stories": [
+  "stories": ["Core/Switch:HiddenLabel",
     "Core/Switch:Default",
     "Core/Switch:Enabled",
     "Core/Switch:Disabled"
@@ -79,3 +79,8 @@ The native input gives checkbox semantics, checked state, form behaviour and Spa
 ## AI usage contract
 
 Use Switch only for an immediate binary setting. Put native checkbox props on Switch. Do not use it for deferred form consent, introduce a third state, local sizing or internal public parts.
+
+
+### Administration · READY · 2026-12-16
+
+Exception for named table actions. hideLabel clips the content including optional description using the native checkbox hiding pattern. Keep required text, label association, focus and Space. Existing Bodywork mapping and reduced-motion rules remain in force. No new design review pending. Evidence: HiddenLabel.

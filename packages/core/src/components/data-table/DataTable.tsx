@@ -8,6 +8,7 @@ import type { DataTableColumn, DataTableProps } from './DataTable.types.js';
 const DataTable = forwardRef<HTMLTableElement, DataTableProps>(function DataTable(
   {
     caption,
+    actionLabel,
     columns,
     rows,
     emptyContent,
@@ -28,7 +29,13 @@ const DataTable = forwardRef<HTMLTableElement, DataTableProps>(function DataTabl
   const hasActions = rows.some((row) => row.action != null);
   const hasStatus = columns.some((column) => column.priority === 'status');
   const tracks = (data: string[], controlWidth: string) =>
-    [selection && controlWidth, ...data, hasActions && controlWidth].filter(Boolean).join(' ');
+    [
+      selection && controlWidth,
+      ...data,
+      hasActions && (actionLabel ? `max(42px, ${controlWidth})` : controlWidth),
+    ]
+      .filter(Boolean)
+      .join(' ');
   const style = {
     '--chayns-table-wide': tracks(
       columns.map((column) => column.width),
@@ -138,7 +145,14 @@ const DataTable = forwardRef<HTMLTableElement, DataTableProps>(function DataTabl
                 </th>
               );
             })}
-            {hasActions && <td />}
+            {hasActions &&
+              (actionLabel ? (
+                <th scope="col">
+                  <span className="chayns-data-table__action-label">{actionLabel}</span>
+                </th>
+              ) : (
+                <td />
+              ))}
           </tr>
         </thead>
         <tbody>

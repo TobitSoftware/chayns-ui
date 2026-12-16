@@ -47,6 +47,8 @@ export interface DataTablePagination {
 
 /** All native table props and the ref target the table inside the responsive container. */
 export interface DataTableProps extends Omit<ComponentPropsWithRef<'table'>, 'children'> {
+  /** Localized column header for trailing actions. */
+  actionLabel?: string;
   caption: string;
   columns: readonly DataTableColumn[];
   rows: readonly DataTableRow[];
