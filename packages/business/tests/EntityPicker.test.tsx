@@ -187,3 +187,31 @@ describe('EntityPicker', () => {
     expect(screen.queryByRole('status')).toBeNull();
   });
 });
+
+it('assigns independently, excludes assigned identities and preserves a failed query', async () => {
+  const user = userEvent.setup();
+  const save = vi
+    .fn<(entry: EntityPickerEntry, signal: AbortSignal) => Promise<void>>()
+    .mockRejectedValue(new Error());
+  const view = render(
+    <EntityPicker
+      entries={entries}
+      labels={labels}
+      value={[site]}
+      assignment={{ add: 'Add', pending: 'Saving', error: (e) => 'Failed ' + e.name, onAdd: save }}
+    />,
+  );
+  expect(screen.queryByText(/Nord/)).toBeNull();
+  const field = screen.getByRole('textbox');
+  await user.type(field, 'Eva');
+  await user.tab();
+  await user.keyboard('{Enter}');
+  expect(await screen.findByRole('alert')).toHaveTextContent('Failed Eva');
+  expect(field).toHaveValue('Eva');
+  save.mockImplementation(() => new Promise(() => undefined));
+  await user.keyboard('  ');
+  expect(save).toHaveBeenCalledTimes(2);
+  expect(screen.getByText('Saving')).toBeVisible();
+  view.unmount();
+  expect(save.mock.calls[1]![1].aborted).toBe(true);
+});

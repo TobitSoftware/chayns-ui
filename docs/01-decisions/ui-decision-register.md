@@ -920,3 +920,4 @@ Bodywork does not show. It is not stored in the repository because it contains r
 | ID | Bereich | Entscheidung | Status | Quelle | Nachweis |
 | --- | --- | --- | --- | --- | --- |
 | ADMIN-001 | UI | ThemeScope ist die globale App-Grenze mit internem Portalziel innerhalb des Wrappers. Der Scope setzt .chayns-ui und ihre Theme-Klassen mit scoped.css als alternative Anwendungsgrenze zu COLOR-007/008. Keine Theme-Props an Controls. ContextMenu.contentProps erreicht Popup.Content. | CONFIRMED | User, 2026-12-16 | Komponenten-Spezifikation und Storybook |
+| ADMIN-002 | UI | EntityPicker.assignment ergänzt die kontrollierte Auswahl um direkte asynchrone Zuweisung pro Treffer. Bestehende Zuordnungen bleiben ausgeblendet. | CONFIRMED | User, 2026-12-16 | Komponenten-Spezifikation und Storybook |

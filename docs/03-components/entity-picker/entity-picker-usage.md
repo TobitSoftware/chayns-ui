@@ -127,3 +127,49 @@ gleichnamige Einträge unterscheidbar machen.
 - Ohne `maxItems` ist Mehrfachauswahl möglich. Am Limit bleibt das Entfernen erlaubt. Bei `readOnly` und `disabled` bleibt die Auswahl unverändert.
 - Fokus und Eingabe öffnen die Vorschläge. Pfeiltasten wechseln den Treffer. Enter übernimmt ihn, leert die Suche und schließt die Liste. Escape und Tab schließen ohne Auswahl. Backspace entfernt bei leerer Eingabe den letzten Chip.
 - Native Eingabeattribute und `ref` erreichen das Textfeld. Bei Fokus, Tastatur, Änderung und Fokusverlust laufen eigene Handler zuerst. `preventDefault()` bricht das jeweilige interne Verhalten ab.
+
+### Mitglieder sofort zuweisen
+
+Verwende `assignment` für Administratoren, Workspace-Manager oder Mitglieder.
+`value` enthält bereits zugewiesene Einträge. Sie erscheinen nicht erneut.
+Die Anwendung speichert jede Auswahl über `onAdd` und aktualisiert nach Erfolg
+ihre Liste. Es gibt hier keine Chips und keinen zweiten Speicherweg über
+`onValueChange`. Bei einem Fehler muss das Promise abgelehnt werden.
+Die Eingabe bleibt erhalten. Der Picker bricht offene Anfragen beim Unmount ab.
+In einem createDialog die Styles auch im Dialogdokument laden.
+
+```tsx
+import '@chayns-ui/core/styles.css';
+import { useState } from 'react';
+import { EntityPicker, type EntityPickerEntry, type EntitySearch } from '@chayns-ui/business';
+
+export function Members({ initial, search, assign }: {
+  initial: EntityPickerEntry[];
+  search: EntitySearch;
+  assign: (entry: EntityPickerEntry, signal: AbortSignal) => Promise<void>;
+}) {
+  const [members, setMembers] = useState(initial);
+  return (
+    <EntityPicker
+      aria-label="Mitglieder suchen"
+      kinds={['person']}
+      search={search}
+      value={members}
+      labels={{
+        placeholder: 'Name', suggestions: 'Treffer', loading: 'Suche läuft …',
+        empty: 'Keine weiteren Personen', error: 'Suche fehlgeschlagen',
+        entry: entry => entry.name,
+      }}
+      assignment={{
+        add: 'Hinzufügen',
+        pending: 'Wird hinzugefügt …',
+        error: entry => entry.name + ' konnte nicht hinzugefügt werden.',
+        onAdd: async (entry, signal) => {
+          await assign(entry, signal);
+          if (!signal.aborted) setMembers(current => [...current, entry]);
+        },
+      }}
+    />
+  );
+}
+```

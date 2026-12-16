@@ -113,6 +113,7 @@ export { ENTITY_KINDS, EntityKinds } from './components/entity-picker/EntityPick
 export type {
   EntityKind,
   EntityIdentity,
+  EntityAssignment,
   EntityPickerEntry,
   EntityPickerLabels,
   EntitySearch,

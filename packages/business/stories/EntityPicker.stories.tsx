@@ -30,6 +30,20 @@ const labels: EntityPickerLabels = {
 
 function Example(props: EntityPickerProps) {
   const [value, setValue] = useState(props.value);
+  if (props.assignment)
+    return (
+      <EntityPicker
+        {...props}
+        value={value}
+        assignment={{
+          ...props.assignment,
+          onAdd: async (entry, signal) => {
+            await props.assignment.onAdd(entry, signal);
+            if (!signal.aborted) setValue((prev) => [...prev, entry]);
+          },
+        }}
+      />
+    );
   return <EntityPicker {...props} value={value} onValueChange={setValue} />;
 }
 Example.displayName = 'EntityPickerExample';
@@ -92,5 +106,21 @@ export const FailedSearch: Story = {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole('combobox'));
     await canvas.findByText(labels.error);
+  },
+};
+
+export const Assignment: Story = {
+  args: {
+    labels,
+    entries,
+    kinds: ['person'],
+    value: [],
+    'aria-label': 'Mitglieder suchen',
+    assignment: {
+      add: 'Hinzufügen',
+      pending: 'Speichert …',
+      error: (item) => item.name + ' konnte nicht hinzugefügt werden',
+      onAdd: () => Promise.resolve(),
+    },
   },
 };

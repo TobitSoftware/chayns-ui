@@ -1,3 +1,4 @@
+import Assignment from './Assignment.js';
 import { Avatar, SearchBox, SectionState } from '@chayns-ui/core';
 import { forwardRef, useMemo, useState } from 'react';
 import type { EntityPickerProps, EntityPickerEntry } from './EntityPicker.types.js';
@@ -6,6 +7,15 @@ import { asItem, identity, useEntitySearch } from './useEntitySearch.js';
 /** Controlled person, site and UAC group picker. Supply either entries or search. */
 const EntityPicker = forwardRef<HTMLInputElement, EntityPickerProps>(
   function EntityPicker(props, ref) {
+    return props.assignment ? (
+      <Assignment {...props} ref={ref} />
+    ) : (
+      <Selection {...props} ref={ref} />
+    );
+  },
+);
+const Selection = forwardRef<HTMLInputElement, Extract<EntityPickerProps, { assignment?: never }>>(
+  function Selection(props, ref) {
     const {
       value,
       onValueChange,
@@ -90,5 +100,6 @@ const EntityPicker = forwardRef<HTMLInputElement, EntityPickerProps>(
     );
   },
 );
+Selection.displayName = 'EntityPickerSelection';
 EntityPicker.displayName = 'EntityPicker';
 export default EntityPicker;

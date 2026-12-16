@@ -53,3 +53,9 @@ sites by default. Include `uac` in `kinds` to select UAC groups, or pass
 async `search` adapter. Each entry has a kind, ID (numeric for UAC, string for
 people and sites), name and optional image URL. See `dist/usage/entity-picker.md`
 for both typed examples, filtering, accessibility and localization.
+
+For direct membership assignments, supply `assignment.onAdd` and update
+`value` after saving. Assigned identities are excluded. The usage guide
+includes a typed example with per-result feedback and cancellation.
+Embedded applications can use Core ThemeScope and scoped token CSS instead
+of the global baseline.
