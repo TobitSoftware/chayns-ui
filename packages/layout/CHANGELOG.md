@@ -1,5 +1,23 @@
 # @chayns-ui/layout
 
+## 1.1.1
+
+### Patch Changes
+
+- 4b4db7d: Center Underline tabs in the full available bar and limit the width of the panel below.
+- e7e2a67: Add separate To, Cc and Bcc fields and customizable editor content to the
+  MultiChannelComposer, along with ComposerFrame slots and address fields,
+  SearchBox input placeholders, and a color contrast utility. Fix controlled
+  MarkdownEditor synchronization and embedded HtmlEmailEditor borders.
+
+  Synchronize the AppLayout navigation SplitButton width animation with the
+  sidebar, including interrupted transitions and reduced motion.
+
+- 80e5b93: Stagger the panel fades in both Tabs appearances to reduce overlapping text while keeping the full transition at 220ms.
+- Updated dependencies [e7e2a67]
+- Updated dependencies [7d8d907]
+  - @chayns-ui/core@0.27.0
+
 ## 1.1.0
 
 ### Minor Changes
