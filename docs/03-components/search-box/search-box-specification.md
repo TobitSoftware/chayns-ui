@@ -124,3 +124,12 @@ The popup enters and exits through opacity and upward transform over 0.18s ease.
 The portalled popup tracks the field during scroll and resize, is at least field-wide, flips above the field when necessary, and clamps to the viewport. The field wraps selected chips and supports long localized placeholder, item, and label strings. SearchBox receives already localized text and does not infer locale, direction, or channel semantics.
 
 Tests cover controlled text and selection, typed filter callbacks, selected and unselected option behavior, keyboard navigation, Enter, Escape, Tab, outside close, remove buttons, Backspace, disabled behavior, ARIA relationships, consumer native events, ref forwarding, SSR, portal positioning, reduced motion, and long localized values. The Storybook recipient scenario provides visual and interaction evidence.
+
+## SEARCH-012 · 2026-12-16
+
+Focus, typing and arrow navigation request suggestions even when the supplied
+list is empty. Expose a listbox only with results. Highlight the first available
+result when the active id disappears. Escape, Tab, selection, blur outside the
+list and outside presses cancel pending opening. Late updates must not reopen
+a dismissed list. Keep the active option in view. The suggestion slot inherits the existing option row alignment and gap (--k12) so Avatar and text align. Allow long labels to wrap. Read-only and disabled inputs
+also prevent Backspace removal. Test asynchronous delivery and dismissal.

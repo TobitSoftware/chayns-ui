@@ -12,10 +12,12 @@ const entries: SearchBoxItem<{ name: string }>[] = [
 ];
 
 function ControlledSearchBox({
+  suggestions = entries,
   maxItems,
   onRemove = vi.fn(),
   onSelect = vi.fn(),
 }: {
+  suggestions?: typeof entries;
   maxItems?: number;
   onRemove?: (entry: SearchBoxItem<{ name: string }>) => void;
   onSelect?: (entry: SearchBoxItem<{ name: string }>) => void;
@@ -37,7 +39,7 @@ function ControlledSearchBox({
       renderSelectedItem={(item) => item.name}
       renderSuggestion={(item) => item.name}
       selectedItems={[entries[0]!]}
-      suggestions={entries}
+      suggestions={suggestions}
       suggestionsLabel="Vorschläge"
     />
   );
@@ -124,4 +126,34 @@ describe('SearchBox', () => {
     await user.click(screen.getByRole('button', { name: 'Eva Fischer entfernen' }));
     expect(onRemove).toHaveBeenCalledWith(entries[0]);
   });
+});
+
+it('opens late results, updates the active ID and selects only a current option', async () => {
+  const user = userEvent.setup();
+  const onSelect = vi.fn();
+  const { rerender } = render(<ControlledSearchBox suggestions={[]} onSelect={onSelect} />);
+  const input = screen.getByRole('combobox');
+  await user.click(input);
+  expect(input).toHaveAttribute('aria-expanded', 'false');
+  rerender(<ControlledSearchBox onSelect={onSelect} />);
+  expect(input).toHaveAttribute(
+    'aria-activedescendant',
+    screen.getByRole('option', { name: 'Thomas Dahm' }).id,
+  );
+  const replacement = { id: 'sam', item: { name: 'Sam' } };
+  rerender(<ControlledSearchBox suggestions={[replacement]} onSelect={onSelect} />);
+  await user.keyboard('{Enter}');
+  expect(onSelect).toHaveBeenCalledWith(replacement);
+  rerender(<ControlledSearchBox />);
+  expect(input).toHaveAttribute('aria-expanded', 'false');
+});
+
+it.each(['{Escape}', '{Tab}', 'outside'])('dismisses pending suggestions on %s', async (action) => {
+  const user = userEvent.setup();
+  const { rerender } = render(<ControlledSearchBox suggestions={[]} />);
+  await user.click(screen.getByRole('combobox'));
+  if (action === 'outside') await user.click(document.body);
+  else await user.keyboard(action);
+  rerender(<ControlledSearchBox />);
+  expect(screen.queryByRole('listbox')).toBeNull();
 });

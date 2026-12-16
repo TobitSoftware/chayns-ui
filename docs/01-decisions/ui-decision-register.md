@@ -312,6 +312,7 @@ Diese bestätigten Teilentscheidungen ersetzen keine komponentenspezifische READ
 | SEARCH-009 | SEARCH | Ein innerhalb einer ausgewählten SearchBox-Badge gerenderter Core Avatar verwendet die kompakte Chip-Größe `--k24`; Avataren in Vorschlagszeilen bleiben davon unberührt. | CONFIRMED | User decision, 2026-10-15 | SearchBox Specification aktualisiert. |
 | SEARCH-010 | SEARCH | Ausgewählte SearchBox-Badges verwenden `--k5` Block- und Inline-Start-Padding sowie `--k8` Inline-End-Padding; ihr Slot-Inhalt ist vertikal mittig ausgerichtet. | CONFIRMED | User decision, 2026-10-15 | SearchBox Specification aktualisiert. |
 | SEARCH-011 | SEARCH | Elemente innerhalb des Slots einer ausgewählten SearchBox-Badge, insbesondere Avatar und Text, sind durch `--k4` getrennt. | CONFIRMED | User decision, 2026-10-15 | SearchBox Specification aktualisiert. |
+| SEARCH-012 | SEARCH | Nach Fokus oder Eingabe erscheinen auch später gelieferte Treffer. Ohne Treffer keine Liste. Escape, Tab, Auswahl und Verlassen beenden das Warten auf Treffer. | CONFIRMED | Nutzerentscheidung, 2026-12-16 | SearchBox und EntityPicker testen. |
 
 ## Layout Components
 

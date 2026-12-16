@@ -69,7 +69,7 @@ function SearchBoxInner<T>(
   const inputRef = useRef<HTMLInputElement>(null);
   const popupRef = useRef<HTMLDivElement>(null);
   const closeTimeoutRef = useRef<number | undefined>(undefined);
-  const [open, setOpen] = useState(false);
+  const [requested, setRequested] = useState(false);
   const [closing, setClosing] = useState(false);
   const [activeId, setActiveId] = useState<string>();
   const selectedIds = useMemo(
@@ -77,13 +77,24 @@ function SearchBoxInner<T>(
     [selectedItems],
   );
   const itemLimitReached = maxItems !== undefined && selectedItems.length >= maxItems;
-  const popupOpen = open && !itemLimitReached;
-  const popupVisible = popupOpen || closing;
+  const popupOpen =
+    requested && !disabled && !readOnly && !itemLimitReached && suggestions.length > 0;
+  const popupVisible = popupOpen || (closing && suggestions.length > 0);
   const availableSuggestions = useMemo(
     () => suggestions.filter(({ id: itemId }) => !selectedIds.has(itemId)),
     [selectedIds, suggestions],
   );
-  const activeSuggestion = availableSuggestions.find(({ id: itemId }) => itemId === activeId);
+  const activeSuggestion = popupOpen
+    ? (availableSuggestions.find(({ id: itemId }) => itemId === activeId) ??
+      availableSuggestions[0])
+    : undefined;
+  const highlightedId = activeSuggestion?.id;
+  useEffect(() => {
+    if (highlightedId)
+      document
+        .getElementById(listboxId + '-' + encodeURIComponent(highlightedId))
+        ?.scrollIntoView?.({ block: 'nearest' });
+  }, [highlightedId, listboxId]);
 
   useOverlayPosition(popupRef, rootElement, popupVisible, 'bottom', 4, true);
 
@@ -92,15 +103,16 @@ function SearchBoxInner<T>(
   }
 
   const closePopup = useCallback(() => {
-    if (!open) {
+    if (!requested) {
       return;
     }
 
-    setOpen(false);
+    setRequested(false);
     setActiveId(undefined);
+    if (!popupOpen) return;
     setClosing(true);
     closeTimeoutRef.current = window.setTimeout(() => setClosing(false), POPUP_TRANSITION_DURATION);
-  }, [open]);
+  }, [requested, popupOpen]);
 
   const setRootRef = useCallback((element: HTMLDivElement | null) => {
     rootRef.current = element;
@@ -112,7 +124,7 @@ function SearchBoxInner<T>(
   }, []);
 
   useEffect(() => {
-    if (!popupOpen) {
+    if (!requested) {
       return undefined;
     }
 
@@ -128,15 +140,15 @@ function SearchBoxInner<T>(
 
     document.addEventListener('pointerdown', closeOnOutsidePress);
     return () => document.removeEventListener('pointerdown', closeOnOutsidePress);
-  });
+  }, [requested, closePopup]);
 
   function openPopup() {
-    if (disabled || readOnly || itemLimitReached || suggestions.length === 0) {
+    if (disabled || readOnly || itemLimitReached) {
       return;
     }
 
     window.clearTimeout(closeTimeoutRef.current);
-    setOpen(true);
+    setRequested(true);
     setClosing(false);
     setActiveId((current) =>
       availableSuggestions.some(({ id: itemId }) => itemId === current)
@@ -151,9 +163,9 @@ function SearchBoxInner<T>(
     }
 
     const currentIndex =
-      activeId === undefined
+      highlightedId === undefined
         ? -1
-        : availableSuggestions.findIndex(({ id: itemId }) => itemId === activeId);
+        : availableSuggestions.findIndex(({ id: itemId }) => itemId === highlightedId);
     const nextIndex =
       currentIndex === -1
         ? direction === 1
@@ -213,12 +225,18 @@ function SearchBoxInner<T>(
     } else if (event.key === 'Enter' && popupOpen && activeSuggestion !== undefined) {
       event.preventDefault();
       selectSuggestion(activeSuggestion);
-    } else if (event.key === 'Escape' && popupOpen) {
+    } else if (event.key === 'Escape' && requested) {
       event.preventDefault();
       closePopup();
-    } else if (event.key === 'Tab' && popupOpen) {
+    } else if (event.key === 'Tab' && requested) {
       closePopup();
-    } else if (event.key === 'Backspace' && inputValue.length === 0 && selectedItems.length > 0) {
+    } else if (
+      event.key === 'Backspace' &&
+      !disabled &&
+      !readOnly &&
+      inputValue.length === 0 &&
+      selectedItems.length > 0
+    ) {
       onRemove(selectedItems.at(-1)!);
     }
   }
@@ -266,7 +284,11 @@ function SearchBoxInner<T>(
         className={['chayns-search-box__input', className].filter(Boolean).join(' ')}
         disabled={disabled}
         id={inputId}
-        onBlur={onBlur}
+        onBlur={(event) => {
+          onBlur?.(event);
+          if (!event.defaultPrevented && !popupRef.current?.contains(event.relatedTarget))
+            closePopup();
+        }}
         onChange={handleChange}
         onFocus={handleFocus}
         onKeyDown={handleKeyDown}
@@ -296,7 +318,7 @@ function SearchBoxInner<T>(
                 )}
                 {suggestions.map((entry) => {
                   const selected = selectedIds.has(entry.id);
-                  const active = entry.id === activeId;
+                  const active = entry.id === highlightedId;
 
                   return (
                     <div

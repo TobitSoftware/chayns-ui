@@ -19,3 +19,9 @@ Browser checks against the light theme found secondary candidate text below the
 text token `--text-3` for these labels, including on the highlighted option.
 The visible person name labels the option. Decorative duplicates are hidden
 from assistive technology; a distinct channel indicator has its own image name.
+
+## SEARCH-012 · READY · 2026-12-16
+
+Async delivery follows the existing Bodywork combobox mapping of 2026-10-15
+with unchanged visual tokens and motion. Test delayed results, dismissal and
+keyboard focus in SearchBox and Business/EntityPicker:Remote. No design gaps.

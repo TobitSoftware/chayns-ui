@@ -163,6 +163,9 @@
 
   .chayns-search-box__option-content {
     display: flex;
+    align-items: inherit;
+    gap: inherit;
+    overflow-wrap: anywhere;
     flex: 1;
     min-inline-size: 0;
   }
