@@ -28,3 +28,7 @@ import { SectionState } from '@chayns-ui/core';
 ## Besonderheiten
 
 Laden bleibt als Text verständlich. Teilweise oder offline verfügbare Daten bleiben separat bedienbar.
+
+Bei bekanntem Layout ohne sichtbaren Ladetext verwende [Skeleton](?path=/docs/core-skeleton--docs)
+in einem benannten Bereich mit `aria-busy`. Der Ladezustand von SectionState
+benötigt weiterhin einen sichtbaren Titel.

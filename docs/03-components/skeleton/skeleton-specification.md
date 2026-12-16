@@ -20,6 +20,7 @@
   "checkedOn": "2026-10-06",
   "stories": [
     "Core/Skeleton:Default",
+    "Core/Skeleton:BusyRegion",
     "Core/Skeleton:Square",
     "Core/Skeleton:Circular"
   ],

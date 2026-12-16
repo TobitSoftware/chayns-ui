@@ -43,3 +43,21 @@ describe('Skeleton', () => {
     expect(html).not.toContain('tabindex');
   });
 });
+
+it('keeps the named region while replacing a decorative placeholder', () => {
+  const { rerender } = render(
+    <section aria-label="Members" aria-busy="true">
+      <Skeleton />
+    </section>,
+  );
+  const region = screen.getByRole('region', { name: 'Members' });
+  expect(region).toHaveAttribute('aria-busy', 'true');
+  expect(region.firstElementChild).toHaveAttribute('aria-hidden', 'true');
+  rerender(
+    <section aria-label="Members" aria-busy="false">
+      Sam
+    </section>,
+  );
+  expect(region).toHaveAttribute('aria-busy', 'false');
+  expect(region).toHaveTextContent('Sam');
+});

@@ -29,3 +29,11 @@ export const Square: Story = {
 export const Circular: Story = {
   args: { shape: 'circular', style: { height: 48, width: 48 } },
 };
+
+export const BusyRegion: Story = {
+  render: (args) => (
+    <section aria-label="Mitglieder" aria-busy="true">
+      <Skeleton {...args} />
+    </section>
+  ),
+};

@@ -33,3 +33,24 @@ import { Skeleton, SkeletonShapes } from '@chayns-ui/core';
 ## Besonderheiten
 
 Skeleton ist vor Screenreadern verborgen und lädt keine Daten. Container und Anwendung entscheiden, wann echter Inhalt ersetzt wird und welche Statusbeschreibung nötig ist. Die Anwendung legt passende Platzhalter-Abmessungen für den erwarteten Inhalt fest; Skeleton hat keine lokale S/M/L-Größenvariante.
+
+### Laden ohne sichtbaren Statustext
+
+Lasse den benannten Bereich beim Wechsel gemountet. Setze `aria-busy` beim
+Start auf `true` und nach dem Einsetzen der Daten oder der Fehleransicht auf
+`false`. Verwende keine fokussierbaren Platzhalter. Ein bereits fokussiertes
+Bedienelement bei einer Aktualisierung nach Möglichkeit erhalten. Für einen
+sichtbar beschrifteten Ladezustand bleibt SectionState zuständig.
+
+```tsx
+import '@chayns-ui/core/skeleton.css';
+import { Skeleton } from '@chayns-ui/core';
+
+export function Member({ name, label }: { name?: string; label: string }) {
+  return (
+    <section aria-label={label} aria-busy={name === undefined}>
+      {name === undefined ? <Skeleton style={{ height: 'var(--k20)' }} /> : name}
+    </section>
+  );
+}
+```
