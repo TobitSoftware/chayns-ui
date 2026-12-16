@@ -23,6 +23,7 @@
       "import": "./dist/index.js"
     },
     "./color-picker.css": "./dist/color-picker.css",
+    "./image-crop.css": "./dist/image-crop.css",
     "./theme-scope.css": "./dist/theme-scope.css",
     "./button.css": "./dist/button.css",
     "./icon.css": "./dist/icon.css",

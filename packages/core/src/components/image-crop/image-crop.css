@@ -1,0 +1,29 @@
+@import url('../file-upload/file-upload.css');
+@import url('../slider/slider.css');
+
+@layer chayns.components {
+  .chayns-image-crop,
+  .chayns-image-crop__actions {
+    display: flex;
+    gap: var(--sp-2);
+  }
+
+  .chayns-image-crop {
+    flex-direction: column;
+  }
+
+  .chayns-image-crop__actions {
+    flex-wrap: wrap;
+  }
+
+  .chayns-image-crop canvas {
+    inline-size: 100%;
+    block-size: auto;
+    cursor: move;
+    touch-action: none;
+  }
+
+  .chayns-image-crop canvas:focus-visible {
+    outline: var(--focus-ring-size) solid var(--accent);
+  }
+}

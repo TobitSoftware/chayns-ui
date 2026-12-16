@@ -386,6 +386,8 @@ export {
   type ColorPickerLabels,
 } from './components/color-picker/ColorPicker.js';
 
+export { default as ImageCrop, type ImageCropProps } from './components/image-crop/ImageCrop.js';
+
 export {
   default as ThemeScope,
   type ThemeScopeProps,
