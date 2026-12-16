@@ -1,3 +1,4 @@
+import Badge from '../badge/Badge.js';
 import {
   Component,
   forwardRef,
@@ -56,7 +57,7 @@ class SegmentMotion extends Component<SegmentMotionProps> {
 }
 
 const Segment = forwardRef<HTMLButtonElement, SegmentProps>(function Segment(
-  { children, className, disabled, icon, onClick, onKeyDown, value, ...buttonProps },
+  { children, count, className, disabled, icon, onClick, onKeyDown, value, ...buttonProps },
   ref,
 ) {
   const control = useSegmentedControlContext();
@@ -102,7 +103,7 @@ const Segment = forwardRef<HTMLButtonElement, SegmentProps>(function Segment(
       typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(updateTruncation);
     observer?.observe(labelElement);
     return () => observer?.disconnect();
-  }, [children, control.activeLabelOnly, isSelected]);
+  }, [children, count, control.activeLabelOnly, isSelected]);
 
   function handleKeyDown(event: KeyboardEvent<HTMLButtonElement>) {
     onKeyDown?.(event);
@@ -125,6 +126,17 @@ const Segment = forwardRef<HTMLButtonElement, SegmentProps>(function Segment(
     }
   }
 
+  const label =
+    count === undefined ? (
+      children
+    ) : (
+      <>
+        {children}{' '}
+        <Badge size="sm" tone="neutral" disableHover>
+          {count}
+        </Badge>
+      </>
+    );
   const button = (
     <button
       {...buttonProps}
@@ -142,14 +154,14 @@ const Segment = forwardRef<HTMLButtonElement, SegmentProps>(function Segment(
       {control.activeLabelOnly ? (
         <>
           <span className="chayns-segmented-control__segment-label" ref={labelRef}>
-            {children}
+            {label}
           </span>
           <span aria-hidden="true" className="chayns-segmented-control__label-measure">
-            {children}
+            {label}
           </span>
         </>
       ) : (
-        children
+        label
       )}
     </button>
   );
@@ -307,7 +319,7 @@ const SegmentedControlRoot = forwardRef<HTMLDivElement, SegmentedControlProps>(
       positionAnimations.current.clear();
       container?.removeAttribute('data-animating');
       if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
-      const styles = getComputedStyle(document.documentElement);
+      const styles = getComputedStyle(container ?? document.documentElement);
       const durationText = styles.getPropertyValue('--dur-spring').trim();
       const duration = durationText.endsWith('ms')
         ? Number.parseFloat(durationText)

@@ -172,3 +172,20 @@ export const ActiveLabelOnlyConstrained: Story = {
     await expect(getComputedStyle(control).overflowX).toBe('auto');
   },
 };
+
+export const Counts: Story = {
+  args: { label: 'Nutzer', defaultValue: 'all', children: null },
+  render: () => (
+    <SegmentedControl label="Nutzer" defaultValue="all">
+      <SegmentedControl.Segment value="all" count="12">
+        Alle
+      </SegmentedControl.Segment>
+      <SegmentedControl.Segment value="registered" count="12">
+        Registriert
+      </SegmentedControl.Segment>
+      <SegmentedControl.Segment value="other" count="0">
+        Nicht registriert
+      </SegmentedControl.Segment>
+    </SegmentedControl>
+  ),
+};

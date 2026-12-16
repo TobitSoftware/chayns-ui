@@ -46,3 +46,8 @@ Checked #buttons segmented indicator; spring translation between selected option
 The user confirmed SEGMENT-004 and SEGMENT-006–007, including a deliberate deviation from Bodywork's reduced inactive-button geometry. SEGMENT-005 is superseded: disabled buttons remain native and are skipped by keyboard navigation. Bodywork `#buttons`, `seg-reduced`, `seg-item` and `seg-label` in the live HTML and `tobit-ds.css` were checked on 2026-12-07; the user-provided screenshot illustrates the intended composition. Existing `--toggle-bg`, segment padding/radius and `--dur-spring` / `--spring-default` remain the agreed token basis. `Core/SegmentedControl:Default` documents only the existing all-labels variant; the new variant has no Storybook evidence yet.
 
 **READY:** SEGMENT-009 resolves the accessibility blocker with the existing accessible Tooltip interaction, without duplicating the segment name as a description. The specification defines indirect composition, text/icon validation, width reservation, responsive truncation and overflow, spring opacity/transform motion, interruption and Reduced Motion. `Core/SegmentedControl:ActiveLabelOnly` is the required Storybook evidence; no design-review point remains open. Browser and accessibility acceptance remain required before release.
+
+
+### Administration · READY · 2026-12-16
+
+Use a small neutral Badge without hover after the label. Include count in accessible name, inactive text and width measurement. Keyboard interaction remains on the radio alone. Existing Bodywork mapping and reduced-motion rules remain in force. No new design review pending. Evidence: Counts.

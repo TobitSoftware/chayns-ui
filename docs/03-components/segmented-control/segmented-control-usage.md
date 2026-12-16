@@ -44,3 +44,5 @@ import { SegmentedControl } from '@chayns-ui/core';
   <SegmentedControl.Segment value="done" icon="fa-circle-check">Erledigt</SegmentedControl.Segment>
 </SegmentedControl>
 ```
+
+Über `count="0"` erhält ein Segment eine kleine neutrale Zählmarke. Formatiere die Zahl in der Anwendung. Die Zahl gehört zum zugänglichen Namen und wird bei activeLabelOnly zusammen mit dem inaktiven Text visuell verborgen.

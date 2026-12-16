@@ -47,6 +47,8 @@ export interface SegmentProps extends Omit<
   children: Exclude<ReactNode, boolean | null | undefined>;
   /** Optional leading FontAwesome icon shown with the segment label. */
   icon?: ButtonIcon;
+  /** Localized visible count, including zero. */
+  count?: string;
   /** SegmentedControl owns the native button semantics and interactions. */
   type?: never;
   role?: never;

@@ -240,3 +240,21 @@ it('clears semantic selection when every segment is disabled', () => {
   expect(screen.getByRole('radio')).toHaveAttribute('aria-checked', 'false');
   expect(screen.getByRole('radio')).toHaveAttribute('tabindex', '-1');
 });
+it('includes zero in the accessible name of an inactive compact segment', async () => {
+  const user = userEvent.setup();
+  render(
+    <SegmentedControl label="Users" activeLabelOnly defaultValue="a">
+      <SegmentedControl.Segment icon="fa-user" count="20" value="a">
+        All
+      </SegmentedControl.Segment>
+      <SegmentedControl.Segment icon="fa-user" count="0" value="b">
+        Other
+      </SegmentedControl.Segment>
+    </SegmentedControl>,
+  );
+  const other = screen.getByRole('radio', { name: 'Other 0' });
+  await user.tab();
+  await user.keyboard('{ArrowRight}');
+  expect(other).toHaveFocus();
+  expect(other).toHaveAttribute('aria-checked', 'true');
+});
