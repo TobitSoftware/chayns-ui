@@ -24,6 +24,7 @@
     },
     "./color-picker.css": "./dist/color-picker.css",
     "./image-crop.css": "./dist/image-crop.css",
+    "./value-scale.css": "./dist/value-scale.css",
     "./theme-scope.css": "./dist/theme-scope.css",
     "./button.css": "./dist/button.css",
     "./icon.css": "./dist/icon.css",

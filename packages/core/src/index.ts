@@ -389,6 +389,11 @@ export {
 export { default as ImageCrop, type ImageCropProps } from './components/image-crop/ImageCrop.js';
 
 export {
+  default as ValueScale,
+  type ValueScaleProps,
+} from './components/value-scale/ValueScale.js';
+
+export {
   default as ThemeScope,
   type ThemeScopeProps,
 } from './components/theme-scope/ThemeScope.js';

@@ -1,0 +1,6 @@
+@layer chayns.components {
+  .chayns-value-scale {
+    font: inherit;
+    color: inherit;
+  }
+}
