@@ -1,5 +1,29 @@
 # @chayns-ui/business
 
+## 0.8.0
+
+### Minor Changes
+
+- 07b4500: Assign people, sites or UAC groups directly from EntityPicker with cancellable per-result saves, retry and filtering of assigned entries.
+
+### Patch Changes
+
+- Updated dependencies [c821e9e]
+- Updated dependencies [a27f9a1]
+- Updated dependencies [8b7e556]
+- Updated dependencies [4cb82a1]
+- Updated dependencies [8bce804]
+- Updated dependencies [693a823]
+- Updated dependencies [6394d44]
+- Updated dependencies [a27f9a1]
+- Updated dependencies [5872e1b]
+- Updated dependencies [a4bc369]
+- Updated dependencies [a4bc369]
+- Updated dependencies [24b26ef]
+- Updated dependencies [b327fb9]
+  - @chayns-ui/core@0.29.0
+  - @chayns-ui/tokens@0.14.0
+
 ## 0.7.0
 
 ### Minor Changes
