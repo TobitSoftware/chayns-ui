@@ -1,5 +1,11 @@
 # @chayns-ui/core
 
+## 0.30.0
+
+### Minor Changes
+
+- 5067f01: Inherit the host typography in embedded apps and keep geometry at medium density. Update Core and Tokens together and remove the `density` prop from ThemeScope. Standalone token styles still support density classes.
+
 ## 0.29.1
 
 ### Patch Changes
