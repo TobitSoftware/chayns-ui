@@ -930,3 +930,4 @@ Bodywork does not show. It is not stored in the repository because it contains r
 | ADMIN-009 | UI | Segment.count erhält lokalisierte Zähltexte einschließlich 0 als neutrales kleines Badge. Inaktive Kurzansichten verbergen Text und Zahl nur visuell. | CONFIRMED | User, 2026-12-16 | Komponenten-Spezifikation und Storybook |
 | ADMIN-010 | UI | Keine Buttons und Links in Accordion-Kopfslots. Aktionen stehen in Accordion.Content. Die separate Geschwistersuche bleibt unverändert. | CONFIRMED | User, 2026-12-16 | Komponenten-Spezifikation und Storybook |
 | ADMIN-011 | UI | Skeleton bleibt dekorativ im benannten aria-busy-Bereich. SectionState behält den sichtbaren Text. | CONFIRMED | User, 2026-12-16 | Komponenten-Spezifikation und Storybook |
+| ADMIN-012 | UI | List bleibt eine native Liste. Virtuoso und die Fensterverwaltung liegen bei der Anwendung. | CONFIRMED | User, 2026-12-16 | Komponenten-Spezifikation und Storybook |

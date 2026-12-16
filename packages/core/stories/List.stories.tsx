@@ -356,3 +356,17 @@ export const ThreeLineHoverActions: Story = {
     }
   },
 };
+
+export const WindowedRows: Story = {
+  render: () => (
+    <List aria-label="Mitglieder">
+      {['Lea', 'Sam'].map((name, index) => (
+        <List.Item key={name} aria-posinset={101 + index} aria-setsize={5000}>
+          <List.Item.Action href={'#' + name}>
+            <List.Item.Title>{name}</List.Item.Title>
+          </List.Item.Action>
+        </List.Item>
+      ))}
+    </List>
+  ),
+};

@@ -21,6 +21,7 @@
   "checkedOn": "2026-12-09",
   "stories": [
     "Core/List:Default",
+    "Core/List:WindowedRows",
     "Core/List:Active",
     "Core/List:ActiveDark",
     "Core/List:ThreeLine",
@@ -227,3 +228,13 @@ Native list, list-item, anchor and button semantics remain authoritative. Tab tr
 ## AI usage contract
 
 Use public parts only below their documented parent. Place native list props on List, li props on Item and native interactive props on Action. Do not import removed `ListItem`, nest controls in Action, or create arbitrary internal-part trees.
+
+## Windowed application lists
+
+The windowing library stays in the application. The List and List.Item adapters
+preserve native ul/li semantics, the measurement ref, styles, data attributes,
+absolute aria-posinset and aria-setsize. The WindowedRows story shows a mounted
+slice. On 2026-12-16 the usage example with react-virtuoso 4.18.11 was checked
+in Chromium and WebKit with 5,000 links. Forward and backward keyboard navigation
+crossed the window boundary and scrolling to the end exposed position 5,000.
+This does not cover filtering or unmounting an independently focused row.

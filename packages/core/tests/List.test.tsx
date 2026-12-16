@@ -248,3 +248,24 @@ describe('List', () => {
     expect(() => render(<List.Item />)).toThrow('List.Item must be rendered within List.');
   });
 });
+
+it('preserves window positions and native Tab order across mounted rows', async () => {
+  const user = userEvent.setup();
+  render(
+    <List aria-label="People">
+      {[101, 102].map((n) => (
+        <List.Item key={n} aria-posinset={n} aria-setsize={5000}>
+          <List.Item.Action href={'#' + n}>{n}</List.Item.Action>
+        </List.Item>
+      ))}
+    </List>,
+  );
+  const rows = screen.getAllByRole('listitem');
+  expect(rows[0]).toHaveAttribute('aria-posinset', '101');
+  expect(rows[1]).toHaveAttribute('aria-setsize', '5000');
+  await user.tab();
+  await user.tab();
+  expect(screen.getByRole('link', { name: '102' })).toHaveFocus();
+  await user.tab({ shift: true });
+  expect(screen.getByRole('link', { name: '101' })).toHaveFocus();
+});

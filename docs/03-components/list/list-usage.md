@@ -116,3 +116,97 @@ währenddessen sichtbar. Auswahl und Schließen nach einer Auswahl verantwortet
 die Anwendung.
 
 Eine Zeile besitzt eine primäre Aktion; zusätzliche Buttons oder Links bleiben Geschwister dieser Aktion, keine interaktiven Kinder. `Title` und `Description` strukturieren den Inhalt. Die Slots `sender`, `info` und `status` sind nicht interaktiv und für die dreizeilige Darstellung vorgesehen. Ein Status-Punkt benötigt seine lokalisierte `label`-Beschreibung. `aria-current="true"` kennzeichnet den aktuellen Eintrag, ohne ein eigenes Auswahlmodell einzuführen. Liste und Einträge beschaffen keine Daten oder Router-Zustände selbst.
+
+### Große Listen mit react-virtuoso
+
+Die Anwendung besitzt das Scrollfenster. Für die ungruppierte Virtuoso-Liste
+(Vertrag von react-virtuoso 4.18.11) registriere stabile Adapter außerhalb des
+Renderns unter `components.List` und `components.Item`. Der Listenadapter
+leitet den Mess-Ref an das echte `ul` von List sowie Style, Test-ID und
+Children weiter. Virtuoso typisiert seinen Mess-Ref in dieser Version für ein
+div. Grenze diese Typanpassung auf den Listenadapter ein. Der Item-Adapter
+rendert genau ein `List.Item`, übernimmt Style und alle data-Attribute und
+filtert die Virtuoso-Props `item` und `context` vor dem DOM-Spread heraus.
+`itemContent` liefert nur den Inhalt, etwa eine List.Item.Action. Ein
+zusätzliches div zwischen ul und li würde die Listensemantik zerstören.
+
+Verwende `computeItemKey` mit der stabilen fachlichen ID. Bei bekanntem
+Umfang erhält jedes li `aria-setsize` mit der gefilterten Gesamtzahl und
+`aria-posinset` mit der absoluten Position ab eins. Bei unbekannter
+Gesamtzahl verwende -1 für die Größe. Aktualisiere Positionen nach Filterung.
+Beispiel für das gerenderte Fenster innerhalb dieser Adapter:
+
+```tsx
+import '@chayns-ui/core/list.css';
+import { List } from '@chayns-ui/core';
+
+export function MemberWindow({ rows, start, total, label }: {
+  rows: { id: string; name: string; href: string }[];
+  start: number;
+  total: number;
+  label: string;
+}) {
+  return (
+    <List aria-label={label}>
+      {rows.map((row, i) => (
+        <List.Item key={row.id} aria-setsize={total} aria-posinset={start + i + 1}>
+          <List.Item.Action href={row.href}>
+            <List.Item.Title>{row.name}</List.Item.Title>
+          </List.Item.Action>
+        </List.Item>
+      ))}
+    </List>
+  );
+}
+```
+
+Tab erreicht nur gemountete Aktionen. Für den Wechsel über den Fensterrand
+halte die nächste Zeile in beiden Richtungen per Overscan bereit. Falls das
+Ziel noch fehlt, merke die Ziel-ID, rufe `scrollToIndex` auf und fokussiere
+die Zielaktion erst nach dem Mount über ihren Ref. Respektiere Shift+Tab
+und lasse Tab am echten Listenende aus der Liste herausführen. Bei Filterung
+den Fokus auf der Suche erhalten. Wenn der Container fokussierte Zeilen beim
+Scrollen entfernt und keine Fokuswiederherstellung leisten kann, verwende
+stattdessen seitenweise Navigation mit Pagination. Prüfe Vorwärts- und
+Rückwärtsnavigation an beiden Fenstergrenzen in der Anwendung.
+
+So verbindet die Anwendung die Adapter mit Virtuoso für eine zusammenhängende
+Liste ab Index 0. Der umgebende Scrollbereich benötigt eine definierte Höhe.
+Das Beispiel zeigt die DOM-Anbindung. Die oben beschriebene Fokussteuerung
+an den Fenstergrenzen gehört in die jeweilige Anwendung.
+
+```jsx
+import { forwardRef } from 'react';
+import { Virtuoso } from 'react-virtuoso';
+import { List } from '@chayns-ui/core';
+import '@chayns-ui/core/list.css';
+
+const components = {
+  List: forwardRef(function MemberList({ context, ...props }, ref) {
+    return <List {...props} ref={ref} aria-label={context.label} />;
+  }),
+  Item({ context, item, ...props }) {
+    return (
+      <List.Item {...props} aria-setsize={context.total}
+        aria-posinset={props['data-item-index'] + 1} />
+    );
+  },
+};
+
+export function Members({ rows, label }) {
+  return (
+    <Virtuoso
+      data={rows}
+      minOverscanItemCount={1}
+      context={{ label, total: rows.length }}
+      components={components}
+      computeItemKey={(_, row) => row.id}
+      itemContent={(_, row) => (
+        <List.Item.Action href={row.href}>
+          <List.Item.Title>{row.name}</List.Item.Title>
+        </List.Item.Action>
+      )}
+    />
+  );
+}
+```
