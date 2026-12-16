@@ -1,5 +1,11 @@
 # @chayns-ui/core
 
+## 0.29.1
+
+### Patch Changes
+
+- dfb107d: Make the running activity easier to see with larger stars and a stronger text shimmer.
+
 ## 0.29.0
 
 ### Minor Changes
