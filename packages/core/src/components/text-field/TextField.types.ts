@@ -1,7 +1,7 @@
 import type { ComponentPropsWithRef, ReactNode } from 'react';
 
 /** Props for a native single-line input with optional help and error content. */
-export interface TextFieldProps extends Omit<
+export interface TextFieldBaseProps extends Omit<
   ComponentPropsWithRef<'input'>,
   'aria-describedby' | 'aria-invalid' | 'children'
 > {
@@ -22,3 +22,16 @@ export interface TextFieldProps extends Omit<
   /** Invalid state is derived exclusively from the documented error slot. */
   'aria-invalid'?: never;
 }
+
+export type TextFieldProps = TextFieldBaseProps &
+  (
+    | { clearLabel?: never; onValueChange?: never }
+    | {
+        type: 'search';
+        clearLabel: string;
+        value: string;
+        defaultValue?: never;
+        unit?: never;
+        onValueChange: (value: string) => void;
+      }
+  );

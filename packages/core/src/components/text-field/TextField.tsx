@@ -1,11 +1,32 @@
-import { forwardRef, useId } from 'react';
+import Icon from '../icon/Icon.js';
+import { composeNativeRefs } from '../../utils/native-ref.js';
+import { forwardRef, useId, useRef, useMemo } from 'react';
 
 import type { TextFieldProps } from './TextField.types.js';
 
 const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function TextField(
-  { className, counter, error, helpText, id, placeholder, unit, validationPending, ...inputProps },
+  {
+    className,
+    clearLabel,
+    onValueChange,
+    counter,
+    error,
+    helpText,
+    id,
+    placeholder,
+    unit,
+    validationPending,
+    ...inputProps
+  },
   ref,
 ) {
+  const field = useRef<HTMLInputElement>(null);
+  const setRef = useMemo(() => composeNativeRefs(field, ref), [ref]);
+  const canClear = !!inputProps.value && !inputProps.readOnly && !inputProps.disabled;
+  function clear() {
+    onValueChange?.('');
+    field.current?.focus();
+  }
   const generatedId = useId();
   const inputId = id ?? generatedId;
   const hasError = error !== undefined;
@@ -24,21 +45,64 @@ const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function TextFiel
       className={`chayns-text-field${hasError ? ' chayns-text-field--error' : ''}`}
       data-unit={!!unit || undefined}
     >
-      <input
-        {...inputProps}
-        aria-busy={isPending || inputProps['aria-busy']}
-        aria-describedby={describedBy}
-        aria-invalid={hasError || undefined}
-        className={inputClassName}
-        id={inputId}
-        placeholder={placeholder === undefined ? undefined : ' '}
-        ref={ref}
-      />
-      {placeholder !== undefined ? (
-        <label className="chayns-text-field__label" htmlFor={inputId}>
-          {placeholder}
-        </label>
-      ) : null}
+      {onValueChange && clearLabel !== undefined ? (
+        <div className="chayns-text-field__search">
+          <Icon icon="fa-magnifying-glass" interactive={false} />
+          <input
+            {...inputProps}
+            aria-busy={isPending || inputProps['aria-busy']}
+            aria-invalid={hasError || undefined}
+            aria-describedby={describedBy}
+            aria-label={
+              inputProps['aria-label'] ?? (inputProps['aria-labelledby'] ? undefined : placeholder)
+            }
+            className={className}
+            id={inputId}
+            ref={setRef}
+            placeholder={placeholder}
+            onChange={(event) => {
+              inputProps.onChange?.(event);
+              if (!event.defaultPrevented) onValueChange(event.currentTarget.value);
+            }}
+            onKeyDown={(event) => {
+              inputProps.onKeyDown?.(event);
+              if (
+                event.key === 'Escape' &&
+                !event.defaultPrevented &&
+                !event.nativeEvent.isComposing &&
+                canClear
+              ) {
+                event.preventDefault();
+                event.stopPropagation();
+                clear();
+              }
+            }}
+          />
+          {canClear && (
+            <button type="button" aria-label={clearLabel} onClick={clear}>
+              <Icon icon="fa-xmark" />
+            </button>
+          )}
+        </div>
+      ) : (
+        <>
+          <input
+            {...inputProps}
+            aria-busy={isPending || inputProps['aria-busy']}
+            aria-describedby={describedBy}
+            aria-invalid={hasError || undefined}
+            className={inputClassName}
+            id={inputId}
+            placeholder={placeholder === undefined ? undefined : ' '}
+            ref={ref}
+          />
+          {placeholder !== undefined ? (
+            <label className="chayns-text-field__label" htmlFor={inputId}>
+              {placeholder}
+            </label>
+          ) : null}
+        </>
+      )}
       {unit ? (
         <>
           <span aria-hidden="true" className="chayns-text-field__unit">

@@ -32,3 +32,7 @@ import { TextField } from '@chayns-ui/core';
 ## Besonderheiten
 
 Native `value`/`defaultValue` und `onChange` bleiben erhalten. `error` setzt Fehlerzustand und zugängliche Beschreibung; `helpText` bleibt auch bei einem Fehler sichtbar. `counter` ist bereits formulierter Inhalt, kein automatisch berechneter Zeichenzähler. Die Anwendung liefert Texte, Validierung und Wert; Passwortfelder haben keine zusätzliche Sichtbarkeits-Toggle-API.
+
+### Listen filtern
+
+Für die kompakte Suche ohne Vorschläge verwende `<TextField type="search" aria-label="Modelle suchen" value={query} onValueChange={setQuery} clearLabel="Suche löschen" />`. Escape bei Inhalt und der Löschbutton melden den leeren String. Der Fokus bleibt im Suchfeld. Bei leerem Feld bleibt Escape für den Dialog verfügbar. Native Handler laufen zuerst und können mit preventDefault abbrechen. Für Vorschläge und Chips verwende weiterhin SearchBox.

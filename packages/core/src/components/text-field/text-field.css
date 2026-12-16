@@ -1,4 +1,62 @@
+@import url('../icon/icon.css');
+
 @layer chayns.components {
+  .chayns-text-field__search {
+    display: flex;
+    min-inline-size: 0;
+    align-items: center;
+    gap: var(--k8);
+    padding: var(--k6) var(--k12);
+    border: 1.5px solid var(--input-border);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text-3);
+    font-size: var(--fs-meta);
+  }
+
+  .chayns-text-field__search:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 var(--focus-ring-size)
+      rgb(var(--focus-ring-rgb), var(--focus-ring-alpha-strong));
+  }
+
+  .chayns-text-field__search input {
+    inline-size: 100%;
+    min-inline-size: 0;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    outline: none;
+    min-block-size: max(24px, var(--k24));
+    padding: 0;
+  }
+
+  .chayns-text-field__search input::-webkit-search-cancel-button {
+    appearance: none;
+  }
+
+  .chayns-text-field__search button {
+    display: grid;
+    place-items: center;
+    min-inline-size: max(24px, var(--k24));
+    min-block-size: max(24px, var(--k24));
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .chayns-text-field__search button:focus-visible {
+    outline: var(--focus-ring-size) solid var(--accent);
+  }
+
+  .chayns-text-field__search:has(:disabled) {
+    background: var(--disabled-bg);
+    color: var(--disabled-fg);
+  }
+
   .chayns-text-field {
     position: relative;
     inline-size: 100%;

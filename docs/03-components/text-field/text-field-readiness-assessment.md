@@ -33,3 +33,8 @@ B1 and Bodywork #inputs resolve the suffix and pending status variants.
 The TextField specification fixes token placement, native input ownership,
 localized name/description, announcement priority, reduced motion and
 the Storybook acceptance cases. No dependency or new component is needed.
+
+
+### Administration · READY · 2026-12-16
+
+Controlled search opts in via type search, clearLabel, string value and onValueChange. Native onChange and onKeyDown first, preventDefault cancels. Clear button and Escape emit empty string and focus the field. Read-only and disabled fields never clear. Leave empty Escape to parent. ACC-012 surface, k8 gap, k6/k12 padding and focus ring, k24 minimum target. No extra motion. Supply an accessible name. Native placeholder replaces floating label only in this mode. Existing Bodywork mapping and reduced-motion rules remain in force. No new design review pending. Evidence: ListSearch.

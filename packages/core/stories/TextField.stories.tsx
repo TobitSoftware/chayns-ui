@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import usage from '../../../docs/03-components/text-field/text-field-usage.md?raw';
 import TextFieldWithCounter from './examples/TextFieldWithCounter.js';
 import counterSource from './examples/TextFieldWithCounter.tsx?raw';
@@ -74,3 +75,17 @@ export const ErrorOverridesValidation: Story = {
     counter: '15/60',
   },
 };
+
+function ModelSearch() {
+  const [value, setValue] = useState('GPT');
+  return (
+    <TextField
+      type="search"
+      aria-label="Modelle suchen"
+      clearLabel="Suche löschen"
+      value={value}
+      onValueChange={setValue}
+    />
+  );
+}
+export const ListSearch: Story = { render: () => <ModelSearch /> };

@@ -19,7 +19,7 @@
     "https://tappqa.tobit.com/Bodywork/Designsystem/"
   ],
   "checkedOn": "2026-12-03",
-  "stories": [
+  "stories": ["Core/TextField:ListSearch",
     "Core/TextField:WithUnit",
     "Core/TextField:Validating",
     "Core/TextField:ErrorOverridesValidation",
@@ -115,3 +115,8 @@ and value-baseline position. The suffix never intercepts the pointer.
 Bodywork #inputs and .ff-suffix were checked on 2026-12-03. Core/TextField
 WithUnit, Validating and ErrorOverridesValidation cover density geometry,
 description, pending and error precedence. The suffix itself has no motion.
+
+
+### Administration · READY · 2026-12-16
+
+Controlled search opts in via type search, clearLabel, string value and onValueChange. Native onChange and onKeyDown first, preventDefault cancels. Clear button and Escape emit empty string and focus the field. Read-only and disabled fields never clear. Leave empty Escape to parent. ACC-012 surface, k8 gap, k6/k12 padding and focus ring, k24 minimum target. No extra motion. Supply an accessible name. Native placeholder replaces floating label only in this mode. Existing Bodywork mapping and reduced-motion rules remain in force. No new design review pending. Evidence: ListSearch.

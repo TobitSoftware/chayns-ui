@@ -107,3 +107,36 @@ describe('TextField', () => {
     expect(markup).toContain('Name');
   });
 });
+it('clears controlled searches with Escape or a keyboard button and keeps input focus', async () => {
+  const user = userEvent.setup(),
+    change = vi.fn();
+  const { rerender } = render(
+    <TextField
+      type="search"
+      value="GPT"
+      onValueChange={change}
+      aria-label="Models"
+      clearLabel="Clear"
+    />,
+  );
+  const field = screen.getByRole('searchbox', { name: 'Models' });
+  await user.tab();
+  await user.keyboard('{Escape}');
+  expect(change).toHaveBeenCalledWith('');
+  await user.tab();
+  await user.keyboard('{Enter}');
+  expect(field).toHaveFocus();
+  expect(change).toHaveBeenCalledTimes(2);
+  rerender(
+    <TextField
+      type="search"
+      value="GPT"
+      onKeyDown={(e) => e.preventDefault()}
+      onValueChange={change}
+      aria-label="Models"
+      clearLabel="Clear"
+    />,
+  );
+  await user.keyboard('{Escape}');
+  expect(change).toHaveBeenCalledTimes(2);
+});
