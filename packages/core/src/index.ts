@@ -381,6 +381,12 @@ export { default as ActivityStatus } from './components/activity-status/Activity
 export type { ActivityStatusProps } from './components/activity-status/ActivityStatus.js';
 
 export {
+  default as ColorPicker,
+  type ColorPickerProps,
+  type ColorPickerLabels,
+} from './components/color-picker/ColorPicker.js';
+
+export {
   default as ThemeScope,
   type ThemeScopeProps,
 } from './components/theme-scope/ThemeScope.js';

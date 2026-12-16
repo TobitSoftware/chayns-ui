@@ -1,0 +1,25 @@
+@import url('../popup/popup.css');
+@import url('../text-field/text-field.css');
+@import url('../slider/slider.css');
+
+@layer chayns.components {
+  .chayns-color-picker,
+  .chayns-color-picker__presets {
+    display: flex;
+    gap: var(--sp-2);
+  }
+
+  .chayns-color-picker {
+    flex-direction: column;
+  }
+
+  .chayns-color-picker__presets {
+    flex-wrap: wrap;
+  }
+
+  .chayns-color-picker__swatch {
+    inline-size: var(--icon);
+    block-size: var(--icon);
+    border: 1px solid var(--input-border);
+  }
+}

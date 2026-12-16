@@ -22,6 +22,7 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
+    "./color-picker.css": "./dist/color-picker.css",
     "./theme-scope.css": "./dist/theme-scope.css",
     "./button.css": "./dist/button.css",
     "./icon.css": "./dist/icon.css",
