@@ -14,12 +14,6 @@ export enum ThemeColorModes {
   Auto = 'auto',
 }
 export type ThemeColorMode = `${ThemeColorModes}`;
-export enum ThemeDensities {
-  Small = 's',
-  Medium = 'm',
-  Large = 'l',
-}
-export type ThemeDensity = `${ThemeDensities}`;
 export enum ThemeAccessibilityModes {
   Standard = 'standard',
   HighContrast = 'high-contrast',
@@ -31,7 +25,6 @@ export interface ThemeScopeProps extends Omit<
   'dangerouslySetInnerHTML'
 > {
   colorMode: ThemeColorMode;
-  density?: ThemeDensity;
   accessibilityMode?: ThemeAccessibilityMode;
   themeColors?: Readonly<Record<`--theme-accent-${string}`, string>>;
 }
@@ -40,16 +33,7 @@ export function usePortalTarget() {
   return useContext(PortalTarget);
 }
 const ThemeScope = forwardRef<HTMLDivElement, ThemeScopeProps>(function ThemeScope(
-  {
-    colorMode,
-    density = 'm',
-    accessibilityMode = 'standard',
-    themeColors,
-    className,
-    style,
-    children,
-    ...root
-  },
+  { colorMode, accessibilityMode = 'standard', themeColors, className, style, children, ...root },
   ref,
 ) {
   const [target] = useState(() => {
@@ -77,7 +61,6 @@ const ThemeScope = forwardRef<HTMLDivElement, ThemeScopeProps>(function ThemeSco
       className={[
         'chayns-ui',
         'theme-' + colorMode,
-        'theme-density-' + density,
         accessibilityMode !== 'standard' && 'theme-' + accessibilityMode,
         className,
       ]

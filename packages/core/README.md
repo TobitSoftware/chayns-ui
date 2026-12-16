@@ -150,7 +150,8 @@ Für ein Modul in einem fremden Dokument verwende am Einstieg
 `@chayns-ui/tokens/scoped.css` anstelle der globalen Baseline. Der Host
 stellt die Schriften bereit. Importiere `@chayns-ui/core/theme-scope.css`
 oder die gesammelten Komponentenstile. Ein `ThemeScope` ersetzt das
-Wrapper-div und stellt das Portalziel automatisch bereit. Siehe
+Wrapper-div, übernimmt die Schriftgröße des Hosts und stellt das Portalziel
+automatisch bereit. Die Abstände folgen der M-Skala. Siehe
 `dist/usage/theme-scope.md` für unabhängige App- und Dialog-Roots.
 
 Die zusätzlichen Einzelimporte für Farbauswahl, Bildzuschnitt und Stufenwerte

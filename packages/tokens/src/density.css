@@ -1,0 +1,11 @@
+.theme-density-s {
+  --sf: 0.9;
+}
+
+.theme-density-m {
+  --sf: 1;
+}
+
+.theme-density-l {
+  --sf: 1.125;
+}

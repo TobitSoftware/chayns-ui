@@ -82,6 +82,16 @@ describe('generated token CSS', () => {
     expect(scale).toContain('--sf: 1.125;');
   });
 
+  it('uses the host font size and M geometry only in scoped CSS', async () => {
+    const scoped = await readFile(resolve(packageDirectory, 'dist/scoped.css'), 'utf8');
+
+    expect(scoped).toContain('@property --chayns-ui-inherited-font-size');
+    expect(scoped).toContain('--chayns-ui-inherited-font-size: 1em;');
+    expect(scoped).toContain('--fs-body: var(--chayns-ui-inherited-font-size);');
+    expect(scoped.match(/--sf: [^;]+;/g)).toEqual(['--sf: 1;']);
+    expect(scoped).not.toMatch(/\.theme-density-|(?:^|\n)\s*font-(?:size|family):/);
+  });
+
   it('contains the root-scoped accent palette', async () => {
     const color = await readFile(resolve(packageDirectory, 'dist/color.css'), 'utf8');
 

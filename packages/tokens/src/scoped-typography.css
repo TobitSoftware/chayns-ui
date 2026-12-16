@@ -1,0 +1,18 @@
+/* Resolve em on the scope root before descendants use the text roles. */
+@property --chayns-ui-inherited-font-size {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 14px;
+}
+
+:where(.chayns-ui) {
+  --chayns-ui-inherited-font-size: 1em;
+  --fs-display: calc(var(--chayns-ui-inherited-font-size) * 40 / 14);
+  --fs-h1: calc(var(--chayns-ui-inherited-font-size) * 30 / 14);
+  --fs-h2: calc(var(--chayns-ui-inherited-font-size) * 22 / 14);
+  --fs-bodyl: calc(var(--chayns-ui-inherited-font-size) * 16 / 14);
+  --fs-body: var(--chayns-ui-inherited-font-size);
+  --fs-meta: calc(var(--chayns-ui-inherited-font-size) * 13 / 14);
+  --fs-caption: calc(var(--chayns-ui-inherited-font-size) * 12 / 14);
+  --fs-micro: calc(var(--chayns-ui-inherited-font-size) * 11 / 14);
+}

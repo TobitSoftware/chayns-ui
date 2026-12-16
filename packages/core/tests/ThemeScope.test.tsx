@@ -18,7 +18,6 @@ it('isolates nearest targets, preserves an open menu across theme changes and cl
       <ThemeScope
         ref={wrapper}
         className="app"
-        density="s"
         colorMode={dark ? 'dark' : 'light'}
         themeColors={{ '--theme-accent-light': dark ? 'red' : 'blue' }}
       >
@@ -38,7 +37,8 @@ it('isolates nearest targets, preserves an open menu across theme changes and cl
   expect(node).toHaveClass('test-menu', 'chayns-context-menu');
   expect(node).toHaveAttribute('lang', 'de');
   view.rerender(app(true));
-  expect(wrapper.current).toHaveClass('theme-dark', 'theme-density-s', 'app');
+  expect(wrapper.current).toHaveClass('theme-dark', 'app');
+  expect(wrapper.current?.className).not.toContain('theme-density-');
   expect(wrapper.current?.style.getPropertyValue('--theme-accent-light')).toBe('red');
   expect(ref.current).toBe(node);
   expect(screen.getByRole('menuitem')).toHaveFocus();

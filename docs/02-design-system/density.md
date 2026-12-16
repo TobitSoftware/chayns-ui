@@ -199,3 +199,7 @@ Dieses Dokument entscheidet keine S/M/L-Werte, Pixelwerte, Font Sizes, Control H
 ## Global document text (2026-12-03)
 
 Import the token baseline once and set the density class on the document element. The global body role is 12.6, 14 or 15.75 CSS pixels at S, M or L. TextField and TextArea consume the Bodywork top and bottom padding aliases, each defaulting to input-py. A text Button's line height is 1.1 and its padding follows btn-py; ctrl-h is the square IconButton dimension.
+
+Embedded applications using ThemeScope and scoped.css inherit the chayns CSS
+font size from their host. Relative text roles follow that size. The geometry
+uses the M scale and the scope offers no density control.

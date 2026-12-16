@@ -26,12 +26,13 @@ for (const selector of scoped.matchAll(/^\s*([^@{}\n]+)\s*\{/gm)) {
 for (const token of [
   '.chayns-ui.theme-dark',
   '.chayns-ui.theme-auto',
-  '.chayns-ui.theme-density-s',
-  '--sf:',
+  '--sf: 1;',
+  '--fs-body: var(--chayns-ui-inherited-font-size);',
   '--theme-accent-light:',
 ]) {
   if (!scoped.includes(token)) throw new Error('Missing scoped mapping: ' + token);
 }
+if (scoped.includes('.theme-density-')) throw new Error('Scoped tokens must use M geometry');
 const patch = readFileSync(patchPath, 'utf8');
 for (const selector of [
   ':root',

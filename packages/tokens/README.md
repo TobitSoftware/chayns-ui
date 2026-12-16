@@ -43,5 +43,7 @@ caller supplies the resolved surface and chooses a suitable fallback color.
 Use `@chayns-ui/tokens/scoped.css` instead of the baseline in a shared host.
 It resolves color, scale, typography and motion on the application element with
 `.chayns-ui` and its theme classes, and restricts scrollbar styling to that tree.
-Use Core ThemeScope to supply these classes and pass the result of
-`resolveThemeColors(accent)` as `themeColors`. Fonts are a separate host import.
+Typography uses the host's inherited font family and size, with existing text
+roles scaled relative to the body role. Geometry uses the M scale. Use Core
+ThemeScope to supply the theme classes and pass `resolveThemeColors(accent)` as
+`themeColors`. Fonts are a separate host import.

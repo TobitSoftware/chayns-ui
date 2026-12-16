@@ -23,19 +23,23 @@ async function compileTokenCss(path) {
   return css.trim();
 }
 
-const [fonts, typography, scale, motion, color, scrollbar, patch] = await Promise.all([
-  compileTokenCss(resolve(sourceDirectory, 'fonts.css')),
-  compileTokenCss(resolve(sourceDirectory, 'typography.css')),
-  compileTokenCss(scalePath),
-  compileTokenCss(motionPath),
-  compileTokenCss(colorPath),
-  compileTokenCss(resolve(sourceDirectory, 'scrollbar.css')),
-  compileTokenCss(patchPath),
-]);
+const [fonts, typography, baseScale, density, scopedTypography, motion, color, scrollbar, patch] =
+  await Promise.all([
+    compileTokenCss(resolve(sourceDirectory, 'fonts.css')),
+    compileTokenCss(resolve(sourceDirectory, 'typography.css')),
+    compileTokenCss(scalePath),
+    compileTokenCss(resolve(sourceDirectory, 'density.css')),
+    compileTokenCss(resolve(sourceDirectory, 'scoped-typography.css')),
+    compileTokenCss(motionPath),
+    compileTokenCss(colorPath),
+    compileTokenCss(resolve(sourceDirectory, 'scrollbar.css')),
+    compileTokenCss(patchPath),
+  ]);
+const scale = [baseScale, density].join('\n\n');
 
 // Apply each environment selector to the application root itself. Recompute
-// dependent variables there so a host's :root cannot freeze the density.
-const scoped = [typography, scale, motion, color]
+// geometry tokens there to keep the M scale independent of the host.
+const scoped = [baseScale, motion, color]
   .join('\n')
   .replace(/^( *)(?=\.theme-|:is\(\.theme-)/gm, '$1.chayns-ui')
   .replaceAll(':root', ':where(.chayns-ui)');
@@ -49,7 +53,7 @@ await Promise.all([
   ),
   writeFile(
     resolve(outputDirectory, 'scoped.css'),
-    `${scoped}\n.chayns-ui { color: var(--text); }\n${scopedScrollbar}\n`,
+    `${scoped}\n${scopedTypography}\n.chayns-ui { color: var(--text); }\n${scopedScrollbar}\n`,
     'utf8',
   ),
   writeFile(resolve(outputDirectory, 'fonts.css'), `${fonts}\n`, 'utf8'),

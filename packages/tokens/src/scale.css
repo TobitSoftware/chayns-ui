@@ -69,15 +69,3 @@
   --backdrop-dialog: rgb(14 23 27 / 55%);
   --backdrop-drawer: rgb(14 23 27 / 45%);
 }
-
-.theme-density-s {
-  --sf: 0.9;
-}
-
-.theme-density-m {
-  --sf: 1;
-}
-
-.theme-density-l {
-  --sf: 1.125;
-}

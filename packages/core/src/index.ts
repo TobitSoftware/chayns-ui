@@ -400,9 +400,7 @@ export {
 } from './components/theme-scope/ThemeScope.js';
 export {
   ThemeColorModes,
-  ThemeDensities,
   ThemeAccessibilityModes,
   type ThemeColorMode,
-  type ThemeDensity,
   type ThemeAccessibilityMode,
 } from './components/theme-scope/ThemeScope.js';
