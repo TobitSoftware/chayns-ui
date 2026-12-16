@@ -1,5 +1,11 @@
 # @chayns-ui/tokens
 
+## 0.14.0
+
+### Minor Changes
+
+- a27f9a1: Provide scoped.css for application-local theme colors, accessibility modes, density and typography without styling the host document.
+
 ## 0.13.0
 
 ### Minor Changes

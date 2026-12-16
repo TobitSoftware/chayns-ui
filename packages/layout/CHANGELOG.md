@@ -1,5 +1,24 @@
 # @chayns-ui/layout
 
+## 1.1.2
+
+### Patch Changes
+
+- a27f9a1: Respect the nearest ThemeScope for active tabs inside a dark host.
+- Updated dependencies [c821e9e]
+- Updated dependencies [a27f9a1]
+- Updated dependencies [8b7e556]
+- Updated dependencies [4cb82a1]
+- Updated dependencies [8bce804]
+- Updated dependencies [693a823]
+- Updated dependencies [6394d44]
+- Updated dependencies [5872e1b]
+- Updated dependencies [a4bc369]
+- Updated dependencies [a4bc369]
+- Updated dependencies [24b26ef]
+- Updated dependencies [b327fb9]
+  - @chayns-ui/core@0.29.0
+
 ## 1.1.1
 
 ### Patch Changes

@@ -1,5 +1,25 @@
 # @chayns-ui/core
 
+## 0.29.0
+
+### Minor Changes
+
+- a27f9a1: Apply one ThemeScope per application to all descendants and Core overlays. Forward ContextMenu contentProps to the outer popup.
+- 4cb82a1: Choose controlled hex colors from presets, the native color picker or validated text, with optional alpha.
+- 8bce804: Preview fixed Font Awesome Regular, Solid, Light, Duotone and Sharp styles and show decorative ComboBox option icons in the single-select trigger.
+- 693a823: Crop files or existing images with keyboard, touch or mouse and export a PNG Blob at the requested dimensions.
+- 6394d44: Opt into a controlled TextField search pill with a localized clear button, Escape support and retained input focus.
+- 5872e1b: Add localized counts to SegmentedControl segments, including accessible inactive labels.
+- a4bc369: Name trailing DataTable actions with actionLabel and keep required Switch labels accessible when hideLabel is enabled.
+- 24b26ef: Display discrete read-only values with ValueScale, repeated symbols and localized meter semantics.
+
+### Patch Changes
+
+- c821e9e: Document how to place actions in Accordion.Content while keeping header slots free of nested controls.
+- 8b7e556: Document text-free loading with decorative Skeleton placeholders in a persistent named region that updates aria-busy when content arrives.
+- a4bc369: Explain how to keep DataTable values available in narrow containers and preserve row order and keyboard focus when updating a record.
+- b327fb9: Document List adapters for react-virtuoso, including native list semantics, absolute positions and keyboard focus at window boundaries.
+
 ## 0.28.0
 
 ### Minor Changes
