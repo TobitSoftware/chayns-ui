@@ -53,3 +53,12 @@ limits, keyboard, async timing, errors, focus, cancellation and controlled updat
 ### Administration · READY · 2026-12-16
 
 In assignment mode use a native TextField and List.Item.Action buttons with Avatar, localized action/pending/error. Omit chip callbacks. value is the current assignment set. Filter it by composite identity. Preserve query and announce failures. Tab reaches each action. Enter/Space adds once per ID. Return focus to the input on removal of the focused action only. Abort on unmount. Forward compatible input props, native handlers first with preventDefault cancellation. Test concurrent saves, exclusion, failure and cancellation. Existing Bodywork mapping and reduced-motion rules remain in force. No new design review pending. Evidence: Assignment.
+
+
+## Loading presentation review · 2026-12-17
+
+The existing localized `labels.loading` is the visible SectionState heading
+and belongs to the status region while a remote request is pending. The
+Remote story checks that the heading appears and focus stays in the input.
+A visually hidden loading message with a persistent status announcement
+requires a confirmed display contract (LOADING-001).

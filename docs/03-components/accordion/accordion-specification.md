@@ -28,7 +28,10 @@
     "Core/Accordion:Disabled",
     "Core/Accordion:List",
     "Core/Accordion:NestedGroup",
-    "Core/Accordion:DirectFormFields"
+    "Core/Accordion:DirectFormFields",
+    "Core/Accordion:ChangingContent",
+    "Core/Accordion:ChangingContentDark",
+    "Core/Accordion:InsetGroupWithFields"
   ],
   "combinations": [
     "AccordionGroup",
@@ -215,20 +218,19 @@ and value retention.
 
 ## Motion Contract — Required
 
-Bodywork `#accordions` and `TDSMotion.disclose` were checked on 2026-12-03.
-The panel snaps to its intrinsic open height. Its clipped contents enter from
-above and displaced accordion items follow using transform only. A closing
-panel keeps its previous block size while its contents exit upward and
-following items move to their final positions. At completion the panel
-collapses. A repeated toggle starts from the current visual positions.
-The panel is inert and hidden from assistive technology as soon as it closes.
-Use `--dur-spring` and `--spring-default` for the disclosure and chevron.
-Header hover uses the Bodywork micro transition. Reduced motion skips the
-spring and collapses immediately. Initial open and closed states paint
-directly at their requested geometry. AccordionGroup owns motion within its
-own items. An independent Accordion owns its panel and does not animate
-unrelated application DOM.
-
+ACC-013 supersedes the pinned transform-based disclosure documented for
+Bodywork `#accordions` and `TDSMotion.disclose` on 2026-12-03. The panel
+animates its actual grid row from the current visible block size to its
+intrinsic size or zero. Subsequent headers move with normal layout.
+Opening and reversing use the current size, and an intrinsic resize
+during opening retargets from the current row. Closing follows the
+current row to zero without reserving the previous expanded size.
+Use existing `--dur-medium` and `--ease-enter` for the disclosure.
+The independent chevron retains its existing tokens. Clip while the row
+moves or is closed. Fully open panels use their natural height and allow
+the fields' visible focus indicators. Closed content is inert and hidden
+from assistive technology immediately. Reduced motion and initial renders
+use the final geometry immediately.
 
 ## Internationalization and Content Contract — Conditional
 
@@ -252,7 +254,7 @@ Not applicable; Accordion owns no validation or error presentation.
 
 ## Performance Characteristics — Conditional
 
-Accordion and AccordionGroup are lightweight, use only CSS-driven animation, and tree-shake independently from other components.
+Accordion animates a single grid row through the Web Animations API and observes its natural content only to retarget an active opening. Accordions and groups tree-shake independently.
 
 ## Dependencies — Required
 
@@ -362,8 +364,8 @@ collapsible panel but receive no implicit content padding. This replaces the old
 automatic padding of arbitrary `children`; consumers add Content around ordinary
 text/controls to keep their existing appearance. No new public props or parts.
 
-Exception: nested Accordion, AccordionGroup or List is composed directly, without
-an additional Content wrapper around that structure. In mixed content, use the
+The default placement for a nested Accordion, AccordionGroup or List is directly
+beside Content. ACC-014 also allows a group to use the Content inset. In mixed content, use the
 single Content for ordinary text/controls and place nested structures beside it.
 The panel includes both; siblings must never be silently dropped. Header parts
 are excluded from panel content. In the reverse composition, Accordions/Groups
@@ -386,3 +388,13 @@ Stories: Standalone, DefaultOpen, Grouped, Wrapped, List, NestedGroup. Acceptanc
 ordinary Content has its confirmed inset; direct nested structures do not receive
 it; mixed siblings survive; a compound Head never appears in the panel; native
 Content refs/props and single-region ARIA ownership remain valid.
+
+
+## Optional nested-group inset · ACC-014 · 2026-12-17
+
+A direct nested group retains the flush composition. Put a group inside
+the existing Accordion.Content to align its outer frame with ordinary
+content. Lists and other content may appear before, between, or after
+these groups. Each panel uses only its own existing content inset, including
+the Leading slot where applicable. Groups keep independent exclusive state.
+Verify both compositions through three levels, including keyboard navigation.

@@ -68,6 +68,7 @@ const HeadContent = forwardRef<HTMLSpanElement, AccordionHeadContentProps>(funct
 const AccordionContent = forwardRef<HTMLDivElement, AccordionContentProps>(
   function AccordionContent({ children, className, ...panelProps }, ref) {
     const depth = useContext(AccordionDepthContext);
+    const panelRef = useAccordionMotion(ref);
     const { hasContentPadding, headerId, isOpen, nestedContent, panelId } =
       useAccordionItemContext('Content');
 
@@ -79,7 +80,7 @@ const AccordionContent = forwardRef<HTMLDivElement, AccordionContentProps>(
         className={['chayns-accordion__panel', className].filter(Boolean).join(' ')}
         id={panelId}
         inert={!isOpen}
-        ref={ref}
+        ref={panelRef}
         role="region"
         style={{ ...panelProps.style, gridTemplateRows: isOpen ? '1fr' : '0fr' }}
       >
@@ -125,7 +126,6 @@ const AccordionRoot = forwardRef<HTMLDivElement, AccordionProps>(function Accord
   const panelId = `${baseId}-panel`;
   const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen);
   const isGrouped = group !== null;
-  const motionRef = useAccordionMotion(!isGrouped, ref);
   const isOpen = isGrouped ? group.isOpen(baseId) : (open ?? uncontrolledOpen);
   const wrapped = depth > 0;
   const isList = appearance === 'list';
@@ -175,7 +175,7 @@ const AccordionRoot = forwardRef<HTMLDivElement, AccordionProps>(function Accord
     : null;
 
   return (
-    <div {...rootProps} className={rootClassName} id={id} ref={motionRef}>
+    <div {...rootProps} className={rootClassName} id={id} ref={ref}>
       <AccordionItemContext.Provider
         value={{
           disabled,

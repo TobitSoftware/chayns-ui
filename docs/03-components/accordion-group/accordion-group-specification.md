@@ -26,7 +26,8 @@
     "Core/Accordion:Wrapped",
     "Core/Accordion:Disabled",
     "Core/Accordion:List",
-    "Core/Accordion:NestedGroup"
+    "Core/Accordion:NestedGroup",
+    "Core/Accordion:InsetGroupWithFields"
   ],
   "combinations": [
     "Accordion",
@@ -52,8 +53,8 @@ Read that normative specification before implementation.
 ## Content composition — 2026-10-07
 
 Ordinary child content uses one explicit Accordion.Content for its confirmed inset.
-A nested group itself is a direct child of the containing Accordion, without an
-additional Content wrapper around the group. The same exception covers nested
-Accordions/Lists. Mixed ordinary content has its own Content beside those structures.
+A direct nested group stays flush. To align a nested group with ordinary content
+up to the third level, compose it inside Accordion.Content (ACC-014). Use the
+existing panel inset, including when lists and ordinary content share the block. Mixed ordinary content has its own Content beside those structures.
 The [Accordion specification](../accordion/accordion-specification.md) defines the
 user-confirmed spacing correction, native panel owner and Bodywork exception.

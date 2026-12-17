@@ -6,6 +6,12 @@
     min-inline-size: 0;
   }
 
+  .chayns-combo-box:has(> .chayns-combo-box__label) {
+    --chayns-combo-box-label-space: calc(var(--fs-body) * 0.6);
+
+    padding-block-start: var(--chayns-combo-box-label-space);
+  }
+
   .chayns-combo-box__trigger {
     box-sizing: border-box;
     display: flex;
@@ -51,8 +57,11 @@
 
   .chayns-combo-box__label {
     position: absolute;
-    inset-block-start: 0;
+    inset-block-start: var(--chayns-combo-box-label-space);
     inset-inline-start: 10px;
+    max-inline-size: calc(100% - 2 * var(--input-px));
+    overflow: hidden;
+    text-overflow: ellipsis;
     padding-inline: var(--k5);
     background: var(--surface);
     color: var(--accent);

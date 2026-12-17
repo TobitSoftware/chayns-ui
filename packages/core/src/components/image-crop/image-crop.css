@@ -12,6 +12,10 @@
     flex-direction: column;
   }
 
+  .chayns-image-crop > .chayns-file-upload > .chayns-file-upload__zone {
+    margin-block-end: 0;
+  }
+
   .chayns-image-crop__actions {
     flex-wrap: wrap;
   }

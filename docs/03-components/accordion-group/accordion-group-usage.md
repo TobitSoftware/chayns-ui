@@ -34,6 +34,25 @@ import { Accordion, AccordionGroup } from '@chayns-ui/core';
 
 ## Besonderheiten
 
-Eine verschachtelte AccordionGroup direkt im übergeordneten Accordion einsetzen, ohne zusätzlichen Content-Wrapper um die Gruppe. Das gilt auch für verschachtelte Accordions und Listen; gewöhnlicher Text/Controls behalten ihren eigenen Content-Part.
+Eine direkt verschachtelte AccordionGroup bleibt bündig. Für eine eingerückte
+Untergruppe die Gruppe innerhalb von `Accordion.Content` platzieren. Die
+Gruppe folgt der Inhaltskante auch mit Leading, Listen und gewöhnlichem
+Inhalt. Das Muster lässt sich bis Ebene drei wiederholen.
+
+```tsx
+import '@chayns-ui/core/accordion.css';
+import { Accordion, AccordionGroup } from '@chayns-ui/core';
+
+<Accordion title="Konto">
+  <Accordion.Content>
+    <p>Einstellungen für das Konto</p>
+    <AccordionGroup>
+      <Accordion title="Benachrichtigungen">
+        <Accordion.Content>E-Mail-Einstellungen</Accordion.Content>
+      </Accordion>
+    </AccordionGroup>
+  </Accordion.Content>
+</Accordion>
+```
 
 `null` bedeutet, dass alle Einträge geschlossen sind. Lokale `open`-/`defaultOpen`-Props der Kinder steuern die Gruppe nicht. Verschachtelte Gruppen koordinieren nur ihre eigenen Einträge; ihr Zustand ist unabhängig von der äußeren Gruppe. Wrapped-Darstellung entsteht durch Verschachtelung im Accordion-Inhalt, nicht allein durch Gruppierung.

@@ -90,7 +90,11 @@ export const Remote: Story = {
   args: { ...shared, search },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await userEvent.type(canvas.getByRole('combobox'), 'Nord');
+    const input = canvas.getByRole('combobox');
+    await userEvent.type(input, 'Nord');
+    const loading = await canvas.findByText(labels.loading, {}, { timeout: 3000 });
+    await expect(loading.closest('[role="status"]')).toBeVisible();
+    await expect(input).toHaveFocus();
     await within(document.body).findByRole(
       'option',
       { name: 'Studio Nord · Site' },

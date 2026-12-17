@@ -25,6 +25,25 @@ export async function verifyNativeControls(page, origin) {
     await verifyRemoveHover(tasks, '--accent');
   }
 
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  try {
+    await story('core-accordion--standalone');
+    const header = page.getByRole('button', { name: 'Was ist chayns UI?' });
+    const panel = page.locator('.chayns-accordion__panel');
+    await header.press('Enter');
+    assert.equal(await header.getAttribute('aria-expanded'), 'true');
+    assert.ok((await panel.boundingBox()).height > 0);
+    assert.equal(await panel.evaluate((node) => node.getAnimations({ subtree: true }).length), 0);
+    await header.press('Space');
+    assert.equal(await header.getAttribute('aria-expanded'), 'false');
+    assert.equal((await panel.boundingBox()).height, 0);
+    assert.equal(await panel.evaluate((node) => node.inert), true);
+  } finally {
+    await page.emulateMedia({ reducedMotion: null });
+  }
+
+  await verifyImageCropLoading(page, story);
+
   await story('core-rangeslider--coincident-handles');
   const lower = page.getByRole('slider', { name: 'Mindestpreis' });
   const upper = page.getByRole('slider', { name: 'Höchstpreis' });
@@ -258,4 +277,40 @@ async function verifyRemoveHover(tab, color) {
   assert.equal(result.radius, '4px');
   assert.ok(Math.abs(result.width - result.height) < 0.05);
   assert.ok(Math.abs(result.width - result.expectedWidth) < 0.05);
+}
+
+async function verifyImageCropLoading(page, story) {
+  let releaseImage;
+  const imageReady = new Promise((resolve) => {
+    releaseImage = resolve;
+  });
+  const imageUrl = '**/app-icon-main.png';
+  const holdImage = async (route) => {
+    await imageReady;
+    await route.continue();
+  };
+  await page.route(imageUrl, holdImage);
+  try {
+    await story('core-imagecrop--with-preview');
+    await page.getByRole('status').filter({ hasText: 'Lädt …' }).waitFor();
+    releaseImage();
+    const crop = page.getByLabel('Ausschnitt', { exact: true });
+    await crop.waitFor();
+    assert.equal(await page.getByText('Lädt …', { exact: true }).count(), 0);
+    const gap = await crop.evaluate((node) => {
+      const root = node.closest('.chayns-image-crop');
+      const upload = root.querySelector('.chayns-file-upload__zone');
+      return {
+        gap: node.getBoundingClientRect().top - upload.getBoundingClientRect().bottom,
+        spacing: Number.parseFloat(globalThis.getComputedStyle(root).rowGap),
+      };
+    });
+    assert.ok(Math.abs(gap.gap - gap.spacing) <= 1, 'ImageCrop uses a single layout gap.');
+    await page.getByRole('button', { name: 'Bild auswählen' }).focus();
+    await page.keyboard.press('Tab');
+    assert.equal(await crop.evaluate((node) => node === node.ownerDocument.activeElement), true);
+  } finally {
+    releaseImage();
+    await page.unroute(imageUrl, holdImage);
+  }
 }

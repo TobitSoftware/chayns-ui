@@ -3,6 +3,33 @@
 @layer chayns.components {
   .chayns-accordion {
     box-sizing: border-box;
+
+    --chayns-accordion-content-start: calc(var(--k16) + var(--k16) + var(--k12));
+    --chayns-accordion-content-end: var(--k16);
+    --chayns-accordion-content-bottom: var(--k15);
+  }
+
+  .chayns-accordion--has-leading {
+    --chayns-accordion-content-start: calc(
+      var(--k16) + var(--k16) + var(--k12) + var(--k32) + var(--k12)
+    );
+  }
+
+  .chayns-accordion--list {
+    --chayns-accordion-content-start: calc(var(--k16) + var(--k16) + var(--k12));
+    --chayns-accordion-content-bottom: var(--k14);
+  }
+
+  .chayns-accordion--wrapped {
+    --chayns-accordion-content-start: calc(var(--k12) + var(--k14) + var(--k10));
+    --chayns-accordion-content-end: var(--k12);
+    --chayns-accordion-content-bottom: var(--k10);
+  }
+
+  .chayns-accordion--wrapped.chayns-accordion--has-leading:not(.chayns-accordion--list) {
+    --chayns-accordion-content-start: calc(
+      var(--k12) + var(--k14) + var(--k10) + var(--k32) + var(--k10)
+    );
   }
 
   .chayns-accordion--standalone {
@@ -134,47 +161,27 @@
 
   .chayns-accordion__panel {
     display: grid;
-    overflow: hidden;
   }
 
-  .chayns-accordion__panel[data-motion-closing] {
-    display: block;
-    block-size: var(--chayns-accordion-exit-height);
+  .chayns-accordion__panel:is([aria-hidden='true'], [data-motion]) {
+    overflow: clip;
   }
 
   .chayns-accordion__inner {
-    overflow: hidden;
+    min-block-size: 0;
+    align-self: start;
   }
 
-  .chayns-accordion__panel[aria-hidden='true']:not([data-motion-closing])
-    > .chayns-accordion__inner {
+  .chayns-accordion__panel[aria-hidden='true']:not([data-motion]) > .chayns-accordion__inner {
     visibility: hidden;
   }
 
   .chayns-accordion__content {
-    padding: 0 var(--k16) var(--k15) calc(var(--k16) + var(--k16) + var(--k12));
+    padding-block-end: var(--chayns-accordion-content-bottom);
+    padding-inline: var(--chayns-accordion-content-start) var(--chayns-accordion-content-end);
     font-size: var(--fs-body);
     line-height: 1.55;
     color: var(--text-3);
-  }
-
-  .chayns-accordion--has-leading .chayns-accordion__content {
-    padding-inline-start: calc(var(--k16) + var(--k16) + var(--k12) + var(--k32) + var(--k12));
-  }
-
-  .chayns-accordion--list .chayns-accordion__content {
-    padding: 0 var(--k16) var(--k14) calc(var(--k16) + var(--k16) + var(--k12));
-  }
-
-  .chayns-accordion--wrapped.chayns-accordion--has-leading .chayns-accordion__content {
-    padding-inline-start: calc(var(--k12) + var(--k14) + var(--k10) + var(--k32) + var(--k10));
-  }
-
-  .chayns-accordion--wrapped
-    > .chayns-accordion__panel
-    > .chayns-accordion__inner
-    > .chayns-accordion__content {
-    padding: 0 var(--k12) var(--k10) calc(var(--k12) + var(--k14) + var(--k10));
   }
 
   .chayns-accordion--disabled > .chayns-accordion__header {

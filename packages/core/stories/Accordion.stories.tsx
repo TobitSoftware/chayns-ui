@@ -1,3 +1,4 @@
+import { AccordionInsetExample, AccordionMotionExample } from './examples/AccordionMotion.js';
 import SearchExample from './examples/AccordionSearch.js';
 import { AccordionGroupRoot } from './docs/AccordionGroupRoot.js';
 import { AccordionHead } from './docs/AccordionHead.js';
@@ -283,5 +284,83 @@ export const DirectFormFields: Story = {
     });
     await userEvent.tab();
     await expect(description).toHaveFocus();
+  },
+};
+
+export const ChangingContent: Story = {
+  render: () => <AccordionMotionExample />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const trigger = canvas.getByRole('button', { name: 'Ergebnisse' });
+    const next = canvas.getByRole('button', { name: 'Weitere Einstellungen' });
+    const load = canvas.getByRole('button', { name: 'Lange Liste einsetzen' });
+    const scroller = canvas.getByTestId('disclosure-scroll');
+
+    trigger.focus();
+    await userEvent.keyboard('{Enter}');
+    const panel = canvas.getByRole('region', { name: 'Ergebnisse' });
+    await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+    const before = next.getBoundingClientRect().top + scroller.scrollTop;
+    load.click();
+    await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+    const after = next.getBoundingClientRect().top + scroller.scrollTop;
+    await expect(after - before).toBeLessThan(1500);
+    await waitFor(async () => {
+      await expect(panel.getBoundingClientRect().height).toBeGreaterThan(3000);
+      await expect(panel.getAnimations({ subtree: true })).toHaveLength(0);
+    });
+
+    scroller.scrollTop = scroller.scrollHeight;
+    await userEvent.click(next);
+    await userEvent.click(canvas.getByRole('button', { name: 'Kurze Ladeansicht' }));
+    await userEvent.click(trigger);
+    await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+    await expect(next).toHaveAttribute('aria-expanded', 'false');
+    await userEvent.click(canvas.getByRole('button', { name: 'Unabhängige Gruppe' }));
+    await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+    await waitFor(async () => {
+      await expect(panel.getAnimations({ subtree: true })).toHaveLength(0);
+      await expect(panel.getBoundingClientRect().height).toBeLessThan(160);
+    });
+  },
+};
+
+export const ChangingContentDark: Story = {
+  ...ChangingContent,
+  globals: { colorMode: 'dark' },
+};
+
+export const InsetGroupWithFields: Story = {
+  render: () => <AccordionInsetExample />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const combo = canvas.getByRole('button', { name: 'Kategorie' });
+    const text = canvas.getByRole('textbox', { name: 'Anzeigename' });
+    const label = canvas.getByText('Kategorie');
+    const panel = canvas.getByRole('region', { name: 'Konto' });
+    const nested = canvas.getByRole('button', { name: 'Eingerückte Gruppe' });
+    const flush = canvas.getByRole('button', { name: 'Bündige Gruppe' });
+    const frame = nested.closest('.chayns-accordion-group')!;
+    const flushFrame = flush.closest('.chayns-accordion-group')!;
+
+    await expect(label.getBoundingClientRect().top).toBeGreaterThanOrEqual(
+      panel.getBoundingClientRect().top,
+    );
+    await expect(
+      Math.abs(combo.getBoundingClientRect().left - frame.getBoundingClientRect().left),
+    ).toBeLessThan(1);
+    await expect(flushFrame.getBoundingClientRect().left).toBeLessThan(
+      frame.getBoundingClientRect().left,
+    );
+
+    canvas.getByRole('button', { name: 'Konto' }).focus();
+    await userEvent.tab();
+    await expect(combo).toHaveFocus();
+    await userEvent.tab();
+    await expect(text).toHaveFocus();
+    await userEvent.tab();
+    await expect(nested).toHaveFocus();
+    await userEvent.tab();
+    await expect(canvas.getByRole('button', { name: 'Dritte Ebene' })).toHaveFocus();
   },
 };

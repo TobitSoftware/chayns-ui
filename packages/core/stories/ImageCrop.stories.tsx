@@ -31,3 +31,7 @@ export const Default: Story = {
     onCancel: fn(),
   },
 };
+
+export const WithPreview: Story = {
+  args: { ...Default.args, source: './app-icon-main.png' },
+};

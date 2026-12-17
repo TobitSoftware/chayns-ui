@@ -39,7 +39,7 @@
 | 20 | Accessibility | PASS | `aria-expanded`/`aria-controls`/labelled region; collapsed content removed from AT/tab; visible focus. |
 | 21 | Keyboard | PASS | Native Tab/Enter/Space toggle; collapsed panel not tab-reachable; disabled skipped. |
 | 22 | Focus | PASS | `:focus-visible` softened-accent `box-shadow` ring; no focus stealing on toggle. |
-| 23 | Motion | PASS | Bodywork `TDSMotion.disclose` checked 2026-12-03. Snap layout, clipped spring motion, immediate inert on close, reduced-motion bypass. |
+| 23 | Motion | PASS | ACC-013 uses a measured grid row with the existing motion tokens, immediate inert on close and reduced-motion bypass. |
 | 24 | Internationalization and Content | PASS | Consumer-resolved localizable title/content; no fragments; no local font shrinking. |
 | 25 | Responsive and Layout | PASS | Fills inline size; title shrinks, chevron keeps size; content reflows. |
 | 26 | Container Interaction | PASS | Container owns standalone stacking; group joins items; wrapped sits in content padding. |
@@ -114,3 +114,26 @@ pill, colors and entrance tokens. The specification covers the compatible
 native input props and ref, naming, focus, closed state and reduced motion.
 Core/Accordion WithSearch exercises this contract. No unresolved design item
 blocks this bounded update.
+
+
+## Dynamic disclosure and opt-in nested alignment · READY · 2026-12-17
+
+ACC-013 authorizes correcting the old Bodywork motion, including removing
+its pinned close state and header offsets. Keep native button, region,
+inert, controlled-state and reduced-motion behavior. Use the existing
+grid-row exception and existing motion tokens. ACC-014 uses the confirmed
+Accordion.Content inset, Leading contract and separate group context.
+Bodywork live DesignSystem returned HTTP 404 on 2026-12-17. Use the previously
+checked Bodywork geometry and tokens, with the explicit motion and nested
+composition corrections in the specification. Verify dynamic content,
+rapid reversal, independent groups, scroll, field labels, focus, and reflow
+in the Accordion browser stories.
+
+Chromium reproduced a 3,434 CSS-pixel displacement of the next header when
+the loading view was replaced during opening. After switching to grid-row
+motion, the light and dark browser stories passed the insertion, reversal,
+bottom-of-scroll and independent-group checks. The narrow composition story
+verified the selected ComboBox label, alignment of the optional three-level
+inset and keyboard traversal through both fields and the nested headers.
+The static browser checks verified immediate open and closed geometry with
+native Reduced Motion in Chromium and WebKit.
