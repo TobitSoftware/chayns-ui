@@ -58,8 +58,17 @@
   }
 
   .chayns-text-field {
+    --chayns-floating-label-space: 0px;
+
     position: relative;
     inline-size: 100%;
+  }
+
+  .chayns-text-field:has(> .chayns-text-field__label) {
+    /* Reserve half of the unscaled label's 1.2 line height. */
+    --chayns-floating-label-space: calc(var(--fs-body) * 0.6);
+
+    padding-block-start: var(--chayns-floating-label-space);
   }
 
   .chayns-text-field__input {
@@ -86,7 +95,9 @@
   .chayns-text-field__unit {
     position: absolute;
     inset-inline-end: 14px;
-    inset-block-start: calc(1.5px + var(--input-pt, var(--input-py)) + 0.6em);
+    inset-block-start: calc(
+      var(--chayns-floating-label-space) + 1.5px + var(--input-pt, var(--input-py)) + 0.6em
+    );
     color: var(--text-3);
     font-size: var(--fs-body);
     line-height: 1.2;
@@ -96,7 +107,7 @@
 
   .chayns-text-field__label {
     position: absolute;
-    inset-block-start: 0;
+    inset-block-start: var(--chayns-floating-label-space);
     inset-inline-start: calc(var(--input-px) + 1.5px - var(--k5));
     max-inline-size: calc(100% - 2 * var(--input-px) + 2 * var(--k5));
     overflow: hidden;

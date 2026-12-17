@@ -81,6 +81,11 @@ The non-semantic `<div class="chayns-text-area">` contains one textarea, its ass
 
 TextArea uses TextField’s Bodywork field geometry plus documented `min-height: 84px` and `resize: vertical`. `rows` has no component default. It fills available inline size without external margin. The `1.5px` border, `10px` radius, Bodywork label position/transform transitions and error/disabled/readonly priority apply. The resting label uses `--text-3` instead of Bodywork’s 4.0:1 `--muted` so that it meets the confirmed WCAG 2.2 AA requirement. Reduced motion disables the decorative label transition.
 
+When a floating label is present, the wrapper reserves half of its unscaled
+line height above the textarea. This space is stable across input states and
+follows the body text role. The label keeps its position relative to the
+textarea border. Evidence: Accordion / Direct Form Fields.
+
 ## Accessibility, content and verification
 
 When present, the associated floating label supplies the accessible name; compatible `aria-label` or `aria-labelledby` remain available for the documented native control. Help and error remain visible and linked; error sets `aria-invalid="true"`. There is no generated counter, live announcement, focus management or custom keyboard model. Native textarea behaviour handles Tab, editing, selection, clipboard, form semantics, disabled and readonly states.

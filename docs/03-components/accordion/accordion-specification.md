@@ -27,7 +27,8 @@
     "Core/Accordion:Wrapped",
     "Core/Accordion:Disabled",
     "Core/Accordion:List",
-    "Core/Accordion:NestedGroup"
+    "Core/Accordion:NestedGroup",
+    "Core/Accordion:DirectFormFields"
   ],
   "combinations": [
     "AccordionGroup",

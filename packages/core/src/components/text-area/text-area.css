@@ -4,6 +4,13 @@
     inline-size: 100%;
   }
 
+  .chayns-text-area:has(> .chayns-text-area__label) {
+    /* Reserve half of the unscaled label's 1.2 line height. */
+    --chayns-floating-label-space: calc(var(--fs-body) * 0.6);
+
+    padding-block-start: var(--chayns-floating-label-space);
+  }
+
   .chayns-text-area__input {
     box-sizing: border-box;
     display: block;
@@ -26,7 +33,7 @@
 
   .chayns-text-area__label {
     position: absolute;
-    inset-block-start: 0;
+    inset-block-start: var(--chayns-floating-label-space);
     inset-inline-start: calc(var(--input-px) + 1.5px - var(--k5));
     max-inline-size: calc(100% - 2 * var(--input-px) + 2 * var(--k5));
     overflow: hidden;

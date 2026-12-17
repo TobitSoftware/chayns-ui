@@ -8,11 +8,13 @@ import { AccordionContent } from './docs/AccordionContent.js';
 import relatedUsage from '../../../docs/03-components/accordion-group/accordion-group-usage.md?raw';
 import usage from '../../../docs/03-components/accordion/accordion-usage.md?raw';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, userEvent, within } from 'storybook/test';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
 
 import Accordion from '../src/components/accordion/Accordion.js';
 import AccordionGroup from '../src/components/accordion-group/AccordionGroup.js';
 import Avatar from '../src/components/avatar/Avatar.js';
+import TextArea from '../src/components/text-area/TextArea.js';
+import TextField from '../src/components/text-field/TextField.js';
 
 const meta = {
   title: 'Core/Accordion',
@@ -237,5 +239,49 @@ export const WithSearch: Story = {
     await expect(canvas.queryByRole('searchbox')).toBeNull();
     await userEvent.click(trigger);
     await expect(canvas.getByRole('searchbox')).toHaveValue('Eva');
+  },
+};
+
+export const DirectFormFields: Story = {
+  render: () => (
+    <Accordion title="Projekteinstellungen">
+      <TextField
+        placeholder="Projektdauer"
+        type="number"
+        unit={{ symbol: 'h', label: 'Stunden' }}
+      />
+      <TextArea
+        placeholder="Beschreibung"
+        defaultValue="Allgemeine Projektinformationen"
+        rows={3}
+      />
+    </Accordion>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole('button', { name: 'Projekteinstellungen' }));
+    const panel = canvas.getByRole('region', { name: 'Projekteinstellungen' });
+    const duration = within(panel).getByRole('spinbutton', { name: 'Projektdauer' });
+    const description = within(panel).getByRole('textbox', { name: 'Beschreibung' });
+    const durationLabel = within(panel).getByText('Projektdauer');
+    const descriptionLabel = within(panel).getByText('Beschreibung');
+    const initialOffset = duration.offsetTop;
+
+    await userEvent.tab();
+    await expect(duration).toHaveFocus();
+    await expect(duration.offsetTop).toBe(initialOffset);
+    await waitFor(async () => {
+      const durationBounds = duration.getBoundingClientRect();
+      const descriptionBounds = description.getBoundingClientRect();
+      const durationLabelTop = durationLabel.getBoundingClientRect().top;
+      const descriptionLabelTop = descriptionLabel.getBoundingClientRect().top;
+
+      await expect(durationLabelTop).toBeLessThan(durationBounds.top);
+      await expect(durationLabelTop).toBeGreaterThanOrEqual(panel.getBoundingClientRect().top);
+      await expect(descriptionLabelTop).toBeLessThan(descriptionBounds.top);
+      await expect(descriptionLabelTop).toBeGreaterThanOrEqual(durationBounds.bottom);
+    });
+    await userEvent.tab();
+    await expect(description).toHaveFocus();
   },
 };

@@ -120,3 +120,12 @@ description, pending and error precedence. The suffix itself has no motion.
 ### Administration · READY · 2026-12-16
 
 Controlled search opts in via type search, clearLabel, string value and onValueChange. Native onChange and onKeyDown first, preventDefault cancels. Clear button and Escape emit empty string and focus the field. Read-only and disabled fields never clear. Leave empty Escape to parent. ACC-012 surface, k8 gap, k6/k12 padding and focus ring, k24 minimum target. No extra motion. Supply an accessible name. Native placeholder replaces floating label only in this mode. Existing Bodywork mapping and reduced-motion rules remain in force. No new design review pending. Evidence: ListSearch.
+
+### Space for the floating label
+
+The field wrapper reserves half of the label's unscaled line height above the
+input whenever a floating label is present. The reservation is stable for
+empty, focused and filled fields and follows the body text role in the active
+theme. The label and optional unit keep their existing position relative to
+the input border. The search pill and fields without a visible label keep their
+existing height. Evidence: Accordion / Direct Form Fields.
