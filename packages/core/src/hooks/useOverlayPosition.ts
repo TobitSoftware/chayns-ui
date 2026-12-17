@@ -10,23 +10,44 @@ export function useOverlayPosition(
   gap = 0,
   matchTriggerWidth = false,
   followMotion = false,
+  beforeMeasure?: (surface: HTMLElement, trigger: HTMLElement) => void,
 ) {
   useEffect(() => {
     const surface = surfaceRef.current;
     if (!open || surface === null || trigger === null) return undefined;
 
+    const view = trigger.ownerDocument.defaultView ?? window;
+    const { style } = surface;
+
     let frame: number | undefined;
+    const appliedStyles = new Map<string, { requested: string; serialized: string }>();
+
+    function setStyle(property: string, value: string) {
+      const current = style.getPropertyValue(property);
+      const previous = appliedStyles.get(property);
+      if (current === value || (previous?.requested === value && previous.serialized === current))
+        return;
+
+      style.setProperty(property, value);
+      // Browsers can round fractional CSS pixels when serializing inline styles.
+      appliedStyles.set(property, {
+        requested: value,
+        serialized: style.getPropertyValue(property),
+      });
+    }
+
     function update() {
-      if (surface === null || trigger === null) return;
+      if (!surface?.isConnected || !trigger?.isConnected) return;
+      beforeMeasure?.(surface, trigger);
       const anchor = trigger.getBoundingClientRect();
-      surface.style.maxWidth = `${window.innerWidth}px`;
-      surface.style.maxHeight = `${window.innerHeight}px`;
-      if (matchTriggerWidth) surface.style.minWidth = `${anchor.width}px`;
+      setStyle('max-width', `${view.innerWidth}px`);
+      setStyle('max-height', `${view.innerHeight}px`);
+      if (matchTriggerWidth) setStyle('min-width', `${anchor.width}px`);
       const size = surface.getBoundingClientRect();
       const above = anchor.top - gap - size.height;
       const below = anchor.bottom + gap;
       const fitsAbove = above >= 0;
-      const fitsBelow = below + size.height <= window.innerHeight;
+      const fitsBelow = below + size.height <= view.innerHeight;
       let top = below;
       if (placement === 'top') {
         if (fitsAbove || !fitsBelow) top = above;
@@ -35,19 +56,18 @@ export function useOverlayPosition(
       }
       const left =
         placement === 'top' ? anchor.left + (anchor.width - size.width) / 2 : anchor.left;
-      surface.style.top = `${Math.max(0, Math.min(top, window.innerHeight - size.height))}px`;
-      const resolvedLeft = Math.max(0, Math.min(left, window.innerWidth - size.width));
-      surface.style.left = `${resolvedLeft}px`;
-      surface.style.setProperty(
-        '--chayns-overlay-anchor-x',
-        `${anchor.left + anchor.width / 2 - resolvedLeft}px`,
-      );
-      surface.dataset.placement = top === above ? 'top' : 'bottom';
+      setStyle('top', `${Math.max(0, Math.min(top, view.innerHeight - size.height))}px`);
+      const resolvedLeft = Math.max(0, Math.min(left, view.innerWidth - size.width));
+      setStyle('left', `${resolvedLeft}px`);
+      setStyle('--chayns-overlay-anchor-x', `${anchor.left + anchor.width / 2 - resolvedLeft}px`);
+      const resolvedPlacement = top === above ? 'top' : 'bottom';
+      if (surface.dataset.placement !== resolvedPlacement)
+        surface.dataset.placement = resolvedPlacement;
     }
 
     function scheduleUpdate() {
-      if (frame !== undefined) return;
-      frame = window.requestAnimationFrame(() => {
+      if (frame !== undefined || !surface?.isConnected || !trigger?.isConnected) return;
+      frame = view.requestAnimationFrame(() => {
         frame = undefined;
         update();
         if (followMotion) scheduleUpdate();
@@ -60,13 +80,13 @@ export function useOverlayPosition(
       typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(scheduleUpdate);
     observer?.observe(surface);
     observer?.observe(trigger);
-    window.addEventListener('resize', scheduleUpdate);
-    window.addEventListener('scroll', scheduleUpdate, true);
+    view.addEventListener('resize', scheduleUpdate);
+    view.addEventListener('scroll', scheduleUpdate, true);
     return () => {
-      if (frame !== undefined) window.cancelAnimationFrame(frame);
+      if (frame !== undefined) view.cancelAnimationFrame(frame);
       observer?.disconnect();
-      window.removeEventListener('resize', scheduleUpdate);
-      window.removeEventListener('scroll', scheduleUpdate, true);
+      view.removeEventListener('resize', scheduleUpdate);
+      view.removeEventListener('scroll', scheduleUpdate, true);
     };
-  }, [followMotion, gap, matchTriggerWidth, open, placement, surfaceRef, trigger]);
+  }, [beforeMeasure, followMotion, gap, matchTriggerWidth, open, placement, surfaceRef, trigger]);
 }

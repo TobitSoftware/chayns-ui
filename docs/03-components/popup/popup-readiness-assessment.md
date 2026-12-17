@@ -41,3 +41,58 @@ unresolved design review in this scope.
 Chromium, 2026-12-16: ResponsiveAccount at 920px retained the flyout across
 the pointer gap, updated selection and skipped collapsed controls on Tab
 after Escape. At 375px touch activated the inline group. Both views inspected.
+
+## POPUP-012 · READY · 2026-12-17
+
+Der Nutzerauftrag bestätigt die interne Korrektur für interactiveContent.
+Die in POPUP-009 geprüfte Bodywork-Oberfläche bleibt Referenz für --surface,
+--shadow-pop, --z-popover im CSS-Pfad, Geometrie, Fokus und Reduced Motion.
+Die technische Referenz für Portalort und natives Popover ist der lokale
+K01–K03-Versuch im Projekt chayns-ui-test vom 17.12.2026. Abnahme im
+Chromium-Browser mit scoped.css, 851 und 421 CSS-Pixeln, unveränderten
+Popup-Stories und den zwölf Portalvarianten. POPUP-013 bleibt OPEN und
+außerhalb dieser Freigabe.
+
+Der lokale Core-Build bestand in Playwright Chromium 151.0.7922.34 und
+WebKit 26.5 je zwölf Varianten bei 851 und 421 CSS-Pixeln. Die Prüfungen
+messen Theme und laufende Akzent-/Schriftvererbung bis 21 px, Hit-Test,
+echten Klick, Fokus, Escape und Abbau. In der Variante im inneren Scope
+ändert sich auch die Position bei unveränderter Größe von Trigger und
+Surface. Bei stabiler Geometrie wurden im Messfenster keine Inline-Style-
+Mutationen beobachtet. Zusatzfälle umfassen StrictMode, SSR,
+Dialogabbau, Triggerwechsel, verschachtelte Popups, später geöffnete
+native Dialoge und Host-Popover sowie simuliert fehlende Browserfunktionen.
+
+### Safari-Abnahme auf den angemeldeten Dev-Hosts · 2026-12-17
+
+Die beiden produktnahen Dev-Ansichten führten den normalen Prüfpfad
+über „Portale prüfen“ aus. Dieser Pfad importierte für den Messlauf
+`Popup` und `ThemeScope` aus dem lokalen Core-Build. Der angezeigte
+Fingerabdruck `b1732edf89a95f6d` stimmte mit dem lokalen Pakettest überein.
+Die installierte `scoped.css` der Referenzfixture und die lokal gebaute
+Datei waren bytegleich.
+
+| Host | Theme beim Öffnen | 851 CSS-px | 421 CSS-px |
+| --- | --- | --- | --- |
+| [Threads](https://threads.chayns.site/dev-jw-8082) | light / #8254ca / 16 px | 12/12 | 12/12 |
+| [Messaging Unit](https://communication-entertainment.chayns.site/dev-jw-8082) | dark / #b390ef / 15 px | 12/12 | 12/12 |
+
+Alle 48 Fälle bestätigten Theme-Gleichheit, 21 px bei geöffnetem Popup,
+Hit-Test, Fokus und DOM-Abbau. Die größte gemeldete Abweichung vom
+Sollabstand betrug vor und nach Schriftwechsel und Scrollen 0,0 px,
+gerundet auf 0,1 px. Bei 421 CSS-px wurde zusätzlich auf beiden Hosts
+„Prüfen“ manuell angeklickt. Auf Threads lief der kombinierte Fall
+K01+02+03, auf Messaging Unit K01 innen. „Bestätigt“ erschien und zweimal
+Escape führte über „Optionen“ zu „Modal öffnen“ zurück.
+
+Die Referenzdateien wurden bytegenau wiederhergestellt, die temporäre
+Core-Kopie entfernt und der Safari-Zoom auf beiden Hosts zurückgesetzt.
+Die Freigabe für die allgemeine Nutzung des Top Layers und die gemeinsame
+Priorität von Host-Overlays bleibt offen (POPUP-013).
+
+Die lokale Matrix läuft nach `pnpm build` mit `pnpm test:popup-portals`.
+`POPUP_BROWSER=webkit pnpm test:popup-portals` wählt WebKit. Der Runner
+protokolliert einen SHA-256-Fingerabdruck der verwendeten Popup- und
+Token-Builddateien. Er prüft im kombinierten Fall beim Unmount des
+zweiten Roots auch die Freigabe der während des Öffnens registrierten
+Dokument-/Fensterlistener, Beobachter und Animationsframes.

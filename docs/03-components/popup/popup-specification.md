@@ -53,7 +53,7 @@ Alternatives: Tooltip, modal dialog (not implemented).
 
 Popup is a controlled or uncontrolled non-modal overlay. `Popup.Trigger` owns native button props and renders a native `button`; `Popup.Content` owns native div props and renders the portalled surface. Both are valid only below Popup. Popup exposes `open`, `defaultOpen`, `onOpenChange`, `closeOnEscape` and `closeOnOutsidePress`. Its root has no DOM node or ref.
 
-Trigger fixes `type="button"`, `aria-expanded` and `aria-controls`; Content owns its id and position. Trigger click first calls the consumer handler, then toggles unless cancelled. By default Content gets no implicit role and never moves focus. Escape and a programmatic close restore focus to Trigger; outside press and Tab close without restoration. The surface is portalled to body, starts 4px below the trigger, flips and clamps to viewport, and uses `--z-popover`.
+Trigger fixes `type="button"`, `aria-expanded` and `aria-controls`; Content owns its id and position. Trigger click first calls the consumer handler, then toggles unless cancelled. By default Content gets no implicit role and never moves focus. Escape and a programmatic close restore focus to Trigger; outside press and Tab close without restoration. The generic surface uses the ThemeScope portal target with a body fallback. It starts 4px below the trigger, flips and clamps to the viewport, and uses `--z-popover`.
 
 PopupList is the menu-specific composition: it owns `role="menu"`, focuses its first menu item on open, closes after menu activation with focus restoration, wraps Arrow keys and supports Home/End. Tab closes with normal flow. Generic Popup never supplies menu ARIA.
 
@@ -119,3 +119,38 @@ Use PopupList row geometry and Popup tokens, focus ring, right chevron turning
 down inline, Accordion disclosure motion with reduced motion disabled. Long text
 wraps, tall surfaces scroll. Test keyboard, cancellation, exclusivity, viewport
 fallback, hover continuity, selection and existing dismissal behavior.
+
+## Interaktive Portale in nativen Dialogen · POPUP-012 · 2026-12-17
+
+Die interaktive Surface wartet auf den verbundenen Trigger. Sie behält das
+verbundene React-Kontextziel im selben Dokument, wenn es im maßgeblichen
+DOM-Scope (.chayns-ui) und im innersten nativen Modal liegt. Andernfalls gilt
+der nächste DOM-Scope innerhalb dieser Grenze, dann das Modal, dann
+ownerDocument.body. Ein vom DOM unabhängiger Root ohne Theme-Kontext behält
+den Body-Fallback. Liegt ein Modal physisch außerhalb eines ThemeScope, kann
+es nur die Tokens aus seiner eigenen DOM-Umgebung erben. Nichtmodale
+Dialoge bilden keine Modalgrenze. Ein
+geschlossener Trigger-Dialog unterdrückt die Oberfläche. Beim Dialogabbau
+schließt das Popup ohne Rückfokus in den Dialog.
+
+Das interaktive Popup verwendet den bestehenden Fixed-Abstand von 4 px,
+Flip und Viewport-Clamping. Ein Fixed-Containing-Block im Portalpfad oder
+eine Verschachtelung in einem bereits angehobenen Popup erfordert das
+manuelle native Popover auf derselben Surface. Diese darf auch nach dem
+Öffnen angehoben werden. Die Aktivierung erfolgt vor der Positionsmessung.
+Der Portalort, die API, Rollen, Positionstokens, Reduced Motion und die
+CSS-Vererbung bleiben erhalten. Ohne Popover-Unterstützung bleibt die
+Fixed-Positionierung mit ihrer möglichen Clipping-Grenze. Ohne :modal wird
+ein offener Trigger-Dialog konservativ als Portalgrenze genutzt, da der
+Browser hier nicht zwischen show() und showModal() unterscheiden lässt.
+
+Geöffnete interaktive Popups verfolgen Positionsänderungen. Bei Escape hat
+ein innerer Popup-Bereich Vorrang, danach das oberste Popup im aktuellen
+Dialog. Ein deaktiviertes Escape-Dismissal reicht Escape nicht an ein
+darunterliegendes natives Modal oder Host-Popover weiter. Tab,
+kontrolliertes Schließen, Außenklick und die Fokusrückgabe
+folgen POPUP-008/009. Native später angehobene Dialoge und Host-Popover
+nutzen die Reihenfolge des Browsers. Bedingt angehobene Popups zeichnen
+oberhalb von rein CSS-basierten Host-Overlays. Der allgemeine
+Top-Layer-Einsatz und eine gemeinsame Host-Priorität bleiben OPEN
+(POPUP-013).

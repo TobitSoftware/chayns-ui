@@ -16,6 +16,9 @@ import PopupSubmenu, { PopupSections } from './PopupSubmenu.js';
 import { createPortal } from 'react-dom';
 import { composeNativeRefs } from '../../utils/native-ref.js';
 import { useOverlayPosition } from '../../hooks/useOverlayPosition.js';
+import { usePopupDismissal } from './usePopupDismissal.js';
+import { usePopupPortal } from './usePopupPortal.js';
+import { usePopupTopLayer } from './usePopupTopLayer.js';
 import type { ComponentPropsWithRef, Ref } from 'react';
 import type { PopupContentProps, PopupProps, PopupTriggerProps } from './Popup.types.js';
 
@@ -214,17 +217,40 @@ const Content = forwardRef<HTMLDivElement, PopupContentProps>(function Content(
   ref,
 ) {
   const popup = usePopup('Content');
-  const portalTarget = usePortalTarget();
+  const contextTarget = usePortalTarget();
+  const { setOpen } = popup;
+  const closeForDialog = useCallback(() => setOpen(false, false), [setOpen]);
+  const interactiveTarget = usePopupPortal(
+    popup.triggerElement,
+    contextTarget,
+    popup.open && popup.interactiveContent,
+    closeForDialog,
+  );
+  const portalTarget = popup.interactiveContent
+    ? interactiveTarget
+    : (contextTarget ?? globalThis.document?.body);
   const contentRef = useRef<HTMLDivElement>(null);
 
-  useOverlayPosition(contentRef, popup.triggerElement, popup.open, 'bottom', 4);
+  const prepareTopLayer = usePopupTopLayer(contentRef, interactiveTarget);
+  useOverlayPosition(
+    contentRef,
+    popup.triggerElement,
+    popup.open && !!portalTarget,
+    'bottom',
+    4,
+    false,
+    popup.interactiveContent,
+    popup.interactiveContent ? prepareTopLayer : undefined,
+  );
 
   const setRef = useMemo(() => composeNativeRefs(contentRef, ref), [ref]);
 
   useEffect(() => {
-    if (!popup.open || !popup.interactiveContent) return;
+    if (!popup.open || !popup.interactiveContent || !portalTarget) return;
     const content = contentRef.current;
     if (!content) return;
+    const view = content.ownerDocument.defaultView;
+    if (!view) return;
     const target = Array.from(
       content.querySelectorAll<HTMLElement>(
         'button, a[href], input:not([type=hidden]), select, textarea, summary, [tabindex], [contenteditable="true"]',
@@ -241,10 +267,10 @@ const Content = forwardRef<HTMLDivElement, PopupContentProps>(function Content(
         ancestor && content.contains(ancestor);
         ancestor = ancestor.parentElement
       ) {
-        const style = getComputedStyle(ancestor);
+        const style = view.getComputedStyle(ancestor);
         if (style.display === 'none' || style.visibility === 'hidden') return false;
         if (
-          ancestor instanceof HTMLDetailsElement &&
+          ancestor instanceof view.HTMLDetailsElement &&
           !ancestor.open &&
           !ancestor.querySelector(':scope > summary')?.contains(element)
         )
@@ -253,7 +279,7 @@ const Content = forwardRef<HTMLDivElement, PopupContentProps>(function Content(
       return true;
     });
     (target ?? content).focus();
-  }, [popup.open, popup.interactiveContent]);
+  }, [portalTarget, popup.open, popup.interactiveContent]);
 
   if (!popup.open || typeof document === 'undefined') return null;
   if (
@@ -263,13 +289,16 @@ const Content = forwardRef<HTMLDivElement, PopupContentProps>(function Content(
   ) {
     throw new Error('Interactive Popup.Content requires aria-label or aria-labelledby.');
   }
+  if (!portalTarget) return null;
   return createPortal(
     <div
       {...props}
       className={['chayns-popup', props.className].filter(Boolean).join(' ')}
       id={popup.contentId}
       ref={setRef}
-      {...(popup.interactiveContent ? { role: 'dialog', tabIndex: -1, 'aria-modal': false } : {})}
+      {...(popup.interactiveContent
+        ? { role: 'dialog', tabIndex: -1, 'aria-modal': false, 'data-chayns-popup-interactive': '' }
+        : {})}
     >
       {popup.interactiveContent ? (
         <PopupSections dismissRef={popup.dismissSubmenu}>{children}</PopupSections>
@@ -277,7 +306,7 @@ const Content = forwardRef<HTMLDivElement, PopupContentProps>(function Content(
         children
       )}
     </div>,
-    portalTarget ?? document.body,
+    portalTarget,
   );
 });
 const Root = ({
@@ -297,12 +326,13 @@ const Root = ({
   const restoreOnClose = useRef(true);
   const wasOpen = useRef(false);
   useEffect(() => {
+    const ownerDocument = triggerElement?.ownerDocument;
     if (
       interactiveContent &&
       wasOpen.current &&
       !isOpen &&
       restoreOnClose.current &&
-      document.activeElement === document.body &&
+      ownerDocument?.activeElement === ownerDocument?.body &&
       triggerElement?.isConnected
     )
       triggerElement.focus();
@@ -321,77 +351,17 @@ const Root = ({
     },
     [interactiveContent, onOpenChange, open, triggerElement],
   );
-  useEffect(() => {
-    if (!isOpen) return;
-    let tabCheck: ReturnType<typeof setTimeout> | undefined;
-    let tabbing = false;
-    const key = (event: KeyboardEvent) => {
-      if (event.key === 'Escape' && !event.defaultPrevented && dismissSubmenu.current) {
-        event.preventDefault();
-        dismissSubmenu.current();
-        return;
-      }
-      if (event.key === 'Escape' && closeOnEscape && !event.defaultPrevented) {
-        event.preventDefault();
-        setOpen(false);
-      }
-      if (event.key === 'Tab' && !interactiveContent) setOpen(false, false);
-      if (event.key === 'Tab' && interactiveContent && !event.defaultPrevented) {
-        tabbing = true;
-        clearTimeout(tabCheck);
-        tabCheck = setTimeout(() => {
-          tabbing = false;
-          if (!document.getElementById(contentId)?.contains(document.activeElement))
-            setOpen(false, false);
-        }, 0);
-      }
-    };
-    const outside = (event: PointerEvent) => {
-      const target = event.target;
-      if (
-        closeOnOutsidePress &&
-        target instanceof Node &&
-        !triggerElement?.contains(target) &&
-        !document.getElementById(contentId)?.contains(target)
-      )
-        setOpen(false, false);
-    };
-    const menuAction = (event: MouseEvent) => {
-      if (interactiveContent) return;
-      if (event.defaultPrevented || !(event.target instanceof Element)) return;
-      const item = event.target.closest('[role="menuitem"]');
-      if (item && document.getElementById(contentId)?.contains(item)) setOpen(false);
-    };
-    const focusOutside = (event: FocusEvent) => {
-      if (
-        interactiveContent &&
-        !tabbing &&
-        event.target instanceof Node &&
-        !triggerElement?.contains(event.target) &&
-        !document.getElementById(contentId)?.contains(event.target)
-      )
-        setOpen(false, false);
-    };
-    document.addEventListener('keydown', key);
-    document.addEventListener('pointerdown', outside);
-    document.addEventListener('click', menuAction);
-    document.addEventListener('focusin', focusOutside);
-    return () => {
-      clearTimeout(tabCheck);
-      document.removeEventListener('keydown', key);
-      document.removeEventListener('pointerdown', outside);
-      document.removeEventListener('click', menuAction);
-      document.removeEventListener('focusin', focusOutside);
-    };
-  }, [
-    isOpen,
+  usePopupDismissal({
+    id: contentId,
+    open: isOpen,
+    trigger: triggerElement,
+    interactive: interactiveContent,
     closeOnEscape,
     closeOnOutsidePress,
-    contentId,
+    dismissSubmenu,
     setOpen,
-    triggerElement,
-    interactiveContent,
-  ]);
+  });
+
   return (
     <PopupContext.Provider
       value={{

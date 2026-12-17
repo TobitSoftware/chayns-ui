@@ -110,3 +110,15 @@
     }
   }
 }
+
+@layer chayns.components {
+  .chayns-popup[data-chayns-popup-interactive]:not([data-placement]) {
+    visibility: hidden;
+  }
+
+  .chayns-popup[data-chayns-popup-top-layer] {
+    inset: auto;
+    margin: 0;
+    color: var(--text, inherit);
+  }
+}

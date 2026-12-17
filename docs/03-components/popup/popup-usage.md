@@ -85,3 +85,20 @@ export function Account() {
   );
 }
 ```
+
+### Interaktive Popups im ThemeScope und im nativen Modal
+
+Bei `interactiveContent` bestimmt der verbundene Trigger das Portalziel.
+Ein vorhandener `ThemeScope` mit `@chayns-ui/tokens/scoped.css` gilt auch
+für Popups in einem zweiten React-Root, solange ihr Trigger im DOM unter
+dem Scope liegt. Innerhalb von `dialog.showModal()` bleibt die Fläche im
+innersten Modal und verwendet dort den nächstgelegenen ThemeScope. Ein
+unabhängiger Root ohne Theme-Kontext und passendes DOM-Umfeld fällt auf
+`ownerDocument.body` zurück.
+
+Wenn der Portalpfad Fixed-Positionierung an einen Vorfahren bindet, nutzt
+Popup bei Browserunterstützung ein manuelles Popover auf derselben Fläche.
+CSS-basierte Host-Overlays können dann darunter liegen. Im CSS-Fallback
+kann ein transformierter Vorfahr die Positionierung beeinflussen oder die
+Fläche abschneiden. Zusätzliche ThemeScopes und Portal-Workarounds für
+diese Browser bleiben möglich.
