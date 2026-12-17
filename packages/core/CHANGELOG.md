@@ -1,5 +1,11 @@
 # @chayns-ui/core
 
+## 0.30.1
+
+### Patch Changes
+
+- cff6229: Reserve space for floating labels in text fields and text areas so they stay visible inside clipped accordion panels and beside adjacent fields.
+
 ## 0.30.0
 
 ### Minor Changes
