@@ -170,31 +170,34 @@ export async function verifyAccordionMotion(context, origin, browserName) {
           continue;
         }
 
-        const steps = frames.slice(1).map((current, index) => ({
-          current,
-          previous: frames[index],
-        }));
         if (scenario === 'late' || scenario === 'opening') {
           const before = frames[action - 1];
-          const after = frames[action];
+          const growth = frames.slice(action);
           const total = final.first - before.first;
           assert.ok(total > 1600, `${label}: expected a long list, grew by ${total}px`);
-          // A busy runner can miss the first few frames. The eased progress still
-          // tells us where the panel should be if it started at the visible row.
-          const expected = before.first + total * (after.progress ?? 0);
+          // A busy runner can skip frames. Check every sampled height against
+          // the eased animation instead of assuming a minimum frame rate.
           assert.ok(
-            Math.abs(after.first - expected) <= 1,
-            `${label}: after ${after.time - before.time}ms at progress ${after.progress}, ` +
-              `expected ${expected}px, got ${after.first}px (from ${before.first}px to ${final.first}px)`,
+            growth.some(({ progress }) => progress > 0 && progress < 1),
+            `${label}: no intermediate animation progress in ${growth.length} frames`,
           );
-          assert.ok(
-            steps.filter(({ current, previous }) => current.first > previous.first + 1).length >= 5,
-            label,
-          );
+          const duration = timeline.at(-1)[0];
+          for (const current of growth) {
+            const elapsed = current.time - before.time;
+            // Idle frames may precede the resize or follow the completed animation.
+            const progress = current.progress ?? (elapsed >= duration ? 1 : 0);
+            const expected = before.first + total * progress;
+            assert.ok(
+              Math.abs(current.first - expected) <= 1,
+              `${label}: after ${elapsed}ms at progress ${progress}, ` +
+                `expected ${expected}px, got ${current.first}px (from ${before.first}px to ${final.first}px)`,
+            );
+          }
         }
         if (scenario === 'switch') {
           assert.ok(initial.scroll > 1500 && final.scroll === 0, label);
-          for (const { current, previous } of steps) {
+          for (const [index, current] of frames.slice(1).entries()) {
+            const previous = frames[index];
             assert.ok(
               Math.abs(current.scroll - Math.min(initial.scroll, current.maxScroll)) <= 1,
               label,
