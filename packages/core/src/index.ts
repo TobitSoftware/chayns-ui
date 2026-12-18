@@ -323,7 +323,12 @@ export type {
   ToastQueueProps,
 } from './components/toast-queue/ToastQueue.types.js';
 export { default as ContextMenu } from './components/context-menu/ContextMenu.js';
+export {
+  ContextMenuAlignments,
+  CONTEXT_MENU_ALIGNMENTS,
+} from './components/context-menu/ContextMenu.types.js';
 export type {
+  ContextMenuAlignment,
   ContextMenuProps,
   ContextMenuItem,
 } from './components/context-menu/ContextMenu.types.js';

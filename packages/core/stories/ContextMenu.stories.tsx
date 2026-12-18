@@ -4,10 +4,13 @@ import { expect, fn, userEvent, within } from 'storybook/test';
 
 import ThemeScope from '../src/components/theme-scope/ThemeScope.js';
 import ContextMenu from '../src/components/context-menu/ContextMenu.js';
+import { CONTEXT_MENU_ALIGNMENTS } from '../src/components/context-menu/ContextMenu.types.js';
+
 const meta = {
   title: 'Core/ContextMenu',
   component: ContextMenu,
   tags: ['autodocs'],
+  argTypes: { alignment: { control: 'select', options: CONTEXT_MENU_ALIGNMENTS } },
   parameters: { docs: { description: { component: usage } }, a11y: { test: 'error' } },
   args: {
     'aria-label': 'Dateiaktionen',
@@ -41,4 +44,28 @@ export const ScopedContent: Story = {
     </ThemeScope>
   ),
   args: { contentProps: { className: 'admin-menu', lang: 'de' } },
+};
+
+export const Alignment: Story = {
+  render: (args) => (
+    <div
+      style={{
+        display: 'grid',
+        gap: 'var(--k16)',
+        justifyContent: 'center',
+        textAlign: 'end',
+        paddingBlock: '25vh',
+      }}
+    >
+      {CONTEXT_MENU_ALIGNMENTS.map((alignment) => (
+        <ContextMenu
+          {...args}
+          key={alignment}
+          alignment={alignment}
+          aria-label={alignment}
+          target={<span style={{ paddingInlineEnd: 'var(--k8)' }}>{alignment}</span>}
+        />
+      ))}
+    </div>
+  ),
 };

@@ -37,3 +37,22 @@ Destruktive Aktionen stehen am Ende. Die Anwendung liefert Texte, Aktionen und a
 Beim Öffnen bleibt die Scrollposition erhalten. In transformierten
 Containern nutzt das Menü bei Bedarf die native Popover-Funktion des
 Browsers. Ohne diese Unterstützung kann der Container das Menü abschneiden.
+
+### Ausrichtung
+
+Ohne `alignment` öffnet das Menü bevorzugt unter dem Auslöser, linksbündig
+mit dessen linker Kante. Das gilt auch beim Rechtsklick auf `target`.
+Mit `alignment` gibst du die gewünschte Öffnungsrichtung an.
+
+| Nach oben | Nach unten | Gemeinsame Kante mit dem Auslöser |
+| --- | --- | --- |
+| `top-left` | `bottom-left` | rechts, das Menü öffnet nach links |
+| `top-center` | `bottom-center` | mittig |
+| `top-right` | `bottom-right` | links, das Menü öffnet nach rechts |
+
+Für eine Aktionsspalte am rechten Rand eignet sich etwa
+`alignment="bottom-left"` oder `alignment={ContextMenuAlignments.BottomLeft}`.
+Passt das Menü nur auf die andere Seite, wechselt es zwischen oben und unten.
+Am Fensterrand verschiebt es sich bei Bedarf in den sichtbaren Bereich.
+
+[Alle sechs Ausrichtungen ausprobieren](?path=/story/core-contextmenu--alignment)

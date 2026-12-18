@@ -15,3 +15,11 @@ that preventing focus scroll alone leaves the menu misplaced. Check
 ScopedContent with click and secondary click, placement, hit testing, focus,
 scroll offsets, command activation, Escape and cleanup in Chromium and WebKit.
 No new design review. General host overlay ordering remains outside scope.
+
+## POPUP-015 · READY · 2026-12-18
+
+The requested six preferences use the existing Bodywork #feedback geometry
+and tokens checked on 2026-12-03. Direction follows ContextMenuContent in
+chayns-components. No new visual states, motion or open design questions.
+Verify Alignment and ScopedContent in Chromium and WebKit for all six anchors,
+automatic placement, collisions, secondary click, focus and keyboard dismissal.

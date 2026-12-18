@@ -16,9 +16,9 @@
     "https://tappqa.tobit.com/Bodywork/Designsystem/#/komponenten/feedback",
     "../bodywork-implementation-decisions-2026-12-03.md"
   ],
-  "checkedOn": "2026-12-03",
+  "checkedOn": "2026-12-18",
   "stories": ["Core/ContextMenu:ScopedContent",
-    "Core/ContextMenu:SecondaryActions"
+    "Core/ContextMenu:SecondaryActions", "Core/ContextMenu:Alignment"
   ]
 }
 ---
@@ -60,3 +60,22 @@ contentProps and menu semantics. Never add a dialog role. The same menu
 must remain hittable after its scroll container is transformed. Without
 native popover support the existing fixed-position clipping limitation
 applies. No additional motion or public options.
+
+## Opening direction · POPUP-015 · 2026-12-18
+
+The optional `alignment` accepts `ContextMenuAlignment` literals or
+`ContextMenuAlignments` members (see `CONTEXT_MENU_ALIGNMENTS`). As in
+chayns-components ContextMenuContent, left and right describe the direction
+the menu extends from the trigger. Both gestures anchor at the icon button.
+
+| Prefer above | Prefer below | Horizontal anchor |
+| --- | --- | --- |
+| top-left | bottom-left | Match the right edges |
+| top-center | bottom-center | Match the centers |
+| top-right | bottom-right | Match the left edges |
+
+Without a preference keep POPUP-014. Keep the 4px gap, flip vertically if
+only the opposite side fits and clamp both axes to the viewport. Recompute
+when the preference, scroll position or geometry changes, without refocusing.
+This is a menu prop only. Never forward it to the native button. Preserve the
+existing menu semantics, top layer, dismissal, reduced motion and focus rules.

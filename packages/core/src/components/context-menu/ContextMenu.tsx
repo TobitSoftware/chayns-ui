@@ -11,7 +11,7 @@ function focusFirstCommand(surface: HTMLDivElement) {
 }
 
 const ContextMenu = forwardRef<HTMLButtonElement, ContextMenuProps>(function ContextMenu(
-  { items, target, contentProps, ...triggerProps },
+  { items, target, alignment, contentProps, ...triggerProps },
   ref,
 ) {
   const [open, setOpen] = useState(false);
@@ -47,7 +47,12 @@ const ContextMenu = forwardRef<HTMLButtonElement, ContextMenuProps>(function Con
       }}
     >
       {target}
-      <PopupRoot open={!disabled && open} onOpenChange={setOpen} focusMenu={focusFirstCommand}>
+      <PopupRoot
+        open={!disabled && open}
+        onOpenChange={setOpen}
+        focusMenu={focusFirstCommand}
+        menuAlignment={alignment}
+      >
         <Popup.Trigger asChild ref={ref}>
           <IconButton
             {...triggerProps}

@@ -6,7 +6,7 @@ export function useOverlayPosition(
   surfaceRef: RefObject<HTMLElement | null>,
   trigger: HTMLElement | null,
   open: boolean,
-  placement: 'bottom' | 'top' = 'bottom',
+  placement: 'bottom' | 'top' | `${'bottom' | 'top'}-${'left' | 'center' | 'right'}` = 'bottom',
   gap = 0,
   matchTriggerWidth = false,
   followMotion = false,
@@ -49,13 +49,16 @@ export function useOverlayPosition(
       const fitsAbove = above >= 0;
       const fitsBelow = below + size.height <= view.innerHeight;
       let top = below;
-      if (placement === 'top') {
+      if (placement.startsWith('top')) {
         if (fitsAbove || !fitsBelow) top = above;
       } else if (!fitsBelow && fitsAbove) {
         top = above;
       }
-      const left =
-        placement === 'top' ? anchor.left + (anchor.width - size.width) / 2 : anchor.left;
+      let left = anchor.left;
+      if (placement.endsWith('-left')) left = anchor.right - size.width;
+      else if (placement === 'top' || placement.endsWith('-center')) {
+        left = anchor.left + (anchor.width - size.width) / 2;
+      }
       setStyle('top', `${Math.max(0, Math.min(top, view.innerHeight - size.height))}px`);
       const resolvedLeft = Math.max(0, Math.min(left, view.innerWidth - size.width));
       setStyle('left', `${resolvedLeft}px`);

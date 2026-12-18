@@ -20,6 +20,7 @@ import { usePopupDismissal } from './usePopupDismissal.js';
 import { usePopupPortal } from './usePopupPortal.js';
 import { usePopupTopLayer } from './usePopupTopLayer.js';
 import type { ComponentPropsWithRef, Ref } from 'react';
+import type { ContextMenuAlignment } from '../context-menu/ContextMenu.types.js';
 import type { PopupContentProps, PopupProps, PopupTriggerProps } from './Popup.types.js';
 
 interface PopupContextValue {
@@ -30,6 +31,7 @@ interface PopupContextValue {
   setTriggerElement: (element: HTMLButtonElement | null) => void;
   triggerElement: HTMLButtonElement | null;
   interactiveContent: boolean;
+  menuAlignment: ContextMenuAlignment | undefined;
   focusMenu: ((surface: HTMLDivElement) => void) | undefined;
 }
 const PopupContext = createContext<PopupContextValue | null>(null);
@@ -237,7 +239,7 @@ const Content = forwardRef<HTMLDivElement, PopupContentProps>(function Content(
     contentRef,
     popup.triggerElement,
     popup.open && !!portalTarget,
-    'bottom',
+    popup.menuAlignment ?? 'bottom',
     4,
     false,
     anchored,
@@ -317,6 +319,7 @@ const Content = forwardRef<HTMLDivElement, PopupContentProps>(function Content(
 /** Internal composition for ContextMenu. The public Popup keeps its existing props. */
 export const PopupRoot = ({
   focusMenu,
+  menuAlignment,
   children,
   closeOnEscape = true,
   closeOnOutsidePress = true,
@@ -324,7 +327,10 @@ export const PopupRoot = ({
   onOpenChange,
   open,
   interactiveContent = false,
-}: PopupProps & { focusMenu?: (surface: HTMLDivElement) => void }) => {
+}: PopupProps & {
+  menuAlignment?: ContextMenuAlignment | undefined;
+  focusMenu?: (surface: HTMLDivElement) => void;
+}) => {
   const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen);
   const [triggerElement, setTriggerElement] = useState<HTMLButtonElement | null>(null);
   const contentId = useId();
@@ -376,6 +382,7 @@ export const PopupRoot = ({
       value={{
         dismissSubmenu,
         focusMenu,
+        menuAlignment,
         contentId,
         open: isOpen,
         setOpen,

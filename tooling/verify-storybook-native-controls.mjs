@@ -98,6 +98,7 @@ export async function verifyNativeControls(page, origin) {
   );
 
   await verifyContextMenuScroll(page, story);
+  await verifyContextMenuAlignment(page, story);
 
   await story('core-commandpalette--search-results');
   const paletteTrigger = page.getByRole('button', { name: 'Befehlspalette öffnen' });
@@ -433,4 +434,54 @@ async function verifyActivityChevrons(page, story) {
   await check(head, true);
   await head.press('Space');
   await check(head, false);
+}
+
+async function verifyContextMenuAlignment(page, story) {
+  await story('core-contextmenu--alignment');
+  const menu = page.locator('.chayns-context-menu');
+  async function check(alignment, x, y, expectedSide, expectedEdge, secondary = false) {
+    const trigger = page.getByRole('button', { name: alignment, exact: true });
+    assert.equal(await trigger.getAttribute('alignment'), null);
+    await trigger.evaluate(
+      (node, coords) => {
+        Object.assign(node.style, {
+          position: 'fixed',
+          left: coords.x,
+          top: coords.y,
+          zIndex: '1',
+        });
+      },
+      { x, y },
+    );
+    if (secondary) await page.getByText(alignment, { exact: true }).click({ button: 'right' });
+    else await trigger.click();
+    await menu.waitFor();
+    const anchor = await trigger.boundingBox();
+    const box = await menu.boundingBox();
+    const viewport = page.viewportSize();
+    const offset = {
+      left: anchor.width - box.width,
+      center: (anchor.width - box.width) / 2,
+      right: 0,
+    }[expectedEdge];
+    const left = Math.max(0, Math.min(anchor.x + offset, viewport.width - box.width));
+    const gap =
+      expectedSide === 'top' ? anchor.y - box.y - box.height : box.y - anchor.y - anchor.height;
+    assert.ok(Math.abs(gap - 4) <= 1, alignment + ' vertical gap ' + gap);
+    assert.ok(Math.abs(box.x - left) <= 1, alignment + ' horizontal position ' + box.x);
+    assert.equal(await menu.getAttribute('data-placement'), expectedSide);
+    assert.equal(await menu.locator('[role="menuitem"]:focus').count(), 1);
+    await page.keyboard.press('Escape');
+    await menu.waitFor({ state: 'detached' });
+    assert.equal(await trigger.evaluate((node) => node === node.ownerDocument.activeElement), true);
+    await trigger.evaluate((node) => node.removeAttribute('style'));
+  }
+
+  for (const side of ['top', 'bottom']) {
+    for (const edge of ['left', 'center', 'right']) {
+      await check(side + '-' + edge, '50vw', '50vh', side, edge);
+    }
+  }
+  await check('top-left', '0px', '0px', 'bottom', 'left', true);
+  await check('bottom-right', 'calc(100vw - 48px)', 'calc(100vh - 48px)', 'top', 'right');
 }
