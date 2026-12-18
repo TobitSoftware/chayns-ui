@@ -55,6 +55,7 @@ export async function verifyAccordionMotion(context, origin, browserName) {
             const titleBounds = title.getBoundingClientRect();
             return {
               time,
+              progress: panel?.effect.getComputedTiming().progress,
               aboveTitle: titleBounds.top - group.getBoundingClientRect().bottom,
               belowTitle: independentGroup.getBoundingClientRect().top - titleBounds.bottom,
               first: height(first),
@@ -174,10 +175,17 @@ export async function verifyAccordionMotion(context, origin, browserName) {
           previous: frames[index],
         }));
         if (scenario === 'late' || scenario === 'opening') {
-          const total = final.first - frames[action - 1].first;
+          const before = frames[action - 1];
+          const after = frames[action];
+          const total = final.first - before.first;
+          assert.ok(total > 1600, `${label}: expected a long list, grew by ${total}px`);
+          // A busy runner can miss the first few frames. The eased progress still
+          // tells us where the panel should be if it started at the visible row.
+          const expected = before.first + total * (after.progress ?? 0);
           assert.ok(
-            total > 1600 && frames[action].first - frames[action - 1].first < total / 3,
-            label,
+            Math.abs(after.first - expected) <= 1,
+            `${label}: after ${after.time - before.time}ms at progress ${after.progress}, ` +
+              `expected ${expected}px, got ${after.first}px (from ${before.first}px to ${final.first}px)`,
           );
           assert.ok(
             steps.filter(({ current, previous }) => current.first > previous.first + 1).length >= 5,
