@@ -39,7 +39,7 @@ export const Warning: Story = {
 function DynamicWarning() {
   const [visible, setVisible] = useState(false);
   return (
-    <>
+    <div className="chayns-storybook-example-stack">
       <Button variant="outline" onClick={() => setVisible(true)}>
         Frist prüfen
       </Button>
@@ -48,7 +48,7 @@ function DynamicWarning() {
           Die Frist endet heute.
         </MessageBox>
       )}
-    </>
+    </div>
   );
 }
 DynamicWarning.displayName = 'DynamicWarning';

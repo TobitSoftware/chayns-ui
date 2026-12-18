@@ -193,13 +193,15 @@ function ThemeExample() {
   const [dark, setDark] = useState(false);
   const [narrow, setNarrow] = useState(false);
   return (
-    <>
-      <Button variant="outline" onClick={() => setDark(!dark)}>
-        Theme wechseln
-      </Button>
-      <Button variant="outline" onClick={() => setNarrow(!narrow)}>
-        Breite wechseln
-      </Button>
+    <div className="chayns-storybook-example-stack">
+      <div className="chayns-storybook-example-row">
+        <Button variant="outline" onClick={() => setDark(!dark)}>
+          Theme wechseln
+        </Button>
+        <Button variant="outline" onClick={() => setNarrow(!narrow)}>
+          Breite wechseln
+        </Button>
+      </div>
       <div
         data-testid="messages"
         className={dark ? 'theme-dark' : 'theme-light'}
@@ -222,7 +224,7 @@ function ThemeExample() {
           />
         ))}
       </div>
-    </>
+    </div>
   );
 }
 ThemeExample.displayName = 'ThemeExample';

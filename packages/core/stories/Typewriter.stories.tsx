@@ -32,14 +32,14 @@ function Stream() {
     'Die Antwort wird ergänzt',
   ];
   return (
-    <>
+    <div className="chayns-storybook-example-stack">
       <Button variant="outline" onClick={() => setStep((step + 1) % chunks.length)}>
         {['Weiter', 'Weiter', 'Stream beenden', 'Neu starten'][step]!}
       </Button>
       <Typewriter locale="de" isStreaming={step < 3}>
         {chunks[step]!}
       </Typewriter>
-    </>
+    </div>
   );
 }
 Stream.displayName = 'Stream';
@@ -84,14 +84,14 @@ export const Composition: Story = {
 function Skip() {
   const [instant, setInstant] = useState(false);
   return (
-    <>
+    <div className="chayns-storybook-example-stack">
       <Button variant="outline" onClick={() => setInstant(true)}>
         Überspringen
       </Button>
       <Typewriter instant={instant} locale="de">
         {'Die vollständige Nachricht kann jederzeit angezeigt werden. '.repeat(12)}
       </Typewriter>
-    </>
+    </div>
   );
 }
 Skip.displayName = 'Skip';
@@ -108,7 +108,7 @@ function Updates() {
   const [message, setMessage] = useState(0);
   const [changed, setChanged] = useState(false);
   return (
-    <>
+    <div className="chayns-storybook-example-stack">
       <Button variant="outline" onClick={() => setMessage(message + 1)}>
         Neue Nachricht
       </Button>
@@ -117,7 +117,7 @@ function Updates() {
         <label htmlFor="typewriter-name">{changed ? 'Vorname' : 'Name'}</label>
         <input id="typewriter-name" onChange={() => setChanged(true)} />
       </Typewriter>
-    </>
+    </div>
   );
 }
 Updates.displayName = 'Updates';

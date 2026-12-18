@@ -12,7 +12,7 @@ function ControlledRichTextEditor(props: Partial<RichTextEditorProps>) {
   const [query, setQuery] = useState<MentionQuery | null>(null);
   const commands = useRef<RichTextEditorCommands>(null);
   return (
-    <div>
+    <div className="chayns-storybook-example-stack">
       <RichTextEditor
         aria-label="Nachrichtenentwurf"
         {...props}
@@ -32,13 +32,17 @@ function ControlledRichTextEditor(props: Partial<RichTextEditorProps>) {
             }
           : {})}
       />
-      <Button onClick={() => commands.current?.insertText('Bitte prüfen.')} variant="ghost">
-        Textbaustein einsetzen
-      </Button>
-      <Button onClick={() => setValue({ version: 1, content: [] })} variant="ghost">
-        Entwurf zurücksetzen
-      </Button>
-      <output aria-label="Dokument">{JSON.stringify(value)}</output>
+      <div className="chayns-storybook-example-row">
+        <Button onClick={() => commands.current?.insertText('Bitte prüfen.')} variant="ghost">
+          Textbaustein einsetzen
+        </Button>
+        <Button onClick={() => setValue({ version: 1, content: [] })} variant="ghost">
+          Entwurf zurücksetzen
+        </Button>
+      </div>
+      <output aria-label="Dokument" style={{ overflowWrap: 'anywhere' }}>
+        {JSON.stringify(value)}
+      </output>
     </div>
   );
 }

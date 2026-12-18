@@ -72,30 +72,32 @@ function GalleryWithDetails(args: ImageGalleryProps) {
       detail={{
         imageId: selected,
         render: ({ image, previous, next }) => (
-          <figure>
+          <figure className="chayns-storybook-example-stack" style={{ margin: 'var(--k10) 0 0' }}>
             <img alt={image.alt} src={image.src} style={{ maxInlineSize: '100%' }} />
             <figcaption>{image.label}</figcaption>
-            <Button
-              variant="ghost"
-              disabled={!previous}
-              onClick={() => {
-                if (previous) setSelected(previous.id);
-              }}
-            >
-              Vorheriges Bild
-            </Button>
-            <Button
-              variant="ghost"
-              disabled={!next}
-              onClick={() => {
-                if (next) setSelected(next.id);
-              }}
-            >
-              Nächstes Bild
-            </Button>
-            <Button variant="ghost" onClick={() => setSelected('')}>
-              Bild schließen
-            </Button>
+            <div className="chayns-storybook-example-row">
+              <Button
+                variant="ghost"
+                disabled={!previous}
+                onClick={() => {
+                  if (previous) setSelected(previous.id);
+                }}
+              >
+                Vorheriges Bild
+              </Button>
+              <Button
+                variant="ghost"
+                disabled={!next}
+                onClick={() => {
+                  if (next) setSelected(next.id);
+                }}
+              >
+                Nächstes Bild
+              </Button>
+              <Button variant="ghost" onClick={() => setSelected('')}>
+                Bild schließen
+              </Button>
+            </div>
           </figure>
         ),
       }}

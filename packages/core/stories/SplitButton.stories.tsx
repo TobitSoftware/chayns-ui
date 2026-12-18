@@ -40,9 +40,9 @@ type Story = StoryObj<typeof meta>;
 
 export const MatchingControlHeights: Story = {
   render: () => (
-    <>
+    <div className="chayns-storybook-example-stack">
       {(['s', 'm', 'l'] as const).map((density) => (
-        <div className={`theme-density-${density}`} key={density}>
+        <div className={`chayns-storybook-example-stack theme-density-${density}`} key={density}>
           {BUTTON_VARIANTS.flatMap((variant) =>
             [false, true].map((disabled) => (
               <div
@@ -69,7 +69,7 @@ export const MatchingControlHeights: Story = {
           )}
         </div>
       ))}
-    </>
+    </div>
   ),
   play: async ({ canvasElement }) => {
     for (const row of canvasElement.querySelectorAll<HTMLElement>('[data-height-comparison]')) {
