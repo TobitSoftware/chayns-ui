@@ -226,9 +226,9 @@ Opening and reversing use the current size, and an intrinsic resize
 during opening retargets from the current row. Closing follows the
 current row to zero without reserving the previous expanded size.
 Use existing `--dur-medium` and `--ease-enter` for the disclosure.
-The independent chevron retains its existing tokens. Clip while the row
-moves or is closed. Fully open panels use their natural height and allow
-the fields' visible focus indicators. Closed content is inert and hidden
+The chevron shares the row timing for disclosure and reversal. Clip while
+the row moves or is closed. Fully open panels match their measured content
+height and allow the fields' visible focus indicators. Closed content is inert and hidden
 from assistive technology immediately. Reduced motion and initial renders
 use the final geometry immediately.
 
@@ -398,3 +398,23 @@ content. Lists and other content may appear before, between, or after
 these groups. Each panel uses only its own existing content inset, including
 the Leading slot where applicable. Groups keep independent exclusive state.
 Verify both compositions through three levels, including keyboard navigation.
+
+## Motion continuity · ACC-015/016 · 2026-12-17
+
+The panel keeps its last measured row until a new transition is installed.
+This prevents the intermediate collapsed layout from clamping a scroll
+container before the group transition starts. The actual row animates and
+the browser clamps scroll to the current layout as it contracts. The
+accordion does not assign application scroll positions.
+
+An open panel animates discrete intrinsic height changes, including late
+content after opening completes. Inline reflow resolves immediately.
+An idle parent follows the geometry of an animating descendant. A moving
+parent incorporates the descendant's height changes within its current
+timeline. On reversal, the panel and chevron continue from their visible
+positions. The remaining distance determines their shared duration using
+the existing disclosure duration and easing.
+
+Reduced Motion applies the final height and chevron immediately. Verify
+header and scroll positions through discrete load, reversal, nested
+opening and a group switch at the lower end of a scroll container.

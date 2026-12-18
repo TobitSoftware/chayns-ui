@@ -137,3 +137,27 @@ verified the selected ComboBox label, alignment of the optional three-level
 inset and keyboard traversal through both fields and the nested headers.
 The static browser checks verified immediate open and closed geometry with
 native Reduced Motion in Chromium and WebKit.
+
+## Motion continuity · READY · 2026-12-17
+
+ACC-015 and ACC-016 authorize late-content transitions, continuous group
+switches at the bottom of a scroll container, nested motion coordination
+and shared timing for the chevron and the disclosure. They use the existing
+grid-row exception, duration and easing tokens. The previously checked
+Bodywork geometry, accessibility, and layout contracts remain applicable.
+
+Measured on the Core build at 360 CSS px in Chromium 151 and WebKit 26.5.
+For a 3,128 px increase in content height after opening, the largest
+single-frame header displacement fell from 3,128 px to 513 px in
+Chromium and 496 px in WebKit. When switching groups from a scroll position
+of 749 px, the largest single-frame scroll displacement fell from 749 px
+to 129 px and 130 px, respectively. The following header moved at most
+22 px and 23 px per sampled frame in that scroll scenario, compared with
+599 px and 596 px previously. An overlapping nested open started one
+parent animation per browser, compared with 18 before. Reduced Motion
+applied the final geometry immediately without panel or chevron animations.
+
+The Motion Frames story and static Storybook browser checks cover both
+motion preferences. They sample the next header and scroll position via
+`requestAnimationFrame` for late insertion, insertion during opening,
+a group switch at the bottom, nested opening, and reversal.

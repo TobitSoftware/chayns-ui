@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { extname, resolve, sep } from 'node:path';
 import { chromium, webkit } from 'playwright';
+import { verifyAccordionMotion } from './verify-storybook-accordion-motion.mjs';
 import { verifyNativeControls } from './verify-storybook-native-controls.mjs';
 import { verifyStoryTypography } from './verify-storybook-typography.mjs';
 
@@ -134,6 +135,7 @@ try {
         if (errors.length) throw new Error(`${name}: ${story.id}\n${errors.join('\n')}`);
       }
       await verifyNativeControls(page, origin);
+      await verifyAccordionMotion(context, origin, name);
       await page.close();
       console.log(
         `${name} ${browser.version()}: rendered all ${stories.length} static stories without module errors.`,

@@ -94,7 +94,7 @@ describe('Accordion', () => {
     expect(panel).toHaveAttribute('aria-labelledby', header.id);
     expect(panel).toHaveAttribute('aria-hidden', 'true');
     expect(panel).toHaveAttribute('inert');
-    expect(panel).toHaveStyle({ gridTemplateRows: '0fr' });
+    expect(panel).toHaveStyle({ gridTemplateRows: 'var(--chayns-accordion-row, 0fr)' });
   });
 
   it('toggles uncontrolled open state on click', async () => {

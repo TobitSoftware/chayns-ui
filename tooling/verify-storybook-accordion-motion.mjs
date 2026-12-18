@@ -1,0 +1,186 @@
+import assert from 'node:assert/strict';
+
+export async function verifyAccordionMotion(context, origin, browserName) {
+  const page = await context.newPage();
+  try {
+    await page.setViewportSize({ width: 360, height: 720 });
+    for (const reducedMotion of ['no-preference', 'reduce']) {
+      await page.emulateMedia({ reducedMotion });
+      for (const scenario of ['late', 'opening', 'switch', 'nested', 'reverse']) {
+        await page.goto(`${origin}/iframe.html?id=core-accordion--motion-frames&viewMode=story`);
+        await page.locator('#motion-first-header').waitFor();
+        const result = await page.evaluate(async (scenario) => {
+          const element = (id) => globalThis.document.getElementById(`motion-${id}`);
+          const first = element('first-panel');
+          const second = element('second-panel');
+          const nested = element('nested-panel');
+          const header = element('first-header');
+          const nextHeader = element('second-header');
+          const chevron = header.querySelector('.chayns-accordion__chevron');
+          const scroller = element('scroll');
+          const frame = () => new Promise(globalThis.requestAnimationFrame);
+          const height = (node) => node.getBoundingClientRect().height;
+          const active = (node) =>
+            node.getAnimations().find((animation) => animation.playState === 'running');
+          const duration = (animation) => animation?.effect.getComputedTiming().activeDuration ?? 0;
+          const timeline = new Map();
+          const sample = (time) => {
+            const panel = active(first);
+            const icon = active(chevron);
+            if (panel && !timeline.has(panel))
+              timeline.set(panel, [duration(panel), duration(icon)]);
+            return {
+              time,
+              first: height(first),
+              intrinsic: height(first.firstElementChild),
+              second: height(second),
+              header: nextHeader.getBoundingClientRect().top,
+              scroll: scroller.scrollTop,
+              maxScroll: scroller.scrollHeight - scroller.clientHeight,
+              moving: Boolean(panel || icon || active(nested) || active(second)),
+              angle: new globalThis.DOMMatrixReadOnly(
+                globalThis.getComputedStyle(chevron).transform,
+              ).b,
+            };
+          };
+
+          async function until(predicate) {
+            const deadline = performance.now() + 2000;
+            while (!predicate()) {
+              if ((await frame()) > deadline)
+                throw new Error(`${scenario}: geometry did not settle`);
+            }
+          }
+
+          await globalThis.document.fonts.ready;
+          const reduced = globalThis.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (scenario === 'switch') element('load').click();
+          if (scenario === 'switch' || scenario === 'late') {
+            header.click();
+            await until(() => first.getAttribute('aria-hidden') === 'false');
+            // React commits the disclosure before the observers install its animation.
+            await frame();
+            await until(() => !active(first));
+          }
+          if (scenario === 'switch') scroller.scrollTop = scroller.scrollHeight;
+          const frames = [sample(await frame())];
+
+          if (scenario === 'switch') nextHeader.click();
+          else if (scenario === 'late') element('load').click();
+          else header.click();
+
+          // Trigger overlapping transitions at a measured fraction of the open row.
+          const overlaps = ['opening', 'nested', 'reverse'].includes(scenario);
+          let triggered = !overlaps;
+          let action = 1;
+          const deadline = performance.now() + 2000;
+          let stable = 0;
+          while (stable < 3) {
+            const current = sample(await frame());
+            const previous = frames.at(-1);
+            frames.push(current);
+            if (!triggered && current.first >= current.intrinsic / 3 && current.first > 0) {
+              if (scenario === 'opening') element('load').click();
+              if (scenario === 'nested') element('nested-header').click();
+              if (scenario === 'reverse') header.click();
+              triggered = true;
+              action = frames.length;
+            }
+            const unchanged = ['first', 'second', 'header', 'scroll'].every(
+              (key) => current[key] === previous[key],
+            );
+            stable = triggered && unchanged && !current.moving ? stable + 1 : 0;
+            if (current.time > deadline) throw new Error(`${scenario}: frame sampling timed out`);
+          }
+
+          return {
+            frames,
+            action,
+            timeline: [...timeline.values()],
+            nested: height(nested),
+            independent: element('independent-header').getAttribute('aria-expanded'),
+            reduced,
+          };
+        }, scenario);
+
+        const label = `${browserName}, ${reducedMotion}, ${scenario}`;
+        const { frames, timeline, action } = result;
+        const initial = frames[0];
+        const final = frames.at(-1);
+        const closed = scenario === 'reverse' || scenario === 'switch';
+        assert.equal(result.independent, 'true', label);
+        assert.equal(result.reduced, reducedMotion === 'reduce', label);
+        assert.ok(Math.abs(final.first - (closed ? 0 : final.intrinsic)) <= 1, label);
+        assert.ok(Math.abs(final.angle - (closed ? 0 : 1)) <= 0.01, label);
+
+        if (scenario !== 'switch') {
+          for (const current of frames) {
+            assert.equal(current.scroll, 0, label);
+            assert.ok(
+              Math.abs(current.header - initial.header - (current.first - initial.first)) <= 1,
+              label,
+            );
+          }
+        }
+
+        if (result.reduced) {
+          assert.ok(
+            frames.every(({ moving }) => !moving),
+            label,
+          );
+          const afterCommit = frames[action + 1];
+          assert.equal(afterCommit.first, final.first, label);
+          assert.equal(afterCommit.scroll, final.scroll, label);
+          assert.equal(afterCommit.header, final.header, label);
+          assert.equal(afterCommit.angle, final.angle, label);
+          continue;
+        }
+
+        const steps = frames.slice(1).map((current, index) => ({
+          current,
+          previous: frames[index],
+        }));
+        if (scenario === 'late' || scenario === 'opening') {
+          const total = final.first - frames[action - 1].first;
+          assert.ok(
+            total > 1600 && frames[action].first - frames[action - 1].first < total / 3,
+            label,
+          );
+          assert.ok(
+            steps.filter(({ current, previous }) => current.first > previous.first + 1).length >= 5,
+            label,
+          );
+        }
+        if (scenario === 'switch') {
+          assert.ok(initial.scroll > 1500 && final.scroll === 0, label);
+          for (const { current, previous } of steps) {
+            assert.ok(
+              Math.abs(current.scroll - Math.min(initial.scroll, current.maxScroll)) <= 1,
+              label,
+            );
+            assert.ok(
+              Math.abs(current.header - previous.header) <=
+                100 * Math.max(1, (current.time - previous.time) / 16),
+              label,
+            );
+          }
+        }
+        if (scenario === 'nested') {
+          assert.equal(timeline.length, 1, label);
+          assert.ok(result.nested > 100, label);
+        }
+        if (scenario === 'reverse') {
+          assert.equal(timeline.length, 2, label);
+          assert.ok(timeline[1][0] < timeline[0][0] * 0.8, label);
+          assert.ok(
+            timeline.every(([panel, icon]) => panel === icon),
+            label,
+          );
+        }
+      }
+      console.log(`${browserName}: Accordion header and scroll frames passed (${reducedMotion}).`);
+    }
+  } finally {
+    await page.close();
+  }
+}

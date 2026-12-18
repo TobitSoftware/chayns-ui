@@ -82,7 +82,10 @@ const AccordionContent = forwardRef<HTMLDivElement, AccordionContentProps>(
         inert={!isOpen}
         ref={panelRef}
         role="region"
-        style={{ ...panelProps.style, gridTemplateRows: isOpen ? '1fr' : '0fr' }}
+        style={{
+          ...panelProps.style,
+          gridTemplateRows: `var(--chayns-accordion-row, ${isOpen ? '1fr' : '0fr'})`,
+        }}
       >
         <div className="chayns-accordion__inner">
           <AccordionGroupContext.Provider value={null}>

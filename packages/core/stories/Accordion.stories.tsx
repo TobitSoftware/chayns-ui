@@ -1,3 +1,4 @@
+import { AccordionMotionFrames } from './examples/AccordionMotionFrames.js';
 import { AccordionInsetExample, AccordionMotionExample } from './examples/AccordionMotion.js';
 import SearchExample from './examples/AccordionSearch.js';
 import { AccordionGroupRoot } from './docs/AccordionGroupRoot.js';
@@ -285,6 +286,10 @@ export const DirectFormFields: Story = {
     await userEvent.tab();
     await expect(description).toHaveFocus();
   },
+};
+
+export const MotionFrames: Story = {
+  render: () => <AccordionMotionFrames />,
 };
 
 export const ChangingContent: Story = {
