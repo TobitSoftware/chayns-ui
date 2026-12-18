@@ -1,10 +1,14 @@
-import { forwardRef, useCallback, useState } from 'react';
+import { forwardRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 
 import IconButton from '../icon-button/IconButton.js';
 import Icon from '../icon/Icon.js';
-import Popup from '../popup/Popup.js';
+import Popup, { PopupRoot } from '../popup/Popup.js';
 import type { ContextMenuProps } from './ContextMenu.types.js';
+
+function focusFirstCommand(surface: HTMLDivElement) {
+  surface.querySelector<HTMLButtonElement>('[role="menuitem"]')?.focus({ preventScroll: true });
+}
 
 const ContextMenu = forwardRef<HTMLButtonElement, ContextMenuProps>(function ContextMenu(
   { items, target, contentProps, ...triggerProps },
@@ -15,10 +19,6 @@ const ContextMenu = forwardRef<HTMLButtonElement, ContextMenuProps>(function Con
   const destructive = items.filter((item) => item.destructive);
   const hasItems = items.length > 0;
   const disabled = !hasItems || triggerProps.disabled === true;
-
-  const takeFocus = useCallback((menu: HTMLDivElement | null) => {
-    menu?.querySelector<HTMLButtonElement>('[role=menuitem]')?.focus();
-  }, []);
 
   function handleKeys(event: KeyboardEvent<HTMLDivElement>) {
     if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return;
@@ -47,7 +47,7 @@ const ContextMenu = forwardRef<HTMLButtonElement, ContextMenuProps>(function Con
       }}
     >
       {target}
-      <Popup open={!disabled && open} onOpenChange={setOpen}>
+      <PopupRoot open={!disabled && open} onOpenChange={setOpen} focusMenu={focusFirstCommand}>
         <Popup.Trigger asChild ref={ref}>
           <IconButton
             {...triggerProps}
@@ -64,7 +64,6 @@ const ContextMenu = forwardRef<HTMLButtonElement, ContextMenuProps>(function Con
           <div
             role="menu"
             aria-label={triggerProps['aria-label']}
-            ref={takeFocus}
             tabIndex={-1}
             onKeyDown={handleKeys}
           >
@@ -91,7 +90,7 @@ const ContextMenu = forwardRef<HTMLButtonElement, ContextMenuProps>(function Con
             ))}
           </div>
         </Popup.Content>
-      </Popup>
+      </PopupRoot>
     </div>
   );
 });

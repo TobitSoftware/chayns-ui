@@ -95,6 +95,8 @@ export async function verifyNativeControls(page, origin) {
     true,
   );
 
+  await verifyContextMenuScroll(page, story);
+
   await story('core-commandpalette--search-results');
   const paletteTrigger = page.getByRole('button', { name: 'Befehlspalette öffnen' });
   const dialog = page.getByRole('dialog', { name: 'Befehlspalette' });
@@ -312,5 +314,86 @@ async function verifyImageCropLoading(page, story) {
   } finally {
     releaseImage();
     await page.unroute(imageUrl, holdImage);
+  }
+}
+
+async function verifyContextMenuScroll(page, story) {
+  await story('core-contextmenu--scoped-content');
+  const scope = page.locator('#storybook-root .chayns-ui');
+  const trigger = page.getByRole('button', { name: 'Dateiaktionen' });
+  const surface = scope.locator('.admin-menu');
+  const first = surface.getByRole('menuitem').first();
+  await scope.waitFor();
+  await page.addStyleTag({
+    content: `
+    #storybook-root .chayns-ui { height: 350px; overflow: auto; }
+    .chayns-context-menu__scope { padding-block: 950px 1000px; }
+  `,
+  });
+  await scope.evaluate((node) => {
+    node.scrollTop = 850;
+    node.addEventListener('focusin', (event) => {
+      if (event.target.matches('[role="menuitem"]')) {
+        node.dataset.focusPlacement =
+          event.target.closest('.admin-menu').dataset.placement ?? 'missing';
+      }
+    });
+  });
+  const scroll = () =>
+    scope.evaluate((node) => [node.ownerDocument.defaultView.scrollY, node.scrollTop]);
+  // First hover requests the solid icon font, which can move the text baseline.
+  await trigger.hover();
+  await page.evaluate(async () => {
+    await new Promise(globalThis.requestAnimationFrame);
+    await globalThis.document.fonts.ready;
+  });
+  const initial = await scroll();
+  assert.equal(initial[1], 850);
+  for (const gesture of ['click', 'right', 'late-transform']) {
+    await scope.evaluate((node, late) => {
+      node.style.transform = late ? 'none' : 'translateZ(0)';
+      delete node.dataset.focusPlacement;
+    }, gesture === 'late-transform');
+    if (gesture === 'right') await page.getByText('Angebot.pdf').click({ button: 'right' });
+    else await trigger.click();
+    await first.waitFor();
+    assert.equal(await first.evaluate((node) => node === node.ownerDocument.activeElement), true);
+    assert.equal(await scope.getAttribute('data-focus-placement'), 'bottom');
+    assert.equal(await trigger.getAttribute('aria-haspopup'), 'menu');
+    assert.equal(await surface.getAttribute('role'), null);
+    assert.deepEqual(await scroll(), initial, `${gesture}: open`);
+    if (gesture === 'late-transform') {
+      assert.equal(await surface.getAttribute('popover'), null);
+      await scope.evaluate((node) => {
+        node.style.transform = 'translateZ(0)';
+      });
+    }
+    await scope.locator('.admin-menu:popover-open').waitFor();
+    const geometry = await first.evaluate(async (item) => {
+      const doc = item.ownerDocument;
+      const button = doc.querySelector('button[aria-label="Dateiaktionen"]');
+      const menu = item.closest('.admin-menu');
+      const samples = [];
+      for (let i = 0; i < 3; i++) {
+        await new Promise(globalThis.requestAnimationFrame);
+        const box = item.getBoundingClientRect();
+        const hit = doc.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
+        samples.push({
+          gap: menu.getBoundingClientRect().top - button.getBoundingClientRect().bottom,
+          hit: item.contains(hit),
+        });
+      }
+      return samples;
+    });
+    for (const sample of geometry) {
+      assert.ok(Math.abs(sample.gap - 4) <= 1, gesture);
+      assert.ok(sample.hit, gesture);
+    }
+    assert.deepEqual(await scroll(), initial, `${gesture}: positioned`);
+    if (gesture === 'right') await first.click();
+    else await page.keyboard.press('Escape');
+    await surface.waitFor({ state: 'detached' });
+    assert.equal(await trigger.evaluate((node) => node === node.ownerDocument.activeElement), true);
+    assert.deepEqual(await scroll(), initial, `${gesture}: closed`);
   }
 }

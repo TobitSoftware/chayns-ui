@@ -154,3 +154,10 @@ nutzen die Reihenfolge des Browsers. Bedingt angehobene Popups zeichnen
 oberhalb von rein CSS-basierten Host-Overlays. Der allgemeine
 Top-Layer-Einsatz und eine gemeinsame Host-Priorität bleiben OPEN
 (POPUP-013).
+
+## ContextMenu · POPUP-014 · 18.12.2026
+
+ContextMenu verwendet intern die Portal- und Positionslogik aus POPUP-012
+mit bedingtem Top Layer. Die Fokusübergabe erfolgt nach der Messung.
+Menürolle und Menübedienung bleiben erhalten. Die öffentliche Popup-API,
+PopupList und sonstige Aufrufer bleiben unverändert.

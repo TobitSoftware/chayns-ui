@@ -49,3 +49,14 @@ ordered destructive states.
 ### Administration · READY · 2026-12-16
 
 contentProps except children and dangerouslySetInnerHTML targets Popup.Content with merged class and its own ref. Inner menu retains focus, name and keyboard ownership. Existing Bodywork mapping and reduced-motion rules remain in force. No new design review pending. Evidence: ScopedContent.
+
+## Scroll and focus · POPUP-014 · 2026-12-18
+
+ContextMenu uses the trigger, theme and modal boundaries, 4px gap and
+conditional manual popover from POPUP-012. After placement, focus the first
+command without scrolling. On Escape or activation restore trigger focus
+without scrolling. Preserve native Tab, outside press, cancellation,
+contentProps and menu semantics. Never add a dialog role. The same menu
+must remain hittable after its scroll container is transformed. Without
+native popover support the existing fixed-position clipping limitation
+applies. No additional motion or public options.

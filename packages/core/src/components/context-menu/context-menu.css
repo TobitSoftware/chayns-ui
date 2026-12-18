@@ -8,6 +8,10 @@
     padding: var(--k6);
   }
 
+  .chayns-context-menu:not([data-placement]) {
+    visibility: hidden;
+  }
+
   .chayns-context-menu__item {
     display: flex;
     inline-size: 100%;

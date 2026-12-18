@@ -30,6 +30,7 @@ interface PopupContextValue {
   setTriggerElement: (element: HTMLButtonElement | null) => void;
   triggerElement: HTMLButtonElement | null;
   interactiveContent: boolean;
+  focusMenu: ((surface: HTMLDivElement) => void) | undefined;
 }
 const PopupContext = createContext<PopupContextValue | null>(null);
 function usePopup(part: string) {
@@ -218,20 +219,20 @@ const Content = forwardRef<HTMLDivElement, PopupContentProps>(function Content(
 ) {
   const popup = usePopup('Content');
   const contextTarget = usePortalTarget();
-  const { setOpen } = popup;
+  const { setOpen, focusMenu } = popup;
+  // ContextMenu shares placement with interactive surfaces, but keeps menu semantics.
+  const anchored = popup.interactiveContent || !!focusMenu;
   const closeForDialog = useCallback(() => setOpen(false, false), [setOpen]);
-  const interactiveTarget = usePopupPortal(
+  const anchoredTarget = usePopupPortal(
     popup.triggerElement,
     contextTarget,
-    popup.open && popup.interactiveContent,
+    popup.open && anchored,
     closeForDialog,
   );
-  const portalTarget = popup.interactiveContent
-    ? interactiveTarget
-    : (contextTarget ?? globalThis.document?.body);
+  const portalTarget = anchored ? anchoredTarget : (contextTarget ?? globalThis.document?.body);
   const contentRef = useRef<HTMLDivElement>(null);
 
-  const prepareTopLayer = usePopupTopLayer(contentRef, interactiveTarget);
+  const prepareTopLayer = usePopupTopLayer(contentRef, anchoredTarget);
   useOverlayPosition(
     contentRef,
     popup.triggerElement,
@@ -239,16 +240,20 @@ const Content = forwardRef<HTMLDivElement, PopupContentProps>(function Content(
     'bottom',
     4,
     false,
-    popup.interactiveContent,
-    popup.interactiveContent ? prepareTopLayer : undefined,
+    anchored,
+    anchored ? prepareTopLayer : undefined,
   );
 
   const setRef = useMemo(() => composeNativeRefs(contentRef, ref), [ref]);
 
   useEffect(() => {
-    if (!popup.open || !popup.interactiveContent || !portalTarget) return;
+    if (!popup.open || !anchored || !portalTarget) return;
     const content = contentRef.current;
     if (!content) return;
+    if (focusMenu) {
+      focusMenu(content);
+      return;
+    }
     const view = content.ownerDocument.defaultView;
     if (!view) return;
     const target = Array.from(
@@ -279,7 +284,7 @@ const Content = forwardRef<HTMLDivElement, PopupContentProps>(function Content(
       return true;
     });
     (target ?? content).focus();
-  }, [portalTarget, popup.open, popup.interactiveContent]);
+  }, [anchored, focusMenu, portalTarget, popup.open]);
 
   if (!popup.open || typeof document === 'undefined') return null;
   if (
@@ -309,7 +314,9 @@ const Content = forwardRef<HTMLDivElement, PopupContentProps>(function Content(
     portalTarget,
   );
 });
-const Root = ({
+/** Internal composition for ContextMenu. The public Popup keeps its existing props. */
+export const PopupRoot = ({
+  focusMenu,
   children,
   closeOnEscape = true,
   closeOnOutsidePress = true,
@@ -317,7 +324,7 @@ const Root = ({
   onOpenChange,
   open,
   interactiveContent = false,
-}: PopupProps) => {
+}: PopupProps & { focusMenu?: (surface: HTMLDivElement) => void }) => {
   const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen);
   const [triggerElement, setTriggerElement] = useState<HTMLButtonElement | null>(null);
   const contentId = useId();
@@ -346,10 +353,12 @@ const Root = ({
       onOpenChange?.(next);
       if (!interactiveContent && !next && restore)
         queueMicrotask(() => {
-          if (triggerElement?.isConnected) triggerElement.focus();
+          if (!triggerElement?.isConnected) return;
+          if (focusMenu) triggerElement.focus({ preventScroll: true });
+          else triggerElement.focus();
         });
     },
-    [interactiveContent, onOpenChange, open, triggerElement],
+    [focusMenu, interactiveContent, onOpenChange, open, triggerElement],
   );
   usePopupDismissal({
     id: contentId,
@@ -366,6 +375,7 @@ const Root = ({
     <PopupContext.Provider
       value={{
         dismissSubmenu,
+        focusMenu,
         contentId,
         open: isOpen,
         setOpen,
@@ -378,6 +388,8 @@ const Root = ({
     </PopupContext.Provider>
   );
 };
+const Root = (props: PopupProps) => <PopupRoot {...props} />;
+PopupRoot.displayName = 'PopupRoot';
 Trigger.displayName = 'Popup.Trigger';
 Content.displayName = 'Popup.Content';
 Root.displayName = 'Popup';

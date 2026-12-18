@@ -2,6 +2,7 @@ import usage from '../../../docs/03-components/context-menu/context-menu-usage.m
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, within } from 'storybook/test';
 
+import ThemeScope from '../src/components/theme-scope/ThemeScope.js';
 import ContextMenu from '../src/components/context-menu/ContextMenu.js';
 const meta = {
   title: 'Core/ContextMenu',
@@ -34,5 +35,10 @@ export const SecondaryActions: Story = {
 };
 
 export const ScopedContent: Story = {
+  render: (args) => (
+    <ThemeScope colorMode="light">
+      <ContextMenu {...args} />
+    </ThemeScope>
+  ),
   args: { contentProps: { className: 'admin-menu', lang: 'de' } },
 };

@@ -96,3 +96,10 @@ protokolliert einen SHA-256-Fingerabdruck der verwendeten Popup- und
 Token-Builddateien. Er prüft im kombinierten Fall beim Unmount des
 zweiten Roots auch die Freigabe der während des Öffnens registrierten
 Dokument-/Fensterlistener, Beobachter und Animationsframes.
+
+## POPUP-014 · READY · 18.12.2026
+
+Die Freigabe erweitert POPUP-012 ausschließlich auf ContextMenu mit seinem
+bestehenden B8-Vertrag. Geometrie, Tokens und Fallbacks bleiben unverändert.
+Abnahme über ContextMenu ScopedContent und die bestehenden Popup-Tests.
+POPUP-013 bleibt OPEN.

@@ -33,3 +33,7 @@ import { ContextMenu } from '@chayns-ui/core';
 Destruktive Aktionen stehen am Ende. Die Anwendung liefert Texte, Aktionen und angezeigte Tastenkürzel.
 
 Über `contentProps` erreichst du die äußere Popup-Fläche einschließlich `className`, nativer Attribute und Ref. Der Name und die Tastatursteuerung bleiben am Menü.
+
+Beim Öffnen bleibt die Scrollposition erhalten. In transformierten
+Containern nutzt das Menü bei Bedarf die native Popover-Funktion des
+Browsers. Ohne diese Unterstützung kann der Container das Menü abschneiden.
