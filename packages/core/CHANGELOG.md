@@ -1,5 +1,12 @@
 # @chayns-ui/core
 
+## 0.31.0
+
+### Minor Changes
+
+- 29abba6: - Prefer one of six opening directions with ContextMenu's optional `alignment` prop. Automatic viewport adjustments still apply.
+  - Select an inclusive date range with `mode="range"` on CalendarDatePicker. Single-date selection remains the default.
+
 ## 0.30.4
 
 ### Patch Changes
