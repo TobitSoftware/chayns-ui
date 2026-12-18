@@ -86,7 +86,7 @@ export const Workspace: Story = {
 
 export const WorkspaceScrolled: Story = {
   render: () => (
-    <div style={{ width: 360, height: 240 }}>
+    <div style={{ width: 360, maxWidth: '100%', height: 240 }}>
       <AppLayout>
         <AppLayout.Content>
           <Tabs defaultValue="one">

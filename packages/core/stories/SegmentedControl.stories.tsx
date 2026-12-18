@@ -45,8 +45,10 @@ export const SelectionWithEnlargedText: Story = {
   args: { ...Selected.args },
   decorators: [
     (Story) => (
-      <div style={{ zoom: 1.5, inlineSize: '229.5px', fontSize: '1.5rem' }}>
-        <Story />
+      <div style={{ overflowX: 'auto' }}>
+        <div style={{ zoom: 1.5, inlineSize: '229.5px', fontSize: '1.5rem' }}>
+          <Story />
+        </div>
       </div>
     ),
   ],
@@ -174,6 +176,13 @@ export const ActiveLabelOnlyConstrained: Story = {
 };
 
 export const Counts: Story = {
+  decorators: [
+    (Story) => (
+      <div style={{ overflowX: 'auto' }}>
+        <Story />
+      </div>
+    ),
+  ],
   args: { label: 'Nutzer', defaultValue: 'all', children: null },
   render: () => (
     <SegmentedControl label="Nutzer" defaultValue="all">
