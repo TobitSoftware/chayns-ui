@@ -61,19 +61,11 @@
 
   .chayns-activity__chevron {
     color: var(--accent);
-    font-size: var(--fs-caption);
-  }
-
-  .chayns-activity__trigger[aria-expanded='true'] .chayns-activity__chevron {
-    transform: rotate(180deg);
-  }
-
-  .chayns-activity > .chayns-activity__trigger .chayns-activity__chevron {
     inline-size: var(--k12);
     font-size: var(--k10);
   }
 
-  .chayns-activity > .chayns-activity__trigger[aria-expanded='true'] .chayns-activity__chevron {
+  .chayns-activity__trigger[aria-expanded='true'] .chayns-activity__chevron {
     transform: rotate(90deg);
   }
 

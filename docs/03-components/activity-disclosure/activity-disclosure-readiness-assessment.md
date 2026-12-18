@@ -7,3 +7,10 @@ Reduced Motion. Keine offenen Designentscheidungen im beschriebenen Umfang.
 
 Storybook-Abnahme über Completed, Details und Sequence. Prüfen auf Tastatur, Fokus, getrennte Schalter, ausgeblendete Links, lange Texte und wechselnde Details.
 Reflow, Kontrast und Screenreader vor Veröffentlichung manuell prüfen.
+
+## ACTIVITY-006 · READY · 18.12.2026
+
+Der Nutzer bestätigt für Details denselben Chevron wie im geprüften
+SideKick-Kopf vom 15.12. Die Specification legt Position, Tokens und
+Richtung fest. Completed prüft beide Ebenen per Tastatur in Chromium und
+WebKit mit und ohne Reduced Motion. Keine offene Designfrage.

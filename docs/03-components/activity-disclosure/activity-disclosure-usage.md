@@ -43,3 +43,6 @@ Nur Schritte mit Details sind selbst aufklappbar. Stabile IDs erhalten ihren
 Zustand auch bei neuer Reihenfolge. Eine neue Nachricht bekommt einen neuen
 React-Key. Bei der Migration laufende Aufrufe ohne completedLabel durch
 ActivityStatus mit der aktuellen Aktion ersetzen und dessen CSS importieren.
+
+Bei Verlauf und Details zeigt der Chevron geschlossen nach rechts und
+geöffnet nach unten. Schritte ohne Details bleiben reine Textzeilen.

@@ -25,8 +25,10 @@ export async function verifyNativeControls(page, origin) {
     await verifyRemoveHover(tasks, '--accent');
   }
 
+  await verifyActivityChevrons(page, story);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   try {
+    await verifyActivityChevrons(page, story);
     await story('core-accordion--standalone');
     const header = page.getByRole('button', { name: 'Was ist chayns UI?' });
     const panel = page.locator('.chayns-accordion__panel');
@@ -396,4 +398,39 @@ async function verifyContextMenuScroll(page, story) {
     assert.equal(await trigger.evaluate((node) => node === node.ownerDocument.activeElement), true);
     assert.deepEqual(await scroll(), initial, `${gesture}: closed`);
   }
+}
+
+async function verifyActivityChevrons(page, story) {
+  await story('core-activitydisclosure--completed');
+  const root = page.locator('.chayns-activity');
+  const head = root.getByRole('button', { name: '4 Arbeitsschritte' });
+  const step = root.getByRole('button', { name: '4 Quellen im Web gelesen' });
+  const check = async (button, open) => {
+    assert.equal(await button.getAttribute('aria-expanded'), String(open));
+    const icon = button.locator('.chayns-activity__chevron');
+    const angle = await icon.evaluate(async (node) => {
+      await new Promise(globalThis.requestAnimationFrame);
+      const animations = node.getAnimations();
+      if (globalThis.matchMedia('(prefers-reduced-motion: reduce)').matches && animations.length)
+        throw new Error('Reduced motion must disable chevron transitions');
+      await Promise.all(animations.map((animation) => animation.finished));
+      const transform = globalThis.getComputedStyle(node).transform;
+      const matrix = new globalThis.DOMMatrixReadOnly(transform === 'none' ? undefined : transform);
+      return Math.round((Math.atan2(matrix.b, matrix.a) * 180) / Math.PI);
+    });
+    assert.ok(await icon.locator('.fa-chevron-right').count());
+    assert.equal(angle, open ? 90 : 0);
+  };
+  await check(head, false);
+  await head.press('Enter');
+  await check(head, true);
+  await check(step, false);
+  await step.press('Space');
+  await check(step, true);
+  await check(root.getByRole('button', { name: 'Daten ausgewertet' }), false);
+  await step.press('Enter');
+  await check(step, false);
+  await check(head, true);
+  await head.press('Space');
+  await check(head, false);
 }

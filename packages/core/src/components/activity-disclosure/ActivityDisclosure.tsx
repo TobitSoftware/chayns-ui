@@ -52,7 +52,7 @@ function Step({ action }: { action: ActivityAction }) {
         onClick={() => setOpen(!open)}
       >
         <span>{label}</span>
-        <Icon icon="fa-chevron-down" className="chayns-activity__chevron" />
+        <Icon icon="fa-chevron-right" className="chayns-activity__chevron" />
       </button>
       <Panel id={id} open={open}>
         <div className="chayns-activity__details">{details}</div>

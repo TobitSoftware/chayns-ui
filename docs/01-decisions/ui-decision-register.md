@@ -83,6 +83,7 @@ Das UI Decision Register ist die zentrale, kompakte Übersicht konkreter Entsche
 | ACTIVITY-003 | CORE | Chronologische Aktionen mit stabiler ID und lokalisiertem Text. Die Anwendung liefert den lokalisierten Abschlusstext. Der Verlauf öffnet unterhalb des Schalters. Keine Sterne im Abschluss. | CONFIRMED | Nutzerkorrektur, 2026-12-15 | [Entwurf](../03-components/activity-disclosure/design-review.md) |
 | ACTIVITY-005 | UI | Designerabgleich vom 15.12. ersetzt die bisherige Richtung und Typografie. Kopf in Caption, Chevron links, optionales durationLabel in Sekundärfarbe, Meta-Schritte darunter. ActivityStatus in Body Regular mit 1em-Sternen. | CONFIRMED | Nutzerkorrektur, 2026-12-15 | [Entwurf](../03-components/activity-disclosure/design-review.md) |
 | ACTIVITY-004 | CORE | Klare Trennung ohne Übergang. ActivityStatus erhält die aktuelle Aktion. ActivityDisclosure verlangt completedLabel. Zeitleiste unter dem Schalter, Punkte an der ersten Zeile. Optionales details pro Schritt nimmt frei komponierbaren React-Inhalt auf und öffnet unabhängig wie ein einzelnes Accordion. | CONFIRMED | Nutzerentscheidung, 2026-12-15 | [Vertrag](../03-components/activity-disclosure/activity-disclosure-specification.md) |
+| ACTIVITY-006 | CORE | Auch die einzelnen aufklappbaren Schritte verwenden den Chevron des Kopfes. Geschlossen zeigt er nach rechts, offen nach unten. Beim Schritt bleibt er hinter dem Text. | CONFIRMED | Nutzerauftrag, 2026-12-18 | Bewegung und Reduced Motion wie im Kopf. |
 
 ## Typewriter
 

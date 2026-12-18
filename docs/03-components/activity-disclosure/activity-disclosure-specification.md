@@ -58,7 +58,10 @@ auf --k12 Breite mit --k6 Abstand, Drehung von rechts nach unten.
 Zeitleiste darunter in --fs-meta, --k20 Zeilenhöhe und --text-2.
 Achse mittig unter dem Chevron, --k7 Punkte an der ersten Zeile in --accent
 (Fallback der Referenz), Verbindung mit 35 % Deckkraft. --k8 Zeilenabstand
-inklusive der vergrößerten Klickflächen. Detail-Chevrons bleiben rechts.
+inklusive der vergrößerten Klickflächen. Der Chevron eines Schritts bleibt
+rechts vom Text. Wie im Kopf nutzt er fa-chevron-right auf --k12 Breite
+in --k10 und dreht sich beim Öffnen um 90° nach unten (ACTIVITY-006).
+Schritte ohne Details haben keinen Chevron.
 Alle Schalter mindestens 24 CSS-Pixel, Umbruch auch in langen Wörtern.
 Globale Dichte. Kein Rahmen. Fokus über --focus-ring-size und --accent.
 Beide Ebenen nutzen die bisherige Chevron-Drehung mit --dur-spring und

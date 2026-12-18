@@ -68,7 +68,7 @@ function Example() {
   const [step, setStep] = useState(0);
   const current = actions[step];
   return (
-    <>
+    <div className="chayns-storybook-example-stack">
       {current ? (
         <ActivityStatus action={{ id: current.id, label: running[step]! }} />
       ) : (
@@ -82,7 +82,7 @@ function Example() {
       <Button variant="outline" onClick={() => setStep((step + 1) % (actions.length + 1))}>
         {!current ? 'Neu starten' : step === actions.length - 1 ? 'Abschließen' : 'Nächste Aktion'}
       </Button>
-    </>
+    </div>
   );
 }
 Example.displayName = 'Example';
