@@ -238,12 +238,18 @@ export type { MessageBoxProps, MessageBoxTone } from './components/message-box/M
 
 export { default as CalendarDatePicker } from './components/calendar-date-picker/CalendarDatePicker.js';
 export {
+  CalendarDatePickerModes,
+  CALENDAR_DATE_PICKER_MODES,
   CalendarWeekdays,
   CALENDAR_WEEKDAYS,
 } from './components/calendar-date-picker/CalendarDatePicker.types.js';
 export type {
   CalendarWeekday,
   CalendarDatePickerProps,
+  CalendarDatePickerMode,
+  CalendarDatePickerSingleProps,
+  CalendarDatePickerRangeProps,
+  CalendarDateRange,
   CalendarDatePickerLabels,
 } from './components/calendar-date-picker/CalendarDatePicker.types.js';
 

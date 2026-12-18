@@ -27,21 +27,49 @@ export interface CalendarDatePickerLabels {
   formatDate: (value: Date) => string;
 }
 
-export interface CalendarDatePickerProps extends Omit<
+export enum CalendarDatePickerModes {
+  Single = 'single',
+  Range = 'range',
+}
+
+export const CALENDAR_DATE_PICKER_MODES = ['single', 'range'] as const;
+export type CalendarDatePickerMode = (typeof CALENDAR_DATE_PICKER_MODES)[number];
+
+export interface CalendarDateRange {
+  start: Date;
+  /** Inclusive. Omitted while the user is choosing the second date. */
+  end?: Date;
+}
+
+interface CalendarDatePickerBaseProps extends Omit<
   ComponentPropsWithRef<'div'>,
   'role' | 'children' | 'onChange'
 > {
   'aria-label': string;
   firstWeekday: CalendarWeekday;
   today: Date;
-  value: Date | null;
   minDate?: Date;
   maxDate?: Date;
+  labels: CalendarDatePickerLabels;
+}
+
+export interface CalendarDatePickerSingleProps extends CalendarDatePickerBaseProps {
+  mode?: 'single';
+  value: Date | null;
   /**
    * Visual-only band for inclusive local dates, for example the week shown in a
    * time grid. It does not change selection or keyboard behaviour.
    */
   highlightedRange?: { start: Date; end: Date };
-  labels: CalendarDatePickerLabels;
   onChange: (value: Date) => void;
 }
+
+export interface CalendarDatePickerRangeProps extends CalendarDatePickerBaseProps {
+  mode: 'range';
+  value: CalendarDateRange | null;
+  onChange: (value: CalendarDateRange) => void;
+  highlightedRange?: never;
+  'aria-multiselectable'?: never;
+}
+
+export type CalendarDatePickerProps = CalendarDatePickerSingleProps | CalendarDatePickerRangeProps;

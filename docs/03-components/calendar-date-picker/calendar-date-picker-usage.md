@@ -1,8 +1,8 @@
 ## Einsatz
 
-CalendarDatePicker wählt ein Datum im sichtbaren Monatsraster. Die Anwendung
-liefert den Wochenbeginn, lokale Beschriftungen, den heutigen Tag und das
-ausgewählte Datum. Für Uhrzeit und die Wheel-Ansicht verwende DateTimePicker.
+CalendarDatePicker wählt ein Datum oder einen Zeitraum im Monatsraster. Die Anwendung
+liefert den Wochenbeginn, lokale Beschriftungen, den heutigen Tag und die
+aktuelle Auswahl. Für Uhrzeit und die Wheel-Ansicht verwende DateTimePicker.
 
 ## Nicht geeignet
 
@@ -45,7 +45,53 @@ const day = new Intl.DateTimeFormat('de-DE', { dateStyle: 'full' });
 />;
 ```
 
+### Zeitraum auswählen
+
+Mit `mode="range"` (oder `CalendarDatePickerModes.Range`) erhält die Anwendung
+beim ersten Klick `{ start }`. Ein früherer Tag ersetzt den Start. Derselbe
+oder ein späterer Tag ergänzt das inklusive Ende. Danach beginnt ein Klick
+einen neuen Zeitraum. Mit `value={null}` setzt du die Auswahl zurück.
+Übernimm auch den Zwischenstand in den State. Wenn du einen vollständigen
+Zeitraum benötigst, prüfe `range?.end` vor der Weiterverarbeitung.
+
+```tsx
+import { useState } from 'react';
+import '@chayns-ui/core/calendar-date-picker.css';
+import {
+  CalendarDatePicker,
+  CalendarWeekdays,
+  type CalendarDatePickerLabels,
+  type CalendarDateRange,
+} from '@chayns-ui/core';
+
+function Zeitraum({ labels }: { labels: CalendarDatePickerLabels }) {
+  const [range, setRange] = useState<CalendarDateRange | null>(null);
+  return (
+    <CalendarDatePicker
+      aria-label="Zeitraum auswählen"
+      mode="range"
+      firstWeekday={CalendarWeekdays.Monday}
+      today={new Date()}
+      value={range}
+      onChange={setRange}
+      labels={labels}
+    />
+  );
+}
+```
+
+Die Pfeiltasten bewegen nur den Fokus. Enter oder Leertaste wählt den Tag.
+Du kannst während der Auswahl den Monat oder das Jahr wechseln.
+`minDate` und `maxDate` begrenzen beide Endpunkte einschließlich.
+Alle Daten beziehen sich auf lokale Kalendertage.
+
+[Zeitraum über den Jahreswechsel ausprobieren](?path=/story/core-calendardatepicker--range-selection)
+
 ## Besonderheiten
+
+Ohne `mode` wählst du weiterhin ein einzelnes Datum. In diesem Modus kannst
+du mit `highlightedRange` eine Woche farblich hinterlegen. Diese Markierung
+ändert die Auswahl nicht.
 
 Das Raster läuft inline. Die Anwendung liefert formatierte Texte und lokale Kalendergrenzen.
 

@@ -17,6 +17,7 @@ import {
 const CalendarDatePicker = forwardRef<HTMLDivElement, CalendarDatePickerProps>(
   function CalendarDatePicker(
     {
+      mode,
       value,
       today,
       labels,
@@ -31,17 +32,22 @@ const CalendarDatePicker = forwardRef<HTMLDivElement, CalendarDatePickerProps>(
     },
     ref,
   ) {
+    const start = mode === 'range' ? value?.start : value;
+    const end = mode === 'range' ? value?.end : undefined;
     const min = minDate ? civilDate(minDate).getTime() : -Infinity;
     const max = maxDate ? civilDate(maxDate).getTime() : Infinity;
-    const [cursor, setCursor] = useState(() => civilDate(value ?? today));
+    const [cursor, setCursor] = useState(() => civilDate(start ?? today));
     const monthDate = clampCalendarDate(cursor, min, max);
     const activeTime = monthDate.getTime();
     const first = civilDate(monthDate, monthDate.getFullYear(), monthDate.getMonth(), 1);
     const firstCell = changeDay(first, -weekdayOffset(first, firstWeekday));
-    const selectedTime = value ? civilDate(value).getTime() : undefined;
+    const selectedTime = start ? civilDate(start).getTime() : NaN;
+    const endTime = end ? civilDate(end).getTime() : NaN;
     const todayTime = civilDate(today).getTime();
-    const rangeStart = highlightedRange ? civilDate(highlightedRange.start).getTime() : NaN;
-    const rangeEnd = highlightedRange ? civilDate(highlightedRange.end).getTime() : NaN;
+    const rangeStart = highlightedRange
+      ? civilDate(highlightedRange.start).getTime()
+      : selectedTime;
+    const rangeEnd = highlightedRange ? civilDate(highlightedRange.end).getTime() : endTime;
     const dayRef = useRef<HTMLButtonElement>(null);
     const focusOnCommit = useRef(false);
 
@@ -50,6 +56,20 @@ const CalendarDatePicker = forwardRef<HTMLDivElement, CalendarDatePickerProps>(
       focusOnCommit.current = false;
       dayRef.current?.focus();
     }, [activeTime]);
+
+    function selectDay(date: Date) {
+      setCursor(date);
+      if (mode !== 'range') {
+        onChange(new Date(date));
+        return;
+      }
+
+      if (start && !end && selectedTime >= min && selectedTime <= date.getTime()) {
+        onChange({ start: new Date(selectedTime), end: new Date(date) });
+      } else {
+        onChange({ start: new Date(date) });
+      }
+    }
 
     function handleKeyboard(event: KeyboardEvent<HTMLDivElement>) {
       onKeyDown?.(event);
@@ -70,7 +90,13 @@ const CalendarDatePicker = forwardRef<HTMLDivElement, CalendarDatePickerProps>(
       <div className="chayns-calendar-date-picker">
         <div className="chayns-calendar-date-picker__summary" data-empty={!value || undefined}>
           <Icon icon="fa-calendar" interactive={false} />
-          <span>{value ? labels.formatDate(value) : labels.placeholder}</span>
+          <span
+            aria-live={mode === 'range' ? 'polite' : undefined}
+            aria-atomic={mode === 'range' || undefined}
+          >
+            {start ? labels.formatDate(start) : labels.placeholder}
+            {end && ` – ${labels.formatDate(end)}`}
+          </span>
         </div>
         <div className="chayns-calendar-date-picker__panel">
           <div className="chayns-calendar-date-picker__toolbar">
@@ -99,6 +125,7 @@ const CalendarDatePicker = forwardRef<HTMLDivElement, CalendarDatePickerProps>(
             className={['chayns-calendar-date-picker__grid', className].filter(Boolean).join(' ')}
             ref={ref}
             role="grid"
+            aria-multiselectable={mode === 'range' ? true : gridProps['aria-multiselectable']}
             tabIndex={gridProps.tabIndex ?? -1}
             onKeyDown={handleKeyboard}
           >
@@ -134,13 +161,13 @@ const CalendarDatePicker = forwardRef<HTMLDivElement, CalendarDatePickerProps>(
                         </div>
                       );
 
-                    const selected = time === selectedTime;
+                    const selected = time === selectedTime || time === endTime;
                     return (
                       <div
                         className="chayns-calendar-date-picker__cell"
                         key={day}
                         role="gridcell"
-                        aria-selected={selected}
+                        aria-selected={selected || (mode === 'range' && inRange)}
                         {...range}
                       >
                         <button
@@ -151,10 +178,7 @@ const CalendarDatePicker = forwardRef<HTMLDivElement, CalendarDatePickerProps>(
                           disabled={time < min || time > max}
                           ref={time === activeTime ? dayRef : undefined}
                           tabIndex={time === activeTime ? 0 : -1}
-                          onClick={() => {
-                            setCursor(date);
-                            onChange(new Date(time));
-                          }}
+                          onClick={() => selectDay(date)}
                         >
                           {date.getDate()}
                         </button>

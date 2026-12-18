@@ -5,12 +5,15 @@ import { expect, userEvent, within } from 'storybook/test';
 
 import CalendarDatePicker from '../src/components/calendar-date-picker/CalendarDatePicker.js';
 import { CalendarWeekdays } from '../src/components/calendar-date-picker/CalendarDatePicker.types.js';
-import type { CalendarDatePickerProps } from '../src/components/calendar-date-picker/CalendarDatePicker.types.js';
+import type {
+  CalendarDatePickerSingleProps,
+  CalendarDatePickerRangeProps,
+} from '../src/components/calendar-date-picker/CalendarDatePicker.types.js';
 
 const month = new Intl.DateTimeFormat('de-DE', { month: 'long', year: 'numeric' });
 const date = new Intl.DateTimeFormat('de-DE', { dateStyle: 'full' });
 
-function ControlledCalendar(args: CalendarDatePickerProps) {
+function ControlledCalendar(args: CalendarDatePickerSingleProps) {
   const [value, setValue] = useState(args.value);
   return (
     <div style={{ maxInlineSize: 400 }}>
@@ -48,7 +51,8 @@ const meta = {
       placeholder: 'Kein Datum gewählt',
     },
   },
-  render: ControlledCalendar,
+  render: (args) =>
+    args.mode === 'range' ? <RangeCalendar {...args} /> : <ControlledCalendar {...args} />,
 } satisfies Meta<typeof CalendarDatePicker>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -86,5 +90,34 @@ export const WeekRange: Story = {
     await expect(monday.closest('[role=gridcell]')).toHaveAttribute('data-range-start');
     const sunday = canvas.getByRole('button', { name: /20. Dezember 2026/ });
     await expect(sunday.closest('[role=gridcell]')).toHaveAttribute('data-range-end');
+  },
+};
+
+function RangeCalendar(args: CalendarDatePickerRangeProps) {
+  const [value, setValue] = useState(args.value);
+  return (
+    <div style={{ maxInlineSize: 400 }}>
+      <CalendarDatePicker
+        {...args}
+        mode="range"
+        value={value}
+        onChange={(next) => {
+          setValue(next);
+          args.onChange(next);
+        }}
+      />
+    </div>
+  );
+}
+RangeCalendar.displayName = 'RangeCalendar';
+
+export const RangeSelection: Story = {
+  args: {
+    mode: 'range',
+    'aria-label': 'Zeitraum auswählen',
+    today: new Date(2026, 11, 30),
+    minDate: new Date(2026, 11, 28),
+    maxDate: new Date(2027, 0, 5),
+    value: null,
   },
 };

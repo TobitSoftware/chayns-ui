@@ -99,6 +99,7 @@ export async function verifyNativeControls(page, origin) {
 
   await verifyContextMenuScroll(page, story);
   await verifyContextMenuAlignment(page, story);
+  await verifyCalendarRange(page, story);
 
   await story('core-commandpalette--search-results');
   const paletteTrigger = page.getByRole('button', { name: 'Befehlspalette öffnen' });
@@ -484,4 +485,65 @@ async function verifyContextMenuAlignment(page, story) {
   }
   await check('top-left', '0px', '0px', 'bottom', 'left', true);
   await check('bottom-right', 'calc(100vw - 48px)', 'calc(100vh - 48px)', 'top', 'right');
+}
+
+async function verifyCalendarRange(page, story) {
+  await story('core-calendardatepicker--week-range');
+  const grid = page.getByRole('grid');
+  const selected = grid.locator('[aria-selected="true"]');
+  await grid.waitFor();
+  assert.equal(await grid.locator('[data-in-range]').count(), 7);
+  assert.equal(await selected.count(), 1);
+  assert.equal(await grid.getAttribute('aria-multiselectable'), null);
+
+  const viewport = page.viewportSize();
+  try {
+    await page.setViewportSize({ width: 320, height: 720 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await story('core-calendardatepicker--range-selection');
+    const summary = page.locator('.chayns-calendar-date-picker__summary [aria-live="polite"]');
+    const day = (number) =>
+      grid.getByText(String(number), { exact: true }).and(grid.locator('button'));
+    const dates = () => selected.allTextContents();
+    assert.equal(await grid.getAttribute('aria-multiselectable'), 'true');
+    assert.equal(await grid.getAttribute('mode'), null);
+    assert.equal(await summary.innerText(), 'Kein Datum gewählt');
+    assert.equal(await day(27).isDisabled(), true);
+    await day(30).click();
+    assert.deepEqual(await dates(), ['30']);
+    await day(28).click();
+    assert.deepEqual(await dates(), ['28']);
+    assert.equal(await grid.locator('[data-in-range]').count(), 0);
+    await day(28).click();
+    assert.equal(await grid.locator('[data-range-start][data-range-end]').count(), 1);
+    assert.deepEqual(await dates(), ['28']);
+    await day(29).click();
+    assert.deepEqual(await dates(), ['29']);
+    await day(31).focus();
+    await page.keyboard.press('Enter');
+    assert.deepEqual(await dates(), ['29', '30', '31']);
+    assert.equal(await grid.locator('[data-selected]').count(), 2);
+    await page.keyboard.press('Space');
+    assert.deepEqual(await dates(), ['31']);
+    const start = await summary.textContent();
+    assert.match(start, /31\. Dezember 2026/);
+    await page.keyboard.press('ArrowRight');
+    assert.equal(await grid.locator('button:focus').innerText(), '1');
+    assert.equal(await summary.textContent(), start);
+    assert.equal(await day(6).isDisabled(), true);
+    await page.keyboard.press('ArrowDown');
+    assert.equal(await grid.locator('button:focus').innerText(), '5');
+    await page.keyboard.press('Space');
+    assert.deepEqual(await dates(), ['1', '2', '3', '4', '5']);
+    assert.match(await summary.textContent(), /31\. Dezember 2026 – .*5\. Januar 2027/);
+    assert.equal(await grid.locator('button[tabindex="0"]').count(), 1);
+    assert.equal(await grid.locator('[data-outside] button').count(), 0);
+    assert.ok(await summary.evaluate((node) => node.scrollWidth <= node.clientWidth));
+    await page.getByRole('button', { name: 'Vorheriger Monat' }).click();
+    assert.deepEqual(await dates(), ['31']);
+    assert.equal(await grid.locator('[data-range-start] [data-selected]').count(), 1);
+  } finally {
+    await page.setViewportSize(viewport);
+    await page.emulateMedia({ reducedMotion: null });
+  }
 }

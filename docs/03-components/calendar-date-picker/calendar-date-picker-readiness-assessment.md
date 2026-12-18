@@ -13,3 +13,13 @@ bounds. No blocking design review for this inline scope.
 `#/muster/kalender` `.calw-strip`, checked 2026-12-14. Storybook `WeekRange`
 covers it. Week numbers, markers, holiday tone and outside-month selection stay
 BLOCKED by CAL-012.
+
+## CAL-016 · READY · 2026-12-18
+
+The requested interval behavior follows the CalendarType.Interval selection
+branch in chayns-components. Reuse the Bodywork #picker states checked on
+2026-12-03 and the #/muster/kalender .calw-strip mapping checked on 2026-12-14.
+The specification fixes selection, summary, naming, keyboard, bounds, native
+props and motion. RangeSelection, WeekRange and DateSelection cover these
+contracts in Chromium and WebKit. CAL-012 remains outside scope. No pending
+design review for the interval itself.
