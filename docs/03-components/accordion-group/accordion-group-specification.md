@@ -50,11 +50,17 @@ This component shares its confirmed API, native/ref, token, accessibility and ac
 contract with [accordion specification](../accordion/accordion-specification.md).
 Read that normative specification before implementation.
 
-## Content composition — 2026-10-07
+## Content composition · ACC-017 · 2026-12-18
 
-Ordinary child content uses one explicit Accordion.Content for its confirmed inset.
-A direct nested group stays flush. To align a nested group with ordinary content
-up to the third level, compose it inside Accordion.Content (ACC-014). Use the
-existing panel inset, including when lists and ordinary content share the block. Mixed ordinary content has its own Content beside those structures.
-The [Accordion specification](../accordion/accordion-specification.md) defines the
-user-confirmed spacing correction, native panel owner and Bodywork exception.
+Use one `Accordion.Content` for the parent's ordinary content and nested groups.
+Every nested group frame aligns with the ordinary content inset, including
+existing direct nesting and panels with Leading. Apply the existing inset once
+per panel at each level. Lists and ordinary content can share the same block.
+
+## Multiple groups on one page · ACC-018 · 2026-12-18
+
+Bodywork Settings (`#settings`, `.set-group-title`) places a heading outside
+each frame with k16 above and k8 below, uppercase fs-caption, weight 500,
+1.2px letter spacing. Use text-3 for readable caption contrast in the examples
+because muted (#7f7f7f) falls below 4.5:1 on white. The page owns this layout.
+No global sibling margins or changes to group membership or exclusivity.

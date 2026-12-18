@@ -154,12 +154,14 @@ function AccountPanelExample() {
     <Popup interactiveContent open={open} onOpenChange={setOpen}>
       <Popup.Trigger className="chayns-button chayns-button--outline">Marketing</Popup.Trigger>
       <Popup.Content aria-label="Konto und Nutzung">
-        <Accordion title="Workspace">
-          <Accordion.Content>Marketing</Accordion.Content>
-        </Accordion>
-        <Accordion title="Server">
-          <Accordion.Content>Studio Nord</Accordion.Content>
-        </Accordion>
+        <div className="chayns-storybook-example-stack">
+          <Accordion title="Workspace">
+            <Accordion.Content>Marketing</Accordion.Content>
+          </Accordion>
+          <Accordion title="Server">
+            <Accordion.Content>Studio Nord</Accordion.Content>
+          </Accordion>
+        </div>
         <hr />
         <strong>Nutzung</strong>
         <Progress label="Du" value={25} />
@@ -185,7 +187,16 @@ export const AccountPanel: Story = {
     await userEvent.click(trigger);
     const panel = within(within(document.body).getByRole('dialog', { name: 'Konto und Nutzung' }));
     await expect(panel.getAllByRole('separator')).toHaveLength(3);
-    await expect(panel.getByRole('button', { name: 'Workspace' })).toHaveFocus();
+    const workspace = panel.getByRole('button', { name: 'Workspace' });
+    const server = panel.getByRole('button', { name: 'Server' });
+    const gap =
+      server.closest('.chayns-accordion')!.getBoundingClientRect().top -
+      workspace.closest('.chayns-accordion')!.getBoundingClientRect().bottom;
+    await expect(gap).toBeCloseTo(
+      10 * Number(getComputedStyle(workspace).getPropertyValue('--sf')),
+      1,
+    );
+    await expect(workspace).toHaveFocus();
     await userEvent.keyboard('{Enter}');
     await userEvent.tab();
     await expect(panel.getByRole('button', { name: 'Server' })).toHaveFocus();

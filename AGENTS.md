@@ -261,7 +261,18 @@ Es werden drei Darstellungen unterschieden (Quelle: DesignSystem, korrigierte Fa
 * Grouped Accordion: mehrere Items in einer `AccordionGroup`; ein gemeinsamer Rahmen (Radius 12),
   Items durch Trennlinien getrennt, gegenseitig exklusiv (nur eines offen).
 * Wrapped Accordion: ein Accordion, das innerhalb des Inhalts eines anderen Accordion liegt;
-  eingerückt, Radius 10, kompaktere Abstände.
+  immer auf die Inhaltskante des Elternpanels eingerückt, Radius 10, kompaktere Abstände.
+  Das gilt auch für den Rahmen verschachtelter AccordionGroups. Normaler Inhalt und
+  verschachtelte Aufklapper gehören gemeinsam in `Accordion.Content`. Direkte
+  Verschachtelung übernimmt denselben Einzug automatisch. Die Inhaltskante liegt
+  am Anfang des Leading-Slots (ohne Leading am Titel). Ein Icon oder Avatar
+  vergrößert den Einzug nie, auch bei mehreren Ebenen (ACC-019).
+
+Bei mehreren AccordionGroups auf einer Seite setzt das Layout vor jede Gruppe
+eine Überschrift mit `--k16` davor und `--k8` darunter. Innerhalb der Gruppe
+bleiben die Items verbunden. Ein Stapel unabhängiger Accordions verwendet
+`--k10`. Wrapped-Abschnitte folgen auf Inhalt mit `--k12` Abstand und haben
+untereinander `--k8` Abstand (ACC-018).
 
 Wrapped ist keine eigene Komponente und keine explizite Prop. Ein Accordion erkennt automatisch
 über React-Context, dass es innerhalb eines anderen Accordion gerendert wird, und stellt sich dann

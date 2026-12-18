@@ -148,7 +148,7 @@ Each Accordion renders one root `div`, one native header `button`, and one panel
 
 ## Composition — Required
 
-Accordion composes `Accordion.Head` and `Accordion.Content`. The `list` appearance uses the Bodywork two-line row geometry: `k12/k16` header padding, a `k38` leading area, `fs-meta` subtitle and a panel inset that remains fixed at the chevron/leading column regardless of the leading content. The subtitle uses `--text-3` rather than Bodywork's `--muted` value because the latter does not meet the confirmed WCAG 2.2 AA threshold at this size. Nesting is achieved by rendering another Accordion directly under the outer Accordion, beside any ordinary `Accordion.Content`; the inner Accordion reads an incremented nesting depth from context and renders Wrapped. AccordionGroup composes Accordion children and shares exclusive open state via context.
+Accordion composes `Accordion.Head` and `Accordion.Content`. The `list` appearance uses the Bodywork two-line row geometry: `k12/k16` header padding, a `k38` leading area, `fs-meta` subtitle and a panel inset that remains fixed at the chevron/leading column regardless of the leading content. The subtitle uses `--text-3` rather than Bodywork's `--muted` value because the latter does not meet the confirmed WCAG 2.2 AA threshold at this size. Nest Accordions inside the parent's `Accordion.Content` alongside ordinary content. The inner Accordion reads an incremented depth from context, renders Wrapped and aligns with the parent content inset. AccordionGroup composes Accordion children and shares exclusive open state via context.
 
 ## Context Dependencies — Required
 
@@ -242,7 +242,7 @@ Accordion fills its container's inline size. The title flexes and can shrink (`m
 
 ## Container Interaction — Conditional
 
-Standalone accordions do not own external spacing between siblings — the container owns stacking spacing. Grouped items are joined by the group's shared surface and internal separators. Wrapped accordions are composed directly in the containing panel, without an extra content-padding wrapper (user correction, 2026-10-07).
+Standalone accordions do not own external spacing between siblings — the container owns stacking spacing. Grouped items are joined by the group's shared surface and internal separators. A Wrapped accordion or nested group shares the parent panel's inline content inset. Each subsequent level uses its own parent's inset (ACC-017).
 
 ## Loading and Async Contract — Required
 
@@ -277,7 +277,7 @@ Consumers may add `className` and `id`. They must not defeat the disclosure acce
 
 ## Do / Don't — Recommended
 
-- Do nest an Accordion in content to get Wrapped automatically.
+- Put nested Accordions and AccordionGroups inside the parent's single `Accordion.Content` with its ordinary content. The component applies the content inset at each level, including when Leading is present.
 - Don't build a separate wrapped component or pass a wrapped flag.
 
 ## Test Contract — Required
@@ -354,50 +354,30 @@ props, token geometry, native events and focus ownership remain unchanged. The
 [icon rule review](../icon-rule-review-2026-10-06.md) records owner-specific findings
 and consumer-content boundaries.
 
-## Explicit content spacing — 2026-10-07
+## Content spacing and Wrapped placement · ACC-017 · 2026-12-18
 
-Confirmed user scope: the named “ListItem” means `AccordionAppearances.List`, not
-the independent `List.Item` row. Ordinary content MUST use one explicit direct
-`Accordion.Content`; it provides the existing appearance-/density-specific content
-padding and typography. Direct children without Content retain the labelled,
-collapsible panel but receive no implicit content padding. This replaces the old
-automatic padding of arbitrary `children`; consumers add Content around ordinary
-text/controls to keep their existing appearance. No new public props or parts.
+Place ordinary content and any nested Accordion or AccordionGroup together in
+the parent's single `Accordion.Content`. The outer edge of each Wrapped
+Accordion or group frame always aligns with the ordinary content of the same
+panel. Use the existing appearance- and density-specific inline content inset,
+independent of the Leading slot. Apply the inset once per panel at
+each level. Lists and text may appear between nested sections.
 
-The default placement for a nested Accordion, AccordionGroup or List is directly
-beside Content. ACC-014 also allows a group to use the Content inset. In mixed content, use the
-single Content for ordinary text/controls and place nested structures beside it.
-The panel includes both; siblings must never be silently dropped. Header parts
-are excluded from panel content. In the reverse composition, Accordions/Groups
-belong directly below `List.Item`, outside `List.Item.Action`/Body: interactive
-disclosure controls are not nested inside another button/link or a text span.
+Existing directly nested accordions and groups receive the same horizontal
+inset automatically, including inside neutral layout wrappers. A standalone
+List placed directly in a panel retains its existing panel placement. In the
+reverse composition, Accordion and AccordionGroup belong directly below
+`List.Item`, outside its interactive Action and text Parts.
 
-Accordion.Content keeps its existing native panel props/ref target, region ID,
-label and collapse/focus semantics. There is still exactly one region per Accordion.
-Only the explicit Content's own children get the private padded wrapper; sibling
-structures share the same panel and depth/group reset, without extra padding.
-Automatic Wrapped recognition, independent nested groups, keyboard/disabled states
-and Reduced Motion stay unchanged. One explicit Content owns the panel's props;
-multiple sibling Content owners are outside the documented contract.
+`Accordion.Content` owns the native panel props and ref, region ID, label and
+collapse semantics. Sibling content remains in the same region and shares the
+same depth and group reset. Header parts keep their separate header placement.
+Grouping remains independent of nesting.
 
-Bodywork disclosure and list appearances, spacing tokens and Wrapped state were
-rechecked 2026-10-07. Bodywork's example wraps nested structures in the parent inset;
-the explicit user exception supersedes that placement for chayns UI. Existing
-`--k*`, type, radius, focus and motion tokens are retained; no geometry is invented.
-Stories: Standalone, DefaultOpen, Grouped, Wrapped, List, NestedGroup. Acceptance:
-ordinary Content has its confirmed inset; direct nested structures do not receive
-it; mixed siblings survive; a compound Head never appears in the panel; native
-Content refs/props and single-region ARIA ownership remain valid.
-
-
-## Optional nested-group inset · ACC-014 · 2026-12-17
-
-A direct nested group retains the flush composition. Put a group inside
-the existing Accordion.Content to align its outer frame with ordinary
-content. Lists and other content may appear before, between, or after
-these groups. Each panel uses only its own existing content inset, including
-the Leading slot where applicable. Groups keep independent exclusive state.
-Verify both compositions through three levels, including keyboard navigation.
+Bodywork's inspected example places nested structures in the parent inset.
+ACC-017 restores this requirement for both standalone Wrapped items and group
+frames. The Wrapped, NestedGroup and InsetGroupWithFields stories verify the
+content edges through level three, including Leading and keyboard navigation.
 
 ## Motion continuity · ACC-015/016 · 2026-12-17
 
@@ -418,3 +398,35 @@ the existing disclosure duration and easing.
 Reduced Motion applies the final height and chevron immediately. Verify
 header and scroll positions through discrete load, reversal, nested
 opening and a group switch at the lower end of a scroll container.
+
+## Composition spacing · ACC-018 · 2026-12-18
+
+Checked [Bodywork](https://tappqa.tobit.com/Bodywork/Designsystem/) sections
+`#accordions` and `#settings`, `tobit-ds.css` and `site.css`. The example
+container owns the standalone stack (`.ds-stack`, k10). In a panel use
+`.acc-sublist` spacing after preceding content (k12) and between adjacent
+Wrapped frames (k8). A first child needs no introductory gap. Keep grouped
+items joined. Only the expanded header receives open emphasis, including
+when a closed item has an open ancestor. The existing ACC-007 radii and
+documented open weights remain in force.
+
+For the search example use the search panel bottom inset (k10), result rows
+with k8 vertical padding, text-2 and a border-soft divider between results.
+The application owns the result list. The header search and keyboard contract
+remain unchanged. Preserve ACC-013/015/016 motion independently of Bodywork.
+
+At narrow widths, constrain the panel grid to the available inline size.
+Long labels and text may wrap within the remaining space. Keyboard traversal
+must keep both content insets and the header chevron visible without scrolling
+the frame horizontally. Leading icons inherit the header text color.
+
+## Leading alignment · ACC-019 · 2026-12-18
+
+The Bodywork `#accordions` examples and `tobit-ds.css` use a fixed start
+edge after the chevron. The list example includes an optional avatar.
+`.acc-content` uses k16 + k16 + k12 and `.acc-content--sub` uses
+k12 + k14 + k10. The end insets are k16 and k12 respectively.
+This applies to both `leading` and `Accordion.Head.Leading`, with or without
+an image. Measure to the start of the slot, even if its glyph is centered.
+The header text moves when Leading is present. The content, fields, nested
+frames and subsequent levels retain their normal position.

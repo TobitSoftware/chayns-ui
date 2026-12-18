@@ -1,0 +1,33 @@
+.chayns-storybook-accordion-title {
+  margin: var(--k16) 0 var(--k8);
+  color: var(--text-3);
+  font-size: var(--fs-caption);
+  font-weight: 500;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.chayns-storybook-accordion-sublist {
+  margin-block-start: var(--k12);
+}
+
+.chayns-storybook-accordion-direct {
+  display: grid;
+  gap: var(--k8);
+  padding-block-end: var(--k15);
+}
+
+.chayns-storybook-accordion-results {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text-2);
+}
+
+.chayns-storybook-accordion-results > li {
+  padding-block: var(--k8);
+}
+
+.chayns-storybook-accordion-results > li + li {
+  border-block-start: 1px solid var(--border-soft);
+}

@@ -34,10 +34,20 @@ import { Accordion, AccordionGroup } from '@chayns-ui/core';
 
 ## Besonderheiten
 
-Eine direkt verschachtelte AccordionGroup bleibt bündig. Für eine eingerückte
-Untergruppe die Gruppe innerhalb von `Accordion.Content` platzieren. Die
-Gruppe folgt der Inhaltskante auch mit Leading, Listen und gewöhnlichem
-Inhalt. Das Muster lässt sich bis Ebene drei wiederholen.
+Bei mehreren Gruppen auf einer Seite erhält jede Gruppe eine eigene Überschrift
+außerhalb des Rahmens. Das Seitenlayout setzt vor dem Titel `var(--k16)` und
+zwischen Titel und Rahmen `var(--k8)`. Titel in Versalien mit `--fs-caption`,
+Schriftgewicht 500 und 1,2 px Zeichenabstand setzen. Innerhalb einer Gruppe
+bleiben die Einträge durch eine Linie getrennt. Siehe
+[Beispiel mit zwei Gruppen](?path=/story/core-accordion--changing-content).
+
+Platziere verschachtelte Gruppen in `Accordion.Content` des Elternpanels
+gemeinsam mit dessen gewöhnlichem Inhalt. Der Gruppenrahmen fluchtet immer
+mit dessen Inhaltskante, auch bei Leading, bei Listen zwischen Inhaltsblöcken
+und bei bestehender direkter Verschachtelung. Jede Ebene übernimmt den Einzug
+ihres eigenen Elternpanels. Bei einem Icon oder Avatar beginnt der
+Gruppenrahmen unter dessen Slot. Die Breite des Slots und der Abstand zum
+Titel kommen nicht zum Einzug hinzu.
 
 ```tsx
 import '@chayns-ui/core/accordion.css';
@@ -45,12 +55,14 @@ import { Accordion, AccordionGroup } from '@chayns-ui/core';
 
 <Accordion title="Konto">
   <Accordion.Content>
-    <p>Einstellungen für das Konto</p>
-    <AccordionGroup>
-      <Accordion title="Benachrichtigungen">
-        <Accordion.Content>E-Mail-Einstellungen</Accordion.Content>
-      </Accordion>
-    </AccordionGroup>
+    <div>Einstellungen für das Konto</div>
+    <div style={{ marginBlockStart: 'var(--k12)' }}>
+      <AccordionGroup>
+        <Accordion title="Benachrichtigungen">
+          <Accordion.Content>E-Mail-Einstellungen</Accordion.Content>
+        </Accordion>
+      </AccordionGroup>
+    </div>
   </Accordion.Content>
 </Accordion>
 ```

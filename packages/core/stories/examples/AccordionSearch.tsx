@@ -24,13 +24,13 @@ export default function AccordionSearch() {
       </Accordion.Head>
       <Accordion.Content>
         {matchingNames.length ? (
-          <ul>
+          <ul className="chayns-storybook-accordion-results">
             {matchingNames.map((name) => (
               <li key={name}>{name}</li>
             ))}
           </ul>
         ) : (
-          <p>Keine passenden Teammitglieder gefunden.</p>
+          <div>Keine passenden Teammitglieder gefunden.</div>
         )}
       </Accordion.Content>
     </Accordion>

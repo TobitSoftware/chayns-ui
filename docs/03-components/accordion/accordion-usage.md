@@ -29,7 +29,36 @@ import { Accordion } from '@chayns-ui/core';
 </Accordion>;
 ```
 
-Ausnahme: Verschachtelte Accordions, AccordionGroups und Listen direkt einsetzen, ohne zusätzliches `Accordion.Content` darum. Bei gemischtem Inhalt stehen diese Strukturen neben dem Content-Part für Text/Controls. Umgekehrt stehen Accordions/Groups direkt unter `List.Item`, außerhalb dessen Action und Text-Parts. So kommt keine zusätzliche Inhaltseinrückung hinzu; das semantische Panel bleibt erhalten.
+Verschachtelte Accordions und AccordionGroups gehören zusammen mit Texten und
+Controls in dasselbe `Accordion.Content` des Elternpanels. Ihre Außenkante
+fluchtet immer mit dessen normalem Inhalt. Den Einzug übernimmt die Komponente
+auf jeder Ebene, auch mit Leading und bei bestehender direkter Verschachtelung.
+Das umgebende Layout lässt nach vorangehendem Inhalt `var(--k12)` Platz
+und trennt benachbarte Wrapped-Rahmen mit `var(--k8)`. Beginnt das Panel direkt
+mit der Untergruppe, entfällt der obere Abstand. Für unabhängige Accordions
+auf der obersten Ebene gilt im Stapel `gap: var(--k10)`.
+Die Inhaltskante beginnt direkt unter dem Anfang des Leading-Slots. Ohne
+Leading liegt dort der Titel. Icons oder Avatare im Kopf ändern den Einzug
+nie. Die Komponente berücksichtigt das auf jeder Ebene automatisch.
+Listen können zwischen den Inhaltsblöcken stehen. Direkt platzierte Listen
+behalten ihre bisherige Position. Innerhalb von `List.Item` stehen Accordions
+und Gruppen außerhalb der Action und der Text-Parts.
+
+```tsx
+import '@chayns-ui/core/accordion.css';
+import { Accordion } from '@chayns-ui/core';
+
+<Accordion title="Erweiterte Einstellungen">
+  <Accordion.Content>
+    <div>Passe hier grundlegende Optionen an.</div>
+    <div style={{ marginBlockStart: 'var(--k12)' }}>
+      <Accordion title="Benachrichtigungen">
+        <Accordion.Content>Lege fest, worüber du informiert werden möchtest.</Accordion.Content>
+      </Accordion>
+    </div>
+  </Accordion.Content>
+</Accordion>;
+```
 
 ## Besonderheiten
 

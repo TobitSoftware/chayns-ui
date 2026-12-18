@@ -3,6 +3,27 @@ import assert from 'node:assert/strict';
 export async function verifyAccordionMotion(context, origin, browserName) {
   const page = await context.newPage();
   try {
+    // A wide grid track can scroll the entire accordion sideways when focus
+    // enters a nested header. Check the actual frames at the largest density.
+    await page.setViewportSize({ width: 320, height: 820 });
+    await page.goto(
+      `${origin}/iframe.html?id=core-accordion--inset-group-with-fields&viewMode=story&globals=density:l`,
+    );
+    await page.locator('html.theme-density-l #level-three-header').waitFor();
+    await page.evaluate(() => globalThis.document.fonts.ready);
+    await page.locator('#level-three-header').focus();
+    const overflow = await page
+      .locator('.chayns-accordion, .chayns-accordion__title, .chayns-accordion__content')
+      .evaluateAll((nodes) =>
+        nodes
+          .filter(
+            (node) =>
+              node.clientWidth && (node.scrollLeft || node.scrollWidth > node.clientWidth + 1),
+          )
+          .map((node) => node.className),
+      );
+    assert.deepEqual(overflow, [], `${browserName}: nested accordion inline overflow`);
+
     await page.setViewportSize({ width: 360, height: 720 });
     for (const reducedMotion of ['no-preference', 'reduce']) {
       await page.emulateMedia({ reducedMotion });
@@ -18,6 +39,8 @@ export async function verifyAccordionMotion(context, origin, browserName) {
           const nextHeader = element('second-header');
           const chevron = header.querySelector('.chayns-accordion__chevron');
           const scroller = element('scroll');
+          const [group, independentGroup] = scroller.querySelectorAll('.chayns-accordion-group');
+          const title = independentGroup.previousElementSibling;
           const frame = () => new Promise(globalThis.requestAnimationFrame);
           const height = (node) => node.getBoundingClientRect().height;
           const active = (node) =>
@@ -29,8 +52,11 @@ export async function verifyAccordionMotion(context, origin, browserName) {
             const icon = active(chevron);
             if (panel && !timeline.has(panel))
               timeline.set(panel, [duration(panel), duration(icon)]);
+            const titleBounds = title.getBoundingClientRect();
             return {
               time,
+              aboveTitle: titleBounds.top - group.getBoundingClientRect().bottom,
+              belowTitle: independentGroup.getBoundingClientRect().top - titleBounds.bottom,
               first: height(first),
               intrinsic: height(first.firstElementChild),
               second: height(second),
@@ -112,6 +138,13 @@ export async function verifyAccordionMotion(context, origin, browserName) {
         assert.equal(result.reduced, reducedMotion === 'reduce', label);
         assert.ok(Math.abs(final.first - (closed ? 0 : final.intrinsic)) <= 1, label);
         assert.ok(Math.abs(final.angle - (closed ? 0 : 1)) <= 0.01, label);
+
+        // At density M the independent section retains Bodywork's k16/k8
+        // heading margins even while the preceding group and scroll offset move.
+        for (const current of frames) {
+          assert.ok(Math.abs(current.aboveTitle - 16) < 0.1, label);
+          assert.ok(Math.abs(current.belowTitle - 8) < 0.1, label);
+        }
 
         if (scenario !== 'switch') {
           for (const current of frames) {

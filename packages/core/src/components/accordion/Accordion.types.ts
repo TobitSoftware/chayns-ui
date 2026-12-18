@@ -37,9 +37,9 @@ export interface AccordionProps extends Omit<
 
   /**
    * @description Panel content revealed when the accordion is open. Ordinary
-   * content uses one explicit Accordion.Content for its inset. Nested Accordions,
-   * AccordionGroups and Lists can be placed directly for flush alignment.
-   * Put a nested group inside Accordion.Content to share the normal content inset.
+   * content and nested Accordions or AccordionGroups belong together in one
+   * Accordion.Content. Wrapped Accordions and nested group frames always align
+   * with the parent content inset, including with existing direct nesting.
    */
   children?: ReactNode;
 

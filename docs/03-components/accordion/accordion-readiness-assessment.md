@@ -95,16 +95,14 @@ owners determine Regular/Solid; API, token mapping, focus, events and geometry s
 unchanged. Bodywork/global source checked 2026-10-06; states and findings are in the
 [icon rule review](../icon-rule-review-2026-10-06.md). No new design-review gap.
 
-## Explicit content-spacing correction — 2026-10-07
+## Wrapped content alignment · READY · 2026-12-18
 
-READY for the user-confirmed mandatory Content composition for ordinary Accordion
-and list-appearance content, with direct nesting exempted. Specification records
-Bodywork states checked 2026-10-07 and the explicit exception to its parent inset,
-existing density/token mapping, single native region/ref ownership, mixed sibling
-placement, unchanged keyboard/Reduced Motion and acceptance evidence. Static
-List.Item APIs are unchanged. Direct ordinary children now need Accordion.Content
-to retain their old padding; this visual migration is documented before release.
-
+ACC-017 confirms the parent content inset checked in Bodywork on 2026-10-07
+for every Wrapped Accordion and nested group. The specification covers
+canonical composition in one Content, compatible direct nesting, token
+mapping including Leading, and one inset per level. Acceptance covers
+Wrapped, NestedGroup and InsetGroupWithFields. The native panel region/ref,
+group exclusivity, keyboard contract and Reduced Motion carry through.
 
 ## Controlled search scope — READY, 2026-12-03
 
@@ -116,13 +114,13 @@ Core/Accordion WithSearch exercises this contract. No unresolved design item
 blocks this bounded update.
 
 
-## Dynamic disclosure and opt-in nested alignment · READY · 2026-12-17
+## Dynamic disclosure and nested alignment · READY · 2026-12-17
 
 ACC-013 authorizes correcting the old Bodywork motion, including removing
 its pinned close state and header offsets. Keep native button, region,
 inert, controlled-state and reduced-motion behavior. Use the existing
-grid-row exception and existing motion tokens. ACC-014 uses the confirmed
-Accordion.Content inset, Leading contract and separate group context.
+grid-row exception and existing motion tokens. Accordion.Content provides
+its existing inset and Leading geometry. ACC-017 defines nested placement.
 Bodywork live DesignSystem returned HTTP 404 on 2026-12-17. Use the previously
 checked Bodywork geometry and tokens, with the explicit motion and nested
 composition corrections in the specification. Verify dynamic content,
@@ -133,7 +131,7 @@ Chromium reproduced a 3,434 CSS-pixel displacement of the next header when
 the loading view was replaced during opening. After switching to grid-row
 motion, the light and dark browser stories passed the insertion, reversal,
 bottom-of-scroll and independent-group checks. The narrow composition story
-verified the selected ComboBox label, alignment of the optional three-level
+verified the selected ComboBox label, alignment of the three-level
 inset and keyboard traversal through both fields and the nested headers.
 The static browser checks verified immediate open and closed geometry with
 native Reduced Motion in Chromium and WebKit.
@@ -161,3 +159,26 @@ The Motion Frames story and static Storybook browser checks cover both
 motion preferences. They sample the next header and scroll position via
 `requestAnimationFrame` for late insertion, insertion during opening,
 a group switch at the bottom, nested opening, and reversal.
+
+## Composition spacing · READY · 2026-12-18
+
+ACC-018 covers the checked Bodywork Accordion and Settings layouts, the search
+inset and correct open emphasis per item. See both specifications for token
+mapping. Verify ChangingContent (light and dark), MotionFrames, Wrapped,
+InsetGroupWithFields, WithSearch and the independent accordions in Popup's
+AccountPanel. Check heading and frame gaps, content edges and search rows.
+No API or motion change. No open design review for these corrections.
+
+The 2026-12-18 recheck loaded the live reference after retrying a 404.
+
+## Leading alignment · READY · 2026-12-18
+
+ACC-019 corrects the extra slot width and gap previously added for non-list
+headers. Bodywork's optional avatar example and both content padding rules
+were checked on 2026-12-18. See the specification for token mapping. This
+changes only inline placement. API, motion, keyboard and focus stay intact.
+InsetGroupWithFields exercises Leading at two levels and keyboard traversal.
+Compare the fields and nested frames with the actual slot edges and the
+outer frame. Checking only siblings missed a 48px horizontal scroll at
+320px in Chromium. Check overflow at 320px with density L in Chromium and
+WebKit. No unresolved design review for these insets.

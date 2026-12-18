@@ -1,3 +1,4 @@
+import './Accordion.stories.css';
 import { AccordionMotionFrames } from './examples/AccordionMotionFrames.js';
 import { AccordionInsetExample, AccordionMotionExample } from './examples/AccordionMotion.js';
 import SearchExample from './examples/AccordionSearch.js';
@@ -40,6 +41,10 @@ const meta = {
 
 export default meta;
 type Story = StoryObj<typeof meta>;
+
+function spacing(element: Element, units: number) {
+  return units * Number(getComputedStyle(element).getPropertyValue('--sf'));
+}
 
 export const Standalone: Story = {
   decorators: [
@@ -123,19 +128,33 @@ export const Wrapped: Story = {
   ],
   render: () => (
     <Accordion defaultOpen title="Erweiterte Einstellungen">
-      <Accordion.Content>Passe hier grundlegende Optionen an.</Accordion.Content>
-      <div style={{ marginBlockStart: 'var(--k10)' }}>
-        <Accordion title="Benachrichtigungen">
-          <Accordion.Content>Lege fest, worüber du informiert werden möchtest.</Accordion.Content>
-        </Accordion>
-      </div>
+      <Accordion.Content>
+        <div>Passe hier grundlegende Optionen an.</div>
+        <div className="chayns-storybook-accordion-sublist">
+          <Accordion title="Benachrichtigungen">
+            <Accordion.Content>Lege fest, worüber du informiert werden möchtest.</Accordion.Content>
+          </Accordion>
+        </div>
+      </Accordion.Content>
     </Accordion>
   ),
   play: async ({ canvasElement }) => {
-    const nested = within(canvasElement)
+    const canvas = within(canvasElement);
+    const description = canvas.getByText('Passe hier grundlegende Optionen an.');
+    const nested = canvas
       .getByRole('button', { name: 'Benachrichtigungen' })
-      .closest('.chayns-accordion');
+      .closest('.chayns-accordion')!;
     await expect(nested).toHaveClass('chayns-accordion--wrapped');
+    const contentBounds = description.getBoundingClientRect();
+    const nestedBounds = nested.getBoundingClientRect();
+    const panel = canvas.getByRole('region', { name: 'Erweiterte Einstellungen' });
+    await expect(nestedBounds.top - contentBounds.bottom).toBeCloseTo(spacing(panel, 12), 1);
+    await expect(
+      getComputedStyle(nested.querySelector('.chayns-accordion__title')!).fontWeight,
+    ).toBe('400');
+    await expect(nestedBounds.left).toBeGreaterThan(panel.getBoundingClientRect().left);
+    await expect(Math.abs(nestedBounds.left - contentBounds.left)).toBeLessThan(1);
+    await expect(Math.abs(nestedBounds.right - contentBounds.right)).toBeLessThan(1);
   },
 };
 
@@ -192,14 +211,16 @@ export const List: Story = {
 export const NestedGroup: Story = {
   render: () => (
     <Accordion defaultOpen title="Einstellungen">
-      <AccordionGroup defaultOpenId="general">
-        <Accordion id="general" title="Allgemein">
-          <Accordion.Content>Allgemeine Einstellungen</Accordion.Content>
-        </Accordion>
-        <Accordion id="notifications" title="Benachrichtigungen">
-          <Accordion.Content>Benachrichtigungen anpassen</Accordion.Content>
-        </Accordion>
-      </AccordionGroup>
+      <Accordion.Content>
+        <AccordionGroup defaultOpenId="general">
+          <Accordion id="general" title="Allgemein">
+            <Accordion.Content>Allgemeine Einstellungen</Accordion.Content>
+          </Accordion>
+          <Accordion id="notifications" title="Benachrichtigungen">
+            <Accordion.Content>Benachrichtigungen anpassen</Accordion.Content>
+          </Accordion>
+        </AccordionGroup>
+      </Accordion.Content>
     </Accordion>
   ),
   play: async ({ canvasElement }) => {
@@ -233,6 +254,16 @@ export const WithSearch: Story = {
     await userEvent.tab();
     const search = canvas.getByRole('searchbox', { name: 'Teammitglieder durchsuchen' });
     await expect(search).toHaveFocus();
+    const results = canvas.getAllByRole('listitem');
+    const first = getComputedStyle(results[0]!);
+    await expect(parseFloat(first.paddingBlockStart)).toBeCloseTo(spacing(search, 8), 1);
+    await expect(first.borderTopWidth).toBe('0px');
+    await expect(getComputedStyle(results[1]!).borderTopWidth).toBe('1px');
+    const content = results[0]!.closest('.chayns-accordion__content')!;
+    await expect(parseFloat(getComputedStyle(content).paddingBottom)).toBeCloseTo(
+      spacing(search, 10),
+      1,
+    );
     await userEvent.type(search, 'Eva');
     await expect(trigger).toHaveAttribute('aria-expanded', 'true');
     await expect(canvas.getByText('Eva Fischer')).toBeVisible();
@@ -247,16 +278,18 @@ export const WithSearch: Story = {
 export const DirectFormFields: Story = {
   render: () => (
     <Accordion title="Projekteinstellungen">
-      <TextField
-        placeholder="Projektdauer"
-        type="number"
-        unit={{ symbol: 'h', label: 'Stunden' }}
-      />
-      <TextArea
-        placeholder="Beschreibung"
-        defaultValue="Allgemeine Projektinformationen"
-        rows={3}
-      />
+      <Accordion.Content>
+        <TextField
+          placeholder="Projektdauer"
+          type="number"
+          unit={{ symbol: 'h', label: 'Stunden' }}
+        />
+        <TextArea
+          placeholder="Beschreibung"
+          defaultValue="Allgemeine Projektinformationen"
+          rows={3}
+        />
+      </Accordion.Content>
     </Accordion>
   ),
   play: async ({ canvasElement }) => {
@@ -300,6 +333,21 @@ export const ChangingContent: Story = {
     const next = canvas.getByRole('button', { name: 'Weitere Einstellungen' });
     const load = canvas.getByRole('button', { name: 'Lange Liste einsetzen' });
     const scroller = canvas.getByTestId('disclosure-scroll');
+    const groups = scroller.querySelectorAll('.chayns-accordion-group');
+    const titles = within(scroller).getAllByRole('heading', { level: 2 });
+    await expect(titles).toHaveLength(2);
+    for (const [index, title] of titles.entries()) {
+      const previous =
+        index === 0
+          ? scroller.getBoundingClientRect().top
+          : groups[index - 1]!.getBoundingClientRect().bottom;
+      const bounds = title.getBoundingClientRect();
+      await expect(bounds.top - previous).toBeCloseTo(spacing(title, 16), 1);
+      await expect(groups[index]!.getBoundingClientRect().top - bounds.bottom).toBeCloseTo(
+        spacing(title, 8),
+        1,
+      );
+    }
 
     trigger.focus();
     await userEvent.keyboard('{Enter}');
@@ -321,7 +369,7 @@ export const ChangingContent: Story = {
     await userEvent.click(trigger);
     await expect(trigger).toHaveAttribute('aria-expanded', 'true');
     await expect(next).toHaveAttribute('aria-expanded', 'false');
-    await userEvent.click(canvas.getByRole('button', { name: 'Unabhängige Gruppe' }));
+    await userEvent.click(canvas.getByRole('button', { name: 'Profil' }));
     await expect(trigger).toHaveAttribute('aria-expanded', 'true');
     await waitFor(async () => {
       await expect(panel.getAnimations({ subtree: true })).toHaveLength(0);
@@ -343,20 +391,34 @@ export const InsetGroupWithFields: Story = {
     const text = canvas.getByRole('textbox', { name: 'Anzeigename' });
     const label = canvas.getByText('Kategorie');
     const panel = canvas.getByRole('region', { name: 'Konto' });
-    const nested = canvas.getByRole('button', { name: 'Eingerückte Gruppe' });
-    const flush = canvas.getByRole('button', { name: 'Bündige Gruppe' });
-    const frame = nested.closest('.chayns-accordion-group')!;
-    const flushFrame = flush.closest('.chayns-accordion-group')!;
+    const nested = canvas.getByRole('button', { name: 'Mitteilungen' });
+    const direct = canvas.getByRole('button', { name: 'Datenschutz' });
+    const levelThree = canvas.getByRole('button', { name: 'E-Mail' });
+    const levelTwoContent = canvas.getByText('Versand auswählen');
+    const directItem = canvas
+      .getByRole('button', { name: 'Hilfe' })
+      .closest('.chayns-accordion')!
+      .getBoundingClientRect();
+    const frame = nested.closest('.chayns-accordion-group')!.getBoundingClientRect();
+    const directFrame = direct.closest('.chayns-accordion-group')!.getBoundingClientRect();
+    const levelThreeFrame = levelThree.closest('.chayns-accordion-group')!.getBoundingClientRect();
 
     await expect(label.getBoundingClientRect().top).toBeGreaterThanOrEqual(
       panel.getBoundingClientRect().top,
     );
-    await expect(
-      Math.abs(combo.getBoundingClientRect().left - frame.getBoundingClientRect().left),
-    ).toBeLessThan(1);
-    await expect(flushFrame.getBoundingClientRect().left).toBeLessThan(
-      frame.getBoundingClientRect().left,
+    await expect(Math.abs(combo.getBoundingClientRect().left - frame.left)).toBeLessThan(1);
+    await expect(Math.abs(directFrame.left - frame.left)).toBeLessThan(1);
+    await expect(Math.abs(directFrame.right - frame.right)).toBeLessThan(1);
+    await expect(Math.abs(directItem.left - frame.left)).toBeLessThan(1);
+    await expect(Math.abs(directItem.right - frame.right)).toBeLessThan(1);
+    await expect(directItem.top - directFrame.bottom).toBeCloseTo(spacing(panel, 8), 1);
+    await expect(levelThreeFrame.top - levelTwoContent.getBoundingClientRect().bottom).toBeCloseTo(
+      spacing(panel, 12),
+      1,
     );
+    await expect(
+      Math.abs(levelThreeFrame.left - levelTwoContent.getBoundingClientRect().left),
+    ).toBeLessThan(1);
 
     canvas.getByRole('button', { name: 'Konto' }).focus();
     await userEvent.tab();
@@ -366,6 +428,25 @@ export const InsetGroupWithFields: Story = {
     await userEvent.tab();
     await expect(nested).toHaveFocus();
     await userEvent.tab();
-    await expect(canvas.getByRole('button', { name: 'Dritte Ebene' })).toHaveFocus();
+    await expect(levelThree).toHaveFocus();
+    // A shifted panel can still align all its children with each other.
+    // Measure against the fixed outer frame after focus has scrolled into view.
+    const account = panel.closest('.chayns-accordion')!;
+    const leading = account.querySelector('.chayns-accordion__leading')!.getBoundingClientRect();
+    const left = account.getBoundingClientRect().left + account.clientLeft;
+    const right = left + account.clientWidth;
+    await expect(leading.left - left).toBeCloseTo(spacing(panel, 44), 1);
+    await expect(account.scrollLeft).toBe(0);
+    await expect(account.scrollWidth).toBeLessThanOrEqual(account.clientWidth);
+    for (const element of [combo, text, nested.closest('.chayns-accordion-group')!]) {
+      const bounds = element.getBoundingClientRect();
+      await expect(bounds.left).toBeCloseTo(leading.left, 1);
+      await expect(right - bounds.right).toBeCloseTo(spacing(panel, 16), 0);
+    }
+    const inner = nested.closest('.chayns-accordion')!.getBoundingClientRect();
+    await expect(levelThreeFrame.left - inner.left).toBeCloseTo(spacing(panel, 36), 1);
+    await expect(inner.right - levelThreeFrame.right).toBeCloseTo(spacing(panel, 12), 1);
+    const nestedLeading = nested.querySelector('.chayns-accordion__leading')!;
+    await expect(levelThreeFrame.left).toBeCloseTo(nestedLeading.getBoundingClientRect().left, 1);
   },
 };
