@@ -1,5 +1,16 @@
 # @chayns-ui/core
 
+## 0.33.0
+
+### Minor Changes
+
+- 4143fb9: Add optional actions and a labelled drag handle to Accordion.Head. Applications can provide menus and reorder entire accordions without toggling the disclosure.
+
+### Patch Changes
+
+- 27e3d8c: Show the ComboBox placeholder only once when empty and float it above the selected value without moving the field.
+- b161100: Reveal compact SegmentedControl labels without moving ellipses during the transition. Keep truncation for labels that exceed the final available width.
+
 ## 0.32.1
 
 ### Patch Changes
