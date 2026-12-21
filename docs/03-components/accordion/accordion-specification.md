@@ -22,6 +22,7 @@
   "stories": [
     "Core/Accordion:Standalone",
     "Core/Accordion:WithSearch",
+    "Core/Accordion:SearchHeaderHover",
     "Core/Accordion:DefaultOpen",
     "Core/Accordion:Grouped",
     "Core/Accordion:Wrapped",
@@ -109,13 +110,13 @@ None. No S/M/L prop. Global density controls spacing and text size through resol
 
 - collapsed (default): panel height 0, content hidden from AT and tab order.
 - expanded (`--open`): panel height auto, chevron rotated 90°, title emphasized (weight 600), content visible.
-- hover (pointer devices): `--hover` header background.
+- hover (pointer devices, collapsed and enabled only): `--hover` header background. It clears immediately when the item opens, including headers with search (ACC-020).
 - focus-visible: softened-accent `box-shadow` ring on the header (`--focus-ring-size`, `rgba(var(--focus-ring-rgb), var(--focus-ring-alpha-strong))`), matching the Button focus contract.
 - disabled: native `disabled` header, muted chevron and title (`--muted`), no hover/toggle.
 
 ## State Priority and Combination Matrix — Conditional
 
-`disabled` suppresses hover and toggling. `focus-visible` may coexist with hover and with open/closed. In a group, opening one item closes the previously open item (exclusive). Collapsed panels are removed from tab order and the accessibility tree via the inner wrapper's delayed `visibility: hidden`.
+`disabled` suppresses hover and toggling. `focus-visible` applies in both disclosure states and may coexist with hover while collapsed. In a group, opening one item closes the previously open item (exclusive). Collapsed panels are removed from tab order and the accessibility tree via the inner wrapper's delayed `visibility: hidden`.
 
 ## Public API Contract — Required
 
