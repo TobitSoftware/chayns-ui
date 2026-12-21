@@ -96,3 +96,16 @@
     }
   }
 }
+
+/* Keep host-level global footer styles from overriding the component defaults. */
+.chayns-card footer {
+  color: revert;
+  font-size: revert;
+  margin: 0;
+  --font-size: revert;
+}
+
+.chayns-card footer a {
+  color: revert;
+  letter-spacing: revert;
+}

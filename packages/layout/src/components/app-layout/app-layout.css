@@ -556,3 +556,20 @@
     }
   }
 }
+
+/* Keep host-level global footer styles from overriding the component defaults. */
+.chayns-app-layout footer {
+  color: revert;
+  font-size: revert;
+  margin: 0;
+  --font-size: revert;
+}
+
+.chayns-app-layout .chayns-app-layout__footer {
+  margin-block-start: auto;
+}
+
+.chayns-app-layout footer a {
+  color: revert;
+  letter-spacing: revert;
+}

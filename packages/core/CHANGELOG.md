@@ -1,5 +1,11 @@
 # @chayns-ui/core
 
+## 0.31.1
+
+### Patch Changes
+
+- 88e4490: Ensure Avatar initials contain only letters and ignore email tokens in names.
+
 ## 0.31.0
 
 ### Minor Changes
