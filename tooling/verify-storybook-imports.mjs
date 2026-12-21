@@ -41,7 +41,7 @@ const origin = `http://127.0.0.1:${server.address().port}`;
 const compoundDocs = {
   'core-accordion': {
     AccordionGroup: ['openId', 'defaultOpenId', 'onOpenChange'],
-    'Accordion.Head': ['disabled', 'children'],
+    'Accordion.Head': ['disabled', 'children', 'actions', 'dragHandle'],
     'Accordion.Head.Content': ['title', 'subtitle'],
     'Accordion.Head.Leading': ['children'],
     'Accordion.Head.Trailing': ['children'],

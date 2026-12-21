@@ -1,0 +1,115 @@
+import assert from 'node:assert/strict';
+
+export async function verifyAccordionActions(page, origin) {
+  const url = `${origin}/iframe.html?id=core-accordion--header-actions&viewMode=story`;
+  await page.mouse.move(0, 0);
+  await page.goto(url, { waitUntil: 'domcontentloaded' });
+  const button = (name) => page.getByRole('button', { name, exact: true });
+  const header = button('Projekte');
+  const menu = button('Aktionen für Projekte');
+  const grip = button('Projekte verschieben');
+  const strip = page.locator('#Projekte > .chayns-accordion__actions');
+  const trailing = header.locator('.chayns-accordion__trailing');
+  await header.waitFor();
+  await page.waitForFunction(() =>
+    globalThis.document
+      .querySelector('#Projekte')
+      ?.style.getPropertyValue('--chayns-accordion-actions-width'),
+  );
+  const settled = async () => {
+    await strip.evaluate(async (node) => {
+      await globalThis.document.fonts.ready;
+      await Promise.allSettled(
+        node.parentElement.getAnimations({ subtree: true }).map((a) => a.finished),
+      );
+    });
+  };
+  const opacity = () => strip.evaluate((node) => globalThis.getComputedStyle(node).opacity);
+  const close = (actual, expected) =>
+    assert.ok(Math.abs(actual - expected) < 1, `${actual} expected ${expected}`);
+  const unit = await header.evaluate((node) =>
+    Number(globalThis.getComputedStyle(node).getPropertyValue('--sf')),
+  );
+  await settled();
+  assert.equal(await opacity(), '0');
+  // At rest, measuring the action strip must not trigger the hover transform.
+  assert.equal(
+    await trailing.evaluate((node) => globalThis.getComputedStyle(node).transform),
+    'none',
+  );
+  const initial = await trailing.boundingBox();
+  await header.hover();
+  await settled();
+  assert.equal(await opacity(), '1');
+  const trigger = await menu.boundingBox();
+  const handle = await grip.boundingBox();
+  const row = await strip.boundingBox();
+  close(trigger.width, 28 * unit);
+  close(handle.width, 16 * unit);
+  close(handle.x - trigger.x - trigger.width, 10 * unit);
+  close(row.x + row.width - handle.x - handle.width, 16 * unit);
+  close(initial.x - (await trailing.boundingBox()).x, 64 * unit);
+  await header.click();
+  await page.mouse.move(0, 0);
+  await header.focus();
+  await page.keyboard.press('Tab');
+  assert.ok(await menu.evaluate((node) => node.matches(':focus')));
+  await menu.press('Enter');
+  await page.getByRole('menuitem', { name: 'Nach unten' }).waitFor();
+  await settled();
+  assert.equal(await opacity(), '1');
+  await page.keyboard.press('Escape');
+  await page.waitForFunction((node) => node.matches(':focus'), await menu.elementHandle());
+  await page.keyboard.press('Tab');
+  assert.ok(await grip.evaluate((node) => node.matches(':focus')));
+  await grip.press('ArrowDown');
+  await page.waitForFunction((node) => node.matches(':focus'), await grip.elementHandle());
+  assert.ok((await header.boundingBox()).y > (await button('Kontakte').boundingBox()).y);
+  assert.equal(await header.getAttribute('aria-expanded'), 'true');
+  await grip.press('ArrowUp');
+  await settled();
+  const search = page.getByRole('searchbox');
+  await search.fill('Beta');
+  await button('Suche löschen').click();
+  assert.equal(await search.inputValue(), '');
+  assert.equal(await button('Archiv').getAttribute('aria-expanded'), 'true');
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  try {
+    await header.hover();
+    assert.equal(await opacity(), '1');
+    assert.equal(await trailing.evaluate((node) => node.getAnimations().length), 0);
+    await grip.dragTo(button('Kontakte'));
+    assert.ok((await header.boundingBox()).y > (await button('Kontakte').boundingBox()).y);
+    assert.equal(await header.getAttribute('aria-expanded'), 'true');
+  } finally {
+    await page.emulateMedia({ reducedMotion: null });
+  }
+
+  const touch = await page
+    .context()
+    .browser()
+    .newPage({ hasTouch: true, reducedMotion: 'reduce', viewport: { width: 320, height: 680 } });
+  try {
+    await touch.goto(url, { waitUntil: 'domcontentloaded' });
+    const actions = touch.locator('#Projekte > .chayns-accordion__actions');
+    assert.equal(await actions.evaluate((node) => globalThis.getComputedStyle(node).opacity), '1');
+    await touch.getByRole('button', { name: 'Projekte verschieben' }).tap();
+    await touch.getByRole('status').filter({ hasText: 'Position 2' }).waitFor();
+    await touch.getByRole('button', { name: 'Projekte', exact: true }).tap();
+    const field = touch.locator('.chayns-accordion__search');
+    await field.waitFor();
+    const title = await touch.getByRole('button', { name: 'Archiv', exact: true }).boundingBox();
+    const box = await field.boundingBox();
+    const frame = await touch.locator('.chayns-accordion--wrapped').boundingBox();
+    assert.ok(box.y >= title.y + title.height - 1);
+    close(box.width, frame.width - 2 - 32 * unit);
+    assert.ok(
+      await touch
+        .locator('.chayns-accordion')
+        .evaluateAll((nodes) => nodes.every((node) => node.scrollWidth <= node.clientWidth + 1)),
+    );
+  } finally {
+    await touch.close();
+  }
+}

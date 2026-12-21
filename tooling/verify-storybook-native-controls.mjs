@@ -1,3 +1,4 @@
+import { verifyAccordionActions } from './verify-storybook-accordion-actions.mjs';
 import assert from 'node:assert/strict';
 import { verifySegmentedControl } from './verify-storybook-segmented-control.mjs';
 
@@ -28,6 +29,7 @@ export async function verifyNativeControls(page, origin) {
 
   await verifyActivityChevrons(page, story);
   await verifyAccordionHover(page, story);
+  await verifyAccordionActions(page, origin);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   try {
     await verifyActivityChevrons(page, story);
