@@ -1,59 +1,18 @@
-import Badge from '../badge/Badge.js';
-import {
-  Component,
-  forwardRef,
-  useCallback,
-  useId,
-  useLayoutEffect,
-  useMemo,
-  useRef,
-  useState,
-} from 'react';
-import type { KeyboardEvent, ReactNode } from 'react';
+import { forwardRef, useCallback, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import type { CSSProperties, KeyboardEvent } from 'react';
 
 import { composeNativeRefs } from '../../utils/native-ref.js';
+import Badge from '../badge/Badge.js';
 import Icon from '../icon/Icon.js';
 import { TooltipBase } from '../tooltip/Tooltip.js';
 import { SegmentedControlContext, useSegmentedControlContext } from './SegmentedControlContext.js';
 import type { SegmentedControlProps, SegmentProps } from './SegmentedControl.types.js';
 
 function getOrderedSegments(segments: Map<string, HTMLButtonElement>) {
-  return [...segments.entries()]
-    .filter(([, element]) => !element.disabled)
-    .sort(([, first], [, second]) => {
-      const position = first.compareDocumentPosition(second);
-      return position & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
-    });
-}
-
-interface SegmentMotionProps {
-  activeLabelOnly: boolean;
-  selectedValue: string;
-  capture: () => Map<HTMLButtonElement, DOMRect>;
-  animate: (snapshot: Map<HTMLButtonElement, DOMRect>) => void;
-  children: ReactNode;
-}
-
-class SegmentMotion extends Component<SegmentMotionProps> {
-  override getSnapshotBeforeUpdate(previous: SegmentMotionProps) {
-    return this.props.activeLabelOnly &&
-      previous.activeLabelOnly &&
-      previous.selectedValue !== this.props.selectedValue
-      ? this.props.capture()
-      : null;
-  }
-
-  override componentDidUpdate(
-    _previous: SegmentMotionProps,
-    _state: unknown,
-    snapshot: Map<HTMLButtonElement, DOMRect> | null,
-  ) {
-    if (snapshot) this.props.animate(snapshot);
-  }
-
-  override render() {
-    return this.props.children;
-  }
+  return [...segments.entries()].sort(([, first], [, second]) => {
+    const position = first.compareDocumentPosition(second);
+    return position & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
+  });
 }
 
 const Segment = forwardRef<HTMLButtonElement, SegmentProps>(function Segment(
@@ -94,15 +53,27 @@ const Segment = forwardRef<HTMLButtonElement, SegmentProps>(function Segment(
 
   useLayoutEffect(() => {
     const labelElement = labelRef.current;
-    if (!control.activeLabelOnly || !labelElement) return undefined;
-    function updateTruncation() {
-      if (labelElement) setTruncated(labelElement.scrollWidth > labelElement.clientWidth + 1);
-    }
+    const slot = labelElement?.parentElement;
+    if (!control.activeLabelOnly || !isSelected || !slot || !labelElement) return undefined;
+
+    // During expansion even a label that will fit is temporarily clipped.
+    const updateTruncation = () => {
+      const expanding = slot
+        .getAnimations?.()
+        .some((animation) => animation.playState === 'running');
+      setTruncated(!expanding && labelElement.scrollWidth > labelElement.clientWidth + 1);
+    };
     updateTruncation();
     const observer =
       typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(updateTruncation);
     observer?.observe(labelElement);
-    return () => observer?.disconnect();
+    slot.addEventListener('transitionend', updateTruncation);
+    slot.addEventListener('transitioncancel', updateTruncation);
+    return () => {
+      observer?.disconnect();
+      slot.removeEventListener('transitionend', updateTruncation);
+      slot.removeEventListener('transitioncancel', updateTruncation);
+    };
   }, [children, count, control.activeLabelOnly, isSelected]);
 
   function handleKeyDown(event: KeyboardEvent<HTMLButtonElement>) {
@@ -151,18 +122,11 @@ const Segment = forwardRef<HTMLButtonElement, SegmentProps>(function Segment(
       type="button"
     >
       {icon ? <Icon icon={icon} /> : null}
-      {control.activeLabelOnly ? (
-        <>
-          <span className="chayns-segmented-control__segment-label" ref={labelRef}>
-            {label}
-          </span>
-          <span aria-hidden="true" className="chayns-segmented-control__label-measure">
-            {label}
-          </span>
-        </>
-      ) : (
-        label
-      )}
+      <span className="chayns-segmented-control__label-slot">
+        <span className="chayns-segmented-control__segment-label" ref={labelRef}>
+          {label}
+        </span>
+      </span>
     </button>
   );
   return control.activeLabelOnly ? (
@@ -196,11 +160,8 @@ const SegmentedControlRoot = forwardRef<HTMLDivElement, SegmentedControlProps>(
     const labelId = useId();
     const [uncontrolledValue, setUncontrolledValue] = useState(defaultValue);
     const segments = useRef(new Map<string, HTMLButtonElement>());
-    const segmentsElement = useRef<HTMLDivElement>(null);
-    const [reservedWidth, setReservedWidth] = useState<number>();
-    const positionAnimations = useRef(new Map<HTMLButtonElement, Animation>());
-    const [indicator, setIndicator] = useState({ offset: 0, width: 0 });
     const [registryVersion, setRegistryVersion] = useState(0);
+    const [layout, setLayout] = useState({ count: 1, index: -1 });
     const [selection, setSelection] = useState({ valid: true, entry: value ?? defaultValue });
     const lastProposal = useRef<{ value: string; next: string } | undefined>(undefined);
     const selectedValue = value ?? uncontrolledValue ?? '';
@@ -211,16 +172,6 @@ const SegmentedControlRoot = forwardRef<HTMLDivElement, SegmentedControlProps>(
     ]
       .filter(Boolean)
       .join(' ');
-
-    useLayoutEffect(() => {
-      const animations = positionAnimations.current;
-      const container = segmentsElement.current;
-      return () => {
-        animations.forEach((animation) => animation.cancel());
-        animations.clear();
-        container?.removeAttribute('data-animating');
-      };
-    }, [activeLabelOnly]);
 
     const selectValue = useCallback(
       (nextValue: string) => {
@@ -248,113 +199,14 @@ const SegmentedControlRoot = forwardRef<HTMLDivElement, SegmentedControlProps>(
     );
 
     useLayoutEffect(() => {
-      const container = segmentsElement.current;
-      if (!activeLabelOnly || !container) return undefined;
-      const buttons = [...segments.current.values()];
-      const measures = buttons.map((button) =>
-        button.querySelector<HTMLElement>('.chayns-segmented-control__label-measure'),
+      const ordered = getOrderedSegments(segments.current);
+      const count = ordered.length || 1;
+      const index = ordered.findIndex(([key, button]) => key === selectedValue && !button.disabled);
+      setLayout((current) =>
+        current.count === count && current.index === index ? current : { count, index },
       );
-      function updateWidth() {
-        if (!container) return;
-        const containerStyle = getComputedStyle(container);
-        const number = (value: string) => Number.parseFloat(value) || 0;
-        const zoom = container.currentCSSZoom ?? 1;
-        const base = buttons.reduce((total, button) => {
-          const style = getComputedStyle(button);
-          const icon = button.querySelector<HTMLElement>('.chayns-icon');
-          return (
-            total +
-            (icon?.getBoundingClientRect().width ?? 0) / zoom +
-            number(style.paddingLeft) +
-            number(style.paddingRight) +
-            number(style.borderLeftWidth) +
-            number(style.borderRightWidth)
-          );
-        }, 0);
-        const labelSpace = Math.max(
-          0,
-          ...measures.map((measure, index) => {
-            const button = buttons[index];
-            return measure && button
-              ? measure.getBoundingClientRect().width / zoom +
-                  number(getComputedStyle(button).columnGap)
-              : 0;
-          }),
-        );
-        const width =
-          base +
-          labelSpace +
-          Math.max(0, buttons.length - 1) * number(containerStyle.columnGap) +
-          number(containerStyle.paddingLeft) +
-          number(containerStyle.paddingRight);
-        setReservedWidth((current) => (current === width ? current : width));
-      }
-      updateWidth();
-      const observer =
-        typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(updateWidth);
-      measures.forEach((measure) => {
-        if (measure) observer?.observe(measure);
-      });
-      buttons.forEach((button) => {
-        observer?.observe(button);
-        const icon = button.querySelector('.chayns-icon');
-        if (icon) observer?.observe(icon);
-      });
-      return () => observer?.disconnect();
-    }, [activeLabelOnly, children, registryVersion]);
-
-    const capturePositions = useCallback(
-      () =>
-        new Map(
-          [...segments.current.values()].map((segment) => [
-            segment,
-            segment.getBoundingClientRect(),
-          ]),
-        ),
-      [],
-    );
-    const animatePositions = useCallback((previous: Map<HTMLButtonElement, DOMRect>) => {
-      const container = segmentsElement.current;
-      positionAnimations.current.forEach((animation) => animation.cancel());
-      positionAnimations.current.clear();
-      container?.removeAttribute('data-animating');
-      if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
-      const styles = getComputedStyle(container ?? document.documentElement);
-      const durationText = styles.getPropertyValue('--dur-spring').trim();
-      const duration = durationText.endsWith('ms')
-        ? Number.parseFloat(durationText)
-        : Number.parseFloat(durationText) * 1000;
-      const easing = styles.getPropertyValue('--spring-default').trim();
-      if (!Number.isFinite(duration) || !easing) return;
-      for (const [button, oldRect] of previous) {
-        if (!button.isConnected || typeof button.animate !== 'function') continue;
-        const currentRect = button.getBoundingClientRect();
-        const x = (oldRect.left - currentRect.left) / (button.currentCSSZoom ?? 1);
-        if (x) {
-          const animation = button.animate(
-            [{ transform: `translateX(${x}px)` }, { transform: 'translateX(0)' }],
-            {
-              duration,
-              easing,
-            },
-          );
-          positionAnimations.current.set(button, animation);
-          container?.setAttribute('data-animating', '');
-          const settle = () => {
-            if (positionAnimations.current.get(button) === animation)
-              positionAnimations.current.delete(button);
-            if (positionAnimations.current.size === 0) container?.removeAttribute('data-animating');
-          };
-          animation.onfinish = settle;
-          animation.oncancel = settle;
-        }
-      }
-    }, []);
-
-    useLayoutEffect(() => {
-      const enabled = getOrderedSegments(segments.current);
-      const valid = enabled.some(([segmentValue]) => segmentValue === selectedValue);
-      const next = valid ? selectedValue : enabled[0]?.[0];
+      const valid = index >= 0;
+      const next = valid ? selectedValue : ordered.find(([, button]) => !button.disabled)?.[0];
       setSelection((current) =>
         current.valid === valid && current.entry === next ? current : { valid, entry: next },
       );
@@ -368,9 +220,36 @@ const SegmentedControlRoot = forwardRef<HTMLDivElement, SegmentedControlProps>(
       selectValue(next);
     }, [children, registryVersion, selectedValue, selectValue]);
 
+    // WebKit snaps percentage transforms to device pixels at fractional zoom.
+    // Preserve the actual grid track width for the equal-column variant.
+    useLayoutEffect(() => {
+      const button = segments.current.get(selectedValue);
+      const strip = button?.parentElement;
+      if (activeLabelOnly || !button || !strip) return undefined;
+
+      const updateWidth = () => {
+        // The computed border-box width is already in CSS pixels, even if the
+        // engine does not expose the cumulative zoom of ancestor elements.
+        const width = getComputedStyle(button).width;
+        if (Math.abs(Number.parseFloat(width) - button.getBoundingClientRect().width) < 0.01) {
+          strip.style.removeProperty('--chayns-segment-width');
+          return;
+        }
+
+        strip.style.setProperty('--chayns-segment-width', width);
+      };
+      updateWidth();
+      const observer =
+        typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(updateWidth);
+      observer?.observe(button, { box: 'border-box' });
+      return () => observer?.disconnect();
+    }, [activeLabelOnly, registryVersion, selectedValue]);
+
     const moveFocus = useCallback(
       (currentValue: string, key: string) => {
-        const enabledSegments = getOrderedSegments(segments.current);
+        const enabledSegments = getOrderedSegments(segments.current).filter(
+          ([, button]) => !button.disabled,
+        );
         const currentIndex = enabledSegments.findIndex(
           ([segmentValue]) => segmentValue === currentValue,
         );
@@ -400,73 +279,9 @@ const SegmentedControlRoot = forwardRef<HTMLDivElement, SegmentedControlProps>(
         const [nextValue, nextElement] = nextSegment;
         selectValue(nextValue);
         nextElement.focus();
-
-        // Native focus can leave a partially visible icon clipped. Scroll only this strip.
-        const strip = segmentsElement.current;
-        if (activeLabelOnly && strip && strip.scrollWidth > strip.clientWidth) {
-          const inset = Number.parseFloat(getComputedStyle(strip).paddingLeft) || 0;
-          const start = nextElement.offsetLeft - inset;
-          const end = nextElement.offsetLeft + nextElement.offsetWidth + inset;
-          strip.scrollLeft = Math.min(start, Math.max(strip.scrollLeft, end - strip.clientWidth));
-        }
       },
-      [activeLabelOnly, selectValue],
+      [selectValue],
     );
-
-    useLayoutEffect(() => {
-      const container = segmentsElement.current;
-      const selectedSegment = segments.current.get(selectedValue);
-
-      if (container === null || selectedSegment === undefined || !selection.valid) {
-        setIndicator((current) => (current.width === 0 ? current : { offset: 0, width: 0 }));
-        return undefined;
-      }
-
-      const observedContainer = container;
-      const observedSegment = selectedSegment;
-
-      function updateIndicator() {
-        const style = getComputedStyle(observedContainer);
-        const origin =
-          (parseFloat(style.paddingLeft) || 0) + (parseFloat(style.borderLeftWidth) || 0);
-        const zoom = observedContainer.currentCSSZoom ?? 1;
-        const bounds = observedSegment.getBoundingClientRect();
-        const containerBounds = observedContainer.getBoundingClientRect();
-        // The highlight follows the layout position while the button's own motion runs.
-        const transform = positionAnimations.current.has(observedSegment)
-          ? getComputedStyle(observedSegment).transform
-          : 'none';
-        const motionOffset = transform === 'none' ? 0 : new DOMMatrixReadOnly(transform).m41;
-
-        const nextIndicator = {
-          offset:
-            (bounds.left - containerBounds.left) / zoom +
-            observedContainer.scrollLeft -
-            origin -
-            motionOffset,
-          width: bounds.width / zoom,
-        };
-        setIndicator((current) =>
-          current.offset === nextIndicator.offset && current.width === nextIndicator.width
-            ? current
-            : nextIndicator,
-        );
-      }
-
-      updateIndicator();
-
-      if (typeof ResizeObserver === 'undefined') {
-        return undefined;
-      }
-
-      const observer = new ResizeObserver(updateIndicator);
-      observer.observe(observedContainer, { box: 'border-box' });
-      for (const segment of segments.current.values()) {
-        observer.observe(segment, { box: 'border-box' });
-      }
-
-      return () => observer.disconnect();
-    }, [registryVersion, selectedValue, selection.valid]);
 
     const contextValue = useMemo(
       () => ({
@@ -493,36 +308,22 @@ const SegmentedControlRoot = forwardRef<HTMLDivElement, SegmentedControlProps>(
           <span className="chayns-segmented-control__label" id={labelId}>
             {label}
           </span>
-          <SegmentMotion
-            activeLabelOnly={activeLabelOnly}
-            selectedValue={selectedValue}
-            capture={capturePositions}
-            animate={animatePositions}
+          <div
+            className="chayns-segmented-control__segments"
+            style={
+              {
+                '--chayns-segment-count': layout.count,
+                '--chayns-segment-index': layout.index,
+              } as CSSProperties
+            }
           >
-            <div
-              className="chayns-segmented-control__segments"
-              ref={segmentsElement}
-              style={
-                activeLabelOnly && reservedWidth !== undefined
-                  ? { width: reservedWidth }
-                  : undefined
-              }
-            >
-              <span
-                aria-hidden="true"
-                className="chayns-segmented-control__indicator"
-                style={{
-                  transform: `translateX(${indicator.offset}px)`,
-                  width: indicator.width,
-                  // Constrain the old width immediately, before ResizeObserver remeasures it.
-                  maxWidth: activeLabelOnly
-                    ? `max(var(--chayns-segment-min), 100% - 2 * var(--k4) - ${indicator.offset}px)`
-                    : undefined,
-                }}
-              />
-              {children}
-            </div>
-          </SegmentMotion>
+            <span
+              aria-hidden="true"
+              hidden={layout.index < 0}
+              className="chayns-segmented-control__indicator"
+            />
+            {children}
+          </div>
         </div>
       </SegmentedControlContext.Provider>
     );
