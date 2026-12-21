@@ -220,6 +220,11 @@ async function verifyAccordionHover(page, story) {
     await page.mouse.move(0, 0);
     const color = () =>
       surface.evaluate((node) => globalThis.getComputedStyle(node).backgroundColor);
+    // Closing an initially open item can start a hover fade under the pointer.
+    // Wait only for the idle baseline. The opening assertion must stay immediate.
+    await surface.evaluate(async (node) => {
+      await Promise.allSettled(node.getAnimations().map((animation) => animation.finished));
+    });
     const idle = await color();
     await header.hover();
     const hovered = await surface.elementHandle();
