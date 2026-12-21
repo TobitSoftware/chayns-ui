@@ -23,17 +23,21 @@ export async function verifySegmentedControl(page, story) {
       await story('core-segmentedcontrol--selection-with-enlarged-text');
       const year = page.getByRole('radio', { name: 'Jahr', checked: true });
       await year.waitFor();
-      await page.waitForFunction(() => {
-        const selected = globalThis.document.querySelector('[aria-checked="true"]');
-        const indicator = globalThis.document.querySelector('.chayns-segmented-control__indicator');
-        if (!selected || !indicator || indicator.getAnimations().length) return false;
+      const zoom = await year.evaluate(async (selected) => {
+        const indicator = selected.parentElement.querySelector(
+          '.chayns-segmented-control__indicator',
+        );
+        await Promise.allSettled(indicator.getAnimations().map((animation) => animation.finished));
         const segment = selected.getBoundingClientRect();
         const highlight = indicator.getBoundingClientRect();
-        return (
-          Math.abs(segment.left - highlight.left) < 0.5 &&
-          Math.abs(segment.right - highlight.right) < 0.5
-        );
+        return {
+          left: segment.left - highlight.left,
+          right: segment.right - highlight.right,
+          width: globalThis.getComputedStyle(selected).width,
+          zoom: selected.currentCSSZoom,
+        };
       });
+      assert.ok(Math.abs(zoom.left) < 0.5 && Math.abs(zoom.right) < 0.5, JSON.stringify(zoom));
 
       await story('core-segmentedcontrol--active-label-only-views');
       const views = page.getByRole('radiogroup', { name: 'Ansicht' });

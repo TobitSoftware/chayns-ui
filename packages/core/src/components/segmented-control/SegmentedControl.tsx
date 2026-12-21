@@ -228,14 +228,15 @@ const SegmentedControlRoot = forwardRef<HTMLDivElement, SegmentedControlProps>(
       if (activeLabelOnly || !button || !strip) return undefined;
 
       const updateWidth = () => {
-        const zoom = button.currentCSSZoom ?? 1;
-        if (zoom === 1) {
+        // The computed border-box width is already in CSS pixels, even if the
+        // engine does not expose the cumulative zoom of ancestor elements.
+        const width = getComputedStyle(button).width;
+        if (Math.abs(Number.parseFloat(width) - button.getBoundingClientRect().width) < 0.01) {
           strip.style.removeProperty('--chayns-segment-width');
           return;
         }
 
-        const width = button.getBoundingClientRect().width / zoom;
-        strip.style.setProperty('--chayns-segment-width', `${width}px`);
+        strip.style.setProperty('--chayns-segment-width', width);
       };
       updateWidth();
       const observer =
