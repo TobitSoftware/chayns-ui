@@ -525,6 +525,7 @@ Diese bestätigten Teilentscheidungen ersetzen keine komponentenspezifische READ
 | SEGMENT-009 | SEGMENT | `activeLabelOnly` verwendet für inaktive aktivierte Segmente und abgeschnittene aktive Labels den zugänglichen Tooltip. Das vollständige Label bleibt der Accessible Name; derselbe Text wird nicht zusätzlich als Beschreibung angesagt. Deaktivierte Segmente erhalten keinen Tooltip. | CONFIRMED | User decisions, 2026-12-07 | Specification and readiness assessment. |
 | SEGMENT-010 | SEGMENT | Beide Darstellungen belegen höchstens die verfügbare und nur die benötigte Breite. Normal bleiben die Spalten wie in Bodywork gleich breit. Reduziert zählt nur der sichtbare Text. Keine Scrollleisten oder reservierten Scrollflächen, auch bei wenig Platz. | CONFIRMED | User decision, 2026-12-21 | Ersetzt Breitenreservierung und Scrollen in SEGMENT-004 und SEGMENT-007. |
 | SEGMENT-011 | SEGMENT | Für `activeLabelOnly` darf die reale Labelbreite über `grid-template-columns` mit `--dur-spring` und `--spring-default` animiert werden. Bei Reduced Motion erfolgt der Wechsel sofort. | CONFIRMED | User decision, 2026-12-21 | Komponentenspezifische Motion-Ausnahme. |
+| SEGMENT-012 | SEGMENT | Während des animierten Wechsels in `activeLabelOnly` begrenzt der Label-Slot den sichtbaren Textausschnitt. Eine Ellipse erscheint erst nach dem Übergang, wenn der Text im Endzustand zu breit ist. | CONFIRMED | Nutzerauftrag, 2026-12-21 | Bestehende Feder, schnelle Ausblendung, Reduced Motion sofort. |
 
 ## Banner
 

@@ -54,23 +54,33 @@ const Segment = forwardRef<HTMLButtonElement, SegmentProps>(function Segment(
   useLayoutEffect(() => {
     const labelElement = labelRef.current;
     const slot = labelElement?.parentElement;
-    if (!control.activeLabelOnly || !isSelected || !slot || !labelElement) return undefined;
+    if (!control.activeLabelOnly || !slot || !labelElement) return undefined;
 
-    // During expansion even a label that will fit is temporarily clipped.
     const updateTruncation = () => {
-      const expanding = slot
+      const resizing = slot
         .getAnimations?.()
-        .some((animation) => animation.playState === 'running');
-      setTruncated(!expanding && labelElement.scrollWidth > labelElement.clientWidth + 1);
+        .some(
+          (animation) =>
+            'transitionProperty' in animation &&
+            animation.transitionProperty === 'grid-template-columns' &&
+            animation.playState !== 'finished',
+        );
+      slot.toggleAttribute('data-resizing', Boolean(resizing));
+      if (isSelected) {
+        setTruncated(!resizing && labelElement.scrollWidth > labelElement.clientWidth + 1);
+      }
     };
     updateTruncation();
     const observer =
       typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(updateTruncation);
     observer?.observe(labelElement);
+    slot.addEventListener('transitionrun', updateTruncation);
     slot.addEventListener('transitionend', updateTruncation);
     slot.addEventListener('transitioncancel', updateTruncation);
     return () => {
       observer?.disconnect();
+      slot.removeAttribute('data-resizing');
+      slot.removeEventListener('transitionrun', updateTruncation);
       slot.removeEventListener('transitionend', updateTruncation);
       slot.removeEventListener('transitioncancel', updateTruncation);
     };

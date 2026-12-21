@@ -55,9 +55,11 @@ export async function verifySegmentedControl(page, story) {
       const expert = views.getByRole('radio', { name: 'Expertenmodus' });
       const initial = await checkGeometry(simple, reducedMotion);
       await expert.click();
+      await checkLabelReveal(expert, reducedMotion);
       const expertSize = await checkGeometry(expert, reducedMotion);
       assert.equal(expertSize.height, initial.height);
       await simple.click();
+      await checkLabelReveal(simple, reducedMotion);
       assert.deepEqual(await checkGeometry(simple, reducedMotion), initial);
       await page.mouse.move(0, 0);
       await simple.press('ArrowRight');
@@ -173,6 +175,41 @@ async function checkGeometry(button, motion, truncated = false) {
   assert.equal(result.opacity, '1', message);
   if (motion === 'reduce') assert.equal(result.animations, 0, message);
   return result.size;
+}
+
+async function checkLabelReveal(button, motion) {
+  const result = await button.evaluate(async (node) => {
+    const strip = node.parentElement;
+    const label = node.querySelector('.chayns-segmented-control__segment-label');
+    const slots = strip.querySelectorAll('.chayns-segmented-control__label-slot');
+    const moving = [...slots].map((slot) => ({
+      slot,
+      transition: slot
+        .getAnimations()
+        .find((animation) => animation.transitionProperty === 'grid-template-columns'),
+    }));
+    if (moving.some(({ transition }) => !transition)) return null;
+    const overflows = [];
+    for (const fraction of [0.2, 0.5, 0.8]) {
+      for (const { transition } of moving) {
+        transition.pause();
+        transition.currentTime = transition.effect.getTiming().duration * fraction;
+      }
+      overflows.push(
+        ...moving.map(
+          ({ slot }) => globalThis.getComputedStyle(slot.firstElementChild).textOverflow,
+        ),
+      );
+    }
+    for (const { transition } of moving) transition.play();
+    return { overflows, alignment: globalThis.getComputedStyle(label).textAlign };
+  });
+  if (motion === 'reduce') assert.equal(result, null);
+  else {
+    assert.ok(result, 'Expected both label-width transitions');
+    assert.equal(result.alignment, 'start');
+    assert.deepEqual(result.overflows, Array(6).fill('clip'));
+  }
 }
 
 // Seek the actual transitions so a slow CI frame cannot skip the reversal point.

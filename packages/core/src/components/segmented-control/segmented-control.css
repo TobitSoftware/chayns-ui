@@ -104,6 +104,15 @@
     white-space: nowrap;
   }
 
+  .chayns-segmented-control--active-label-only .chayns-segmented-control__segment-label {
+    text-align: start;
+  }
+
+  .chayns-segmented-control__label-slot[data-resizing] > .chayns-segmented-control__segment-label {
+    overflow: visible;
+    text-overflow: clip;
+  }
+
   .chayns-icon + .chayns-segmented-control__label-slot .chayns-segmented-control__segment-label {
     margin-inline-start: var(--k6);
   }
@@ -148,6 +157,8 @@
     grid-template-columns: minmax(0, 0fr);
     opacity: 0;
     pointer-events: none;
+    transition-timing-function: var(--spring-default), var(--ease-exit);
+    transition-duration: var(--dur-spring), var(--dur-micro);
   }
 
   .chayns-segmented-control__segment:focus-visible {
@@ -170,7 +181,10 @@
 
   @media (prefers-reduced-motion: reduce) {
     .chayns-segmented-control__indicator,
-    .chayns-segmented-control__label-slot {
+    .chayns-segmented-control__label-slot,
+    .chayns-segmented-control--active-label-only
+      .chayns-segmented-control__segment:not(.chayns-segmented-control__segment--selected)
+      .chayns-segmented-control__label-slot {
       transition: none;
     }
   }
