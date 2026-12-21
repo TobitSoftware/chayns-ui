@@ -102,7 +102,8 @@
   color: revert;
   font-size: revert;
   margin: 0;
-  --font-size: revert;
+
+  --font-size: revert; /* stylelint-disable-line custom-property-pattern -- Legacy host property */
 }
 
 .chayns-card footer a {
