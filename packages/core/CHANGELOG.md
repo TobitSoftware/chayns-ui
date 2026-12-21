@@ -1,5 +1,12 @@
 # @chayns-ui/core
 
+## 0.31.2
+
+### Patch Changes
+
+- 9427f2f: Show the Accordion header hover background only while the item is collapsed. Clear it immediately when the panel opens, including headers with search.
+- c65c3f1: Keep hidden labels and the selection indicator in `SegmentedControl` with `activeLabelOnly` from causing a horizontal scrollbar and uneven vertical spacing. Reveal the focused segment when navigating a narrow strip with the keyboard.
+
 ## 0.31.1
 
 ### Patch Changes
