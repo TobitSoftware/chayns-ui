@@ -1,5 +1,11 @@
 # @chayns-ui/core
 
+## 0.32.1
+
+### Patch Changes
+
+- cd42779: Fit SegmentedControl to the visible content without scrollbars. Smoothly expand and collapse the selected label and follow reduced motion preferences.
+
 ## 0.32.0
 
 ### Minor Changes
