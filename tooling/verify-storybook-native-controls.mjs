@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { verifySegmentedControl } from './verify-storybook-segmented-control.mjs';
 
 export async function verifyNativeControls(page, origin) {
   async function story(id) {
@@ -45,6 +46,7 @@ export async function verifyNativeControls(page, origin) {
   }
 
   await verifyImageCropLoading(page, story);
+  await verifySegmentedControl(page, story);
 
   await story('core-rangeslider--coincident-handles');
   const lower = page.getByRole('slider', { name: 'Mindestpreis' });

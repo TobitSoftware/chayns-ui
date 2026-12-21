@@ -51,3 +51,9 @@ The user confirmed SEGMENT-004 and SEGMENT-006–007, including a deliberate dev
 ### Administration · READY · 2026-12-16
 
 Use a small neutral Badge without hover after the label. Include count in accessible name, inactive text and width measurement. Keyboard interaction remains on the radio alone. Existing Bodywork mapping and reduced-motion rules remain in force. No new design review pending. Evidence: Counts.
+
+### Active-label-only scroll area · READY · 2026-12-21
+
+SEGMENT-004, SEGMENT-007 and SEGMENT-009 cover the correction. The Bodywork review of 2026-12-07 and the confirmed geometry remain applicable. The existing `--k4` insets, width reservation, spring motion, truncation, Tooltip and native scrolling contracts are unchanged. `Core/SegmentedControl:ActiveLabelOnlyViews` covers the two German view labels and a longer translation. No new API, token or design review is required.
+
+The defect reproduces in the published Core 0.30.4 and the same component ships in 0.31.0. The Core patch changeset targets 0.31.1. After publication, recheck the Threads host at 1470 CSS pixels with the matching Core stylesheet and always-visible scrollbars. Confirm equal insets in both selections, zero horizontal overflow at full width and keyboard access at narrow widths. Host verification is pending.

@@ -172,6 +172,35 @@ describe('SegmentedControl', () => {
     expect(screen.getByRole('radio', { name: 'Three' })).toHaveAttribute('aria-checked', 'true');
   });
 
+  it('reveals partially visible icons when roving focus in a narrow strip', async () => {
+    const user = userEvent.setup();
+    render(
+      <SegmentedControl activeLabelOnly label="Ansicht" defaultValue="simple">
+        <SegmentedControl.Segment value="simple" icon="fa-list">
+          Einfache Ansicht
+        </SegmentedControl.Segment>
+        <SegmentedControl.Segment value="expert" icon="fa-sliders">
+          Expertenmodus
+        </SegmentedControl.Segment>
+      </SegmentedControl>,
+    );
+    const simple = screen.getByRole('radio', { name: 'Einfache Ansicht' });
+    const expert = screen.getByRole('radio', { name: 'Expertenmodus' });
+    const strip = simple.parentElement;
+    if (!strip) throw new Error('Missing segment strip');
+    strip.style.padding = '4px';
+    Object.defineProperties(strip, { clientWidth: { value: 80 }, scrollWidth: { value: 112 } });
+    Object.defineProperties(simple, { offsetLeft: { value: 4 }, offsetWidth: { value: 50 } });
+    Object.defineProperties(expert, { offsetLeft: { value: 58 }, offsetWidth: { value: 50 } });
+    simple.focus();
+    await user.keyboard('{ArrowRight}');
+    expect(expert).toHaveFocus();
+    expect(strip.scrollLeft).toBe(32);
+    await user.keyboard('{ArrowLeft}');
+    expect(simple).toHaveFocus();
+    expect(strip.scrollLeft).toBe(0);
+  });
+
   it('rejects Segment outside its documented parent', () => {
     expect(() =>
       render(<SegmentedControl.Segment value="week">Woche</SegmentedControl.Segment>),

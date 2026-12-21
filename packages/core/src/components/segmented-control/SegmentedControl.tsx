@@ -400,8 +400,17 @@ const SegmentedControlRoot = forwardRef<HTMLDivElement, SegmentedControlProps>(
         const [nextValue, nextElement] = nextSegment;
         selectValue(nextValue);
         nextElement.focus();
+
+        // Native focus can leave a partially visible icon clipped. Scroll only this strip.
+        const strip = segmentsElement.current;
+        if (activeLabelOnly && strip && strip.scrollWidth > strip.clientWidth) {
+          const inset = Number.parseFloat(getComputedStyle(strip).paddingLeft) || 0;
+          const start = nextElement.offsetLeft - inset;
+          const end = nextElement.offsetLeft + nextElement.offsetWidth + inset;
+          strip.scrollLeft = Math.min(start, Math.max(strip.scrollLeft, end - strip.clientWidth));
+        }
       },
-      [selectValue],
+      [activeLabelOnly, selectValue],
     );
 
     useLayoutEffect(() => {
@@ -502,7 +511,14 @@ const SegmentedControlRoot = forwardRef<HTMLDivElement, SegmentedControlProps>(
               <span
                 aria-hidden="true"
                 className="chayns-segmented-control__indicator"
-                style={{ transform: `translateX(${indicator.offset}px)`, width: indicator.width }}
+                style={{
+                  transform: `translateX(${indicator.offset}px)`,
+                  width: indicator.width,
+                  // Constrain the old width immediately, before ResizeObserver remeasures it.
+                  maxWidth: activeLabelOnly
+                    ? `max(var(--chayns-segment-min), 100% - 2 * var(--k4) - ${indicator.offset}px)`
+                    : undefined,
+                }}
               />
               {children}
             </div>

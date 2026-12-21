@@ -34,6 +34,8 @@ Ohne gültige Auswahl wird die erste aktivierte Option gewählt bzw. kontrollier
 
 Mit `activeLabelOnly` zeigt nur das gewählte Segment sein Label. Jedes Segment benötigt dafür ein Icon und ein nicht leeres Text-Label. Die Breite bleibt beim Wechsel stabil; ausgeblendete und abgeschnittene Labels sind bei aktivierten Segmenten über einen Tooltip lesbar. Reicht der Platz nicht aus, wird das aktive Label mit Ellipsis gekürzt; bei noch weniger Platz ist das Control horizontal scrollbar.
 
+Die Leiste reserviert Platz für das längste Label. Bei ausreichender Breite bleiben Höhe und Innenabstände auch mit dauerhaft sichtbaren Scrollbars gleich. Lass die Leiste selbst über den horizontalen Überlauf entscheiden, damit die Segmente bei sehr wenig Platz erreichbar bleiben.
+
 ```tsx
 import '@chayns-ui/core/segmented-control.css';
 import { SegmentedControl } from '@chayns-ui/core';

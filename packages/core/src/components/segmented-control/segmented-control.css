@@ -80,6 +80,8 @@
   }
 
   .chayns-segmented-control--active-label-only .chayns-segmented-control__segments {
+    --chayns-segment-min: calc(1em + 2 * var(--k18));
+
     display: flex;
     box-sizing: border-box;
     overflow: auto hidden;
@@ -91,7 +93,10 @@
 
   .chayns-segmented-control--active-label-only .chayns-segmented-control__segment {
     flex: none;
-    min-inline-size: calc(1em + 2 * var(--k18));
+    min-inline-size: var(--chayns-segment-min);
+
+    /* Keep absolute labels measurable without extending the strip's scroll area. */
+    overflow: clip;
   }
 
   .chayns-segmented-control--active-label-only .chayns-segmented-control__segment--selected {
