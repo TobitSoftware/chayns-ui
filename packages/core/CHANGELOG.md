@@ -1,5 +1,11 @@
 # @chayns-ui/core
 
+## 0.32.0
+
+### Minor Changes
+
+- effcc6b: Add controlled emoji reactions to MessageBubble.
+
 ## 0.31.2
 
 ### Patch Changes
