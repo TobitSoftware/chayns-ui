@@ -18,9 +18,10 @@
   "sourceReferences": [
     "https://tappqa.tobit.com/Bodywork/Designsystem/"
   ],
-  "checkedOn": "2026-10-07",
+  "checkedOn": "2026-12-21",
   "stories": [
     "Core/Accordion:Standalone",
+    "Core/Accordion:HeaderActions",
     "Core/Accordion:WithSearch",
     "Core/Accordion:SearchHeaderHover",
     "Core/Accordion:DefaultOpen",
@@ -192,6 +193,34 @@ Native button semantics: Tab/Shift+Tab move to/from the header; Enter and Space 
 
 Header uses `:focus-visible` with the softened-accent `box-shadow` ring. No programmatic focus management; toggling does not move focus.
 
+## Independent header actions (ACC-021)
+
+Bodywork [Accordions](https://tappqa.tobit.com/Bodywork/DesignSystem/#accordions),
+checked 2026-12-21. Optional `Accordion.Head` props in tab order after the
+disclosure and any active search field:
+
+- `actions?: ReactNode` accepts independently labelled controls such as ContextMenu or buttons.
+  Each owns its events, focus and accessible state. ContextMenu retains Escape and focus return.
+- `dragHandle?: AccordionHeadDragHandleProps` forwards native button props, events and ref
+  to a separate type=button with a required localized aria-label. Core owns type,
+  children and icon. The application owns moving the whole Accordion, stable keys,
+  keyboard operation, focus retention, announcements and a single-pointer alternative.
+
+Neither slot activates the disclosure. Disabled Accordions omit both. All presentations,
+including wrapped and search, reveal actions on header hover or focus within, keep
+them visible for an expanded menu and show them continuously on touch. Expanded
+headers stay transparent. Keep the title wrappable and actions clear of search at zoom.
+Use k16 end inset, k10 gap, k28 square muted menu (8px radius, fs-body),
+muted fa-grip-dots-vertical at icon size in k16 with ≥24px hit area and grab cursor.
+Use visible button focus rings. Move trailing information by the actions width plus
+k10 (64px for both at M). Opacity and transform use dur-micro and ease-enter,
+immediate with reduced motion. Verify in Core/Accordion:HeaderActions.
+
+ACC-022 (2026-12-21) extends only heads combining search and actions.
+At the 320 CSS pixel reflow size or narrower, measured on the Accordion
+itself, the open search spans a second row with the existing k16 inline and
+k10 bottom insets. Keep native controls and tab order stable across resize.
+
 ## Controlled header search
 
 ACC-012 confirms the Bodywork search example. The optional
@@ -263,7 +292,7 @@ React peer only; token/Core CSS for `chayns-accordion`. Host-supplied FontAwesom
 
 ## Non-Goals — Required
 
-No `isWrapped` prop, no separate WrappedAccordion component, no multi-open group mode toggle in Milestone 1 (group is exclusive), no header-level actions, no animation of non-permitted layout properties, no controlled focus movement on toggle.
+No `isWrapped` prop, no separate WrappedAccordion component, no multi-open group mode toggle in Milestone 1 (group is exclusive), no animation of non-permitted layout properties, no controlled focus movement on toggle.
 
 ## Escape Hatches and Overrides — Required
 
@@ -314,7 +343,7 @@ ACCORDION-001–006.
 
 ## Open Decisions — Required
 
-None blocking. Multi-open group mode and header actions are explicitly out of Milestone 1 scope.
+None blocking. Multi-open group mode and built-in sorting are explicitly out of Milestone 1 scope.
 
 ## Readiness Assessment — Required
 

@@ -164,6 +164,7 @@ export type {
   AccordionAppearance,
   AccordionContentProps,
   AccordionHeadContentProps,
+  AccordionHeadDragHandleProps,
   AccordionHeadProps,
   AccordionHeadSearchProps,
   AccordionProps,

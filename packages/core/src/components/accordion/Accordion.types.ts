@@ -127,8 +127,20 @@ export interface AccordionHeadSearchProps extends Omit<
   onChange: NonNullable<ComponentPropsWithRef<'input'>['onChange']>;
 }
 
+/** Native props for the application-operated handle that moves the whole Accordion. */
+export interface AccordionHeadDragHandleProps extends Omit<
+  ComponentPropsWithRef<'button'>,
+  'type' | 'children' | 'dangerouslySetInnerHTML'
+> {
+  'aria-label': string;
+}
+
 export interface AccordionHeadProps extends Omit<ComponentPropsWithRef<'button'>, 'children'> {
   children?: ReactNode;
+  /** Independent controls such as ContextMenu, outside the disclosure button. */
+  actions?: ReactNode;
+  /** Supply a localized name, drag events and a keyboard alternative for reordering. */
+  dragHandle?: AccordionHeadDragHandleProps;
   /** Optionally search the open panel using a consumer-controlled value. */
   search?: AccordionHeadSearchProps;
 }

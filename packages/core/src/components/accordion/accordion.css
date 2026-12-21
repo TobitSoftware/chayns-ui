@@ -327,3 +327,141 @@
     }
   }
 }
+
+@layer chayns.components {
+  .chayns-accordion:has(> .chayns-accordion__actions) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .chayns-accordion:has(> .chayns-accordion__search-header + .chayns-accordion__actions) {
+    container: chayns-accordion-search / inline-size;
+  }
+
+  @container chayns-accordion-search (max-width: 320px) {
+    .chayns-accordion--open > .chayns-accordion__search-header:has(+ .chayns-accordion__actions) {
+      display: contents;
+
+      > .chayns-accordion__header {
+        min-block-size: 0;
+        padding: var(--k10) var(--k10) var(--k10) var(--k16);
+      }
+
+      > .chayns-accordion__search {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        margin: 0 var(--k16) var(--k10);
+      }
+
+      + .chayns-accordion__actions {
+        grid-column: 2;
+        grid-row: 1;
+      }
+    }
+  }
+
+  .chayns-accordion__actions + .chayns-accordion__panel {
+    grid-column: 1 / -1;
+  }
+
+  .chayns-accordion__search-header + .chayns-accordion__actions + .chayns-accordion__panel {
+    --chayns-accordion-content-bottom: var(--k10);
+  }
+
+  .chayns-accordion
+    > :is(.chayns-accordion__header, .chayns-accordion__search-header):has(
+      + .chayns-accordion__actions
+    ) {
+    min-inline-size: 0;
+    padding-inline-end: var(--k10);
+  }
+
+  .chayns-accordion__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--k10);
+    padding-inline-end: var(--k16);
+  }
+
+  .chayns-accordion__actions > .chayns-context-menu__scope {
+    display: flex;
+  }
+
+  .chayns-accordion__actions > .chayns-context-menu__scope > .chayns-icon-button {
+    inline-size: var(--k28);
+    block-size: var(--k28);
+    border-radius: 8px;
+    color: var(--muted);
+    font-size: var(--fs-body);
+  }
+
+  .chayns-accordion__grip {
+    position: relative;
+    inline-size: var(--k16);
+    block-size: max(24px, var(--k28));
+    background: transparent;
+    color: var(--muted);
+    font-size: var(--icon);
+    cursor: grab;
+  }
+
+  .chayns-accordion__grip::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline: min(0px, (var(--k16) - 24px) / 2);
+  }
+
+  @media (hover: hover) {
+    .chayns-accordion:not(.chayns-accordion--open):has(> .chayns-accordion__actions:hover)
+      > :is(.chayns-accordion__header, .chayns-accordion__search-header),
+    .chayns-accordion:not(.chayns-accordion--open) > .chayns-accordion__actions:hover,
+    .chayns-accordion:not(.chayns-accordion--open)
+      > :is(.chayns-accordion__header, .chayns-accordion__search-header):hover
+      + .chayns-accordion__actions {
+      background: var(--hover);
+    }
+  }
+
+  @media (hover: hover) and (not (any-pointer: coarse)) {
+    .chayns-accordion__actions {
+      opacity: 0;
+      transition: opacity var(--dur-micro) var(--ease-enter);
+    }
+
+    .chayns-accordion__header:has(+ .chayns-accordion__actions) > .chayns-accordion__trailing {
+      /* Measuring the controls must not animate the initial position. */
+      --chayns-accordion-shift: calc(
+        var(--chayns-accordion-actions-width, var(--k16)) - var(--k16) + var(--k10)
+      );
+
+      position: relative;
+      inset-inline-start: var(--chayns-accordion-shift);
+      transition: transform var(--dur-micro) var(--ease-enter);
+    }
+
+    .chayns-accordion:has(
+      > :is(
+          .chayns-accordion__header,
+          .chayns-accordion__search-header,
+          .chayns-accordion__actions
+        ):is(:hover, :focus-within),
+      > .chayns-accordion__actions [aria-expanded='true']
+    ) {
+      > .chayns-accordion__actions {
+        opacity: 1;
+      }
+
+      > .chayns-accordion__header > .chayns-accordion__trailing {
+        transform: translateX(calc(-1 * var(--chayns-accordion-shift)));
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .chayns-accordion > .chayns-accordion__actions,
+    .chayns-accordion__header:has(+ .chayns-accordion__actions) > .chayns-accordion__trailing {
+      transition: none;
+    }
+  }
+}

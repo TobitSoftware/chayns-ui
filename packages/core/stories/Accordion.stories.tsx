@@ -1,3 +1,4 @@
+import { AccordionActions } from './examples/AccordionActions.js';
 import './Accordion.stories.css';
 import { AccordionMotionFrames } from './examples/AccordionMotionFrames.js';
 import { AccordionInsetExample, AccordionMotionExample } from './examples/AccordionMotion.js';
@@ -454,3 +455,4 @@ export const InsetGroupWithFields: Story = {
     await expect(levelThreeFrame.left).toBeCloseTo(nestedLeading.getBoundingClientRect().left, 1);
   },
 };
+export const HeaderActions: Story = { render: () => <AccordionActions /> };

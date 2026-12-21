@@ -62,8 +62,35 @@ import { Accordion } from '@chayns-ui/core';
 
 ## Besonderheiten
 
-In einer AccordionGroup besitzt die Gruppe den Öffnungszustand. Verschachtelung im Inhalt erzeugt automatisch die kompakte Wrapped-Darstellung, ohne eigene Prop; Gruppierung und Verschachtelung sind unabhängig. `appearance={AccordionAppearances.List}` ergänzt die List-Darstellung. Der Header ist per Enter und Leertaste bedienbar. Eigene Header-Slots enthalten keine zusätzlichen Buttons oder Links.
+In einer AccordionGroup besitzt die Gruppe den Öffnungszustand. Verschachtelung im Inhalt erzeugt automatisch die kompakte Wrapped-Darstellung, ohne eigene Prop; Gruppierung und Verschachtelung sind unabhängig. `appearance={AccordionAppearances.List}` ergänzt die List-Darstellung. Der Header ist per Enter und Leertaste bedienbar. Leading, Content und Trailing liegen im Aufklappbutton und dürfen keine Buttons oder Links enthalten.
 
 `Accordion.Head` unterstützt ein kontrolliertes Suchfeld neben dem Disclosure-Button. Übergib in `search` einen lokalisierten zugänglichen Namen, `value` und `onChange`. Die Anwendung filtert den Inhalt. Der Suchtext bleibt beim Zuklappen erhalten. [Beispiel mit Tastatur- und Interaktionsprüfung](?path=/story/core-accordion--with-search).
 
-Für Aktionen wie „Mitglied hinzufügen“ steht eine Aktionszeile mit Button in `Accordion.Content`. Eine anschließende Liste steht direkt daneben im selben Panel. Die separate Kopf-Suche ist keine Freigabe für weitere Bedienelemente im Header.
+Für Aktionen wie „Mitglied hinzufügen“ steht eine Aktionszeile mit Button in `Accordion.Content`. Eine anschließende Liste steht direkt daneben im selben Panel.
+
+### Aktionen und Verschieben
+
+`Accordion.Head` zeigt `actions` und `dragHandle` neben dem Aufklappbutton bei Hover oder Fokus, auf Touch dauerhaft. Das gilt auch geöffnet, verschachtelt und mit Suche. Bei deaktivierten Accordions entfallen die Aktionen. In schmalen Köpfen mit Aktionen nutzt die geöffnete Suche automatisch eine eigene Zeile.
+
+```tsx
+import '@chayns-ui/core/accordion.css';
+import { Accordion, ContextMenu, type AccordionHeadDragHandleProps } from '@chayns-ui/core';
+
+export function Project({ handle }: { handle: AccordionHeadDragHandleProps }) {
+  return (
+    <Accordion>
+      <Accordion.Head
+        actions={<ContextMenu aria-label="Projektaktionen" items={[
+          { id: 'copy', text: 'Kopieren', icon: 'fa-copy', onClick: copy },
+        ]} />}
+        dragHandle={handle}
+      >
+        <Accordion.Head.Content title="Projekt" />
+      </Accordion.Head>
+      <Accordion.Content>Projektdetails</Accordion.Content>
+    </Accordion>
+  );
+}
+```
+
+Lade für das Menü auch `@chayns-ui/core/context-menu.css`. Übergib in `handle` ein lokalisiertes `aria-label`, optional `ref` sowie die nativen Button-Props für Drag, Klick und Tastatur. Der Griff ist ein eigener Button. Die Anwendung verschiebt das gesamte Accordion mit stabilem React-Key, erhält den Fokus und meldet die neue Position über eine Live-Region. Biete neben Ziehen auch Tastaturbedienung und eine einfache Klickalternative an. Das [Beispiel mit zwei Einträgen](?path=/story/core-accordion--header-actions) zeigt den Tausch per Griff oder Menü.

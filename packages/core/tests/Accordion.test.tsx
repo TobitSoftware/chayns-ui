@@ -9,6 +9,53 @@ import AccordionGroup from '../src/components/accordion-group/AccordionGroup.js'
 import List from '../src/components/list/List.js';
 
 describe('Accordion', () => {
+  it('keeps named controls separate and omits actions when disabled', async () => {
+    const ref = createRef<HTMLButtonElement>();
+    const move = vi.fn();
+    const action = vi.fn();
+    const toggle = vi.fn();
+    const user = userEvent.setup();
+    const item = (disabled: boolean) => (
+      <Accordion disabled={disabled} onOpenChange={toggle}>
+        <Accordion.Head
+          actions={
+            <button type="button" onClick={action}>
+              Edit
+            </button>
+          }
+          dragHandle={{
+            'aria-label': 'Move',
+            ref,
+            draggable: true,
+            onClick: move,
+            className: 'handle',
+          }}
+        >
+          <Accordion.Head.Content title="Section" />
+        </Accordion.Head>
+        <Accordion.Content>Body</Accordion.Content>
+      </Accordion>
+    );
+    expect(renderToString(item(false))).toContain('fa-grip-dots-vertical');
+    const { rerender } = render(item(false));
+    const header = screen.getByRole('button', { name: 'Section' });
+    const grip = screen.getByRole('button', { name: 'Move' });
+    expect(ref.current).toBe(grip);
+    expect(grip).toHaveClass('handle');
+    expect(grip).toHaveAttribute('type', 'button');
+    expect(grip).toHaveAttribute('draggable', 'true');
+    await user.click(screen.getByRole('button', { name: 'Edit' }));
+    await user.tab();
+    expect(grip).toHaveFocus();
+    await user.keyboard('{Enter}');
+    expect(move).toHaveBeenCalledOnce();
+    expect(action).toHaveBeenCalledOnce();
+    expect(toggle).not.toHaveBeenCalled();
+    rerender(item(true));
+    expect(ref.current).toBeNull();
+    expect(screen.getAllByRole('button')).toEqual([header]);
+  });
+
   it('preserves nested siblings beside explicit content within one owning panel', () => {
     const ref = createRef<HTMLDivElement>();
     render(

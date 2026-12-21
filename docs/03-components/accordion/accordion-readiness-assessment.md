@@ -50,7 +50,7 @@
 | 31 | Test Contract | PASS | Wiring, toggle, controlled, auto-wrapped, disabled, group exclusivity/controlled and SSR cases implemented. |
 | 32 | Visual Verification Contract | PASS | Presentations across states and light/dark defined. |
 | 33 | AI Usage Contract | PASS | Selection, context and forbidden assumptions (no isWrapped) are explicit. |
-| 34 | Open Decisions | PASS | No blocking OPENs; multi-open group and header actions out of scope. |
+| 34 | Open Decisions | PASS | No blocking OPENs; multi-open group and built-in sorting out of scope. |
 | 35 | Repository Preconditions | PASS | Workspace, tokens, Core build, tests and Storybook are green. |
 | 36 | Required Reviews / Approvals | PASS | User confirmed auto-Wrapped (no isWrapped) and authorized implementation. |
 | 37 | Implementation Plan Is Decision-Free | PASS | Tasks map directly to the complete specification. |
@@ -182,3 +182,20 @@ Compare the fields and nested frames with the actual slot edges and the
 outer frame. Checking only siblings missed a 48px horizontal scroll at
 320px in Chromium. Check overflow at 320px with density L in Chromium and
 WebKit. No unresolved design review for these insets.
+
+## ACC-021 — READY, 2026-12-21
+
+Bodywork [Accordions](https://tappqa.tobit.com/Bodywork/DesignSystem/#accordions)
+and its hover and no-hover CSS confirm k28 menu, k16 grip and inset, k10 gap,
+muted icons and the trailing shift. User confirmation extends these actions to
+open, wrapped and search heads. The specification fixes native props, focus,
+touch, reduced motion and ownership. Core/Accordion:HeaderActions must cover
+independent disclosure, menu, keyboard and application-owned movement.
+No blocking design review remains for these slots. Built-in sorting stays outside scope.
+
+## ACC-022 — READY, 2026-12-21
+
+At 320px viewport width the wrapped head in HeaderActions has about 210px.
+Bodywork has no combined reference. The user confirmed a full second row
+for the open search at limited width. Check the existing k16 insets and k10
+bottom space in the touch test. Keep the wide 44% layout and focus order.

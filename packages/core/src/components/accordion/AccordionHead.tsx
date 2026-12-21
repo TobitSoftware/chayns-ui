@@ -6,7 +6,7 @@ import type { AccordionHeadProps } from './Accordion.types.js';
 import { useAccordionItemContext } from './AccordionContext.js';
 
 const AccordionHead = forwardRef<HTMLButtonElement, AccordionHeadProps>(function AccordionHead(
-  { children, className, onClick, search, ...buttonProps },
+  { actions, children, className, dragHandle, onClick, search, ...buttonProps },
   ref,
 ) {
   const { disabled, headerId, isOpen, onToggle, panelId } = useAccordionItemContext('Head');
@@ -47,8 +47,7 @@ const AccordionHead = forwardRef<HTMLButtonElement, AccordionHeadProps>(function
     </button>
   );
 
-  if (!search) return trigger;
-  return (
+  const header = search ? (
     <div className="chayns-accordion__search-header">
       {trigger}
       <div
@@ -67,9 +66,68 @@ const AccordionHead = forwardRef<HTMLButtonElement, AccordionHeadProps>(function
         <input {...search} disabled={!isOpen || search.disabled} type="search" />
       </div>
     </div>
+  ) : (
+    trigger
+  );
+
+  return (
+    <>
+      {header}
+      {!disabled && (actions || dragHandle) ? (
+        <HeadActions actions={actions} dragHandle={dragHandle} />
+      ) : null}
+    </>
   );
 });
 
+function HeadActions({
+  actions,
+  dragHandle,
+}: {
+  actions: AccordionHeadProps['actions'];
+  dragHandle: AccordionHeadProps['dragHandle'];
+}) {
+  const strip = useRef<HTMLDivElement>(null);
+
+  // Custom controls can change width independently of the disclosure.
+  useLayoutEffect(() => {
+    const node = strip.current;
+    const root = node?.parentElement;
+    if (!node || !root || typeof ResizeObserver === 'undefined') return;
+    const measure = () => {
+      const width = `${node.offsetWidth}px`;
+      if (root.style.getPropertyValue('--chayns-accordion-actions-width') !== width) {
+        root.style.setProperty('--chayns-accordion-actions-width', width);
+      }
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(node, { box: 'border-box' });
+    return () => {
+      observer.disconnect();
+      root.style.removeProperty('--chayns-accordion-actions-width');
+    };
+  }, []);
+
+  return (
+    <div className="chayns-accordion__actions" ref={strip}>
+      {actions}
+      {dragHandle && (
+        <button
+          {...dragHandle}
+          type="button"
+          className={['chayns-icon-button', 'chayns-accordion__grip', dragHandle.className]
+            .filter(Boolean)
+            .join(' ')}
+        >
+          <Icon icon="fa-grip-dots-vertical" />
+        </button>
+      )}
+    </div>
+  );
+}
+
+HeadActions.displayName = 'AccordionHeadActions';
 AccordionHead.displayName = 'Accordion.Head';
 
 export default AccordionHead;
