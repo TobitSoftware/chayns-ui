@@ -4,11 +4,15 @@ export { ICON_STYLES, IconStyles } from './components/icon/Icon.types.js';
 export type { IconName, IconProps, IconStyle } from './components/icon/Icon.types.js';
 export { default as MessageBubble } from './components/message-bubble/MessageBubble.js';
 export {
+  MESSAGE_BUBBLE_REACTION_EMOJIS,
   MESSAGE_BUBBLE_TYPES,
+  MessageBubbleReactionEmojis,
   MessageBubbleTypes,
 } from './components/message-bubble/MessageBubble.types.js';
 export type {
   MessageBubbleProps,
+  MessageBubbleReaction,
+  MessageBubbleReactionEmoji,
   MessageBubbleType,
   MessageBubbleHoverAction,
 } from './components/message-bubble/MessageBubble.types.js';

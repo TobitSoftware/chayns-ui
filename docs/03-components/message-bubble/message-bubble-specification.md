@@ -7,10 +7,10 @@
   "useWhen": ["Eine einzelne eigene, fremde, System- oder AI-Nachricht als Bubble darstellen."],
   "doNotUseWhen": ["Autor, Herkunft und Reaktionen als klassischen Listeneintrag darstellen."],
   "alternatives": ["ConversationEntry"],
-  "combinations": ["Avatar", "IconButton", "Tooltip", "Button"],
+  "combinations": ["Avatar", "IconButton", "Tooltip", "Button", "ReactionChip", "Popup"],
   "sourceReferences": ["message-bubble-contract-draft.md", "message-bubble-readiness-assessment.md"],
-  "checkedOn": "2026-12-08",
-  "stories": ["Core/MessageBubble:Own", "Core/MessageBubble:Other", "Core/MessageBubble:System", "Core/MessageBubble:Ai", "Core/MessageBubble:ContentActions", "Core/MessageBubble:HoverActions", "Core/MessageBubble:LongContent", "Core/MessageBubble:ThemeAndWidth", "Core/MessageBubble:ShortContent", "Core/MessageBubble:PopupActions"]
+  "checkedOn": "2026-12-21",
+  "stories": ["Core/MessageBubble:Own", "Core/MessageBubble:Other", "Core/MessageBubble:System", "Core/MessageBubble:Ai", "Core/MessageBubble:ContentActions", "Core/MessageBubble:HoverActions", "Core/MessageBubble:LongContent", "Core/MessageBubble:ThemeAndWidth", "Core/MessageBubble:ShortContent", "Core/MessageBubble:PopupActions", "Core/MessageBubble:Reactions"]
 }
 ---
 # MessageBubble
@@ -47,19 +47,78 @@ PopupActions stories for both owners demonstrate selection-list, inline date
 picker and custom form content, keyboard/outside dismissal and row persistence.
 Manual screenreader/theme/zoom acceptance remains required.
 
+## Reactions — confirmed extension, 2026-12-21
+
+MessageBubble optionally accepts controlled `reactions`. Omitted means no
+reaction UI. An empty array opts `other` and `ai` into the reaction row and add
+action even when there are no badges. `own` displays only a nonempty list of
+existing reactions as static, non-focusable badges and has no add action.
+`system` does not accept reactions. `other` and `ai` display interactive
+ReactionChips and an add Button with a decorative Font Awesome `fa-face-smile`
+icon and a small + overlaid in its lower-right corner. The reaction row is positioned over the
+visible surface background, centered on its bottom edge, with a small downward
+offset. Position is anchored to the visible surface container, independent of
+avatar position. For `other` and `ai`, the row is inset `--sp-2` from the
+surface's leading edge; for `own`, it is inset `--sp-2` from the trailing
+edge. Its chips wrap and use `--sp-1` gaps. Each badge displays the emoji
+followed by its count. Compact outlined badges have a visible `--surface`
+background and use an accent border and text when selected; the add action is
+a circular badge with the same background and no border around its plus. On
+hover and active, the plus background changes to `--surface-alt`. The icon's
+accessible name is the localized `addReactionLabel`; its emoji and plus are
+decorative. The row is offset down by `--sp-1`; a spacer after the surface
+reserves half its measured height plus that offset, updating when the row wraps
+or changes size so subsequent
+list content does not collide with the badges.
+
+The only supported emojis are 👍, 👎, 😂, 😅 and ❤️, exposed through the
+`MessageBubbleReactionEmojis` enum and its runtime value list. The consumer
+owns reaction counts and selection state. Each entry supplies the emoji,
+positive numeric `count`, localized `countLabel`, accessible `ariaLabel` and
+`selected` state. Entries are unique by emoji and at most one may be selected.
+The component does not update counts or selection. Clicking a badge or picker
+option calls `onReactionChange(emoji)`; the consumer toggles off the same
+selected emoji or replaces a different one. The callback runs before the
+picker closes.
+
+When `reactions` is provided for `other` or `ai`, `onReactionChange`,
+`addReactionLabel`, `reactionPickerLabel` and `reactionEmojiLabels` are
+required and nonempty. The fixed picker is a horizontal row of native buttons
+inside the existing nonmodal Popup dialog. It uses the consumer-provided
+localized accessible label for each emoji. The existing Popup owns portal
+placement, keyboard traversal, Escape/outside dismissal and focus restoration.
+No custom emoji assets, transport, optimistic state or live announcements are
+added.
+
+ReactionChip behavior is reused with MessageBubble-scoped visual overrides for
+compact outlined badges with visible backgrounds. The add action uses the
+existing Button primitive with `fa-face-smile` and a MessageBubble-scoped plus
+overlay. Newly mounted
+reaction badges enter with `transform`/`opacity` using `--dur-micro` and
+`--ease-enter`; the entrance is disabled under `prefers-reduced-motion`. No
+other reaction transition is introduced.
+
 ## Scope and source
 
 Core leaf with consumer-owned `content: ReactNode`, no business logic, transport,
-live region, loading, disabled or controlled state API. No public compound parts.
+live region, loading or disabled state API. Reaction values and selection are
+consumer-controlled; popup-open state is internal UI state. No public compound parts.
 The [decision history](message-bubble-contract-draft.md) records the screenshot,
 Bodywork HTTP 404 on 2026-12-08 and the user's explicit replacement decisions.
 Only the shown anatomy was checked against the screenshot. No Bodywork CSS/state
 verification or manual accessibility evidence is claimed.
 
+For reactions, the Bodywork Designsystem route was checked on 2026-12-21 and
+returned HTTP 404; no reaction-on-message states could be verified. Explicit
+user decisions and the user-provided visual reference of 2026-12-21 define the
+bounded reaction extension. Existing ReactionChip, Button, IconButton and Popup
+specifications remain the behavior and accessibility references.
+
 MBUB-013 supersedes the muted-time blocker: use `--text` and reduce time opacity
 only while maintaining at least 4.5:1 against the actual opaque bubble background.
 No remaining DESIGN REVIEW item blocks this bounded scope. Existing platform,
-Avatar, Ghost IconButton and Tooltip behavior is reused.
+Avatar, Ghost IconButton and Tooltip behavior is reused for identity and hover
+actions.
 
 ## Public and DOM contract
 
@@ -86,6 +145,17 @@ Actions have stable unique nonempty string IDs, `ButtonIcon`, native button
 `onClick` or the documented `popup` callback, and nonempty localized `title`. That title is both accessible name and
 Tooltip content. Content, names and hints are already localized.
 
+Reaction entries have the public shape
+`{ emoji, count, countLabel, ariaLabel, selected }`. `reactions` is optional;
+`onReactionChange` receives the chosen `MessageBubbleReactionEmoji`.
+`addReactionLabel`, `reactionPickerLabel` and
+`reactionEmojiLabels: Record<MessageBubbleReactionEmoji, string>` provide
+localized accessible names. These label props and the callback are required
+when `reactions` is supplied for `other` or `ai`; own messages need only the
+reaction entries for static display. System messages must omit `reactions`.
+Every label must be nonempty; `count` is a positive integer; duplicate emoji
+entries and more than one selected entry are invalid.
+
 The root ref owns the full-width alignment wrapper; an internal row owns width
 and avatar ordering; an internal relative bubble owns content and absolute
 metadata. Internal action DOM belongs to MessageBubble; public native props
@@ -93,6 +163,20 @@ target only the root. Pointer enter/leave calls native handlers first, then
 `onHover(boolean)` unless prevented. Prevention never suppresses visibility.
 Focus does not emit onHover. Other native events propagate unchanged; action
 clicks bubble normally.
+
+The reaction row is a direct child of the visible message surface and is
+absolutely positioned by that surface, over its background and centered on its
+bottom edge with a `--sp-1` downward offset. A following sibling spacer tracks
+half the measured row height plus the offset in normal layout. For
+`other`/`ai`, its leading edge is `--sp-2` from the surface's leading edge;
+for `own`, its trailing edge is `--sp-2` from the surface's trailing edge.
+Avatar position does not change this anchor. It does not change the message
+root's tab stop or native event ownership. Its trigger is a native Button with a
+decorative `fa-face-smile` icon and lower-right +; its accessible name is
+`addReactionLabel`.
+The picker is a nonmodal dialog named by `reactionPickerLabel`. Choosing an
+emoji calls the consumer callback and closes the picker. Reaction badges on
+own messages are static accessible images, never buttons.
 
 ## Geometry, tokens and states
 
@@ -167,10 +251,14 @@ no new theme system/dependency or other foreground substitution is introduced.
 ## Acceptance and evidence
 
 Stories: Own, Other, System, Ai, ContentActions, HoverActions, LongContent,
-ThemeAndWidth.
+ThemeAndWidth, PopupActions, Reactions.
 Verify native props/ref, identity restrictions, literal/enum types, locale/date
 errors, hover cancellation, keyboard reveal, action callbacks, Tooltip Escape
-and pointer continuity. Browser evidence covers actual 50%/80% bounds including
+and pointer continuity. Reaction tests cover the fixed enum/list, controlled
+callbacks and counts, same/different selection, static own badges, no system
+reactions, required labels, popup keyboard and dismissal behavior, row wrapping,
+type-specific alignment, `--sp-2` inline inset, bottom-edge overlap, badge backgrounds and
+reduced-motion entry. Browser evidence covers actual 50%/80% bounds including
 avatar, computed tokens, long content at 320px, dark/light themes, time opacity
 contrast >=4.5, theme changes and Reduced Motion. Root/content/actions must retain
 keyboard access and no horizontal document overflow at tested widths.

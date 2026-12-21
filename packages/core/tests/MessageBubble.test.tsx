@@ -4,12 +4,39 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
 import MessageBubble from '../src/components/message-bubble/MessageBubble.js';
+import {
+  MESSAGE_BUBBLE_REACTION_EMOJIS,
+  MessageBubbleReactionEmojis,
+} from '../src/components/message-bubble/MessageBubble.types.js';
 import { timeContrast, timeOpacity } from '../src/components/message-bubble/time-contrast.js';
 
 const base = { id: 'message', type: 'other', locale: 'de-DE', content: 'Hallo' } as const;
 const action = { id: 'reply', icon: 'fa-reply', title: 'Antworten', onClick: vi.fn() } as const;
+const reactionEmojiLabels = {
+  [MessageBubbleReactionEmojis.ThumbsUp]: 'Daumen hoch',
+  [MessageBubbleReactionEmojis.ThumbsDown]: 'Daumen runter',
+  [MessageBubbleReactionEmojis.Laugh]: 'Lachen',
+  [MessageBubbleReactionEmojis.SweatSmile]: 'Schwitzendes Lächeln',
+  [MessageBubbleReactionEmojis.Heart]: 'Herz',
+};
+const reactionControls = {
+  addReactionLabel: 'Reaktion hinzufügen',
+  reactionEmojiLabels,
+  reactionPickerLabel: 'Reaktion auswählen',
+  onReactionChange: vi.fn(),
+};
 
 describe('MessageBubble', () => {
+  it('exposes only the confirmed reaction emojis', () => {
+    expect(MESSAGE_BUBBLE_REACTION_EMOJIS).toEqual([
+      MessageBubbleReactionEmojis.ThumbsUp,
+      MessageBubbleReactionEmojis.ThumbsDown,
+      MessageBubbleReactionEmojis.Laugh,
+      MessageBubbleReactionEmojis.SweatSmile,
+      MessageBubbleReactionEmojis.Heart,
+    ]);
+  });
+
   it('server-renders native time with locale formatting and no canvas access', () => {
     const time = new Date('2026-12-08T10:05:00Z');
     for (const locale of ['de-DE', 'en-US']) {
@@ -77,6 +104,124 @@ describe('MessageBubble', () => {
     expect(screen.queryByRole('img')).not.toBeInTheDocument();
     expect(container.querySelector('.chayns-message-bubble__row')?.children).toHaveLength(1);
     expect(container.querySelector('.chayns-message-bubble__surface')).toBeInTheDocument();
+  });
+
+  it('renders controlled reaction chips and reports badge clicks without changing them', () => {
+    const onReactionChange = vi.fn();
+    render(
+      <MessageBubble
+        {...base}
+        {...reactionControls}
+        onReactionChange={onReactionChange}
+        reactions={[
+          {
+            emoji: MessageBubbleReactionEmojis.ThumbsUp,
+            count: 3,
+            countLabel: '3',
+            ariaLabel: 'Daumen hoch, 3 Reaktionen',
+            selected: false,
+          },
+        ]}
+      />,
+    );
+
+    const chip = screen.getByRole('button', { name: 'Daumen hoch, 3 Reaktionen' });
+    expect(chip).toHaveAttribute('aria-pressed', 'false');
+    fireEvent.click(chip);
+    expect(onReactionChange).toHaveBeenCalledWith(MessageBubbleReactionEmojis.ThumbsUp);
+    expect(chip).toHaveAttribute('aria-pressed', 'false');
+  });
+
+  it('opens the horizontal emoji picker and reports its selection before closing', () => {
+    const onReactionChange = vi.fn(() => {
+      expect(screen.getByRole('dialog', { name: 'Reaktion auswählen' })).toBeInTheDocument();
+    });
+    render(
+      <MessageBubble
+        {...base}
+        {...reactionControls}
+        onReactionChange={onReactionChange}
+        reactions={[]}
+      />,
+    );
+
+    const trigger = screen.getByRole('button', { name: 'Reaktion hinzufügen' });
+    expect(trigger.querySelector('.chayns-icon')).toHaveAttribute('aria-hidden', 'true');
+    expect(trigger.querySelector('.chayns-icon i')).toHaveClass('fa-face-smile');
+    expect(trigger.querySelector('.chayns-message-bubble__reaction-add-plus')).toHaveTextContent(
+      '+',
+    );
+    fireEvent.click(trigger);
+    expect(trigger).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByRole('dialog', { name: 'Reaktion auswählen' })).toBeInTheDocument();
+    expect(screen.getAllByRole('button')).toHaveLength(6);
+    fireEvent.click(screen.getByRole('button', { name: 'Lachen' }));
+    expect(onReactionChange).toHaveBeenCalledWith(MessageBubbleReactionEmojis.Laugh);
+    expect(screen.queryByRole('dialog', { name: 'Reaktion auswählen' })).not.toBeInTheDocument();
+  });
+
+  it('renders own-message reactions as static, selected, non-focusable badges', () => {
+    render(
+      <MessageBubble
+        {...base}
+        type="own"
+        reactions={[
+          {
+            emoji: MessageBubbleReactionEmojis.Heart,
+            count: 2,
+            countLabel: '2',
+            ariaLabel: 'Herz, 2 Reaktionen',
+            selected: true,
+          },
+        ]}
+      />,
+    );
+
+    const reaction = screen.getByRole('img', { name: 'Herz, 2 Reaktionen' });
+    expect(reaction).toHaveClass('chayns-message-bubble__reaction-static--selected');
+    expect(screen.queryByRole('button')).not.toBeInTheDocument();
+  });
+
+  it('rejects system reactions and invalid controlled reaction data', () => {
+    const reaction = {
+      emoji: MessageBubbleReactionEmojis.ThumbsUp,
+      count: 1,
+      countLabel: '1',
+      ariaLabel: 'Daumen hoch, 1 Reaktion',
+      selected: true,
+    };
+
+    const systemWithReactions = (
+      // @ts-expect-error System messages do not support reactions.
+      <MessageBubble {...base} type="system" reactions={[reaction]} />
+    );
+    expect(() => render(systemWithReactions)).toThrow('system messages do not accept reactions');
+    expect(() =>
+      render(
+        <MessageBubble {...base} reactions={[reaction, { ...reaction }]} {...reactionControls} />,
+      ),
+    ).toThrow('duplicate reaction emoji');
+    expect(() =>
+      render(
+        <MessageBubble
+          {...base}
+          reactions={[reaction, { ...reaction, emoji: MessageBubbleReactionEmojis.Heart }]}
+          {...reactionControls}
+        />,
+      ),
+    ).toThrow('at most one reaction may be selected');
+    expect(() =>
+      render(
+        <MessageBubble {...base} reactions={[{ ...reaction, count: 0 }]} {...reactionControls} />,
+      ),
+    ).toThrow('reaction counts must be positive integers');
+    const reactionsWithoutControls = (
+      // @ts-expect-error Other and AI reactions require callback and localized labels.
+      <MessageBubble {...base} reactions={[]} />
+    );
+    expect(() => render(reactionsWithoutControls)).toThrow(
+      'require a callback and localized action and picker labels',
+    );
   });
 
   it.each([

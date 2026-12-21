@@ -119,3 +119,55 @@ aus. Die Uhrzeit reduziert die Deckkraft von `--text` nur bis zur AA-Grenze;
 Themes müssen schon bei voller Deckkraft mindestens 4.5:1 auf dem Bubble-
 Hintergrund liefern. Nachrichten und Live-Regionen werden nicht automatisch
 angekündigt. Es gibt keine zusätzliche Touch-spezifische Bedienung.
+
+`reactions` aktiviert die kontrollierte Reaktionszeile; ohne die Prop wird
+keine Zeile gerendert. Die Badges zeigen Emoji und Count, sitzen kompakt
+umrandet in `--surface`-Farbe über der Bubble und mit einem kleinen Versatz nach
+unten, mittig an der unteren Kante. Die Position wird direkt von der sichtbaren
+Bubble-Fläche bestimmt, unabhängig von der View- oder Avatarposition. Bei
+`other` und `ai` bleibt links ein Einzug von `--sp-2`, bei `own` rechts. Ein
+Spacer unter der Bubble reserviert den Badge-Überstand, damit nachfolgender
+Listeninhalt nicht hineinragt. Bei `other` und `ai` öffnet ein rundes
+Hinzufügen-Badge mit einem Font Awesome Smiley und kleinem `+` unten rechts den
+Emoji-Picker; sein zugänglicher Name kommt aus `addReactionLabel`.
+Der Button für die Emoji-Auswahl ist ebenfalls ein Badge. `own` zeigt
+vorhandene Reaktionen statisch und nicht fokussierbar;
+`system` unterstützt keine Reaktionen.
+Die Anwendung aktualisiert Counts und Auswahl im Callback. Eine zweite Auswahl
+desselben Emojis entfernt die eigene Reaktion; ein anderes Emoji ersetzt sie.
+
+```tsx
+import {
+  MessageBubble,
+  MessageBubbleReactionEmojis,
+  MessageBubbleTypes,
+} from '@chayns-ui/core';
+import '@chayns-ui/core/message-bubble.css';
+
+<MessageBubble
+  id="message-with-reactions"
+  type={MessageBubbleTypes.Other}
+  userName="Anna"
+  locale="de-DE"
+  content="Der Termin steht fest."
+  reactions={[
+    {
+      emoji: MessageBubbleReactionEmojis.ThumbsUp,
+      count: 3,
+      countLabel: '3',
+      ariaLabel: 'Daumen hoch, 3 Reaktionen',
+      selected: false,
+    },
+  ]}
+  onReactionChange={(emoji) => console.log('Reaktion ändern:', emoji)}
+  addReactionLabel="Reaktion hinzufügen"
+  reactionPickerLabel="Reaktion auswählen"
+  reactionEmojiLabels={{
+    [MessageBubbleReactionEmojis.ThumbsUp]: 'Daumen hoch',
+    [MessageBubbleReactionEmojis.ThumbsDown]: 'Daumen runter',
+    [MessageBubbleReactionEmojis.Laugh]: 'Lachen',
+    [MessageBubbleReactionEmojis.SweatSmile]: 'Schwitzendes Lächeln',
+    [MessageBubbleReactionEmojis.Heart]: 'Herz',
+  }}
+/>;
+```

@@ -1,7 +1,14 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
-import { Button, MessageBubble, MessageBubbleTypes, MESSAGE_BUBBLE_TYPES } from '@chayns-ui/core';
+import {
+  Button,
+  MessageBubble,
+  MessageBubbleReactionEmojis,
+  MessageBubbleTypes,
+  MESSAGE_BUBBLE_TYPES,
+} from '@chayns-ui/core';
+import type { MessageBubbleReaction, MessageBubbleReactionEmoji } from '@chayns-ui/core';
 import { timeContrast } from '../src/components/message-bubble/time-contrast.js';
 import usage from '../../../docs/03-components/message-bubble/message-bubble-usage.md?raw';
 import HoverActionPopups, { exerciseHoverActionPopups } from './examples/HoverActionPopups.js';
@@ -106,6 +113,245 @@ export const Ai: Story = {
     }
   },
 };
+
+const reactionNames: Record<MessageBubbleReactionEmoji, string> = {
+  [MessageBubbleReactionEmojis.ThumbsUp]: 'Thumbs up',
+  [MessageBubbleReactionEmojis.ThumbsDown]: 'Thumbs down',
+  [MessageBubbleReactionEmojis.Laugh]: 'Laugh',
+  [MessageBubbleReactionEmojis.SweatSmile]: 'Smile',
+  [MessageBubbleReactionEmojis.Heart]: 'Heart',
+};
+
+const reactionEmojiLabels = {
+  [MessageBubbleReactionEmojis.ThumbsUp]: 'Thumbs up',
+  [MessageBubbleReactionEmojis.ThumbsDown]: 'Thumbs down',
+  [MessageBubbleReactionEmojis.Laugh]: 'Laugh',
+  [MessageBubbleReactionEmojis.SweatSmile]: 'Smile',
+  [MessageBubbleReactionEmojis.Heart]: 'Heart',
+};
+
+function createReaction(
+  emoji: MessageBubbleReactionEmoji,
+  count: number,
+  selected: boolean,
+): MessageBubbleReaction {
+  return {
+    emoji,
+    count,
+    countLabel: String(count),
+    ariaLabel: `${reactionNames[emoji]}, ${count} ${count === 1 ? 'reaction' : 'reactions'}`,
+    selected,
+  };
+}
+
+function updateReactionSelection(
+  current: readonly MessageBubbleReaction[],
+  emoji: MessageBubbleReactionEmoji,
+): MessageBubbleReaction[] {
+  const selected = current.find((reaction) => reaction.selected);
+  if (selected?.emoji === emoji) {
+    return current.flatMap((reaction) => {
+      if (reaction.emoji !== emoji) return [reaction];
+      return reaction.count > 1 ? [createReaction(emoji, reaction.count - 1, false)] : [];
+    });
+  }
+
+  const targetExists = current.some((reaction) => reaction.emoji === emoji);
+  const next = current.flatMap((reaction) => {
+    const count = reaction.count - Number(reaction.selected) + Number(reaction.emoji === emoji);
+    return count > 0 ? [createReaction(reaction.emoji, count, reaction.emoji === emoji)] : [];
+  });
+  if (!targetExists) next.push(createReaction(emoji, 1, true));
+  return next;
+}
+
+function ReactionExample() {
+  const [otherReactions, setOtherReactions] = useState<MessageBubbleReaction[]>([
+    createReaction(MessageBubbleReactionEmojis.ThumbsUp, 3, false),
+    createReaction(MessageBubbleReactionEmojis.Heart, 1, true),
+  ]);
+  const [aiReactions, setAiReactions] = useState<MessageBubbleReaction[]>([]);
+
+  return (
+    <div style={{ display: 'grid', gap: 'var(--sp-4)' }}>
+      <MessageBubble
+        data-testid="own-reactions"
+        id="own-reactions"
+        type={MessageBubbleTypes.Own}
+        locale="en-US"
+        content="Thanks for joining."
+        reactions={[createReaction(MessageBubbleReactionEmojis.ThumbsUp, 2, false)]}
+      />
+      <MessageBubble
+        data-testid="other-reactions"
+        id="other-reactions"
+        type={MessageBubbleTypes.Other}
+        userName="Anna"
+        locale="en-US"
+        content="The meeting is confirmed."
+        reactions={otherReactions}
+        onReactionChange={(emoji) =>
+          setOtherReactions((current) => updateReactionSelection(current, emoji))
+        }
+        addReactionLabel="Add reaction"
+        reactionPickerLabel="Choose a reaction"
+        reactionEmojiLabels={reactionEmojiLabels}
+      />
+      <MessageBubble
+        data-testid="ai-reactions"
+        id="ai-reactions"
+        type={MessageBubbleTypes.Ai}
+        userName="Assistant"
+        locale="en-US"
+        content="I can help with that."
+        reactions={aiReactions}
+        onReactionChange={(emoji) =>
+          setAiReactions((current) => updateReactionSelection(current, emoji))
+        }
+        addReactionLabel="Add reaction"
+        reactionPickerLabel="Choose a reaction"
+        reactionEmojiLabels={reactionEmojiLabels}
+      />
+      <MessageBubble
+        data-testid="system-reactions"
+        id="system-reactions"
+        type={MessageBubbleTypes.System}
+        locale="en-US"
+        content="System message without reactions."
+      />
+    </div>
+  );
+}
+ReactionExample.displayName = 'ReactionExample';
+
+export const Reactions: Story = {
+  render: () => <ReactionExample />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const body = within(document.body);
+    const own = canvas.getByTestId('own-reactions');
+    const other = canvas.getByTestId('other-reactions');
+    const ai = canvas.getByTestId('ai-reactions');
+    const system = canvas.getByTestId('system-reactions');
+    const otherReactionRow = other.querySelector<HTMLElement>(
+      '.chayns-message-bubble__reaction-row',
+    )!;
+    const ownReactionRow = own.querySelector<HTMLElement>('.chayns-message-bubble__reaction-row')!;
+    const aiReactionRow = ai.querySelector<HTMLElement>('.chayns-message-bubble__reaction-row')!;
+    const otherSurface = other.querySelector<HTMLElement>('.chayns-message-bubble__surface')!;
+    const ownSurface = own.querySelector<HTMLElement>('.chayns-message-bubble__surface')!;
+    const aiSurface = ai.querySelector<HTMLElement>('.chayns-message-bubble__surface')!;
+    await expect(otherReactionRow.parentElement).toBe(otherSurface);
+    await expect(ownReactionRow.parentElement).toBe(ownSurface);
+    await expect(aiReactionRow.parentElement).toBe(aiSurface);
+    await expect(otherSurface.nextElementSibling).toHaveClass(
+      'chayns-message-bubble__reaction-spacer',
+    );
+    await expect(ownSurface.nextElementSibling).toHaveClass(
+      'chayns-message-bubble__reaction-spacer',
+    );
+    await expect(aiSurface.nextElementSibling).toHaveClass(
+      'chayns-message-bubble__reaction-spacer',
+    );
+    await waitFor(async () => {
+      for (const [row, surface] of [
+        [otherReactionRow, otherSurface],
+        [ownReactionRow, ownSurface],
+        [aiReactionRow, aiSurface],
+      ] as const) {
+        const spacer = surface.nextElementSibling as HTMLElement;
+        const reservedHeight = spacer.getBoundingClientRect().height;
+        const badgeOverhang =
+          row.getBoundingClientRect().height / 2 +
+          parseFloat(getComputedStyle(spacer).paddingBlockEnd);
+        await expect(reservedHeight).toBeGreaterThanOrEqual(badgeOverhang);
+      }
+    });
+    await expect(getComputedStyle(otherSurface).position).toBe('relative');
+    await expect(getComputedStyle(ownSurface).position).toBe('relative');
+    await expect(getComputedStyle(aiSurface).position).toBe('relative');
+    const ownInlineInset = parseFloat(getComputedStyle(ownReactionRow).insetInlineEnd);
+    const ownSurfaceBorder = parseFloat(getComputedStyle(ownSurface).borderRightWidth);
+    await expect(ownReactionRow.getBoundingClientRect().right).toBeCloseTo(
+      ownSurface.getBoundingClientRect().right - ownInlineInset - ownSurfaceBorder,
+      0,
+    );
+    const ownSpacer = ownSurface.nextElementSibling as HTMLElement;
+    await expect(ownReactionRow.getBoundingClientRect().bottom).toBeLessThanOrEqual(
+      ownSurface.getBoundingClientRect().bottom + ownSpacer.getBoundingClientRect().height,
+    );
+    await expect(otherReactionRow.getBoundingClientRect().left).toBeCloseTo(
+      otherSurface.getBoundingClientRect().left +
+        parseFloat(getComputedStyle(otherReactionRow).insetInlineStart) +
+        parseFloat(getComputedStyle(otherSurface).borderLeftWidth),
+      0,
+    );
+    await expect(aiReactionRow.getBoundingClientRect().left).toBeCloseTo(
+      aiSurface.getBoundingClientRect().left +
+        parseFloat(getComputedStyle(aiReactionRow).insetInlineStart) +
+        parseFloat(getComputedStyle(aiSurface).borderLeftWidth),
+      0,
+    );
+    const aiSpacer = aiSurface.nextElementSibling as HTMLElement;
+    await expect(aiReactionRow.getBoundingClientRect().bottom).toBeLessThanOrEqual(
+      aiSurface.getBoundingClientRect().bottom + aiSpacer.getBoundingClientRect().height,
+    );
+    await expect(otherReactionRow.getBoundingClientRect().right).toBeLessThanOrEqual(
+      otherSurface.getBoundingClientRect().right,
+    );
+    const otherSpacer = otherSurface.nextElementSibling as HTMLElement;
+    await expect(otherReactionRow.getBoundingClientRect().bottom).toBeLessThanOrEqual(
+      otherSurface.getBoundingClientRect().bottom + otherSpacer.getBoundingClientRect().height,
+    );
+    const thumbsUp = canvas.getByRole('button', { name: 'Thumbs up, 3 reactions' });
+    const addReaction = within(other).getByRole('button', { name: 'Add reaction' });
+    const addReactionPlus = addReaction.querySelector<HTMLElement>(
+      '.chayns-message-bubble__reaction-add-plus',
+    )!;
+    await expect(thumbsUp).toHaveTextContent(/^👍3$/);
+    await expect(getComputedStyle(thumbsUp).backgroundColor).not.toBe('rgba(0, 0, 0, 0)');
+    await expect(getComputedStyle(addReaction).backgroundColor).not.toBe('rgba(0, 0, 0, 0)');
+    await expect(addReaction.querySelector('.chayns-icon i')).toHaveClass('fa-face-smile');
+    await expect(
+      addReaction.querySelector('.chayns-message-bubble__reaction-add-plus'),
+    ).toHaveTextContent('+');
+    await expect(getComputedStyle(addReactionPlus).position).toBe('absolute');
+    await expect(getComputedStyle(addReactionPlus).insetBlockEnd).not.toBe('auto');
+    await expect(getComputedStyle(addReactionPlus).insetInlineEnd).not.toBe('auto');
+    await expect(getComputedStyle(addReactionPlus).borderStyle).toBe('none');
+    await expect(ownReactionRow).toHaveTextContent(/^👍2$/);
+    const originalWidth = other.style.width;
+    other.style.width = '140px';
+    try {
+      await expect(otherReactionRow.getBoundingClientRect().width).toBeLessThanOrEqual(141);
+    } finally {
+      other.style.width = originalWidth;
+    }
+    await expect(canvas.getByRole('img', { name: 'Thumbs up, 2 reactions' })).toBeInTheDocument();
+    await expect(
+      system.querySelector('.chayns-message-bubble__reaction-row'),
+    ).not.toBeInTheDocument();
+
+    addReaction.focus();
+    await userEvent.keyboard('{Enter}');
+    await expect(body.getByRole('dialog', { name: 'Choose a reaction' })).toBeVisible();
+    await expect(body.getByRole('button', { name: 'Thumbs up' })).toHaveFocus();
+    await userEvent.tab();
+    await expect(body.getByRole('button', { name: 'Thumbs down' })).toHaveFocus();
+    await userEvent.keyboard('{Enter}');
+    await expect(canvas.getByRole('button', { name: 'Thumbs down, 1 reaction' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    await expect(addReaction).toHaveFocus();
+    await expect(body.queryByRole('dialog', { name: 'Choose a reaction' })).not.toBeInTheDocument();
+    await userEvent.click(canvas.getByRole('button', { name: 'Thumbs down, 1 reaction' }));
+    await expect(
+      canvas.queryByRole('button', { name: 'Thumbs down, 1 reaction' }),
+    ).not.toBeInTheDocument();
+  },
+};
+
 export const ContentActions: Story = {
   render: (args) => (
     <MessageBubble

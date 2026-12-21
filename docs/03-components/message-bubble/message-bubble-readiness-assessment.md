@@ -93,3 +93,41 @@ When `false`, the avatar is omitted and no avatar gap is reserved, while
 messages remain avatar-free. No new tokens, layout rules or accessibility
 behavior are introduced; the contract, usage example, runtime test and type test
 cover the new prop.
+
+# Reactions — READY extension, 2026-12-21
+
+The user-confirmed extension is bounded to consumer-controlled reactions on
+MessageBubble. `own` displays static existing badges only; `system` does not
+accept reactions; `other` and `ai` show an add action whenever the optional
+`reactions` prop is supplied, including for an empty list. Existing ReactionChip,
+Button and Popup contracts provide the visual, keyboard, focus, portal and
+dismissal behavior. The add Button uses a decorative Font Awesome
+`fa-face-smile` icon with a small + at its lower-right corner;
+`addReactionLabel` names the action. The five allowed picker emojis are fixed and exported as an
+enum/runtime list. The consumer provides counts, selected state,
+localized count/accessibility labels and the change callback; there is no
+business state or optimistic update in Core. At most one entry may be selected,
+and static own-message badges are never buttons or focusable.
+
+The Bodywork Designsystem route was checked on 2026-12-21 and returned HTTP 404;
+no reaction-on-message states could be verified there. The explicit user
+decisions and user-provided visual reference of 2026-12-21 define this bounded
+extension. MessageBubble-scoped compact outlined badges with visible
+`--surface` backgrounds, type-specific leading/trailing alignment with
+`--sp-2` inset from the visible surface container, direct-child absolute
+placement over its background centered on its bottom edge with a `--sp-1`
+downward offset, and a following spacer tracking half the measured row height
+plus that offset, including on wrapping. `--sp-1` gaps, horizontal popup
+options, and a `--dur-micro`/`--ease-enter` transform/opacity entrance with
+Reduced Motion suppression fully define its visual scope. No remaining
+interpretation or DESIGN REVIEW item blocks this extension.
+
+The `Core/MessageBubble:Reactions` story includes all message types,
+empty/filled controlled reaction rows, callback ownership and same/different
+selection, validation and localized labels, static own badges, popup keyboard
+selection/dismissal, wrap/alignment, surface insets, bottom-edge placement,
+reserved spacer, badge backgrounds, the Font Awesome/+ add icon and reduced-motion checks.
+Unit/type tests cover the API and invalid states. These checks are present but
+could not be run in the current
+environment; manual screenreader, visual focus/contrast, theme and zoom checks
+remain release evidence.
