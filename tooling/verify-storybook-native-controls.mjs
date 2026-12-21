@@ -28,6 +28,23 @@ export async function verifyNativeControls(page, origin) {
   }
 
   await verifyActivityChevrons(page, story);
+  await story('core-combobox--empty-selection');
+  const provider = page.getByRole('button', { name: 'Anbietertyp' });
+  await provider.waitFor();
+  await page.evaluate(() => globalThis.document.fonts.ready);
+  const position = await provider.boundingBox();
+  const label = page.getByText('Anbietertyp', { exact: true });
+  assert.equal(await label.count(), 1);
+  assert.equal(await provider.innerText(), 'Anbietertyp');
+  await provider.press('Enter');
+  await page.getByRole('listbox', { name: 'Anbietertyp' }).waitFor();
+  assert.equal(await label.count(), 1);
+  await page.getByRole('option', { name: 'Privat' }).press('Enter');
+  assert.equal(await provider.innerText(), 'Privat');
+  assert.equal(await label.count(), 1);
+  assert.ok((await label.boundingBox()).y < position.y);
+  assert.deepEqual(await provider.boundingBox(), position);
+
   await verifyAccordionHover(page, story);
   await verifyAccordionActions(page, origin);
   await page.emulateMedia({ reducedMotion: 'reduce' });

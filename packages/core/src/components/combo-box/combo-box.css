@@ -6,7 +6,7 @@
     min-inline-size: 0;
   }
 
-  .chayns-combo-box:has(> .chayns-combo-box__label) {
+  .chayns-combo-box--labelled {
     --chayns-combo-box-label-space: calc(var(--fs-body) * 0.6);
 
     padding-block-start: var(--chayns-combo-box-label-space);

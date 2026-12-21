@@ -67,3 +67,15 @@ export const IconOptions: Story = {
     </ComboBox>
   ),
 };
+
+export const EmptySelection: Story = {
+  args: { children: null },
+  render: () => (
+    <ComboBox placeholder="Anbietertyp">
+      <ComboBox.Option value="private">Privat</ComboBox.Option>
+      <ComboBox.Option value="commercial">Gewerblich</ComboBox.Option>
+      <ComboBox.Option value="public">Öffentlich</ComboBox.Option>
+      <ComboBox.Option value="other">Sonstige</ComboBox.Option>
+    </ComboBox>
+  ),
+};

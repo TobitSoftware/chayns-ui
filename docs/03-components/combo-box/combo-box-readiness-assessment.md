@@ -26,3 +26,10 @@ cover opening, selection, dismissal and focus.
 ### Administration · READY · 2026-12-16
 
 Optional icon ReactNode is decorative, noninteractive and never part of option text. Reuse k8 spacing and repeat only for single selection. Preserve option keyboard behavior and text search. Existing Bodywork mapping and reduced-motion rules remain in force. No new design review pending. Evidence: IconOptions.
+
+## COMBO-013 — READY, 2026-12-21
+
+User clarification of the existing Bodywork field and screenshot contract.
+Use the existing trigger and floating label tokens. No new API or motion.
+Core/ComboBox:EmptySelection covers both states. Check single selection,
+multi-select reset, accessible naming and unchanged geometry.

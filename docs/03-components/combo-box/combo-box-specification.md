@@ -21,6 +21,7 @@
   "checkedOn": "2026-10-06",
   "stories": ["Core/ComboBox:IconOptions",
     "Core/ComboBox:SingleSelect",
+    "Core/ComboBox:EmptySelection",
     "Core/ComboBox:MultiSelect"
   ],
   "combinations": [
@@ -86,3 +87,11 @@ and consumer-content boundaries.
 ### Administration · READY · 2026-12-16
 
 Optional icon ReactNode is decorative, noninteractive and never part of option text. Reuse k8 spacing and repeat only for single selection. Preserve option keyboard behavior and text search. Existing Bodywork mapping and reduced-motion rules remain in force. No new design review pending. Evidence: IconOptions.
+
+## Empty selection (COMBO-013, 2026-12-21)
+
+Render the placeholder exactly once inside the empty trigger, including while
+focused or open. With a displayed value, show the value inside and float the
+placeholder above it. Clearing the last value restores the empty state.
+Keep the label space, ellipsis, trigger geometry and accessible name for the
+button and listbox stable. Explicit accessible names retain precedence.

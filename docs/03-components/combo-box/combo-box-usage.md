@@ -16,7 +16,7 @@ Wenige unabhängige Optionen nicht unnötig verstecken. ComboBox ist kein Freite
 
 ## Verwendung
 
-Optionen als `ComboBox.Option` mit stabilen `value`-Werten und sichtbaren Labels einsetzen. Ein Platzhalter liefert die Floating-Beschriftung; ohne sichtbare Beschriftung einen zugänglichen Namen bereitstellen.
+Optionen als `ComboBox.Option` mit stabilen `value`-Werten und sichtbaren Labels einsetzen. Ohne Auswahl erscheint der Platzhalter einmal im Feld. Nach der Auswahl steht er als Beschriftung über dem Wert. Ohne sichtbare Beschriftung einen zugänglichen Namen bereitstellen.
 
 ```tsx
 import '@chayns-ui/core/combo-box.css';

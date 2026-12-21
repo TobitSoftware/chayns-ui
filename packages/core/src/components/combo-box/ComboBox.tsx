@@ -166,7 +166,12 @@ const ComboBoxRoot = forwardRef<HTMLButtonElement, ComboBoxProps>(
       : selectedOption === undefined
         ? ''
         : getOptionLabel(selectedOption.props.children);
-    const resolvedClassName = ['chayns-combo-box', open ? 'chayns-combo-box--open' : '']
+    const hasLabel = placeholder !== undefined;
+    const resolvedClassName = [
+      'chayns-combo-box',
+      hasLabel && 'chayns-combo-box--labelled',
+      open ? 'chayns-combo-box--open' : '',
+    ]
       .filter(Boolean)
       .join(' ');
     const triggerClassName = ['chayns-combo-box__trigger', className].filter(Boolean).join(' ');
@@ -416,7 +421,10 @@ const ComboBoxRoot = forwardRef<HTMLButtonElement, ComboBoxProps>(
             ref={setTriggerElement}
             type="button"
           >
-            <span className="chayns-combo-box__value">
+            <span
+              className="chayns-combo-box__value"
+              id={hasLabel && !displayValue ? labelId : undefined}
+            >
               {!multiple && selectedOption?.props.icon && (
                 <span className="chayns-combo-box__icon" aria-hidden>
                   {selectedOption.props.icon}
@@ -428,7 +436,7 @@ const ComboBoxRoot = forwardRef<HTMLButtonElement, ComboBoxProps>(
               <Icon icon="fa-chevron-down" />
             </span>
           </button>
-          {placeholder !== undefined ? (
+          {hasLabel && displayValue ? (
             <span className="chayns-combo-box__label" id={labelId}>
               {placeholder}
             </span>

@@ -14,6 +14,38 @@ const options = (
 );
 
 describe('ComboBox', () => {
+  it('uses the single visible placeholder as the accessible name before and after selection', async () => {
+    const user = userEvent.setup();
+    render(<ComboBox placeholder="Anbietertyp">{options}</ComboBox>);
+    const trigger = screen.getByRole('button', { name: 'Anbietertyp' });
+    expect(screen.getByText('Anbietertyp')).toBeInTheDocument();
+    expect(trigger).toHaveTextContent('Anbietertyp');
+    await user.click(trigger);
+    expect(screen.getByRole('listbox', { name: 'Anbietertyp' })).toBeInTheDocument();
+    await user.keyboard('{Enter}');
+    expect(trigger).toHaveAccessibleName('Anbietertyp');
+    expect(trigger).toHaveTextContent('Design');
+    expect(screen.getByText('Anbietertyp')).toHaveClass('chayns-combo-box__label');
+  });
+
+  it('restores a single placeholder after clearing the last controlled option', () => {
+    const design = <ComboBox.Option value="design">Design</ComboBox.Option>;
+    const { rerender } = render(
+      <ComboBox multiple value={[design]} placeholder="Anbietertyp">
+        {options}
+      </ComboBox>,
+    );
+    const trigger = screen.getByRole('button', { name: 'Anbietertyp' });
+    expect(trigger).toHaveTextContent('Design');
+    rerender(
+      <ComboBox multiple value={[]} placeholder="Anbietertyp">
+        {options}
+      </ComboBox>,
+    );
+    expect(trigger).toHaveAccessibleName('Anbietertyp');
+    expect(trigger).toContainElement(screen.getByText('Anbietertyp'));
+  });
+
   it('opens all options and selects a single option with the keyboard', async () => {
     const onValueChange = vi.fn<(value: string) => void>();
     const user = userEvent.setup();
