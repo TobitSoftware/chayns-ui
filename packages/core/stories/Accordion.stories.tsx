@@ -237,6 +237,10 @@ export const NestedGroup: Story = {
   },
 };
 
+export const SearchHeaderHover: Story = {
+  render: () => <SearchExample />,
+};
+
 export const WithSearch: Story = {
   decorators: [
     (Story) => (

@@ -29,7 +29,7 @@
 | 10 | Variants | PASS | Presentation derived from context; no invented color variants. |
 | 11 | Local Size Variants vs Density | PASS | No local S/M/L; spacing/text resolve via density tokens. |
 | 12 | State Model | PASS | collapsed/expanded/hover/focus-visible/disabled complete. |
-| 13 | State Combinations | PASS | disabled suppresses toggle/hover; group exclusivity defined; collapsed removed from AT/tab. |
+| 13 | State Combinations | PASS | ACC-020 limits hover to enabled, collapsed headers. Browser coverage uses the standalone, wrapped, search and disabled stories. Group exclusivity and collapsed panel accessibility are defined. |
 | 14 | State Ownership | PASS | Accordion or group owns open state; controlled/uncontrolled defined. |
 | 15 | Context Dependencies | PASS | Internal depth and group contexts documented as non-public. |
 | 16 | Token Availability | PASS | All consumed variables exist in generated baseline CSS. |

@@ -27,6 +27,7 @@ export async function verifyNativeControls(page, origin) {
   }
 
   await verifyActivityChevrons(page, story);
+  await verifyAccordionHover(page, story);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   try {
     await verifyActivityChevrons(page, story);
@@ -200,6 +201,50 @@ export async function verifyNativeControls(page, origin) {
     assert.notEqual(boxShadow, 'none');
     assert.equal(transform, 'none');
   }
+}
+
+async function verifyAccordionHover(page, story) {
+  for (const [id, title, hasSearch] of [
+    ['standalone', 'Was ist chayns UI?', false],
+    ['wrapped', 'Benachrichtigungen', false],
+    ['list', 'Q3-Budget', false],
+    ['search-header-hover', 'Teammitglieder', true],
+  ]) {
+    await page.mouse.move(0, 0);
+    await story(`core-accordion--${id}`);
+    const header = page.getByRole('button', { name: title });
+    await header.waitFor();
+    await page.locator('body:not(.sb-preparing-story)').waitFor();
+    const surface = hasSearch ? page.locator('.chayns-accordion__search-header') : header;
+    if ((await header.getAttribute('aria-expanded')) === 'true') await header.click();
+    await page.mouse.move(0, 0);
+    const color = () =>
+      surface.evaluate((node) => globalThis.getComputedStyle(node).backgroundColor);
+    const idle = await color();
+    await header.hover();
+    const hovered = await surface.elementHandle();
+    await page.waitForFunction(
+      ([node, baseline]) => globalThis.getComputedStyle(node).backgroundColor !== baseline,
+      [hovered, idle],
+      { timeout: 2000 },
+    );
+    await header.click();
+    assert.equal(await header.getAttribute('aria-expanded'), 'true');
+    assert.equal(await color(), idle, `${id}: opening should immediately clear hover`);
+    await page.mouse.move(0, 0);
+    await header.hover();
+    assert.equal(await color(), idle, `${id}: expanded header should have no hover`);
+  }
+
+  await page.mouse.move(0, 0);
+  await story('core-accordion--disabled');
+  const disabled = page.getByRole('button', { name: 'Nicht verfügbar' });
+  const idle = await disabled.evaluate((node) => globalThis.getComputedStyle(node).backgroundColor);
+  await disabled.hover();
+  assert.equal(
+    await disabled.evaluate((node) => globalThis.getComputedStyle(node).backgroundColor),
+    idle,
+  );
 }
 
 async function verifyScrollbars(page) {

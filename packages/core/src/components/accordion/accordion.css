@@ -71,6 +71,9 @@
   .chayns-accordion--list > .chayns-accordion__header {
     gap: var(--k12);
     padding: var(--k12) var(--k16);
+  }
+
+  .chayns-accordion--list > .chayns-accordion__header:where([aria-expanded='false']) {
     transition: background var(--dur-micro) var(--ease-enter);
   }
 
@@ -213,7 +216,7 @@
   }
 
   @media (hover: hover) {
-    .chayns-accordion__header:not(:disabled):hover {
+    .chayns-accordion__header[aria-expanded='false']:not(:disabled):hover {
       background: var(--hover);
     }
   }
@@ -234,6 +237,9 @@
     gap: var(--k12);
     align-items: center;
     padding: var(--k10) var(--k16);
+  }
+
+  .chayns-accordion__search-header:where(:has(> .chayns-accordion__header[aria-expanded='false'])) {
     transition: background-color var(--dur-micro) var(--ease-enter);
   }
 
@@ -297,7 +303,9 @@
   }
 
   @media (hover: hover) {
-    .chayns-accordion__search-header:has(.chayns-accordion__header:not(:disabled)):hover {
+    .chayns-accordion__search-header:has(
+        > .chayns-accordion__header[aria-expanded='false']:not(:disabled)
+      ):hover {
       background: var(--hover);
     }
 
