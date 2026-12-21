@@ -84,9 +84,12 @@ of business data.
 
 ## Initials and Color Contract
 
-`name` is required. Initials use the first character of the first and last
-whitespace-separated name words, or the first character only when there is one
-word. The result is uppercased and limited to two characters.
+`name` is required. Initials use the first Unicode letter of the first and
+last whitespace-separated name words, or the first letter only when there is
+one word. Whitespace-separated tokens containing `@` are ignored, so an email
+included after the person's name does not become an initial. Punctuation and
+non-letter characters are not rendered as initials. The result is uppercased
+and limited to two letters.
 
 When no image is shown, the background color is deterministic for the same
 name. Its hue is derived by the confirmed character-code hash, with 65%
@@ -144,8 +147,9 @@ the confirmed name-derived HSL fallback and `--on-accent`.
 ## Test and Visual Verification Contract
 
 Tests must cover one-word and multi-word names, whitespace normalization,
-uppercase initials, deterministic HSL output, Light/Dark lightness mapping,
-image rendering/fallback, image background color (including precedence over
+uppercase initials containing only Unicode letters, ignoring email tokens,
+deterministic HSL output, Light/Dark lightness mapping, image
+rendering/fallback, image background color (including precedence over
 `style.backgroundColor` and unchanged fallback color), badge composition,
 accessible naming, server rendering, no accidental focus target, group overlap,
 group size override, and overflow counts. Visual verification must cover

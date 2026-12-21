@@ -11,6 +11,21 @@ describe('Avatar', () => {
     expect(screen.getByRole('img', { name: 'Peter Schmidt' })).toHaveTextContent('PS');
   });
 
+  it('ignores email tokens and non-letter characters when deriving initials', () => {
+    render(<Avatar name="Max Mustermann (mmustermann@hallo.com)" />);
+
+    const initials = screen.getByRole('img', { name: 'Max Mustermann (mmustermann@hallo.com)' })
+      .textContent;
+    expect(initials).toBe('MM');
+    expect(initials).toMatch(/^\p{L}+$/u);
+  });
+
+  it('supports Unicode letters in initials', () => {
+    render(<Avatar name="Élodie Brontë" />);
+
+    expect(screen.getByRole('img', { name: 'Élodie Brontë' })).toHaveTextContent('ÉB');
+  });
+
   it('uses the first initial for a single-word name', () => {
     render(<Avatar name="Madonna" />);
 
