@@ -45,10 +45,8 @@ export const SelectionWithEnlargedText: Story = {
   args: { ...Selected.args },
   decorators: [
     (Story) => (
-      <div style={{ overflowX: 'auto' }}>
-        <div style={{ zoom: 1.5, inlineSize: '229.5px', fontSize: '1.5rem' }}>
-          <Story />
-        </div>
+      <div style={{ zoom: 1.5, inlineSize: '229.5px', maxInlineSize: '100%', fontSize: '1.5rem' }}>
+        <Story />
       </div>
     ),
   ],
@@ -103,30 +101,20 @@ export const ActiveLabelOnly: Story = {
     });
     await userEvent.click(month);
     await expect(month).toHaveAttribute('aria-checked', 'true');
-    const positionAnimations = control
-      .getAnimations({ subtree: true })
-      .filter(
-        (animation) =>
-          animation.effect instanceof KeyframeEffect &&
-          animation.effect.target instanceof HTMLElement &&
-          animation.effect.target.classList.contains('chayns-segmented-control__segment'),
-      );
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      await expect(positionAnimations.length).toBeGreaterThan(0);
-      positionAnimations.forEach((animation) => animation.pause());
-      await expect(control).toHaveAttribute('data-animating');
-      await expect(getComputedStyle(control).overflowX).toBe('hidden');
-      await expect(getComputedStyle(control).overflowY).toBe('hidden');
-      positionAnimations.forEach((animation) => animation.finish());
-      await waitFor(async () => await expect(control).not.toHaveAttribute('data-animating'));
-      await expect(getComputedStyle(control).overflowX).toBe('auto');
-    }
-    await expect(Math.abs(control.getBoundingClientRect().width - initialWidth)).toBeLessThan(1);
+    await waitFor(async () => {
+      await expect(control.getAnimations({ subtree: true })).toHaveLength(0);
+      await expect(control.getBoundingClientRect().width).toBeGreaterThan(initialWidth);
+      await expect(control.scrollWidth).toBe(control.clientWidth);
+    });
     await waitFor(async () => {
       await expect(document.body.querySelector('.chayns-tooltip--open')).toBeNull();
     });
+    const monthWidth = control.getBoundingClientRect().width;
     await userEvent.click(canvas.getByRole('radio', { name: 'Jahr' }));
-    await expect(Math.abs(control.getBoundingClientRect().width - initialWidth)).toBeLessThan(1);
+    await waitFor(async () => {
+      await expect(control.getAnimations({ subtree: true })).toHaveLength(0);
+      await expect(control.getBoundingClientRect().width).toBeLessThan(monthWidth);
+    });
   },
 };
 
@@ -192,21 +180,12 @@ export const ActiveLabelOnlyConstrained: Story = {
     const control = canvasElement.querySelector<HTMLElement>('.chayns-segmented-control__segments');
     if (!root?.parentElement || !control) throw new Error('SegmentedControl is missing.');
     root.parentElement.style.width = '80px';
-    await waitFor(
-      async () => await expect(control.scrollWidth).toBeGreaterThan(control.clientWidth),
-    );
-    await expect(getComputedStyle(control).overflowX).toBe('auto');
+    await waitFor(async () => await expect(control.scrollWidth).toBe(control.clientWidth));
+    await expect(control.getBoundingClientRect().width).toBeLessThanOrEqual(80);
   },
 };
 
 export const Counts: Story = {
-  decorators: [
-    (Story) => (
-      <div style={{ overflowX: 'auto' }}>
-        <Story />
-      </div>
-    ),
-  ],
   args: { label: 'Nutzer', defaultValue: 'all', children: null },
   render: () => (
     <SegmentedControl label="Nutzer" defaultValue="all">

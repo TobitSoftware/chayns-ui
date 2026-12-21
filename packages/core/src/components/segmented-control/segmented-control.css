@@ -5,7 +5,9 @@
 @layer chayns.components {
   .chayns-segmented-control {
     display: grid;
-    gap: var(--k8);
+    inline-size: fit-content;
+    max-inline-size: 100%;
+    grid-template-columns: minmax(0, 1fr);
     min-inline-size: 0;
   }
 
@@ -23,7 +25,9 @@
     display: inline-grid;
     inline-size: max-content;
     max-inline-size: 100%;
-    grid-auto-columns: 1fr;
+    grid-auto-columns: minmax(0, 1fr);
+    box-sizing: border-box;
+    overflow: clip;
     grid-auto-flow: column;
     gap: var(--k4);
     padding: var(--k4);
@@ -42,6 +46,10 @@
     background: var(--surface);
     box-shadow: var(--shadow-card);
     pointer-events: none;
+    inline-size: calc((100% - var(--k4)) / var(--chayns-segment-count) - var(--k4));
+    transform: translateX(
+      calc(var(--chayns-segment-index) * (var(--chayns-segment-width, 100%) + var(--k4)))
+    );
     transition: transform var(--dur-spring) var(--spring-default);
   }
 
@@ -53,8 +61,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: var(--k6);
-    padding: var(--k8) var(--k18);
+    padding: var(--k8) 0;
     border: 0;
     border-radius: 8px;
     background: transparent;
@@ -75,32 +82,19 @@
     color: var(--accent);
   }
 
-  .chayns-segmented-control--active-label-only {
+  /* Let the side spacing yield when even the icons barely fit. */
+  .chayns-segmented-control__segment::before,
+  .chayns-segmented-control__segment::after {
+    content: '';
+    flex: 0 1 var(--k18);
+    inline-size: var(--k18);
+  }
+
+  .chayns-segmented-control__label-slot {
+    display: grid;
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .chayns-segmented-control--active-label-only .chayns-segmented-control__segments {
-    --chayns-segment-min: calc(1em + 2 * var(--k18));
-
-    display: flex;
-    box-sizing: border-box;
-    overflow: auto hidden;
-  }
-
-  .chayns-segmented-control--active-label-only .chayns-segmented-control__segments[data-animating] {
-    overflow: hidden;
-  }
-
-  .chayns-segmented-control--active-label-only .chayns-segmented-control__segment {
-    flex: none;
-    min-inline-size: var(--chayns-segment-min);
-
-    /* Keep absolute labels measurable without extending the strip's scroll area. */
+    min-inline-size: 0;
     overflow: clip;
-  }
-
-  .chayns-segmented-control--active-label-only .chayns-segmented-control__segment--selected {
-    flex: 0 1 auto;
   }
 
   .chayns-segmented-control__segment-label {
@@ -108,21 +102,51 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    opacity: 1;
-    transition: opacity var(--dur-spring) var(--spring-default);
   }
 
-  .chayns-segmented-control__segment:not(.chayns-segmented-control__segment--selected)
-    .chayns-segmented-control__segment-label {
-    position: absolute;
+  .chayns-icon + .chayns-segmented-control__label-slot .chayns-segmented-control__segment-label {
+    margin-inline-start: var(--k6);
+  }
+
+  .chayns-segmented-control--active-label-only .chayns-segmented-control__segments {
+    --chayns-icon-segment: calc(1em + 2 * var(--k18));
+
+    display: flex;
+  }
+
+  .chayns-segmented-control--active-label-only .chayns-segmented-control__segment {
+    min-inline-size: min(
+      var(--chayns-icon-segment),
+      (100% + var(--k4)) / var(--chayns-segment-count) - var(--k4)
+    );
+  }
+
+  /* The highlight occupies the strip minus all inactive buttons and gaps. */
+  .chayns-segmented-control--active-label-only .chayns-segmented-control__indicator {
+    --chayns-segment-step: min(
+      var(--chayns-icon-segment) + var(--k4),
+      (100% - var(--k4)) / var(--chayns-segment-count)
+    );
+
+    inline-size: calc(
+      100% - 2 * var(--k4) - (var(--chayns-segment-count) - 1) * var(--chayns-segment-step)
+    );
+    transform: translateX(
+      calc(var(--chayns-segment-index) * (min(var(--chayns-icon-segment), 100%) + var(--k4)))
+    );
+  }
+
+  :where(.chayns-segmented-control--active-label-only) .chayns-segmented-control__label-slot {
+    transition:
+      grid-template-columns var(--dur-spring) var(--spring-default),
+      opacity var(--dur-spring) var(--spring-default);
+  }
+
+  .chayns-segmented-control--active-label-only
+    .chayns-segmented-control__segment:not(.chayns-segmented-control__segment--selected)
+    .chayns-segmented-control__label-slot {
+    grid-template-columns: minmax(0, 0fr);
     opacity: 0;
-    pointer-events: none;
-  }
-
-  .chayns-segmented-control__label-measure {
-    position: absolute;
-    inline-size: max-content;
-    visibility: hidden;
     pointer-events: none;
   }
 
@@ -146,7 +170,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     .chayns-segmented-control__indicator,
-    .chayns-segmented-control__segment-label {
+    .chayns-segmented-control__label-slot {
       transition: none;
     }
   }
