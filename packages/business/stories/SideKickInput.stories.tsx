@@ -190,9 +190,9 @@ export const OptimisticFailureAndRetry: Story = {
     const canvas = within(canvasElement);
     const editor = canvas.getByRole('textbox', { name: 'Nachricht an Sidekick' });
     await userEvent.click(editor);
-    await userEvent.type(editor, 'Entwurf behalten');
+    await userEvent.paste('Entwurf behalten');
     await userEvent.keyboard('{Enter}');
-    await userEvent.type(editor, 'Neuer Entwurf');
+    await userEvent.paste('Neuer Entwurf');
     await expect(canvas.getByLabelText('Gesicherter Entwurf')).toHaveTextContent(
       'Entwurf behalten',
     );
@@ -240,7 +240,7 @@ export const ExternalDraftRestoresFocus: Story = {
     const canvas = within(canvasElement);
     const editor = canvas.getByRole('textbox');
     await userEvent.click(editor);
-    await userEvent.type(editor, 'Gesicherter Entwurf');
+    await userEvent.paste('Gesicherter Entwurf');
     await expect(editor.textContent).toBe('Gesicherter Entwurf');
     await userEvent.keyboard('{Enter}');
     const voice = await canvas.findByRole('button', { name: 'Voice-Chat starten' });
