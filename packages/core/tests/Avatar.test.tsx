@@ -14,8 +14,9 @@ describe('Avatar', () => {
   it('ignores email tokens and non-letter characters when deriving initials', () => {
     render(<Avatar name="Max Mustermann (mmustermann@hallo.com)" />);
 
-    const initials = screen.getByRole('img', { name: 'Max Mustermann (mmustermann@hallo.com)' })
-      .textContent;
+    const initials = screen.getByRole('img', {
+      name: 'Max Mustermann (mmustermann@hallo.com)',
+    }).textContent;
     expect(initials).toBe('MM');
     expect(initials).toMatch(/^\p{L}+$/u);
   });

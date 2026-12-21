@@ -25,6 +25,7 @@
     "Core/SegmentedControl:SelectionWithEnlargedText",
     "Core/SegmentedControl:AutomaticSelection",
     "Core/SegmentedControl:ActiveLabelOnly",
+    "Core/SegmentedControl:ActiveLabelOnlyViews",
     "Core/SegmentedControl:ActiveLabelOnlyConstrained"
   ],
   "combinations": [
@@ -128,7 +129,7 @@ props, token geometry, native events and focus ownership remain unchanged. The
 [icon rule review](../icon-rule-review-2026-10-06.md) records owner-specific findings
 and consumer-content boundaries.
 
-## Active-label-only extension — pending technical review
+## Active-label-only extension — READY
 
 User correction, 2026-12-08: while segment position animations run, the segment
 container clips overflow on both axes with no scrollbars. After all animations
@@ -141,6 +142,14 @@ SEGMENT-004 and SEGMENT-006–007 record the confirmed product decisions for an 
 
 SEGMENT-009 supersedes the title-only request: enabled inactive segments and enabled active segments whose labels are truncated have an accessible visual Tooltip with the entire label. It follows the existing Tooltip's hover, focus, touch, Escape, pointer transfer and dismissal rules; the full label remains the segment's accessible name without duplicating it as an accessible description. Disabled segments do not receive a tooltip. Native button props and refs remain forwarded; consumer events precede component behavior and `preventDefault` cancels it. Text, font, segment membership and container size changes update the reserved width and truncation detection. Bodywork's reduced geometry was checked on 2026-12-07; the user explicitly retained the existing segment geometry instead. Acceptance requires browser checks of unequal labels, width stability, constrained width, font/label changes, rapid interaction, tooltip, keyboard and reduced motion. Storybook evidence: `Core/SegmentedControl:ActiveLabelOnly`.
 
+
+### Active-label-only scroll area · 2026-12-21
+
+The longest label, including its optional count, reserves the same width in either selection. Keep the hidden measurement copy at its intrinsic width. Clip the overflow of both absolute labels at their own button so neither expands the strip's scroll area. The button remains the Tooltip trigger. Preserve the existing animation clipping and horizontal scrolling when the icons and spacing exceed the available width.
+
+With sufficient space, the selected button and indicator retain equal top and bottom insets of `--k4`, including on systems where scrollbars consume layout space. Switching must preserve the strip dimensions. Check `scrollWidth` against `clientWidth` even with overlay scrollbars. Browser evidence: `Core/SegmentedControl:ActiveLabelOnlyViews` in Chromium and WebKit, including keyboard focus, both motion preferences, a long translation and the truncation Tooltip.
+
+On resize, constrain the indicator to the remaining space down to the existing icon and padding minimum while its measured width updates. When that minimum causes real overflow, arrow navigation reveals the focused button and leaves room for its focus outline by scrolling the strip itself.
 
 ### Administration · READY · 2026-12-16
 

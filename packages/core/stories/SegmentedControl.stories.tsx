@@ -130,6 +130,30 @@ export const ActiveLabelOnly: Story = {
   },
 };
 
+export const ActiveLabelOnlyViews: Story = {
+  args: { children: null, activeLabelOnly: true, defaultValue: 'simple', label: 'Ansicht' },
+  render: (args) => (
+    <div className="chayns-storybook-example-stack">
+      <SegmentedControl {...args}>
+        <SegmentedControl.Segment value="simple" icon="fa-list">
+          Einfache Ansicht
+        </SegmentedControl.Segment>
+        <SegmentedControl.Segment value="expert" icon="fa-sliders">
+          Expertenmodus
+        </SegmentedControl.Segment>
+      </SegmentedControl>
+      <SegmentedControl {...args} lang="fr" label="Affichage">
+        <SegmentedControl.Segment value="simple" icon="fa-list">
+          Vue simple
+        </SegmentedControl.Segment>
+        <SegmentedControl.Segment value="expert" icon="fa-sliders">
+          Mode expert avec les paramètres de configuration avancés
+        </SegmentedControl.Segment>
+      </SegmentedControl>
+    </div>
+  ),
+};
+
 export const ActiveLabelOnlyConstrained: Story = {
   args: { children: null, activeLabelOnly: true, defaultValue: 'week', label: 'Zeitraum' },
   decorators: [
