@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
 interface LabelProps {
   text: string;
@@ -6,60 +6,99 @@ interface LabelProps {
   reduced: boolean;
 }
 
-function animatedWords(text: string) {
+const STAGGER = 28;
+
+function splitGlyphs(text: string) {
   // Keep joining scripts intact and bound the temporary DOM for long localized labels.
   if (
     typeof Intl.Segmenter !== 'function' ||
     text.length > 80 ||
     /\p{Script=Arabic}|\p{Script=Syriac}/u.test(text)
   )
-    return null;
+    return [];
   const segmenter = new Intl.Segmenter('und', { granularity: 'grapheme' });
-  let count = 0;
-  const words = text.split(/(\s+)/u).map((word, i) => {
-    if (!word || /^\s/u.test(word)) {
-      count += word.length;
-      return word;
-    }
-    const glyphs = Array.from(segmenter.segment(word), ({ segment, index }) => {
-      const delay = count++ * 28;
-      return (
-        <span
-          key={index}
-          className="chayns-activity__enter"
-          style={{ animationDelay: delay + 'ms' }}
-        >
-          {segment}
-        </span>
-      );
-    });
-    return (
-      <span key={i} className="chayns-activity__word">
-        {glyphs}
-      </span>
-    );
+  return Array.from(segmenter.segment(text), ({ segment, index }, order) => ({
+    segment,
+    index,
+    delay: order * STAGGER,
+  })).filter(({ segment }) => segment.trim());
+}
+
+type Glyph = ReturnType<typeof splitGlyphs>[number];
+
+/** Places the animated copies exactly where the browser set the kerned, wrapped text. */
+function placeGlyphs(root: HTMLElement, glyphs: Glyph[]) {
+  const [base, ...copies] = root.children as HTMLCollectionOf<HTMLElement>;
+  const range = document.createRange();
+  // Hosts without layout, such as jsdom, do not implement range geometry.
+  if (typeof range.getBoundingClientRect !== 'function') return;
+  const bounds = root.getBoundingClientRect();
+  // Client rects include ancestor transforms, for example of an opening dialog. Offsets must not.
+  const scale = bounds.width / Number.parseFloat(getComputedStyle(root).width) || 1;
+  const rects = glyphs.map(({ index, segment }) => {
+    range.setStart(base!.firstChild!, index);
+    range.setEnd(base!.firstChild!, index + segment.length);
+    return range.getBoundingClientRect();
   });
-  return { words, count };
+  rects.forEach((rect, i) => {
+    copies[i]!.style.left = (rect.left - bounds.left) / scale + 'px';
+    copies[i]!.style.top = (rect.top - rects[0]!.top) / scale + 'px';
+  });
 }
 
 function IncomingLabel({ text }: { text: string }) {
   const [settled, setSettled] = useState(false);
-  const reveal = useMemo(() => (settled ? null : animatedWords(text)), [settled, text]);
-  const count = reveal?.count ?? 0;
-  useEffect(() => {
+  const root = useRef<HTMLSpanElement>(null);
+  const start = useRef<number>(undefined);
+  const glyphs = useMemo(() => splitGlyphs(text), [text]);
+  useLayoutEffect(() => {
     if (settled) return;
-    const timer = setTimeout(() => setSettled(true), count * 28 + 500);
-    return () => clearTimeout(timer);
-  }, [count, settled]);
+    const element = root.current!;
+    // A text that arrives during the reveal joins the running timeline instead of restarting it.
+    start.current ??= performance.now();
+    const elapsed = performance.now() - start.current;
+    element.querySelectorAll<HTMLElement>('.chayns-activity__enter').forEach((copy, i) => {
+      copy.style.animationDelay = (glyphs[i]?.delay ?? 0) - elapsed + 'ms';
+    });
+    const end = (glyphs.at(-1)?.delay ?? -STAGGER) + STAGGER + 500;
+    const timer = setTimeout(() => setSettled(true), Math.max(0, end - elapsed));
+    placeGlyphs(element, glyphs);
+    const observer =
+      typeof ResizeObserver === 'undefined'
+        ? undefined
+        : new ResizeObserver(() => placeGlyphs(element, glyphs));
+    observer?.observe(element);
+    return () => {
+      clearTimeout(timer);
+      observer?.disconnect();
+    };
+  }, [glyphs, settled]);
   if (settled) return <span className="chayns-activity__shimmer">{text}</span>;
-  if (!reveal) return <span className="chayns-activity__enter">{text}</span>;
-  return <span>{reveal.words}</span>;
+  return (
+    <span ref={root} className="chayns-activity__reveal">
+      <Fragment key={text}>
+        {glyphs.length ? (
+          <>
+            {/* The plain text owns the layout, so the final label cannot change its size. */}
+            <span className="chayns-activity__layout">{text}</span>
+            {glyphs.map(({ segment, index }) => (
+              <span key={index} className="chayns-activity__enter chayns-activity__glyph">
+                {segment}
+              </span>
+            ))}
+          </>
+        ) : (
+          <span className="chayns-activity__enter">{text}</span>
+        )}
+      </Fragment>
+    </span>
+  );
 }
 IncomingLabel.displayName = 'IncomingLabel';
 
 function ActivityLabel({ text, identity, reduced }: LabelProps) {
   const [shown, setShown] = useState({ identity, text });
-  const changing = shown.identity !== identity || shown.text !== text;
+  const changing = shown.identity !== identity;
   const latest = useRef(shown);
   useEffect(() => {
     latest.current = { identity, text };
@@ -70,14 +109,20 @@ function ActivityLabel({ text, identity, reduced }: LabelProps) {
     const timer = setTimeout(() => setShown(latest.current), 220);
     return () => clearTimeout(timer);
   }, [changing, reduced]);
-  if (reduced && changing) setShown({ identity, text });
+  // Only another action fades. A text that is resolved later belongs to the visible step.
+  if (changing ? reduced : shown.text !== text) setShown({ identity, text });
   return (
     <span aria-hidden="true" className="chayns-activity__label">
       {reduced ? (
         text
       ) : (
-        <span className={changing ? 'chayns-activity__exit' : undefined}>
-          <IncomingLabel key={JSON.stringify([shown.identity, shown.text])} text={shown.text} />
+        <span
+          key={shown.identity}
+          className={['chayns-activity__fade', changing && 'chayns-activity__exit']
+            .filter(Boolean)
+            .join(' ')}
+        >
+          {shown.text && <IncomingLabel text={shown.text} />}
         </span>
       )}
     </span>

@@ -1,5 +1,6 @@
 import { forwardRef, useId, useState } from 'react';
 import type { ComponentPropsWithoutRef, ReactNode } from 'react';
+import { hasText, useDevWarning } from '../../utils/dev-warning.js';
 import { inertProps } from '../../utils/inert.js';
 import Icon from '../icon/Icon.js';
 
@@ -62,6 +63,19 @@ function Step({ action }: { action: ActivityAction }) {
 }
 Step.displayName = 'Step';
 
+/** Omits steps that cannot be named and keeps repeated or missing IDs apart by occurrence. */
+function visibleSteps(actions: readonly ActivityAction[]) {
+  const seen = new Map<string, number>();
+  let valid = true;
+  const steps = actions.flatMap((action) => {
+    const occurrence = seen.get(action.id) ?? 0;
+    seen.set(action.id, occurrence + 1);
+    if (occurrence || !hasText(action.id) || !hasText(action.label)) valid = false;
+    return hasText(action.label) ? { key: JSON.stringify([action.id, occurrence]), action } : [];
+  });
+  return { steps, valid };
+}
+
 const ActivityDisclosure = forwardRef<HTMLButtonElement, ActivityDisclosureProps>(
   function ActivityDisclosure(
     { actions, completedLabel, durationLabel, className, onClick, ...props },
@@ -69,16 +83,12 @@ const ActivityDisclosure = forwardRef<HTMLButtonElement, ActivityDisclosureProps
   ) {
     const [open, setOpen] = useState(false);
     const panelId = useId();
-    if (!actions.length) return null;
-    if (
-      new Set(actions.map((action) => action.id)).size !== actions.length ||
-      actions.some((action) => !action.id.trim() || !action.label.trim()) ||
-      !completedLabel?.trim()
-    ) {
-      throw new Error(
-        'ActivityDisclosure requires unique, nonempty action IDs and nonempty labels.',
-      );
-    }
+    const { steps, valid } = visibleSteps(actions);
+    useDevWarning(
+      actions.length > 0 && !(valid && hasText(completedLabel)),
+      'ActivityDisclosure requires unique, nonempty action IDs and nonempty labels.',
+    );
+    if (!steps.length || !hasText(completedLabel)) return null;
     return (
       <div className="chayns-activity">
         <button
@@ -103,8 +113,8 @@ const ActivityDisclosure = forwardRef<HTMLButtonElement, ActivityDisclosureProps
         </button>
         <Panel id={panelId} open={open}>
           <ol className="chayns-activity__history">
-            {actions.map((action) => (
-              <Step key={action.id} action={action} />
+            {steps.map(({ key, action }) => (
+              <Step key={key} action={action} />
             ))}
           </ol>
         </Panel>

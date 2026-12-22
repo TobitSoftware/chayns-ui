@@ -19,6 +19,9 @@
 ACTIVITY-001 bis -005. Nur der aktuelle Schritt während der Vorbereitung.
 `action: { id: string, label: string }` übernimmt die stabile ID und den
 vollständig lokalisierten Text der bisherigen Aktion. Beide sind nicht leer.
+Fehlende oder leere Laufzeitdaten werfen nicht (ACTIVITY-007). Ohne Text bleiben
+die Sterne stehen, bis er eintrifft. Ohne ID dient der Text als Identität.
+In der Entwicklung erscheint dafür eine Konsolenwarnung ohne Inhalte.
 Keine Chronik, kein Abschlusszustand, keine Bedienung und kein Tab-Stopp.
 Ein div mit role=status und aria-atomic=true erhält Ref und native Props außer
 role, aria-atomic, children und dangerouslySetInnerHTML. Der Volltext wird
@@ -44,8 +47,13 @@ Galerie. Motiv und Wiederholungszahl hängen nicht vom Aktionstext ab.
 Reduced Motion unterbindet alle Übergänge und zeigt das statische Logo.
 Forced Colors erhält lesbaren Text ohne Verlaufseffekt.
 
-Beim Eintritt hält ein temporärer Wortcontainer zusammengehörige Zeichen in
-derselben Zeile, solange Platz ist. Für verbundene arabische und syrische
-Schrift, mehr als 80 UTF-16-Codeeinheiten oder fehlenden Intl.Segmenter
-erscheint das Label als Ganzes. Der Shimmer bleibt aktiv. Bei einer laufenden
-Ausblendung ersetzt ein neuer Stand das Ziel ohne die Wartezeit zu verlängern.
+Beim Eintritt bestimmt der unsichtbare Volltext Breite und Umbruch. Die
+animierten Zeichen liegen deckungsgleich darüber, inklusive Kerning. Beim
+Wechsel zum Shimmer ändern sich deshalb weder Maße noch Zeichenpositionen.
+Für verbundene arabische und syrische Schrift, mehr als 80 UTF-16-Codeeinheiten
+oder fehlenden Intl.Segmenter erscheint das Label als Ganzes. Der Shimmer
+bleibt aktiv. Bei einer laufenden Ausblendung ersetzt ein neuer Stand das Ziel
+ohne die Wartezeit zu verlängern. Kehrt die sichtbare Aktion vor dem Ende der
+Ausblendung zurück, blendet sie von der aktuellen Deckkraft aus wieder ein.
+Nur eine neue ID blendet über. Ein später aufgelöster Text derselben ID
+ersetzt den sichtbaren Text direkt, ein laufender Eintritt läuft dabei weiter.

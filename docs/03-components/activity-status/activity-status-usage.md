@@ -32,3 +32,6 @@ import '@chayns-ui/core/activity-status.css';
 Die Komponente bei einem Wechsel der Aktion montiert lassen, damit das Logo
 weiterläuft. Bei reduzierter Bewegung steht das Logo still. Der aktuelle
 Volltext wird unabhängig vom visuellen Übergang höflich angekündigt.
+
+Dieselbe ID behalten, wenn der Text einer Aktion erst später geladen wird. Der
+neue Text erscheint dann ohne Überblendung. Eine neue ID blendet über.

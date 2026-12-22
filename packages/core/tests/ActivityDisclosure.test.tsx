@@ -62,9 +62,6 @@ it('renders only the current status with no control or history', () => {
   expect(ref.current).toHaveAttribute('id', 'work');
   expect(screen.getByRole('status')).toHaveTextContent('Suche');
   expect(container.querySelector('button, ol, [aria-expanded]')).toBeNull();
-  expect(() => renderToString(<ActivityStatus action={{ id: 'a', label: ' ' }} />)).toThrow(
-    /nonempty/,
-  );
 });
 
 it('keeps an empty history invisible and a single completed step expandable without stars', () => {
@@ -128,7 +125,7 @@ it('preserves independent details by ID and excludes closed panels from interact
   expect(screen.getByRole('link')).toBeVisible();
 });
 
-it('honors consumer click cancellation and rejects ambiguous labels and IDs', () => {
+it('honors consumer click cancellation', () => {
   render(
     <ActivityDisclosure
       actions={actions}
@@ -138,14 +135,6 @@ it('honors consumer click cancellation and rejects ambiguous labels and IDs', ()
   );
   fireEvent.click(screen.getByRole('button'));
   expect(screen.queryByRole('list')).toBeNull();
-  expect(() =>
-    renderToString(
-      <ActivityDisclosure actions={[actions[0]!, actions[0]!]} completedLabel="2 Schritte" />,
-    ),
-  ).toThrow(/unique/);
-  expect(() => renderToString(<ActivityDisclosure actions={actions} completedLabel=" " />)).toThrow(
-    /nonempty/,
-  );
 });
 
 it('does not restart a star on updates, shimmers after reveal, then advances and cleans up', async () => {
@@ -209,4 +198,138 @@ it('only adds a separator when the localized duration is present', () => {
   const button = screen.getByRole('button', { name: '3 Schritte · 11 Sek.' });
   rerender(<ActivityDisclosure {...props} durationLabel="  " />);
   expect(button).toHaveAccessibleName('3 Schritte');
+});
+
+it('keeps the status mounted without a label and reveals a text that arrives later', async () => {
+  const warn = vi.spyOn(console, 'warn').mockReturnValue(undefined);
+  expect(renderToString(<ActivityStatus action={{ id: 'a', label: ' ' }} />)).toContain('status');
+  const missing = { id: 'a' } as { id: string; label: string };
+  const { container, rerender } = render(<ActivityStatus action={missing} />);
+  rerender(<ActivityStatus action={{ id: 'a', label: ' ' }} />);
+  const status = screen.getByRole('status');
+  expect(status).toHaveTextContent('');
+  expect(warn).toHaveBeenCalledExactlyOnceWith(expect.stringContaining('ActivityStatus'));
+  await advance(5000);
+  rerender(<ActivityStatus action={actions[1]!} />);
+  rerender(<ActivityStatus action={{ id: 'a', label: 'Suche' }} />);
+  expect(screen.getByRole('status')).toBe(status);
+  expect(container.querySelector('.chayns-activity__exit')).toBeNull();
+  expect(container.querySelectorAll('.chayns-activity__enter')).toHaveLength(5);
+  rerender(<ActivityStatus action={{ id: '', label: 'Antwort' }} />);
+  await advance(220);
+  expect(container.querySelector('.chayns-activity__label')).toHaveTextContent('Antwort');
+  expect(warn).toHaveBeenCalledTimes(2);
+});
+
+it('keeps the visible label when an action returns before the fade ends', async () => {
+  const { container, rerender } = render(<ActivityStatus action={actions[0]!} />);
+  await advance(2000);
+  const label = container.querySelector('.chayns-activity__fade')!;
+  const shimmer = container.querySelector('.chayns-activity__shimmer');
+  rerender(<ActivityStatus action={actions[1]!} />);
+  expect(label).toHaveClass('chayns-activity__exit');
+  await advance(180);
+  rerender(<ActivityStatus action={actions[0]!} />);
+  await advance(1000);
+  expect(container.querySelector('.chayns-activity__fade')).toBe(label);
+  expect(label).not.toHaveClass('chayns-activity__exit');
+  expect(container.querySelector('.chayns-activity__shimmer')).toBe(shimmer);
+});
+
+it('updates the text of the same action in place without another fade or reveal', async () => {
+  const { container, rerender } = render(<ActivityStatus action={{ id: 'a', label: 'Lädt' }} />);
+  const delays = () =>
+    Array.from(container.querySelectorAll<HTMLElement>('.chayns-activity__enter'), (glyph) =>
+      Number.parseFloat(glyph.style.animationDelay),
+    );
+  expect(delays()).toEqual([0, 28, 56, 84]);
+  await advance(100);
+  rerender(<ActivityStatus action={{ id: 'a', label: 'Liest' }} />);
+  expect(container.querySelector('.chayns-activity__exit')).toBeNull();
+  expect(container.querySelector('.chayns-activity__layout')).toHaveTextContent('Liest');
+  expect(delays()).toEqual([-100, -72, -44, -16, 12]);
+  await advance(540);
+  const shimmer = container.querySelector('.chayns-activity__shimmer')!;
+  rerender(<ActivityStatus action={{ id: 'a', label: 'Liest Datei' }} />);
+  expect(container.querySelector('.chayns-activity__shimmer')).toBe(shimmer);
+  expect(shimmer).toHaveTextContent('Liest Datei');
+  expect(container.querySelector('.chayns-activity__enter, .chayns-activity__exit')).toBeNull();
+});
+
+it('places the animated glyphs on the measured text and follows a resize', () => {
+  let resize: () => void = vi.fn();
+  const disconnect = vi.fn();
+  vi.stubGlobal(
+    'ResizeObserver',
+    class {
+      constructor(callback: () => void) {
+        resize = callback;
+      }
+      observe = vi.fn();
+      disconnect = disconnect;
+    },
+  );
+  let line = 1;
+  const range = {
+    start: 0,
+    setStart(_: Node, offset: number) {
+      this.start = offset;
+    },
+    setEnd: vi.fn(),
+    getBoundingClientRect() {
+      return new DOMRect(this.start * 7, this.start > 1 ? line * 20 : 0, 7, 16);
+    },
+  };
+  vi.spyOn(document, 'createRange').mockReturnValue(range as unknown as Range);
+  const { container, unmount } = render(<ActivityStatus action={{ id: 'a', label: 'A Wo' }} />);
+  const positions = () =>
+    Array.from(container.querySelectorAll<HTMLElement>('.chayns-activity__glyph'), (glyph) => [
+      glyph.textContent,
+      glyph.style.left,
+      glyph.style.top,
+    ]);
+  expect(positions()).toEqual([
+    ['A', '0px', '0px'],
+    ['W', '14px', '20px'],
+    ['o', '21px', '20px'],
+  ]);
+  line = 0;
+  resize();
+  expect(positions()[1]).toEqual(['W', '14px', '0px']);
+  unmount();
+  expect(disconnect).toHaveBeenCalled();
+});
+
+it('renders repeated, missing and unnamed steps without losing the remaining history', () => {
+  const warn = vi.spyOn(console, 'warn').mockReturnValue(undefined);
+  const error = vi.spyOn(console, 'error').mockReturnValue(undefined);
+  const steps = [
+    { id: 'a', label: 'Erster', details: 'Details 1' },
+    { id: 'a', label: 'Zweiter', details: 'Details 2' },
+    { id: '', label: 'Dritter' },
+    { id: '', label: 'Vierter' },
+    { id: 'b', label: ' ' },
+  ];
+  const { container, rerender } = render(
+    <ActivityDisclosure actions={steps} completedLabel="5 Schritte" />,
+  );
+  fireEvent.click(screen.getByRole('button', { name: '5 Schritte' }));
+  expect(screen.getAllByRole('listitem')).toHaveLength(4);
+  fireEvent.click(screen.getByRole('button', { name: 'Zweiter' }));
+  expect(screen.getByRole('button', { name: 'Erster' })).toHaveAttribute('aria-expanded', 'false');
+  expect(screen.getByRole('button', { name: 'Zweiter' })).toHaveAttribute('aria-expanded', 'true');
+  rerender(<ActivityDisclosure actions={steps} completedLabel=" " />);
+  expect(container).toBeEmptyDOMElement();
+  rerender(<ActivityDisclosure actions={steps.slice(4)} completedLabel="1 Schritt" />);
+  expect(container).toBeEmptyDOMElement();
+  expect(warn).toHaveBeenCalledExactlyOnceWith(expect.stringContaining('ActivityDisclosure'));
+  expect(error).not.toHaveBeenCalled();
+});
+
+it('does not warn about runtime data in production', () => {
+  vi.stubEnv('NODE_ENV', 'production');
+  const warn = vi.spyOn(console, 'warn').mockReturnValue(undefined);
+  render(<ActivityStatus action={{ id: 'a', label: '' }} />);
+  expect(warn).not.toHaveBeenCalled();
+  vi.unstubAllEnvs();
 });

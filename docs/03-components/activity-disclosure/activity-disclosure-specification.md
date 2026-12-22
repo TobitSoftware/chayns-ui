@@ -27,7 +27,11 @@ Eindeutige stabile `id: string` und aufgelöstes `label: string` sind Pflicht.
 inklusive Plural. Optionales durationLabel (string) enthält die bereits
 lokalisierte Dauer. Leere oder fehlende Dauer entfällt, sonst trennt ein
 Mittelpunkt wie in der Referenz. Beides gehört zum Button-Namen. Keine leeren IDs oder Labels. Leere Liste
-ergibt keine Ausgabe. Die Anwendung verantwortet Platzierung, Zeit und Fehler.
+ergibt keine Ausgabe. Verstöße in Laufzeitdaten werfen nicht (ACTIVITY-007),
+sondern warnen in der Entwicklung ohne Inhalte. Schritte mit doppelter oder
+fehlender ID bleiben sichtbar und nach Reihenfolge getrennt. Ein Schritt ohne
+Text entfällt samt Details. Ohne completedLabel oder ohne benannten Schritt
+gibt es keine Ausgabe, weil der Schalter keinen Namen hätte (ACTIVITY-008). Die Anwendung verantwortet Platzierung, Zeit und Fehler.
 
 `details?: ReactNode` liegt unter dem jeweiligen Text außerhalb des Buttons.
 Ohne Inhalt (null, undefined, Boolean oder leerer String) bleibt der Schritt

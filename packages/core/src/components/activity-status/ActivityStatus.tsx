@@ -1,5 +1,6 @@
 import { forwardRef, useSyncExternalStore } from 'react';
 import type { ComponentPropsWithoutRef } from 'react';
+import { hasText, useDevWarning } from '../../utils/dev-warning.js';
 import ActivityLabel from './ActivityLabel.js';
 import ActivityStars from './ActivityStars.js';
 
@@ -25,9 +26,13 @@ const ActivityStatus = forwardRef<HTMLDivElement, ActivityStatusProps>(function 
   ref,
 ) {
   const reduced = useSyncExternalStore(subscribe, prefersReducedMotion, serverSnapshot);
-  if (!action.id.trim() || !action.label.trim()) {
-    throw new Error('ActivityStatus requires a nonempty action ID and label.');
-  }
+  // Labels are runtime data. Keep the activity visible until a missing text arrives.
+  const label = hasText(action.label) ? action.label : '';
+  const identity = hasText(action.id) ? action.id : label;
+  useDevWarning(
+    !hasText(action.id) || !label,
+    'ActivityStatus requires a nonempty action ID and label.',
+  );
   return (
     <div
       {...props}
@@ -37,8 +42,8 @@ const ActivityStatus = forwardRef<HTMLDivElement, ActivityStatusProps>(function 
       className={['chayns-activity-status', className].filter(Boolean).join(' ')}
     >
       <ActivityStars running={!reduced} />
-      <ActivityLabel text={action.label} identity={action.id} reduced={reduced} />
-      <span className="chayns-activity__status">{action.label}</span>
+      <ActivityLabel text={label} identity={identity} reduced={reduced} />
+      <span className="chayns-activity__status">{label}</span>
     </div>
   );
 });
