@@ -92,6 +92,24 @@ describe('Tabs overflow scrolling', () => {
     expect(screen.getByRole('tab', { name: 'one' })).toHaveAttribute('aria-selected', 'true');
   });
 
+  it('treats an end position rounded down by the browser as the boundary', async () => {
+    const { controls, list, scrollTo } = setup();
+    const right = await controls.findByRole('button', { name: 'Scroll right' });
+    right.focus();
+    list.scrollLeft = 163.25;
+    fireEvent.scroll(list);
+    await waitFor(() =>
+      expect(controls.queryByRole('button', { name: 'Scroll right' })).toBeNull(),
+    );
+    expect(controls.getByRole('button', { name: 'Scroll left' })).toHaveFocus();
+
+    // The second tab ends 0.75px outside the list, so the next target is the third tab.
+    list.scrollLeft = 63.25;
+    fireEvent.scroll(list);
+    fireEvent.click(await controls.findByRole('button', { name: 'Scroll right' }));
+    expect(scrollTo).toHaveBeenLastCalledWith({ left: 164, behavior: 'smooth' });
+  });
+
   it('tracks the first partially visible selected tab and an empty viewport', async () => {
     const { controls, list } = setup();
     await controls.findByRole('button', { name: 'Scroll right' });

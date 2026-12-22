@@ -2,6 +2,10 @@ import { useLayoutEffect, useRef, useState } from 'react';
 import type { RefObject } from 'react';
 import type { TabsContextValue } from '../TabsContext.js';
 
+// WebKit rounds scroll offsets to whole pixels, so a list at its end can still
+// clip up to one pixel. A smaller tolerance leaves a scroll button without effect.
+const CLIP_TOLERANCE = 1;
+
 interface ScrollState {
   reserved: boolean;
   left: boolean;
@@ -73,8 +77,12 @@ export default function useTabsScroll(
           : -1;
       const next = {
         reserved,
-        left: reserved && rects.some((rect) => rect.left - extension < listLeft - 0.5 * zoom),
-        right: reserved && rects.some((rect) => rect.right + extension > listRight + 0.5 * zoom),
+        left:
+          reserved &&
+          rects.some((rect) => rect.left - extension < listLeft - CLIP_TOLERANCE * zoom),
+        right:
+          reserved &&
+          rects.some((rect) => rect.right + extension > listRight + CLIP_TOLERANCE * zoom),
         firstVisibleSelected:
           firstVisibleIndex >= 0 && entries[firstVisibleIndex]?.[0] === latest.current.value,
       };
@@ -204,8 +212,8 @@ export default function useTabsScroll(
       .map(([, tab]) => tab.getBoundingClientRect());
     const candidate =
       direction === 1
-        ? rects.find((rect) => rect.right + extension > right + shift + 0.5 * zoom)
-        : rects.findLast((rect) => rect.left - extension < left + shift - 0.5 * zoom);
+        ? rects.find((rect) => rect.right + extension > right + shift + CLIP_TOLERANCE * zoom)
+        : rects.findLast((rect) => rect.left - extension < left + shift - CLIP_TOLERANCE * zoom);
     if (!candidate) return;
     const distance =
       direction === 1
