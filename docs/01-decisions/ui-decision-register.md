@@ -972,3 +972,13 @@ Bodywork does not show. It is not stored in the repository because it contains r
 | ADMIN-012 | UI | List bleibt eine native Liste. Virtuoso und die Fensterverwaltung liegen bei der Anwendung. | CONFIRMED | User, 2026-12-16 | Komponenten-Spezifikation und Storybook |
 | ADMIN-013 | UI | DataTable.showActionLabel zeigt das vorhandene actionLabel oberhalb der kompakten Ansicht in einer automatisch bemessenen, umbrechenden Spalte. | CONFIRMED | User, 2026-12-22 | Settings |
 | ADMIN-014 | UI | Settings-Zeilen sind eine dokumentierte Komposition bestehender Controls ohne neue öffentliche Komponente. | CONFIRMED | User, 2026-12-22 | Settings |
+
+## Core · 2026-12-22 · CONFIRMED
+
+- ACC-022 extends ACC-021 with optional controlled group reordering and narrow action rows.
+- LIST-022 allows responsive leading reflow and language-aware wrapping.
+- SCALE-022 extends ADMIN-005 with fixedWidth matching the model cost reference.
+- MENU-022 requires two populated groups for the ContextMenu separator.
+- RANGE-001 confirms a separate DateRangePicker using the existing trigger, calendar and dialog patterns when Reisezeitraum is unavailable.
+
+User decisions and technical scope are recorded in the corresponding component specifications.

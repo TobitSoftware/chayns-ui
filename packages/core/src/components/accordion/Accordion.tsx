@@ -130,6 +130,7 @@ const AccordionRoot = forwardRef<HTMLDivElement, AccordionProps>(function Accord
   const panelId = `${baseId}-panel`;
   const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen);
   const isGrouped = group !== null;
+  const reorderHandle = id && !disabled ? group?.grip?.(id) : undefined;
   const isOpen = isGrouped ? group.isOpen(baseId) : (open ?? uncontrolledOpen);
   const wrapped = depth > 0;
   const isList = appearance === 'list';
@@ -183,6 +184,8 @@ const AccordionRoot = forwardRef<HTMLDivElement, AccordionProps>(function Accord
       <AccordionItemContext.Provider
         value={{
           disabled,
+          // A locked item in a managed group must not fall back to a legacy handle.
+          grip: group?.grip ? (reorderHandle ?? null) : undefined,
           hasContentPadding: hasCompoundContent,
           headerId,
           isOpen,

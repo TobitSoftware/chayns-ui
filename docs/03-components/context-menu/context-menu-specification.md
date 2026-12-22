@@ -79,3 +79,10 @@ only the opposite side fits and clamp both axes to the viewport. Recompute
 when the preference, scroll position or geometry changes, without refocusing.
 This is a menu prop only. Never forward it to the native button. Preserve the
 existing menu semantics, top layer, dismissal, reduced motion and focus rules.
+
+
+## MENU-022 · READY · 2026-12-22
+
+Core/ContextMenu DestructiveOnly. Retain the checked B8 mapping. Render a separator only between populated ordinary and destructive groups. Test both homogeneous cases, single delete and mixed order.
+
+User-confirmed extension to the existing Bodywork mapping. DesignSystem returned HTTP 404. No pending design review, new motion or change to other native prop/ref contracts.

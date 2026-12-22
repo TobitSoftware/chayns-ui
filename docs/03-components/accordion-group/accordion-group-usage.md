@@ -68,3 +68,37 @@ import { Accordion, AccordionGroup } from '@chayns-ui/core';
 ```
 
 `null` bedeutet, dass alle Einträge geschlossen sind. Lokale `open`-/`defaultOpen`-Props der Kinder steuern die Gruppe nicht. Verschachtelte Gruppen koordinieren nur ihre eigenen Einträge; ihr Zustand ist unabhängig von der äußeren Gruppe. Wrapped-Darstellung entsteht durch Verschachtelung im Accordion-Inhalt, nicht allein durch Gruppierung.
+
+### Sortieren in Wissen, Press to Prompt und Systemprompts
+
+Jede Gruppe erhält ihre eigene bestätigte Reihenfolge. Die IDs sind im Dokument
+eindeutig und bleiben als React-Keys stabil. Entferne die bisherigen
+`dragHandle`-, `onDragOver`- und `onDrop`-Handler. Ohne `reorder` bleibt die
+bisherige Bedienung in der Anwendung möglich.
+
+```tsx
+import '@chayns-ui/core/accordion.css';
+import { Accordion, AccordionGroup, type AccordionReorder } from '@chayns-ui/core';
+
+export function Sections({order, canMove, onReorder, handleLabel, instructions, announcement, titles}:
+  AccordionReorder & { titles: Record<string, string> }) {
+  return (
+    <AccordionGroup reorder={{order, canMove, onReorder, handleLabel, instructions, announcement}}>
+      {order.map(id => <Accordion key={id} id={id} title={titles[id]}>Inhalt</Accordion>)}
+    </AccordionGroup>
+  );
+}
+```
+
+`canMove(id, index)` prüft die endgültige Position ab null nach Entfernung
+des bewegten Elements. Sperre Entwürfe und gesperrte Quellen für alle Indizes.
+Sollen sie an Ort und Stelle bleiben, verbiete auch das Überqueren ihrer Position.
+Bei laufender Speicherung weitere Anfragen in der Anwendung koordinieren.
+`onReorder(id, index)` speichert genau einen geänderten Vorschlag. Fehler in der
+Anwendung anzeigen und die letzte bestätigte Reihenfolge beibehalten.
+Erst die geänderten Props bestätigen die Position für die Ansage.
+`announcement(id, index, total)` erhält ebenfalls den nullbasierten Index.
+
+Griff ziehen oder mit Klick, Eingabe oder Leertaste aufnehmen. Pfeile wechseln
+zwischen erlaubten Positionen. Mit Eingabe, Leertaste oder Klick auf die
+gewünschte Kopf-Hälfte ablegen. Escape bricht ab und fokussiert den Griff.

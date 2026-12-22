@@ -1,3 +1,4 @@
+import { useAccordionReorder } from './useAccordionReorder.js';
 import { forwardRef, useCallback, useMemo, useState } from 'react';
 
 import { AccordionGroupContext } from '../accordion/AccordionContext.js';
@@ -5,7 +6,7 @@ import type { AccordionGroupContextValue } from '../accordion/AccordionContext.j
 import type { AccordionGroupProps } from '../accordion/Accordion.types.js';
 
 const AccordionGroup = forwardRef<HTMLDivElement, AccordionGroupProps>(function AccordionGroup(
-  { children, className, defaultOpenId = null, onOpenChange, openId, ...rootProps },
+  { children, className, reorder, defaultOpenId = null, onOpenChange, openId, ...rootProps },
   ref,
 ) {
   const [uncontrolledOpenId, setUncontrolledOpenId] = useState<string | null>(defaultOpenId);
@@ -24,9 +25,10 @@ const AccordionGroup = forwardRef<HTMLDivElement, AccordionGroupProps>(function 
     [currentOpenId, isControlled, onOpenChange],
   );
 
+  const { grip, feedback } = useAccordionReorder(reorder);
   const contextValue = useMemo<AccordionGroupContextValue>(
-    () => ({ isOpen, toggle }),
-    [isOpen, toggle],
+    () => ({ isOpen, toggle, grip }),
+    [isOpen, toggle, grip],
   );
 
   const rootClassName = ['chayns-accordion-group', className].filter(Boolean).join(' ');
@@ -35,6 +37,7 @@ const AccordionGroup = forwardRef<HTMLDivElement, AccordionGroupProps>(function 
     <AccordionGroupContext.Provider value={contextValue}>
       <div {...rootProps} className={rootClassName} ref={ref}>
         {children}
+        {feedback}
       </div>
     </AccordionGroupContext.Provider>
   );

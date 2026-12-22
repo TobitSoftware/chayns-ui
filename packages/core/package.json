@@ -1,6 +1,6 @@
 {
   "name": "@chayns-ui/core",
-  "version": "0.34.0",
+  "version": "0.35.0",
   "description": "Accessible React core components for chayns UI",
   "license": "MIT",
   "type": "module",
@@ -47,6 +47,7 @@
     "./split-button.css": "./dist/split-button.css",
     "./text-field.css": "./dist/text-field.css",
     "./calendar-date-picker.css": "./dist/calendar-date-picker.css",
+    "./date-range-picker.css": "./dist/date-range-picker.css",
     "./calendar-time-grid.css": "./dist/calendar-time-grid.css",
     "./date-time-picker.css": "./dist/date-time-picker.css",
     "./text-area.css": "./dist/text-area.css",

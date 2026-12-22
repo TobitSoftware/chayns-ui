@@ -1,5 +1,11 @@
 # @chayns-ui/core
 
+## 0.35.0
+
+### Minor Changes
+
+- 39aa991: Add controlled AccordionGroup reordering with pointer and keyboard support, a DateRangePicker for confirmed inclusive ranges and fixed-width ValueScale symbols. Give narrow accordion headers and responsive list titles more room and show a ContextMenu separator only between populated groups.
+
 ## 0.34.0
 
 ### Minor Changes

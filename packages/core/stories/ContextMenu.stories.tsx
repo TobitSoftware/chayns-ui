@@ -69,3 +69,18 @@ export const Alignment: Story = {
     </div>
   ),
 };
+
+export const DestructiveOnly: Story = {
+  args: {
+    items: [
+      { id: 'remove', text: 'Entfernen', icon: 'fa-trash', destructive: true, onClick: fn() },
+      {
+        id: 'delete',
+        text: 'Endgültig löschen',
+        icon: 'fa-trash',
+        destructive: true,
+        onClick: fn(),
+      },
+    ],
+  },
+};

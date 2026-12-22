@@ -25,3 +25,21 @@ Dichte. Der Fokus blieb erhalten. Der zweite Bereich und die Host-Typografie
 änderten sich nicht. Für ImageCrop wurden Tippen, Ziehen und PNG-Export mit
 1024 × 1024 Pixeln geprüft. Die Integration in die tatsächlichen
 createDialog-Hosts und die manuelle Screenreader-Abnahme stehen separat aus.
+
+## Nachprüfung am 22.12.2026
+
+Geprüft mit lokalem Core (Paketversion 0.33.0) und Google Chrome 159.
+Die Prüfung verwendet die UI-Bibliothek und die gebauten Styles. Der
+SideKick-Server und dessen Speicherpfade sind nicht Teil dieses Repositories.
+
+| Bereich | Anpassung in der Administration | Laufzeitprüfung |
+| --- | --- | --- |
+| Wissen, Press to Prompt, Systemprompts | [AccordionGroup.reorder](accordion-group/accordion-group-usage.md) pro Gruppe verwenden. Alte Drag-Handler entfernen. Eindeutige IDs und identische Reihenfolge für Props und Kinder liefern. Entwürfe und gesperrte Positionen über canMove schützen. Erst nach Speichererfolg umsortieren. | Im isolierten Altbeispiel kamen dragstart und drop in beiden Richtungen an. Die Ursache des ausgebliebenen Drops in der Anwendung bleibt offen. Der neue Griff nutzt Pointer Capture. Drei Geschwister, offener mittlerer Inhalt, Kontextmenü, beide Richtungen mit echter Mausbewegung, Escape, Scrollrand und emulierte Touch-Eingabe geprüft. |
+| Schmale Köpfe | [Aktionen](accordion/accordion-usage.md) als Geschwister des Schalters belassen. Keine feste Kopfhöhe vorgeben. | 207 px Gruppe bei 412 px Fensterbreite, Titel mit sichtbaren und ausgeblendeten Aktionen. |
+| Modellkosten | [ValueScale fixedWidth](value-scale/value-scale-usage.md) mit lokalisiertem Wertetext und einheitlichem max. | Bodywork Sidekick #/settings/models, app.js und app.css. 0, 3 und 5 von 5 in DataTable bei Light, Dark und hohem Kontrast. |
+| Menü | Bei einer Aktion [IconButton](context-menu/context-menu-usage.md) direkt einsetzen. | Rein destruktives Menü ohne Linie. Die vier Gruppierungen decken Unit-Tests ab. |
+| Verbrauchszeitraum | [DateRangePicker](date-range-picker/date-range-picker-usage.md) mit expliziter Locale, lokalisierten Texten und inklusiven lokalen Tagen. Bei Einzelimport date-range-picker.css laden. | Bodywork DesignSystem #/komponenten/auswahl lieferte HTTP 404. Freigegebener Ersatz aus DateTimePicker, CalendarDatePicker und nativem Dialog. Tastatur, Escape, Fokus und Darstellung auf beiden Seiten der 640-px-Grenze geprüft. |
+| Verbrauchsliste | [Responsive Item](list/list-usage.md) mit korrektem lang und dynamischer Zeilenhöhe. | 255 px Liste bei 320 und 412 px, helle und dunkle Darstellung, vergrößerte Schrift und nachgestellter Betrag. Automatische Silbentrennung hängt vom Browserwörterbuch ab. |
+
+Die Statusregion und der zugängliche Meter wurden im DOM geprüft.
+Eine manuelle Abnahme mit Screenreader und einem physischen Touchgerät steht aus.

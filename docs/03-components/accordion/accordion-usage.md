@@ -98,3 +98,25 @@ Lade für das Menü auch `@chayns-ui/core/context-menu.css`. Übergib in `handle
 ### Hinzufügen
 
 Mit `<Accordion add title="Hinzufügen">` oder `<Accordion.Head add>` steht ein statisches Plus im Chevron-Slot. Das Panel öffnet und schließt wie gewohnt. Für diesen Zweck kein zusätzliches `leading` setzen. Verwende bei allen Geschwistern `Accordion.Content`, damit Formular und Titel gleich eingerückt sind. Die Beispiele [Kurzform](?path=/story/core-accordion--add-location) und [Compound](?path=/story/core-accordion--add-location-compound) enthalten ein Formular mit einem Button in Inhaltsbreite.
+
+Für die SideKick-Verwaltung übernimmt [AccordionGroup](../accordion-group/accordion-group-usage.md)
+mit `reorder` die Bedienung. Entferne `dragHandle`, `onDragOver` und `onDrop`.
+Menü oder IconButton bleiben in `Accordion.Head.actions`. Bis 320 px Kopfbreite
+reserviert Core dafür eine zweite Zeile, auch während die Aktionen ausgeblendet
+sind. Gib die Textsprache für die Silbentrennung an.
+
+```tsx
+import '@chayns-ui/core/accordion.css';
+import { Accordion, AccordionGroup, IconButton, type AccordionReorder } from '@chayns-ui/core';
+
+export function Prompts({ reorder, remove }: { reorder: AccordionReorder; remove: (id: string) => void }) {
+  return <AccordionGroup reorder={reorder} lang="de">
+    {reorder.order.map(id => <Accordion key={id} id={id}>
+      <Accordion.Head actions={<IconButton variant="danger" icon="fa-trash" aria-label="Prompt löschen" onClick={() => remove(id)} />}>
+        <Accordion.Head.Content title={id} />
+      </Accordion.Head>
+      <Accordion.Content>Prompt</Accordion.Content>
+    </Accordion>)}
+  </AccordionGroup>;
+}
+```

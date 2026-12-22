@@ -113,3 +113,47 @@ export async function verifyAccordionActions(page, origin) {
     await touch.close();
   }
 }
+
+export async function verifyNestedReorder(page, origin) {
+  const url = origin + '/iframe.html?id=core-accordion--nested-reorder&viewMode=story';
+  await page.setViewportSize({ width: 412, height: 800 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  try {
+    for (const target of [0, 2]) {
+      await page.goto(url, { waitUntil: 'domcontentloaded' });
+      const grip = page.getByRole('button', { name: 'KI Development verschieben' });
+      const header = page.locator('#entry-1-header');
+      await header.hover();
+      await page.evaluate(() => globalThis.document.fonts.ready);
+      await grip.hover();
+      const title = header.locator('.chayns-accordion__title');
+      assert.ok(
+        await title.evaluate(
+          (node) => node.clientWidth > 120 && node.scrollWidth <= node.clientWidth + 1,
+        ),
+      );
+      const start = await grip.boundingBox();
+      const end = await page.locator('#entry-' + target + '-header').boundingBox();
+      await page.mouse.move(start.x + start.width / 2, start.y + start.height / 2);
+      await page.mouse.down();
+      await page.mouse.move(
+        end.x + end.width / 2,
+        end.y + end.height * (target === 0 ? 0.25 : 0.75),
+        { steps: 20 },
+      );
+      await page.locator('[data-insert]').waitFor();
+      await page.mouse.up();
+      await page.getByText('Änderungen: 1').waitFor();
+      const ids = await page
+        .locator('.chayns-accordion-group > .chayns-accordion')
+        .evaluateAll((nodes) => nodes.map((node) => node.id));
+      assert.equal(ids[target], 'entry-1');
+      assert.equal(await header.getAttribute('aria-expanded'), 'true');
+      assert.equal(await page.getByRole('menu').count(), 0);
+      assert.equal(await page.locator('[data-insert]').count(), 0);
+      assert.ok(await grip.evaluate((node) => node.matches(':focus')));
+    }
+  } finally {
+    await page.emulateMedia({ reducedMotion: null });
+  }
+}

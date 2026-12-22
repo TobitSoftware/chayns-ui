@@ -10,12 +10,13 @@ export interface ValueScaleProps extends Omit<
 > {
   value: number;
   max: number;
+  fixedWidth?: boolean;
   'aria-label': string;
   'aria-valuetext': string;
   children: Exclude<ReactNode, null | undefined | boolean>;
 }
 const ValueScale = forwardRef<HTMLSpanElement, ValueScaleProps>(function ValueScale(
-  { value, max, children, className, ...props },
+  { value, max, fixedWidth, children, className, ...props },
   ref,
 ) {
   if (
@@ -36,9 +37,11 @@ const ValueScale = forwardRef<HTMLSpanElement, ValueScaleProps>(function ValueSc
       aria-valuemax={max}
       aria-valuenow={value}
     >
-      <span aria-hidden>
-        {Array.from({ length: value }, (_, i) => (
-          <span key={i}>{children}</span>
+      <span aria-hidden data-fixed={fixedWidth ? true : undefined}>
+        {Array.from({ length: fixedWidth ? max : value }, (_, i) => (
+          <span key={i} data-remaining={i >= value || undefined}>
+            {children}
+          </span>
         ))}
       </span>
     </span>

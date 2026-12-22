@@ -177,6 +177,7 @@ export type {
   AccordionHeadSearchProps,
   AccordionProps,
   AccordionGroupProps,
+  AccordionReorder,
   AccordionPartProps,
 } from './components/accordion/Accordion.types.js';
 
@@ -428,3 +429,7 @@ export {
   type ThemeColorMode,
   type ThemeAccessibilityMode,
 } from './components/theme-scope/ThemeScope.js';
+export {
+  default as DateRangePicker,
+  type DateRangePickerProps,
+} from './components/date-range-picker/DateRangePicker.js';

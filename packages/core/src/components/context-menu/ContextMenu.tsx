@@ -74,7 +74,7 @@ const ContextMenu = forwardRef<HTMLButtonElement, ContextMenuProps>(function Con
           >
             {[...ordinary, ...destructive].map((item, index) => (
               <div role="none" key={item.id}>
-                {item.destructive && ordinary.length === index ? (
+                {ordinary.length > 0 && ordinary.length === index ? (
                   <div role="separator" className="chayns-context-menu__divider" />
                 ) : null}
                 <button

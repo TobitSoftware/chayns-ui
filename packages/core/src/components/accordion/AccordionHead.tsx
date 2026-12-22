@@ -6,10 +6,11 @@ import type { AccordionHeadProps } from './Accordion.types.js';
 import { useAccordionItemContext } from './AccordionContext.js';
 
 const AccordionHead = forwardRef<HTMLButtonElement, AccordionHeadProps>(function AccordionHead(
-  { actions, add, children, className, dragHandle, onClick, search, ...buttonProps },
+  { actions, add, children, className, dragHandle: customHandle, onClick, search, ...buttonProps },
   ref,
 ) {
-  const { disabled, headerId, isOpen, onToggle, panelId } = useAccordionItemContext('Head');
+  const { disabled, grip, headerId, isOpen, onToggle, panelId } = useAccordionItemContext('Head');
+  const dragHandle = grip === null ? undefined : (grip ?? customHandle);
 
   function handleClick(event: MouseEvent<HTMLButtonElement>) {
     onClick?.(event);

@@ -398,3 +398,26 @@ export const NarrowActions: Story = {
     </div>
   ),
 };
+
+export const NarrowTitles: Story = {
+  render: () => (
+    <List lang="de" style={{ maxInlineSize: 255 }}>
+      {[
+        'Erstellung des Erinnerungsprofils',
+        'Erinnerungsverarbeitung',
+        'Erinnerungsverarbeitungseinstellungen',
+      ].map((title) => (
+        <List.Item appearance="responsive" key={title}>
+          <List.Item.Leading>
+            <Avatar size="small" name="Ada" aria-hidden />
+          </List.Item.Leading>
+          <List.Item.Body>
+            <List.Item.Title>{title}</List.Item.Title>
+            <List.Item.Description>Heute</List.Item.Description>
+          </List.Item.Body>
+          <List.Item.Trailing>12.345,67 Credits</List.Item.Trailing>
+        </List.Item>
+      ))}
+    </List>
+  ),
+};
