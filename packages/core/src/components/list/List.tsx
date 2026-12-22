@@ -26,6 +26,7 @@ const Item = forwardRef<HTMLLIElement, ListItemProps>(function Item(
   const resolvedClassName = [
     'chayns-list-item',
     active && 'chayns-list-item--active',
+    appearance === 'responsive' && 'chayns-list-item--responsive',
     appearance === 'three-line' && 'chayns-list-item--three-line',
     hoverActions.length > 0 && 'chayns-list-item--with-actions',
     className,

@@ -210,3 +210,34 @@ export function Members({ rows, label }) {
   );
 }
 ```
+
+### Statische Zeilen mit Aktionen
+
+Mit `appearance="responsive"` oder `ListItemAppearances.Responsive` liegen `Leading`, `Body` und `Trailing` direkt in `List.Item`. Lasse `Action` und `hoverActions` weg. Titel und Beschreibung dürfen mehrzeilig werden. Die Zeile stellt die Innenabstände bereit. Im Trailing-Slot stehen Badge, Menü und Switch in DOM-Reihenfolge. Bis einschließlich 320 px Zeilenbreite wechseln sie rechtsbündig in eine weitere Zeile. Verwende einen eindeutigen Namen pro Control, etwa „Zugriff für Alexandra Mustermann“.
+
+Bei asynchronen Änderungen behält die Anwendung die Zeile und ihre Controls unter stabilen Schlüsseln im DOM. `aria-busy` meldet die laufende Anfrage. Bei Fensterung verwaltet die Anwendung `aria-posinset` und `aria-setsize`, misst die tatsächliche Höhe über den li-Ref nach Änderungen und hält die fokussierte Zeile im gerenderten Ausschnitt. Keine feste Zeilenhöhe voraussetzen. Siehe [Aktionen](?path=/story/core-list--responsive-actions) und [257 px](?path=/story/core-list--narrow-actions).
+
+```tsx
+import '@chayns-ui/core/list.css';
+import '@chayns-ui/core/avatar.css';
+import '@chayns-ui/core/badge.css';
+import '@chayns-ui/core/context-menu.css';
+import '@chayns-ui/core/switch.css';
+import { Avatar, Badge, ContextMenu, List, Switch } from '@chayns-ui/core';
+
+<List aria-label="Mitglieder">
+  <List.Item appearance="responsive">
+    <List.Item.Leading><Avatar name="Eva Sommer" /></List.Item.Leading>
+    <List.Item.Body>
+      <List.Item.Title>Eva Sommer</List.Item.Title>
+      <List.Item.Description>Unternehmenskommunikation</List.Item.Description>
+    </List.Item.Body>
+    <List.Item.Trailing>
+      <Badge size="sm" tone="success">Admin</Badge>
+      <ContextMenu aria-label="Aktionen für Eva Sommer"
+        items={[{ id: 'copy', text: 'Adresse kopieren', icon: 'fa-copy', onClick: copy }]} />
+      <Switch hideLabel>Zugriff für Eva Sommer</Switch>
+    </List.Item.Trailing>
+  </List.Item>
+</List>;
+```

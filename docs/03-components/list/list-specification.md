@@ -20,6 +20,8 @@
   ],
   "checkedOn": "2026-12-09",
   "stories": [
+    "Core/List:ResponsiveActions",
+    "Core/List:NarrowActions",
     "Core/List:Default",
     "Core/List:WindowedRows",
     "Core/List:Active",
@@ -238,3 +240,10 @@ slice. On 2026-12-16 the usage example with react-virtuoso 4.18.11 was checked
 in Chromium and WebKit with 5,000 links. Forward and backward keyboard navigation
 crossed the window boundary and scrolling to the end exposed position 5,000.
 This does not cover filtering or unmounting an independently focused row.
+
+
+### LIST-015 · READY · 2026-12-22
+
+Use ListItemAppearances.Responsive with existing Leading, Body, Title, Description and Trailing slots directly below the static Item. No primary Action or hoverActions. Keep the native li and refs, wrap text anywhere, use existing Action k12/k16 padding, k12 gap and centered alignment. Trailing owns k8 gap without extra padding. At 320px or less place trailing controls on a second end-aligned line. Never reorder DOM, nest buttons, force height or remount controls on resize. Native tab order, menu Escape, switch Space and visible focus stay with children. Keep keys stable during busy updates. Virtualization and dynamic measurement stay with the host. No added motion.
+
+[Bodywork reference](https://tappqa.tobit.com/Bodywork/Sidekick/#/settings/abo) checked on 2026-12-22 for package and usage states. Apply the existing component tokens and the confirmed settings decision for states outside that reference. Storybook evidence: ResponsiveActions, NarrowActions. No unresolved design review for this scope.

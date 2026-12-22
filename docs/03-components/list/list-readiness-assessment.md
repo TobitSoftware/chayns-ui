@@ -91,3 +91,10 @@ READY for the user-confirmed inheritance of Item's current background color
 through the clipping viewport to the action row. No separate overlay state
 colors or public API are introduced. The viewport remains visually transparent
 while inactive without removing action buttons from keyboard navigation.
+
+
+### LIST-015 · READY · 2026-12-22
+
+List.Item erhält appearance responsive für statische Einträge. Bis 320 px Zeilenbreite wechseln Aktionen rechtsbündig in die nächste Zeile.
+
+[Bodywork reference](https://tappqa.tobit.com/Bodywork/Sidekick/#/settings/abo) checked on 2026-12-22 for package and usage states. Apply the existing component tokens and the confirmed settings decision for states outside that reference. Storybook evidence: ResponsiveActions, NarrowActions. No unresolved design review for this scope.

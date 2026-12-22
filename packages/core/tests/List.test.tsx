@@ -90,7 +90,7 @@ describe('List', () => {
   });
 
   it('exports compatible appearance values and leaves default rows unchanged', () => {
-    expect(LIST_ITEM_APPEARANCES).toEqual(['default', 'three-line']);
+    expect(LIST_ITEM_APPEARANCES).toEqual(['default', 'three-line', 'responsive']);
     expect(ListItemAppearances.ThreeLine).toBe('three-line');
     render(
       <List>
@@ -268,4 +268,33 @@ it('preserves window positions and native Tab order across mounted rows', async 
   expect(screen.getByRole('link', { name: '102' })).toHaveFocus();
   await user.tab({ shift: true });
   expect(screen.getByRole('link', { name: '101' })).toHaveFocus();
+});
+
+it('keeps windowed static actions mounted and in tab order when row height changes', async () => {
+  const user = userEvent.setup();
+  const row = (text: string) => (
+    <List>
+      <List.Item appearance="responsive" aria-setsize={500} aria-posinset={101}>
+        <List.Item.Body>
+          <List.Item.Title>Name</List.Item.Title>
+          <List.Item.Description>{text}</List.Item.Description>
+        </List.Item.Body>
+        <List.Item.Trailing>
+          <button>Menü</button>
+          <input type="checkbox" aria-label="Aktiv" />
+        </List.Item.Trailing>
+      </List.Item>
+    </List>
+  );
+  const { rerender } = render(row('Kurz'));
+  const item = screen.getByRole('listitem');
+  expect(item).toHaveClass('chayns-list-item--responsive');
+  expect(item).toHaveAttribute('aria-posinset', '101');
+  expect(item.querySelector('button button')).toBeNull();
+  await user.tab();
+  expect(screen.getByRole('button')).toHaveFocus();
+  await user.tab();
+  const input = screen.getByRole('checkbox');
+  rerender(row('Längerer lokalisierter Inhalt für die zweite Zeile'));
+  expect(input).toHaveFocus();
 });

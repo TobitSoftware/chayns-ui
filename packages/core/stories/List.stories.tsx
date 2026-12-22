@@ -1,3 +1,4 @@
+import { ResponsiveRows } from './examples/ResponsiveRows.js';
 import { ListItem } from './docs/ListItem.js';
 import { ListItemAction } from './docs/ListItemAction.js';
 import { ListItemBody } from './docs/ListItemBody.js';
@@ -368,5 +369,32 @@ export const WindowedRows: Story = {
         </List.Item>
       ))}
     </List>
+  ),
+};
+
+export const ResponsiveActions: Story = {
+  render: () => <ResponsiveRows />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const menu = canvas.getByRole('button', { name: 'Aktionen für Alexandra Mustermann' });
+    menu.focus();
+    await userEvent.keyboard('{Enter}');
+    await expect(within(document.body).getByRole('menuitem')).toHaveFocus();
+    await userEvent.keyboard('{Escape}');
+    await expect(menu).toHaveFocus();
+    await userEvent.tab();
+    const toggle = canvas.getByRole('checkbox', { name: 'Zugriff für Alexandra Mustermann' });
+    await expect(toggle).toHaveFocus();
+    await userEvent.keyboard('   ');
+    await waitFor(() => expect(toggle).toHaveAttribute('aria-busy', 'false'));
+    await expect(toggle).toHaveFocus();
+    await expect(toggle).not.toBeChecked();
+  },
+};
+export const NarrowActions: Story = {
+  render: () => (
+    <div style={{ maxWidth: 257 }}>
+      <ResponsiveRows />
+    </div>
   ),
 };
