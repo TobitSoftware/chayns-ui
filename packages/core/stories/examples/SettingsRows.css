@@ -1,0 +1,51 @@
+.settings-list {
+  container-type: inline-size;
+  overflow-wrap: anywhere;
+}
+.settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--k16);
+  padding-block: var(--k12);
+}
+.settings-row + .settings-row {
+  border-block-start: 1px solid var(--border-soft);
+}
+.settings-text {
+  flex: 1;
+  min-inline-size: 0;
+  color: var(--text);
+  font-size: var(--fs-body);
+  font-weight: 400;
+  line-height: 1.4;
+}
+.settings-help {
+  margin-block-start: var(--k2);
+  font-size: var(--fs-meta);
+  color: var(--text-3);
+}
+.settings-control > * {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+.settings-control {
+  display: flex;
+  align-items: center;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  gap: var(--k4);
+}
+@container (max-width:560px) {
+  .settings-row,
+  .settings-control {
+    flex-wrap: wrap;
+  }
+  .settings-text {
+    flex-basis: 100%;
+  }
+  .settings-control,
+  .settings-control > * {
+    inline-size: 100%;
+  }
+}

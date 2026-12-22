@@ -30,6 +30,16 @@ import { ComboBox } from '@chayns-ui/core';
 
 ## Besonderheiten
 
-Einzelauswahl verwendet Strings in `value`/`defaultValue`/`onValueChange`; `multiple` verwendet Arrays von Option-Elementen. Nach jeder Auswahl schließt das Popup, auch bei Mehrfachauswahl. Pfeiltasten navigieren, Escape schließt und stellt Trigger-Fokus wieder her. Optionen werden nicht automatisch gefiltert; die Anwendung liefert Inhalt und Zustand.
+Einzelauswahl verwendet Strings in `value`/`defaultValue`/`onValueChange`; `multiple` verwendet Arrays von Option-Elementen. Bei Mehrfachauswahl bleibt die Liste offen. Die Einfachauswahl schließt sie. Pfeiltasten navigieren, Escape schließt und stellt Trigger-Fokus wieder her. Optionen werden nicht automatisch gefiltert; die Anwendung liefert Inhalt und Zustand.
 
 Ein dekoratives `icon` an ComboBox.Option erscheint vor dem Text sowie bei Einfachauswahl im Auslöser. Nutze zum Beispiel `icon={<Icon icon="fa-star" iconStyle="light" />}`. Keine Bedienelemente oder IDs im Slot. Der Text bleibt der Optionsname.
+
+### Mehrfachauswahl im Hintergrund speichern
+
+[AsyncMultiple](?path=/story/core-combobox--async-multiple) übernimmt die ganze Optionsliste aus `onValueChange` sofort in den lokalen State. Identifiziere Optionen über stabile `value`-Strings. Sende komplette Listen in Eingabereihenfolge und übernimm die Serverantwort nur für die neueste Änderung in die Anzeige. Schlägt die letzte Änderung fehl, zeige die letzte bestätigte Liste und einen lokalisierten Fehler. Das Beispiel simuliert den Server mit 300 ms Verzögerung.
+
+Mit `aria-busy` bleibt die Auswahl bedienbar. `disabled` sperrt Änderungen und verhindert nativen Fokus auf dem Trigger. Verwende es nur für eine echte Sperre. Ein externer Titel benennt den Button über `aria-labelledby`. Verknüpfe den aktuellen Wert oder „Keine Auswahl“ über `aria-describedby`. So bleibt die Auswahl auch bei einer Ellipse vollständig lesbar.
+
+[Settings](?path=/story/core-combobox--settings) zeigt die gemeinsame Zeilenkomposition. Bis 560 px Containerbreite stehen die Controls unter dem Text. Switch enthält bereits die ganze Zeile. Bei RadioGroup ersetzt der externe Name die optionale legend.
+
+[Tab und Shift+Tab](?path=/story/core-combobox--tab-order) schließen die Liste und wechseln zum nächsten bzw. vorherigen Feld. Die ComboBox fokussiert dafür kurz den Trigger ohne Scrollen. Escape schließt und lässt den Fokus auf dem Trigger. Ein Außenklick folgt dem angeklickten Ziel.

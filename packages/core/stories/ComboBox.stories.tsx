@@ -1,3 +1,5 @@
+import { SettingsRows } from './examples/SettingsRows.js';
+import { SavedCategories } from './examples/SavedCategories.js';
 import { ComboBoxOption } from './docs/ComboBoxOption.js';
 import Icon from '../src/components/icon/Icon.js';
 import { ICON_STYLES } from '../src/components/icon/Icon.types.js';
@@ -77,5 +79,46 @@ export const EmptySelection: Story = {
       <ComboBox.Option value="public">Öffentlich</ComboBox.Option>
       <ComboBox.Option value="other">Sonstige</ComboBox.Option>
     </ComboBox>
+  ),
+};
+
+export const AsyncMultiple: Story = {
+  args: { children: null },
+  render: () => <SavedCategories />,
+  play: async ({ canvasElement }) => {
+    const trigger = within(canvasElement).getByRole('button', { name: 'Kategorien' });
+    await userEvent.click(trigger);
+    await userEvent.keyboard('{Enter}{ArrowDown} ');
+    await expect(within(document.body).getByRole('option', { name: 'Technik' })).toHaveFocus();
+    await expect(trigger).toHaveTextContent('Design, Technik');
+    await userEvent.keyboard('{Escape}');
+    await expect(trigger).toHaveFocus();
+  },
+};
+
+export const Settings: Story = {
+  args: { children: null },
+  render: () => <SettingsRows />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(
+      canvas.getByRole('group', { name: 'Zusammenfassung' }),
+    ).toHaveAccessibleDescription('Bestimme, wann Du neue Nachrichten erhältst.');
+    await userEvent.click(canvas.getByText('Anzeigename'));
+    await expect(canvas.getByRole('textbox', { name: 'Anzeigename' })).toHaveFocus();
+  },
+};
+
+export const TabOrder: Story = {
+  args: { children: null },
+  render: () => (
+    <>
+      <button type="button">Zurück</button>
+      <ComboBox multiple aria-label="Kategorie">
+        <ComboBox.Option value="a">Design</ComboBox.Option>
+        <ComboBox.Option value="b">Technik</ComboBox.Option>
+      </ComboBox>
+      <button type="button">Weiter</button>
+    </>
   ),
 };

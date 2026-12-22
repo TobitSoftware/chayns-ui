@@ -21,6 +21,9 @@
   "checkedOn": "2026-10-06",
   "stories": ["Core/ComboBox:IconOptions",
     "Core/ComboBox:SingleSelect",
+    "Core/ComboBox:AsyncMultiple",
+    "Core/ComboBox:TabOrder",
+    "Core/ComboBox:Settings",
     "Core/ComboBox:EmptySelection",
     "Core/ComboBox:MultiSelect"
   ],
@@ -52,9 +55,9 @@ Alternatives: RadioGroup, Checkbox, TextField.
 
 ComboBox is a non-editable native button that opens a popup listbox of `ComboBox.Option` children. The parent owns the selected value, option identity, popup state and keyboard interaction through React Context. `Option` is valid only under `ComboBox`, owns its native option row and uses a unique string `value` with visible `children` as its label. The open listbox is portalled to `document.body`, aligned to the trigger's lower edge with `--k4` spacing and given its border-box inline size; it tracks the trigger during scrolling and resizing so container overflow, including Accordion disclosure clipping, cannot cut it off.
 
-The `multiple` prop selects the mode. Without `multiple`, `value`/`defaultValue` and `onValueChange` use a single string. With `multiple`, the value is the selected `ComboBox.Option` element collection and `onValueChange` returns that collection. The trigger displays the selected label in single-select and selected labels as a comma-separated list in multi-select; it displays the placeholder when no option is selected. This trigger value is a single line and truncates with an ellipsis when space is insufficient. Options remain visible when the popup opens, including selected options. The trigger has a pointer cursor. Enter, Space, Alt+ArrowDown, ArrowDown and ArrowUp open the popup. Opening focuses the first selected option, or the first option if none is selected. Options use the Listbox pattern with `role="option"`, roving `tabIndex` and `aria-selected`. Each selection closes the popup.
+The `multiple` prop selects the mode. Without `multiple`, `value`/`defaultValue` and `onValueChange` use a single string. With `multiple`, the value is the selected `ComboBox.Option` element collection and `onValueChange` returns that collection. The trigger displays the selected label in single-select and selected labels as a comma-separated list in multi-select; it displays the placeholder when no option is selected. This trigger value is a single line and truncates with an ellipsis when space is insufficient. Options remain visible when the popup opens, including selected options. The trigger has a pointer cursor. Enter, Space, Alt+ArrowDown, ArrowDown and ArrowUp open the popup. Opening focuses the first selected option, or the first option if none is selected. Options use the Listbox pattern with `role="option"`, roving `tabIndex` and `aria-selected`. Only single selection closes the popup.
 
-Escape closes the popup and restores focus to the trigger. An outside click closes it and follows normal pointer focus. Tab and Shift+Tab close the popup without focus manipulation, preserving normal tab order. Selection closes the popup and restores focus to the trigger. ArrowUp and ArrowDown navigate cyclically through focusable options; Home and End focus the first and last focusable options. Disabled options remain visible but are neither focusable nor selectable. When no visible placeholder is provided, `aria-label` or `aria-labelledby` is required.
+Escape closes the popup and restores focus to the trigger. An outside click closes it and follows normal pointer focus. Tab and Shift+Tab close the popup and resume native traversal from the trigger. Single selection closes the popup and restores focus to the trigger. ArrowUp and ArrowDown navigate cyclically through focusable options; Home and End focus the first and last focusable options. Disabled options remain visible but are neither focusable nor selectable. When no visible placeholder is provided, `aria-label` or `aria-labelledby` is required.
 
 Compatible native Button props and the ref target the trigger; `type` is always `button`. Consumer `onClick` and `onKeyDown` run before internal behavior, and `preventDefault()` suppresses that behavior. The user-provided screenshot, checked 2026-09-29, is the design reference for the revised trigger, selected single option and popup. Verification covers controlled and uncontrolled values, selected-option visibility, single- and multi-select closing behavior, keyboard navigation, disabled options, focus restoration, native Button props/ref, SSR, long localized content and reduced motion.
 
@@ -95,3 +98,11 @@ focused or open. With a displayed value, show the value inside and float the
 placeholder above it. Clearing the last value restores the empty state.
 Keep the label space, ellipsis, trigger geometry and accessible name for the
 button and listbox stable. Explicit accessible names retain precedence.
+
+## Settings review · 2026-12-22
+
+Multiple selection keeps the list mounted and focused on the toggled option across controlled updates. Use aria-busy during background writes. Native disabled blocks changes. Escape restores trigger focus. Single selection still closes. Confirmed by the Settings request within the existing READY scope. [Bodywork Settings](https://tappqa.tobit.com/Bodywork/Designsystem/#/leitfaeden/settings) defines row typography and immediate updates. Existing geometry, motion and tokens remain unchanged.
+
+### Settings · READY · 2026-12-22
+
+COMBO-008. On Tab or Shift+Tab from an option, briefly focus the trigger with preventScroll and allow native traversal. Escape returns focus, outside pointer follows its target. Verify TabOrder and AsyncMultiple. ADMIN-014 uses existing controls in the Settings story without a new public component or token. Confirmed user decision supplementing [Bodywork Settings](https://tappqa.tobit.com/Bodywork/Designsystem/#/leitfaeden/settings). No pending design review for this scope.

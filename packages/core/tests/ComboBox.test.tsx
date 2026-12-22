@@ -1,3 +1,4 @@
+import type { ComboBoxMultipleProps } from '../src/components/combo-box/ComboBox.types.js';
 import { renderToString } from 'react-dom/server';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -72,7 +73,7 @@ describe('ComboBox', () => {
     expect(trigger).toHaveFocus();
   });
 
-  it('closes a multi-select popup after every selection while retaining all options', async () => {
+  it('keeps multiple selection focused across clicks, Space and Enter until Escape', async () => {
     const onValueChange = vi.fn();
     const user = userEvent.setup();
 
@@ -89,14 +90,18 @@ describe('ComboBox', () => {
 
     const trigger = screen.getByRole('button', { name: 'Kategorien' });
     await user.click(trigger);
-    await user.click(screen.getByRole('option', { name: 'Design' }));
-
-    await waitFor(() => expect(screen.queryByRole('listbox')).not.toBeInTheDocument());
+    const support = screen.getByRole('option', { name: 'Support' });
+    await user.click(support);
+    expect(support).toHaveFocus();
+    expect(support).toHaveAttribute('aria-selected', 'true');
+    await user.keyboard('{ArrowUp}{Enter}');
+    expect(trigger).toHaveTextContent('Support, Engineering');
+    await user.keyboard(' ');
+    expect(trigger).toHaveTextContent('Support');
+    expect(onValueChange).toHaveBeenCalledTimes(3);
+    await user.keyboard('{Escape}');
     expect(trigger).toHaveFocus();
-
-    await user.click(trigger);
-    expect(screen.getByRole('option', { name: 'Design' })).toHaveAttribute('aria-selected', 'true');
-    expect(screen.getByRole('option', { name: 'Engineering' })).toBeInTheDocument();
+    expect(trigger).toHaveAttribute('aria-expanded', 'false');
   });
 
   it('portals the popup to the document body and aligns it to the trigger', async () => {
@@ -146,6 +151,7 @@ describe('ComboBox', () => {
     const trigger = screen.getByRole('button', { name: 'Kategorie' });
     await user.click(trigger);
 
+    await user.click(screen.getByRole('option', { name: 'Design' }));
     expect(screen.getByRole('option', { name: 'Engineering' })).toHaveFocus();
     await user.keyboard('{Escape}');
 
@@ -197,4 +203,39 @@ it('repeats only the selected decorative icon and preserves option names', async
   expect(screen.getByRole('option', { name: 'Second' })).toBeVisible();
   await user.keyboard('{ArrowDown}{Enter}');
   expect(trigger.querySelector('i')).toHaveTextContent('B');
+});
+
+it('retains the active option through controlled updates and follows outside focus', async () => {
+  const user = userEvent.setup();
+  const change = vi.fn<NonNullable<ComboBoxMultipleProps['onValueChange']>>();
+  const form = (disabled: boolean) => (
+    <>
+      <ComboBox
+        multiple
+        value={change.mock.lastCall?.[0] ?? []}
+        disabled={disabled}
+        onValueChange={change}
+        aria-label="Modelle"
+      >
+        {options}
+      </ComboBox>
+      <button>Weiter</button>
+    </>
+  );
+  const { rerender } = render(form(false));
+  const trigger = screen.getByRole('button', { name: 'Modelle' });
+  await user.click(trigger);
+  await user.keyboard('{ArrowDown}{Enter}');
+  rerender(form(true));
+  await user.keyboard(' ');
+  expect(change).toHaveBeenCalledTimes(1);
+  rerender(form(false));
+  expect(screen.getByRole('option', { name: 'Engineering' })).toHaveFocus();
+  await user.keyboard('{ArrowDown} ');
+  rerender(form(false));
+  expect(trigger).toHaveTextContent('Engineering, Support');
+  const next = screen.getByRole('button', { name: 'Weiter' });
+  await user.click(next);
+  expect(next).toHaveFocus();
+  expect(trigger).toHaveAttribute('aria-expanded', 'false');
 });

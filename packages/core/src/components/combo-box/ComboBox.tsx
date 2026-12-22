@@ -6,6 +6,7 @@ import {
   isValidElement,
   useEffect,
   useId,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -62,6 +63,10 @@ const Option = forwardRef<HTMLDivElement, ComboBoxOptionProps>(function Option(
       aria-selected={isSelected}
       className={resolvedClassName}
       id={comboBox.optionId(value)}
+      onMouseDown={(event) => {
+        optionProps.onMouseDown?.(event);
+        if (disabled) event.preventDefault();
+      }}
       onClick={(event) => {
         optionProps.onClick?.(event);
         if (!event.defaultPrevented && !disabled) {
@@ -185,12 +190,6 @@ const ComboBoxRoot = forwardRef<HTMLButtonElement, ComboBoxProps>(
 
     useEffect(() => {
       if (open) {
-        if (!popupMounted) {
-          setPopupMounted(true);
-          setPopupClosing(true);
-          return undefined;
-        }
-
         if (popupClosing) {
           const frame = requestAnimationFrame(() => setPopupClosing(false));
           return () => cancelAnimationFrame(frame);
@@ -225,7 +224,7 @@ const ComboBoxRoot = forwardRef<HTMLButtonElement, ComboBoxProps>(
       return () => window.clearTimeout(timeout);
     }, [open, popupClosing, popupMounted]);
 
-    useEffect(() => {
+    useLayoutEffect(() => {
       if (!open || activeValue === undefined) {
         return;
       }
@@ -304,15 +303,17 @@ const ComboBoxRoot = forwardRef<HTMLButtonElement, ComboBoxProps>(
     }
 
     function select(nextValue: string) {
+      if (disabled) return;
       if (multiple) {
+        setActiveValue(nextValue);
         const nextValues = selectedValues.includes(nextValue)
           ? selectedValues.filter((selected) => selected !== nextValue)
           : [...selectedValues, nextValue];
         emitValues(nextValues);
-      } else {
-        emitValue(nextValue);
+        return;
       }
 
+      emitValue(nextValue);
       closeAndFocusTrigger();
     }
 
@@ -325,6 +326,8 @@ const ComboBoxRoot = forwardRef<HTMLButtonElement, ComboBoxProps>(
         multiple ? selectedValues.includes(optionValue) : selectedValue === optionValue,
       );
       setActiveValue(selectedFocusableValue ?? focusableValues[0]);
+      setPopupMounted(true);
+      setPopupClosing(true);
       setOpen(true);
     }
 
@@ -388,7 +391,9 @@ const ComboBoxRoot = forwardRef<HTMLButtonElement, ComboBoxProps>(
       } else if (event.key === 'Escape') {
         event.preventDefault();
         closeAndFocusTrigger();
-      } else if (event.key === 'Tab') {
+      } else if (event.key === 'Tab' && !event.defaultPrevented) {
+        // Resume native traversal at the trigger instead of the end of the portal.
+        triggerRef.current?.focus({ preventScroll: true });
         setOpen(false);
         setActiveValue(undefined);
       }

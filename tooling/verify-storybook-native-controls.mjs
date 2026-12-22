@@ -45,6 +45,21 @@ export async function verifyNativeControls(page, origin) {
   assert.ok((await label.boundingBox()).y < position.y);
   assert.deepEqual(await provider.boundingBox(), position);
 
+  // Synthetic Tab resolves its target before keydown. Exercise native portal traversal.
+  await story('core-combobox--tab-order');
+  const category = page.getByRole('button', { name: 'Kategorie' });
+  for (const [key, name] of [
+    ['Tab', 'Weiter'],
+    ['Shift+Tab', 'Zurück'],
+  ]) {
+    await category.press('Enter');
+    await page.getByRole('option', { name: 'Design' }).waitFor();
+    await page.keyboard.press('Space');
+    await page.keyboard.press(key);
+    assert.equal(await category.getAttribute('aria-expanded'), 'false');
+    assert.ok(await page.getByRole('button', { name }).evaluate((node) => node.matches(':focus')));
+  }
+
   await verifyAccordionHover(page, story);
   await verifyAccordionActions(page, origin);
   await page.emulateMedia({ reducedMotion: 'reduce' });

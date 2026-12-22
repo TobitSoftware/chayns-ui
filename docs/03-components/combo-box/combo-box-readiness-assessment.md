@@ -33,3 +33,11 @@ User clarification of the existing Bodywork field and screenshot contract.
 Use the existing trigger and floating label tokens. No new API or motion.
 Core/ComboBox:EmptySelection covers both states. Check single selection,
 multi-select reset, accessible naming and unchanged geometry.
+
+## Settings review · 2026-12-22
+
+[Bodywork mapping and confirmed decisions](../../02-design-system/settings-review.md). AsyncMultiple covers immediate changes and controlled updates. Existing motion and reduced-motion behavior remain unchanged.
+
+### Settings · READY · 2026-12-22
+
+COMBO-008. On Tab or Shift+Tab from an option, briefly focus the trigger with preventScroll and allow native traversal. Escape returns focus, outside pointer follows its target. Verify TabOrder and AsyncMultiple. ADMIN-014 uses existing controls in the Settings story without a new public component or token. Confirmed user decision supplementing [Bodywork Settings](https://tappqa.tobit.com/Bodywork/Designsystem/#/leitfaeden/settings). No pending design review for this scope.
