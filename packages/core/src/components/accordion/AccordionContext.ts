@@ -1,3 +1,4 @@
+import type { AccordionHeadDragHandleProps } from './Accordion.types.js';
 import { createContext, useContext } from 'react';
 import type { ReactNode } from 'react';
 
@@ -11,6 +12,7 @@ export const AccordionDepthContext = createContext<number>(0);
 
 /** Exclusive open-state contract shared by an AccordionGroup with its items. */
 export interface AccordionGroupContextValue {
+  grip: ((id: string) => AccordionHeadDragHandleProps | undefined) | undefined;
   /** Whether the item registered under this id is the open one. */
   isOpen: (id: string) => boolean;
 
@@ -25,6 +27,7 @@ export interface AccordionGroupContextValue {
 export const AccordionGroupContext = createContext<AccordionGroupContextValue | null>(null);
 
 export interface AccordionItemContextValue {
+  grip: AccordionHeadDragHandleProps | null | undefined;
   disabled: boolean;
   hasContentPadding: boolean;
   nestedContent: ReactNode;

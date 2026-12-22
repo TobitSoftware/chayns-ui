@@ -23,3 +23,10 @@ and tokens checked on 2026-12-03. Direction follows ContextMenuContent in
 chayns-components. No new visual states, motion or open design questions.
 Verify Alignment and ScopedContent in Chromium and WebKit for all six anchors,
 automatic placement, collisions, secondary click, focus and keyboard dismissal.
+
+
+## MENU-022 · READY · 2026-12-22
+
+Core/ContextMenu DestructiveOnly. Retain the checked B8 mapping. Render a separator only between populated ordinary and destructive groups. Test both homogeneous cases, single delete and mixed order.
+
+User-confirmed extension to the existing Bodywork mapping. DesignSystem returned HTTP 404. No pending design review, new motion or change to other native prop/ref contracts.

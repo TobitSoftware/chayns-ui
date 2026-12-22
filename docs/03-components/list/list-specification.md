@@ -247,3 +247,10 @@ This does not cover filtering or unmounting an independently focused row.
 Use ListItemAppearances.Responsive with existing Leading, Body, Title, Description and Trailing slots directly below the static Item. No primary Action or hoverActions. Keep the native li and refs, wrap text anywhere, use existing Action k12/k16 padding, k12 gap and centered alignment. Trailing owns k8 gap without extra padding. At 320px or less place trailing controls on a second end-aligned line. Never reorder DOM, nest buttons, force height or remount controls on resize. Native tab order, menu Escape, switch Space and visible focus stay with children. Keep keys stable during busy updates. Virtualization and dynamic measurement stay with the host. No added motion.
 
 [Bodywork reference](https://tappqa.tobit.com/Bodywork/Sidekick/#/settings/abo) checked on 2026-12-22 for package and usage states. Apply the existing component tokens and the confirmed settings decision for states outside that reference. Storybook evidence: ResponsiveActions, NarrowActions. No unresolved design review for this scope.
+
+
+## LIST-022 · READY · 2026-12-22
+
+Core/List NarrowTitles. Responsive only. Keep k16 margins and k12 spacing. At up to 320px allow Leading its own line when text needs room. Prefer language-based hyphenation, anywhere as final fallback including amounts. Test 255px rows, zoom and localized content.
+
+User-confirmed extension to the existing Bodywork mapping. DesignSystem returned HTTP 404. No pending design review, new motion or change to other native prop/ref contracts.

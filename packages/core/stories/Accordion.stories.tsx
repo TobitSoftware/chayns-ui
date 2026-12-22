@@ -1,3 +1,4 @@
+import { NestedReorder as ReorderExample } from './examples/NestedReorder.js';
 import { AddEntry } from './examples/AddEntry.js';
 import { AccordionActions } from './examples/AccordionActions.js';
 import './Accordion.stories.css';
@@ -545,3 +546,4 @@ export const AddLocationCompound: Story = {
   ...AddLocation,
   render: () => <AddEntry compound />,
 };
+export const NestedReorder: Story = { render: () => <ReorderExample /> };

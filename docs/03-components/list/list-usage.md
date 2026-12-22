@@ -241,3 +241,25 @@ import { Avatar, Badge, ContextMenu, List, Switch } from '@chayns-ui/core';
   </List.Item>
 </List>;
 ```
+
+Für die Verbrauchsliste die Sprache am Dokument oder am Listenelement setzen.
+Chrome kann dann verfügbare Trennwörterbücher nutzen. Fehlt ein Wörterbuch,
+bleibt der Umbruch innerhalb langer Einzelwörter möglich. Bei variablen
+Zeilenhöhen muss eine virtualisierte Liste nach Breitenänderungen neu messen.
+
+```tsx
+import '@chayns-ui/core/list.css';
+import '@chayns-ui/core/avatar.css';
+import { Avatar, List } from '@chayns-ui/core';
+
+<List lang="de">
+  <List.Item appearance="responsive">
+    <List.Item.Leading><Avatar name="Ada" size="small" aria-hidden /></List.Item.Leading>
+    <List.Item.Body>
+      <List.Item.Title>Erstellung des Erinnerungsprofils</List.Item.Title>
+      <List.Item.Description>Heute</List.Item.Description>
+    </List.Item.Body>
+    <List.Item.Trailing>12.345,67 Credits</List.Item.Trailing>
+  </List.Item>
+</List>;
+```

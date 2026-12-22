@@ -472,3 +472,10 @@ Closed titles use body weight 400 even inside a bold ancestor. Only the expanded
 ### Settings · READY · 2026-12-22
 
 ACC-023. Optional boolean add on Accordion (shorthand) or Accordion.Head (compound) replaces the decorative chevron with a static fa-plus in both states. Keep the existing k16 or wrapped k14 slot, panel animation, reduced motion, disabled state, native button, ARIA, grouping and focus. No additional leading symbol is needed. Verify AddLocation and AddLocationCompound, including keyboard toggles and alignment. Confirmed user decision supplementing [Bodywork Settings](https://tappqa.tobit.com/Bodywork/Designsystem/#/leitfaeden/settings). No pending design review for this scope.
+
+
+## ACC-022 · READY · 2026-12-22
+
+Core/Accordion NestedReorder. ACC-021 remains the default. Group reorder provides the grip instead of dragHandle for stable id children. At up to 320px with actions, reserve a separate wrapping action row, retaining hover, focus and coarse pointer visibility and search placement. Preserve k10/k16 spacing and visible focus. Use lang hyphenation. See AccordionGroup for interaction.
+
+User-confirmed extension to the existing Bodywork mapping. DesignSystem returned HTTP 404. No pending design review, new motion or change to other native prop/ref contracts.

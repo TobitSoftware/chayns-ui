@@ -56,3 +56,16 @@ Passt das Menü nur auf die andere Seite, wechselt es zwischen oben und unten.
 Am Fensterrand verschiebt es sich bei Bedarf in den sichtbaren Bereich.
 
 [Alle sechs Ausrichtungen ausprobieren](?path=/story/core-contextmenu--alignment)
+
+Eine Linie trennt normale von destruktiven Aktionen nur, wenn beide Gruppen vorhanden sind.
+Für eine einzelne Löschaktion nutzt die SideKick-Administration direkt den IconButton.
+Die Anwendung liefert den lokalisierten Namen und den Handler.
+
+```tsx
+import '@chayns-ui/core/styles.css';
+import { ButtonVariants, IconButton } from '@chayns-ui/core';
+
+export function DeleteAction({ name, remove }: { name: string; remove: () => void }) {
+  return <IconButton variant={ButtonVariants.Danger} icon="fa-trash" aria-label={name} onClick={remove} />;
+}
+```

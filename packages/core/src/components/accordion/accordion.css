@@ -337,9 +337,6 @@
   .chayns-accordion:has(> .chayns-accordion__actions) {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-  }
-
-  .chayns-accordion:has(> .chayns-accordion__search-header + .chayns-accordion__actions) {
     container: chayns-accordion-search / inline-size;
   }
 
@@ -356,11 +353,6 @@
         grid-column: 1 / -1;
         grid-row: 2;
         margin: 0 var(--k16) var(--k10);
-      }
-
-      + .chayns-accordion__actions {
-        grid-column: 2;
-        grid-row: 1;
       }
     }
   }
@@ -475,6 +467,81 @@
     .chayns-accordion > .chayns-accordion__actions,
     .chayns-accordion__header:has(+ .chayns-accordion__actions) > .chayns-accordion__trailing {
       transition: none;
+    }
+  }
+}
+
+@layer chayns.components {
+  @container chayns-accordion-search (max-width: 320px) {
+    .chayns-accordion > .chayns-accordion__header:has(+ .chayns-accordion__actions),
+    .chayns-accordion > .chayns-accordion__search-header:has(+ .chayns-accordion__actions) {
+      grid-column: 1 / -1;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .chayns-accordion__search-header:has(+ .chayns-accordion__actions)
+      > .chayns-accordion__search[aria-hidden='true'] {
+      display: none;
+    }
+
+    .chayns-accordion--open
+      > .chayns-accordion__search-header:has(+ .chayns-accordion__actions)
+      > .chayns-accordion__header {
+      grid-column: 1 / -1;
+    }
+
+    .chayns-accordion:has(> .chayns-accordion__actions) > .chayns-accordion__actions {
+      grid-column: 1 / -1;
+      grid-row: auto;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      padding-block-end: var(--k10);
+    }
+
+    .chayns-accordion__header:has(+ .chayns-accordion__actions) > .chayns-accordion__trailing {
+      --chayns-accordion-shift: 0px;
+    }
+
+    .chayns-accordion__title {
+      hyphens: auto;
+    }
+  }
+}
+
+@layer chayns.components {
+  .chayns-accordion-group__feedback {
+    position: absolute;
+    clip-path: inset(50%);
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+  }
+
+  .chayns-accordion__reorder {
+    touch-action: none;
+    user-select: none;
+  }
+
+  .chayns-accordion[data-insert] {
+    position: relative;
+  }
+
+  .chayns-accordion[data-insert]::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: 0;
+    border-block-start: 2px solid var(--accent);
+    pointer-events: none;
+  }
+
+  .chayns-accordion[data-insert='after']::after {
+    inset-block: auto 0;
+  }
+
+  @media (forced-colors: active) {
+    .chayns-accordion[data-insert]::after {
+      border-color: Highlight;
     }
   }
 }

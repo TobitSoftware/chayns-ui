@@ -90,6 +90,7 @@ export interface AccordionProps extends Omit<
  * children as one joined surface.
  */
 export interface AccordionGroupProps extends Omit<ComponentPropsWithRef<'div'>, 'children'> {
+  reorder?: AccordionReorder;
   /**
    * @description `Accordion` items belonging to the group.
    */
@@ -166,4 +167,14 @@ export interface AccordionPartProps extends ComponentPropsWithRef<'span'> {
 /** Owns panel native props/ref and the padding of ordinary content; nested structures may be siblings. */
 export interface AccordionContentProps extends Omit<ComponentPropsWithRef<'div'>, 'children'> {
   children?: ReactNode;
+}
+
+/** Controlled order. Indices refer to the final order and start at zero. */
+export interface AccordionReorder {
+  order: readonly string[];
+  canMove: (id: string, index: number) => boolean;
+  onReorder: (id: string, index: number) => void;
+  handleLabel: (id: string) => string;
+  instructions: string;
+  announcement: (id: string, index: number, total: number) => string;
 }

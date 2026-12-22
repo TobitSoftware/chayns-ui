@@ -1,4 +1,8 @@
-import { verifyAccordionActions } from './verify-storybook-accordion-actions.mjs';
+import { verifyResponsiveCore } from './verify-storybook-responsive-core.mjs';
+import {
+  verifyAccordionActions,
+  verifyNestedReorder,
+} from './verify-storybook-accordion-actions.mjs';
 import assert from 'node:assert/strict';
 import { verifySegmentedControl } from './verify-storybook-segmented-control.mjs';
 
@@ -62,6 +66,10 @@ export async function verifyNativeControls(page, origin) {
 
   await verifyAccordionHover(page, story);
   await verifyAccordionActions(page, origin);
+  const previousSize = page.viewportSize();
+  await verifyNestedReorder(page, origin);
+  await verifyResponsiveCore(page, origin);
+  if (previousSize) await page.setViewportSize(previousSize);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   try {
     await verifyActivityChevrons(page, story);

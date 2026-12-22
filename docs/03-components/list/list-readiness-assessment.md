@@ -98,3 +98,10 @@ while inactive without removing action buttons from keyboard navigation.
 List.Item erhält appearance responsive für statische Einträge. Bis 320 px Zeilenbreite wechseln Aktionen rechtsbündig in die nächste Zeile.
 
 [Bodywork reference](https://tappqa.tobit.com/Bodywork/Sidekick/#/settings/abo) checked on 2026-12-22 for package and usage states. Apply the existing component tokens and the confirmed settings decision for states outside that reference. Storybook evidence: ResponsiveActions, NarrowActions. No unresolved design review for this scope.
+
+
+## LIST-022 · READY · 2026-12-22
+
+Core/List NarrowTitles. Responsive only. Keep k16 margins and k12 spacing. At up to 320px allow Leading its own line when text needs room. Prefer language-based hyphenation, anywhere as final fallback including amounts. Test 255px rows, zoom and localized content.
+
+User-confirmed extension to the existing Bodywork mapping. DesignSystem returned HTTP 404. No pending design review, new motion or change to other native prop/ref contracts.

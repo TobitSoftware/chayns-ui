@@ -387,10 +387,12 @@
     flex-wrap: wrap;
     padding: 0;
     max-inline-size: calc(100% - 2 * var(--k16));
+    overflow-wrap: anywhere;
   }
 
   .chayns-list-item--responsive :is(.chayns-list-item__title, .chayns-list-item__description) {
     white-space: normal;
+    hyphens: auto;
     overflow-wrap: anywhere;
     overflow: visible;
   }
@@ -407,6 +409,16 @@
 
     .chayns-list-item--responsive > .chayns-list-item__body {
       margin-inline-end: var(--k16);
+    }
+
+    /* Offset the body inset while both slots still share a line. */
+    .chayns-list-item--responsive > .chayns-list-item__leading:has(+ .chayns-list-item__body) {
+      margin-inline-end: calc(-1 * var(--k16));
+    }
+
+    .chayns-list-item--responsive > .chayns-list-item__leading + .chayns-list-item__body {
+      flex-basis: max-content;
+      margin-inline-start: var(--k16);
     }
   }
 }

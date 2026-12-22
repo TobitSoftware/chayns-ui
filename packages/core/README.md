@@ -73,6 +73,7 @@ Die Anwendung setzt auf `html` einen Farbmodus (`theme-light`, `theme-dark` oder
 | `RichTextEditor` | `@chayns-ui/core/rich-text-editor.css` |
 | `MessageComposer` | `@chayns-ui/core/message-composer.css` |
 | `CalendarDatePicker` | `@chayns-ui/core/calendar-date-picker.css` |
+| `DateRangePicker` | `@chayns-ui/core/date-range-picker.css` |
 | `RangeSlider` | `@chayns-ui/core/range-slider.css` |
 | `AnimatedNumber` | `@chayns-ui/core/animated-number.css` |
 | `FileUpload` | `@chayns-ui/core/file-upload.css` |
