@@ -43,3 +43,20 @@ Mit `aria-busy` bleibt die Auswahl bedienbar. `disabled` sperrt Änderungen und 
 [Settings](?path=/story/core-combobox--settings) zeigt die gemeinsame Zeilenkomposition. Bis 560 px Containerbreite stehen die Controls unter dem Text. Switch enthält bereits die ganze Zeile. Bei RadioGroup ersetzt der externe Name die optionale legend.
 
 [Tab und Shift+Tab](?path=/story/core-combobox--tab-order) schließen die Liste und wechseln zum nächsten bzw. vorherigen Feld. Die ComboBox fokussiert dafür kurz den Trigger ohne Scrollen. Escape schließt und lässt den Fokus auf dem Trigger. Ein Außenklick folgt dem angeklickten Ziel.
+
+### Zusammengesetzte Labels
+
+`ComboBox.Option` akzeptiert weiterhin `ReactNode` ohne leere oder rein boolesche Top-Level-Werte. Bei `<ComboBox.Option value="all">{label} ({count})</ComboBox.Option>` zeigt der Trigger beispielsweise „Alle (12)“. Zahlen, Text, Arrays, Fragmente und statische Inline-Kinder bleiben in JSX-Reihenfolge erhalten. Leerzeichen und Satzzeichen liefert der lokalisierte Inhalt. Verwende für dekorative Symbole den `icon`-Slot. Verborgene Inhalte mit `aria-hidden` zählen nicht zum Wert. Die ComboBox führt keine Consumer-Komponenten zur Textermittlung aus. Gib Text als Kinder mit, wenn er sonst erst in einer Komponente entstehen würde.
+
+Der Feldname bleibt stabil. Der ausgewählte Text ergänzt die zugängliche Beschreibung. Siehe [Einzelauswahl](?path=/story/core-combobox--composed-single) und [Mehrfachauswahl](?path=/story/core-combobox--composed-multiple).
+
+```tsx
+import '@chayns-ui/core/combo-box.css';
+import { ComboBox } from '@chayns-ui/core';
+
+const label = 'Alle';
+<ComboBox placeholder="Filter" defaultValue="all">
+  <ComboBox.Option value="all">{label} ({count})</ComboBox.Option>
+  <ComboBox.Option value="new">Neu</ComboBox.Option>
+</ComboBox>;
+```

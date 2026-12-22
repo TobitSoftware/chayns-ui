@@ -73,6 +73,7 @@ export function SettingsRows() {
           <ComboBox
             {...props}
             multiple
+            aria-describedby={channels.length ? undefined : props['aria-describedby']}
             onValueChange={(options) => setChannels(options.map((option) => option.props.value))}
           >
             {['E-Mail', 'Push', 'SMS', 'Desktop'].map((channel) => (

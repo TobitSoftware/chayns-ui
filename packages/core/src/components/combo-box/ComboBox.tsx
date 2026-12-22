@@ -128,6 +128,7 @@ const ComboBoxRoot = forwardRef<HTMLButtonElement, ComboBoxProps>(
     const portalTarget = usePortalTarget();
     const triggerId = id ?? generatedId;
     const listboxId = `${triggerId}-listbox`;
+    const valueId = generatedId + '-selected';
     const labelId = `${triggerId}-label`;
     const rootRef = useRef<HTMLDivElement>(null);
     const popupRef = useRef<HTMLDivElement>(null);
@@ -414,6 +415,11 @@ const ComboBoxRoot = forwardRef<HTMLButtonElement, ComboBoxProps>(
           <button
             {...buttonProps}
             aria-controls={listboxId}
+            aria-describedby={
+              [buttonProps['aria-describedby'], displayValue && valueId]
+                .filter(Boolean)
+                .join(' ') || undefined
+            }
             aria-expanded={open}
             aria-haspopup="listbox"
             aria-label={ariaLabel}
@@ -428,7 +434,7 @@ const ComboBoxRoot = forwardRef<HTMLButtonElement, ComboBoxProps>(
           >
             <span
               className="chayns-combo-box__value"
-              id={hasLabel && !displayValue ? labelId : undefined}
+              id={displayValue ? valueId : hasLabel ? labelId : undefined}
             >
               {!multiple && selectedOption?.props.icon && (
                 <span className="chayns-combo-box__icon" aria-hidden>

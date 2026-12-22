@@ -6,6 +6,7 @@ export interface ComboBoxOptionProps extends Omit<
 > {
   icon?: ReactNode;
   value: string;
+  /** Static text children, including fragments and inline markup, form the selected label. */
   children: Exclude<ReactNode, boolean | null | undefined>;
   disabled?: boolean;
   role?: never;

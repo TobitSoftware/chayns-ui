@@ -45,7 +45,7 @@ export function SavedCategories() {
         id={id}
         multiple
         aria-labelledby={id + '-label'}
-        aria-describedby={id + '-value'}
+        aria-describedby={value.length ? undefined : id + '-value'}
         aria-busy={busy}
         value={value}
         onValueChange={change}

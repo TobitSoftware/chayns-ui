@@ -239,3 +239,37 @@ it('retains the active option through controlled updates and follows outside foc
   expect(next).toHaveFocus();
   expect(trigger).toHaveAttribute('aria-expanded', 'false');
 });
+
+it.each([false, true])(
+  'preserves composed text, counts and descriptions (multiple %s)',
+  async (multiple) => {
+    const user = userEvent.setup();
+    const label = 'Alle';
+    const filter = (count: number) => (
+      <>
+        <span id="hint">Auswahl</span>
+        <ComboBox multiple={multiple} aria-label="Filter" aria-describedby="hint">
+          <ComboBox.Option value="all">
+            {label} ({count})<span aria-hidden="true">!</span>
+          </ComboBox.Option>
+          <ComboBox.Option value="next">
+            <>
+              <strong>Neu</strong> ({0})
+            </>
+          </ComboBox.Option>
+        </ComboBox>
+      </>
+    );
+    const { rerender } = render(filter(12));
+    const trigger = screen.getByRole('button', { name: 'Filter' });
+    await user.click(trigger);
+    await user.keyboard('{Enter}');
+    expect(trigger).toHaveTextContent('Alle (12)');
+    expect(trigger).toHaveAccessibleDescription('Auswahl Alle (12)');
+    rerender(filter(13));
+    expect(trigger).toHaveTextContent('Alle (13)');
+    if (!multiple) await user.click(trigger);
+    await user.keyboard('{ArrowDown} ');
+    expect(trigger).toHaveTextContent(multiple ? 'Alle (13), Neu (0)' : 'Neu (0)');
+  },
+);

@@ -19,7 +19,10 @@
     "https://tappqa.tobit.com/Bodywork/Designsystem/"
   ],
   "checkedOn": "2026-10-06",
-  "stories": ["Core/ComboBox:IconOptions",
+  "stories": [
+    "Core/ComboBox:ComposedSingle",
+    "Core/ComboBox:ComposedMultiple",
+    "Core/ComboBox:IconOptions",
     "Core/ComboBox:SingleSelect",
     "Core/ComboBox:AsyncMultiple",
     "Core/ComboBox:TabOrder",
@@ -106,3 +109,10 @@ Multiple selection keeps the list mounted and focused on the toggled option acro
 ### Settings · READY · 2026-12-22
 
 COMBO-008. On Tab or Shift+Tab from an option, briefly focus the trigger with preventScroll and allow native traversal. Escape returns focus, outside pointer follows its target. Verify TabOrder and AsyncMultiple. ADMIN-014 uses existing controls in the Settings story without a new public component or token. Confirmed user decision supplementing [Bodywork Settings](https://tappqa.tobit.com/Bodywork/Designsystem/#/leitfaeden/settings). No pending design review for this scope.
+
+
+### COMBO-014 · READY · 2026-12-22
+
+Keep the ReactNode children contract and the existing icon slot. Extract text from strings, numbers, arrays, fragments and nested static children without mounting, cloning or invoking components. Preserve punctuation and spacing. Ignore booleans, empty nodes and aria-hidden content. Custom components with no static text children cannot supply a label. Single and multiple selection use the same text and preserve the existing ellipsis, keyboard and focus contract. The trigger keeps its accessible name. Include the current selection alongside consumer description IDs.
+
+[Bodywork reference](https://tappqa.tobit.com/Bodywork/Sidekick/#/settings/abo) checked on 2026-12-22 for package and usage states. Apply the existing component tokens and the confirmed settings decision for states outside that reference. Storybook evidence: ComposedSingle, ComposedMultiple. No unresolved design review for this scope.

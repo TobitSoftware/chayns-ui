@@ -41,3 +41,10 @@ multi-select reset, accessible naming and unchanged geometry.
 ### Settings · READY · 2026-12-22
 
 COMBO-008. On Tab or Shift+Tab from an option, briefly focus the trigger with preventScroll and allow native traversal. Escape returns focus, outside pointer follows its target. Verify TabOrder and AsyncMultiple. ADMIN-014 uses existing controls in the Settings story without a new public component or token. Confirmed user decision supplementing [Bodywork Settings](https://tappqa.tobit.com/Bodywork/Designsystem/#/leitfaeden/settings). No pending design review for this scope.
+
+
+### COMBO-014 · READY · 2026-12-22
+
+Der Trigger verbindet Text, Zahlen und verschachtelte Textgruppen in JSX-Reihenfolge. Der ausgewählte Text ergänzt die zugängliche Beschreibung.
+
+[Bodywork reference](https://tappqa.tobit.com/Bodywork/Sidekick/#/settings/abo) checked on 2026-12-22 for package and usage states. Apply the existing component tokens and the confirmed settings decision for states outside that reference. Storybook evidence: ComposedSingle, ComposedMultiple. No unresolved design review for this scope.

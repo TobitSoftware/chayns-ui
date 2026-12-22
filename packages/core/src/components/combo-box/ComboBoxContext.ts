@@ -1,6 +1,4 @@
-import { createContext, useContext } from 'react';
-
-import type { ComboBoxOptionProps } from './ComboBox.types.js';
+import { Children, createContext, isValidElement, useContext, type ReactNode } from 'react';
 
 export interface ComboBoxContextValue {
   activeValue?: string | undefined;
@@ -22,10 +20,15 @@ export function useComboBoxContext(): ComboBoxContextValue {
   return context;
 }
 
-export function getOptionLabel(option: ComboBoxOptionProps['children']): string {
-  if (typeof option === 'string' || typeof option === 'number') {
-    return String(option);
-  }
-
-  return '';
+export function getOptionLabel(children: ReactNode): string {
+  let text = '';
+  Children.forEach(children, (node) => {
+    if (typeof node === 'string' || typeof node === 'number' || typeof node === 'bigint') {
+      text += String(node);
+    } else if (isValidElement<{ children?: ReactNode; 'aria-hidden'?: boolean | string }>(node)) {
+      const hidden = node.props['aria-hidden'];
+      if (hidden !== true && hidden !== 'true') text += getOptionLabel(node.props.children);
+    }
+  });
+  return text;
 }

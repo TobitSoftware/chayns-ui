@@ -122,3 +122,41 @@ export const TabOrder: Story = {
     </>
   ),
 };
+
+function FilterOptions({ multiple = false }: { multiple?: boolean }) {
+  const label = 'Alle';
+  const count = 12;
+  return (
+    <ComboBox multiple={multiple} placeholder="Filter">
+      <ComboBox.Option value="all">
+        {label} ({count})
+      </ComboBox.Option>
+      <ComboBox.Option value="new">
+        Neue <strong>Nachrichten</strong> ({3})
+      </ComboBox.Option>
+    </ComboBox>
+  );
+}
+
+export const ComposedSingle: Story = {
+  args: { children: null },
+  render: () => <FilterOptions />,
+  play: async ({ canvasElement }) => {
+    const trigger = within(canvasElement).getByRole('button', { name: 'Filter' });
+    await userEvent.click(trigger);
+    await userEvent.keyboard('{Enter}');
+    await expect(trigger).toHaveTextContent('Alle (12)');
+    await expect(trigger).toHaveAccessibleDescription('Alle (12)');
+    await expect(trigger).toHaveFocus();
+  },
+};
+export const ComposedMultiple: Story = {
+  args: { children: null },
+  render: () => <FilterOptions multiple />,
+  play: async ({ canvasElement }) => {
+    const trigger = within(canvasElement).getByRole('button', { name: 'Filter' });
+    await userEvent.click(trigger);
+    await userEvent.keyboard(' {ArrowDown}{Enter}{Escape}');
+    await expect(trigger).toHaveAccessibleDescription('Alle (12), Neue Nachrichten (3)');
+  },
+};
