@@ -12,7 +12,12 @@ export async function verifyActivity(context, origin, browserName) {
   async function open(story) {
     await page.goto(`${origin}/iframe.html?id=${story}&viewMode=story`);
     await page.locator('#storybook-root > *').first().waitFor({ state: 'attached' });
-    await page.evaluate(() => globalThis.document.fonts.ready);
+    await page.locator('.chayns-activity__shimmer, .chayns-activity').first().waitFor();
+    // Text requests its web font. Measure only after the late font has been laid out.
+    await page.evaluate(async () => {
+      await globalThis.document.fonts.ready;
+      for (let frame = 0; frame < 2; frame++) await new Promise(globalThis.requestAnimationFrame);
+    });
   }
   const update = (storyId, updatedArgs) =>
     page.evaluate(
@@ -20,11 +25,10 @@ export async function verifyActivity(context, origin, browserName) {
         globalThis.__STORYBOOK_ADDONS_CHANNEL__.emit('updateStoryArgs', JSON.parse(payload)),
       JSON.stringify({ storyId, updatedArgs }),
     );
-  const settled = () => page.locator('.chayns-activity__shimmer').waitFor();
 
   try {
     for (const { label, width, scale } of [
-      { label: 'Antwort wird generiert', width: 1000, scale: 1 },
+      { label: 'Tarif: AVATAR Wort', width: 1000, scale: 1 },
       { label: 'Der E-Mail-Entwurf-Vorschlag wird erstellt', width: 210, scale: 1 },
       { label: 'Tarif-Übersicht: AVATAR, Wort für Wort', width: 210, scale: 0.8 },
     ]) {
@@ -83,49 +87,67 @@ export async function verifyActivity(context, origin, browserName) {
 
     await page.setViewportSize({ width: 1000, height: 600 });
     await open(status);
-    await settled();
-    const samples = await page.evaluate(async (storyId) => {
+    // Seek the fade instead of sampling wall-clock frames, which vary on busy machines.
+    const fade = await page.evaluate(async (storyId) => {
       const set = (action) =>
         globalThis.__STORYBOOK_ADDONS_CHANNEL__.emit('updateStoryArgs', {
           storyId,
           updatedArgs: { action },
         });
       const root = globalThis.document.querySelector('.chayns-activity__label');
-      const frames = [];
-      const start = performance.now();
-      let phase = 0;
-      while (performance.now() - start < 1000) {
-        const time = performance.now() - start;
-        const opacity = Number(globalThis.getComputedStyle(root.firstElementChild).opacity);
-        if (phase === 0) {
-          set({ id: 'other', label: 'Suche' });
-          phase = 1;
-        } else if (phase === 1 && opacity < 0.2) {
-          set({ id: 'answer', label: 'Antwort wird generiert' });
-          phase = 2;
-        }
-        frames.push({ time, opacity, phase });
-        await new Promise(globalThis.requestAnimationFrame);
-      }
-      return frames;
+      const until = (predicate) =>
+        new Promise((resolve, reject) => {
+          const timeout = setTimeout(() => reject(new Error('The label did not change.')), 5000);
+          const observer = new globalThis.MutationObserver(check);
+          function check() {
+            if (!predicate()) return;
+            clearTimeout(timeout);
+            observer.disconnect();
+            resolve();
+          }
+          observer.observe(root, {
+            attributes: true,
+            childList: true,
+            characterData: true,
+            subtree: true,
+          });
+          check();
+        });
+      const opacity = (node) => Number(globalThis.getComputedStyle(node).opacity);
+      const exiting = () => root.querySelector('.chayns-activity__exit');
+      // Hold the replacement timer so that a slow machine cannot finish the fade first.
+      const schedule = globalThis.setTimeout;
+      globalThis.setTimeout = (callback, delay, ...args) =>
+        schedule(callback, delay === 220 ? 10000 : delay, ...args);
+      const label = root.firstElementChild;
+      set({ id: 'other', label: 'Suche' });
+      await until(exiting);
+      globalThis.setTimeout = schedule;
+      const [exit] = label.getAnimations();
+      if (!exit) throw new Error('The outgoing label has no transition.');
+      exit.pause();
+      exit.currentTime = 150;
+      const before = opacity(label);
+      set({ id: 'answer', label: 'Antwort wird generiert' });
+      await until(() => !exiting());
+      const after = opacity(label);
+      label.getAnimations().forEach((animation) => animation.finish());
+      return { before, after, end: opacity(label), kept: root.firstElementChild === label };
     }, status);
-    assert.equal(samples.at(-1).phase, 2, `${browserName}: the fade was not interrupted`);
-    assert.equal(samples.at(-1).opacity, 1, `${browserName}: the label did not return`);
-    for (let i = 1; i < samples.length; i++) {
-      const elapsed = samples[i].time - samples[i - 1].time;
-      const change = Math.abs(samples[i].opacity - samples[i - 1].opacity);
-      // The 200 ms ease curve changes by at most 1.4 % per ms. Allow for timestamp jitter.
-      assert(
-        change <= 0.016 * elapsed + 0.15,
-        `${browserName}: opacity jumped by ${change} within ${elapsed} ms`,
-      );
-    }
+    const message = `${browserName}: interrupted fade ${JSON.stringify(fade)}`;
+    assert(fade.kept, message);
+    assert(fade.before > 0 && fade.before < 0.2, message);
+    assert(Math.abs(fade.after - fade.before) < 0.05, message);
+    assert.equal(fade.end, 1, message);
 
     const lowest = page.evaluate(async () => {
       const root = globalThis.document.querySelector('.chayns-activity__label');
       let opacity = 1;
-      const end = performance.now() + 500;
+      const deadline = performance.now() + 5000;
+      let end = deadline;
       while (performance.now() < end) {
+        if (end === deadline && root.textContent.includes('überarbeitet'))
+          end = performance.now() + 300;
         const style = globalThis.getComputedStyle(root.firstElementChild);
         opacity = Math.min(opacity, Number(style.opacity));
         await new Promise(globalThis.requestAnimationFrame);
