@@ -1,3 +1,4 @@
+import { AddEntry } from './examples/AddEntry.js';
 import { AccordionActions } from './examples/AccordionActions.js';
 import './Accordion.stories.css';
 import { AccordionMotionFrames } from './examples/AccordionMotionFrames.js';
@@ -456,3 +457,91 @@ export const InsetGroupWithFields: Story = {
   },
 };
 export const HeaderActions: Story = { render: () => <AccordionActions /> };
+
+export const HeaderActionFocus: Story = {
+  render: () => <AccordionActions />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const trigger = canvas.getByRole('button', { name: 'Aktionen für Projekte' });
+    const actions = trigger.closest('.chayns-accordion__actions')!;
+    const visible = () => waitFor(() => expect(getComputedStyle(actions).opacity).toBe('1'));
+    trigger.focus();
+    await visible();
+    await userEvent.keyboard('{Enter}');
+    await expect(within(document.body).getByRole('menuitem')).toHaveFocus();
+    await visible();
+    await userEvent.keyboard('{Escape}');
+    await expect(trigger).toHaveFocus();
+    await visible();
+    await userEvent.keyboard('{Enter}{Enter}');
+    await expect(within(document.body).queryByRole('menu')).toBeNull();
+    await expect(trigger).toHaveFocus();
+    await visible();
+  },
+};
+
+export const NestedForm: Story = {
+  render: () => {
+    const items = (
+      <>
+        <Accordion title="Abweichende Rechnungsanschrift">
+          <TextField placeholder="Straße" />
+        </Accordion>
+        <Accordion title="Name der Site">
+          <TextField placeholder="Name" />
+        </Accordion>
+      </>
+    );
+    return (
+      <div style={{ fontWeight: 700 }}>
+        {[false, true].map((grouped) => (
+          <Accordion
+            key={String(grouped)}
+            defaultOpen
+            title={grouped ? 'Anschrift und Kontakt (Gruppe)' : 'Anschrift und Kontakt'}
+          >
+            <TextField placeholder="Ort" />
+            {grouped ? <AccordionGroup>{items}</AccordionGroup> : items}
+          </Accordion>
+        ))}
+      </div>
+    );
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    for (const title of canvas.getAllByText('Name der Site')) {
+      await expect(getComputedStyle(title).fontWeight).toBe('400');
+      await userEvent.click(title);
+      await expect(getComputedStyle(title).fontWeight).toBe('600');
+      await userEvent.click(title);
+      await expect(getComputedStyle(title).fontWeight).toBe('400');
+    }
+  },
+};
+
+export const AddLocation: Story = {
+  render: () => <AddEntry compound={false} />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const trigger = canvas.getByRole('button', { name: 'Hinzufügen' });
+    trigger.focus();
+    await userEvent.keyboard('{Enter}');
+    const title = canvas.getByText('Hinzufügen', { selector: '.chayns-accordion__title' });
+    const left = title.getBoundingClientRect().left;
+    await expect(
+      canvas.getByText('Berlin', { selector: '.chayns-accordion__title' }).getBoundingClientRect()
+        .left,
+    ).toBeCloseTo(left, 1);
+    const field = canvas.getByRole('textbox', { name: 'Standort' });
+    await expect(field.getBoundingClientRect().left).toBeCloseTo(left, 1);
+    await expect(trigger.querySelector('.fa-plus')).toBeInTheDocument();
+    await expect(trigger.querySelector('[data-add]')!.getAnimations()).toHaveLength(0);
+    await userEvent.type(field, 'Hamburg{Enter}');
+    await expect(canvas.getByRole('button', { name: 'Hamburg' })).toBeInTheDocument();
+  },
+};
+
+export const AddLocationCompound: Story = {
+  ...AddLocation,
+  render: () => <AddEntry compound />,
+};

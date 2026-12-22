@@ -41,13 +41,18 @@ export function useAccordionMotion(forwardedRef: ForwardedRef<HTMLDivElement>) {
     }
 
     function settleTurn() {
-      if (reduced.matches) chevron?.style.removeProperty(CHEVRON_TURN);
+      if (reduced.matches || chevron?.hasAttribute('data-add'))
+        chevron?.style.removeProperty(CHEVRON_TURN);
       else chevron?.style.setProperty(CHEVRON_TURN, open ? '90deg' : '0deg');
       clearTurn();
     }
 
     function animateTurn(timing: KeyframeAnimationOptions) {
       if (!chevron || !view) return;
+      if (chevron.hasAttribute('data-add')) {
+        settleTurn();
+        return;
+      }
       const transform = view.getComputedStyle(chevron).transform;
       const matrix = new view.DOMMatrixReadOnly(transform === 'none' ? undefined : transform);
       const angle = (Math.atan2(matrix.b, matrix.a) * 180) / Math.PI;

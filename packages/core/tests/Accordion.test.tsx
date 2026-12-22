@@ -376,3 +376,47 @@ describe('AccordionGroup', () => {
     expect(screen.getByRole('button', { name: 'A' })).toHaveAttribute('aria-expanded', 'true');
   });
 });
+
+it.each([true, false])(
+  'uses one add indicator and keeps group semantics (compound %s)',
+  async (compound) => {
+    const user = userEvent.setup();
+    render(
+      <AccordionGroup>
+        <Accordion title="Berlin">Berlin</Accordion>
+        {compound ? (
+          <Accordion>
+            <Accordion.Head add>
+              <Accordion.Head.Content title="Add" />
+            </Accordion.Head>
+            <Accordion.Content>Form</Accordion.Content>
+          </Accordion>
+        ) : (
+          <Accordion add title="Add">
+            Form
+          </Accordion>
+        )}
+        <Accordion disabled add title="Locked">
+          Unavailable
+        </Accordion>
+      </AccordionGroup>,
+    );
+    const add = screen.getByRole('button', { name: 'Add' });
+    expect(add.querySelectorAll('.chayns-icon')).toHaveLength(1);
+    expect(add.querySelector('.fa-plus')).toBeInTheDocument();
+    expect(add.querySelector('.fa-chevron-right')).toBeNull();
+    expect(add).not.toHaveAttribute('add');
+    const other = screen.getByRole('button', { name: 'Berlin' });
+    await user.click(other);
+    await user.tab();
+    expect(add).toHaveFocus();
+    await user.keyboard(' ');
+    expect(other).toHaveAttribute('aria-expanded', 'false');
+    expect(add).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByRole('region', { name: 'Add' }).id).toBe(add.getAttribute('aria-controls'));
+    await user.keyboard('{Enter}');
+    expect(add).toHaveFocus();
+    expect(add).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.getByRole('button', { name: 'Locked' })).toBeDisabled();
+  },
+);

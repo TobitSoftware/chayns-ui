@@ -106,6 +106,7 @@ const AccordionContent = forwardRef<HTMLDivElement, AccordionContentProps>(
 
 const AccordionRoot = forwardRef<HTMLDivElement, AccordionProps>(function Accordion(
   {
+    add = false,
     appearance = 'default',
     children,
     className,
@@ -193,7 +194,7 @@ const AccordionRoot = forwardRef<HTMLDivElement, AccordionProps>(function Accord
         {hasCompoundHead ? (
           compoundHead
         ) : (
-          <AccordionHead>
+          <AccordionHead add={add}>
             {leading ? <HeadLeading>{leading}</HeadLeading> : null}
             <HeadContent title={title} subtitle={subtitle} />
           </AccordionHead>

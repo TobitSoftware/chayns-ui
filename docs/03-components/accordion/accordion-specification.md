@@ -21,7 +21,11 @@
   "checkedOn": "2026-12-21",
   "stories": [
     "Core/Accordion:Standalone",
+    "Core/Accordion:NestedForm",
+    "Core/Accordion:AddLocation",
+    "Core/Accordion:AddLocationCompound",
     "Core/Accordion:HeaderActions",
+    "Core/Accordion:HeaderActionFocus",
     "Core/Accordion:WithSearch",
     "Core/Accordion:SearchHeaderHover",
     "Core/Accordion:DefaultOpen",
@@ -460,3 +464,11 @@ This applies to both `leading` and `Accordion.Head.Leading`, with or without
 an image. Measure to the start of the slot, even if its glyph is centered.
 The header text moves when Leading is present. The content, fields, nested
 frames and subsequent levels retain their normal position.
+
+## Settings review · 2026-12-22
+
+Closed titles use body weight 400 even inside a bold ancestor. Only the expanded header owns the existing open weight. Actions remain visible during keyboard focus, menu expansion and focus return, including with prefixed CSS. Confirmed by the Settings request within the existing READY scope. [Bodywork Settings](https://tappqa.tobit.com/Bodywork/Designsystem/#/leitfaeden/settings) defines row typography and immediate updates. Existing geometry, motion and tokens remain unchanged.
+
+### Settings · READY · 2026-12-22
+
+ACC-023. Optional boolean add on Accordion (shorthand) or Accordion.Head (compound) replaces the decorative chevron with a static fa-plus in both states. Keep the existing k16 or wrapped k14 slot, panel animation, reduced motion, disabled state, native button, ARIA, grouping and focus. No additional leading symbol is needed. Verify AddLocation and AddLocationCompound, including keyboard toggles and alignment. Confirmed user decision supplementing [Bodywork Settings](https://tappqa.tobit.com/Bodywork/Designsystem/#/leitfaeden/settings). No pending design review for this scope.

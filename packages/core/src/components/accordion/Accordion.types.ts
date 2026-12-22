@@ -25,6 +25,8 @@ export interface AccordionProps extends Omit<
    * accessible name.
    */
   title?: ReactNode;
+  /** Replace the chevron with a static plus for an add form. */
+  add?: boolean;
 
   /** Optional second line used by the list presentation. */
   subtitle?: ReactNode;
@@ -137,6 +139,8 @@ export interface AccordionHeadDragHandleProps extends Omit<
 
 export interface AccordionHeadProps extends Omit<ComponentPropsWithRef<'button'>, 'children'> {
   children?: ReactNode;
+  /** Replace the chevron with a static plus for an add form. */
+  add?: boolean;
   /** Independent controls such as ContextMenu, outside the disclosure button. */
   actions?: ReactNode;
   /** Supply a localized name, drag events and a keyboard alternative for reordering. */

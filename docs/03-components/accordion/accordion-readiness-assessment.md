@@ -199,3 +199,11 @@ At 320px viewport width the wrapped head in HeaderActions has about 210px.
 Bodywork has no combined reference. The user confirmed a full second row
 for the open search at limited width. Check the existing k16 insets and k10
 bottom space in the touch test. Keep the wide 44% layout and focus order.
+
+## Settings review · 2026-12-22
+
+[Bodywork mapping and confirmed decisions](../../02-design-system/settings-review.md). NestedForm and HeaderActions cover closed titles at 400 and focus return. Existing motion and reduced-motion behavior remain unchanged.
+
+### Settings · READY · 2026-12-22
+
+ACC-023. Optional boolean add on Accordion (shorthand) or Accordion.Head (compound) replaces the decorative chevron with a static fa-plus in both states. Keep the existing k16 or wrapped k14 slot, panel animation, reduced motion, disabled state, native button, ARIA, grouping and focus. No additional leading symbol is needed. Verify AddLocation and AddLocationCompound, including keyboard toggles and alignment. Confirmed user decision supplementing [Bodywork Settings](https://tappqa.tobit.com/Bodywork/Designsystem/#/leitfaeden/settings). No pending design review for this scope.

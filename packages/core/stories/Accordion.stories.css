@@ -31,3 +31,10 @@
 .chayns-storybook-accordion-results > li + li {
   border-block-start: 1px solid var(--border-soft);
 }
+
+.chayns-storybook-add-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: var(--k12);
+}

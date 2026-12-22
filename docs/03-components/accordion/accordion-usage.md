@@ -94,3 +94,7 @@ export function Project({ handle }: { handle: AccordionHeadDragHandleProps }) {
 ```
 
 Lade für das Menü auch `@chayns-ui/core/context-menu.css`. Übergib in `handle` ein lokalisiertes `aria-label`, optional `ref` sowie die nativen Button-Props für Drag, Klick und Tastatur. Der Griff ist ein eigener Button. Die Anwendung verschiebt das gesamte Accordion mit stabilem React-Key, erhält den Fokus und meldet die neue Position über eine Live-Region. Biete neben Ziehen auch Tastaturbedienung und eine einfache Klickalternative an. Das [Beispiel mit zwei Einträgen](?path=/story/core-accordion--header-actions) zeigt den Tausch per Griff oder Menü.
+
+### Hinzufügen
+
+Mit `<Accordion add title="Hinzufügen">` oder `<Accordion.Head add>` steht ein statisches Plus im Chevron-Slot. Das Panel öffnet und schließt wie gewohnt. Für diesen Zweck kein zusätzliches `leading` setzen. Verwende bei allen Geschwistern `Accordion.Content`, damit Formular und Titel gleich eingerückt sind. Die Beispiele [Kurzform](?path=/story/core-accordion--add-location) und [Compound](?path=/story/core-accordion--add-location-compound) enthalten ein Formular mit einem Button in Inhaltsbreite.

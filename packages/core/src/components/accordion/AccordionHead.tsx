@@ -6,7 +6,7 @@ import type { AccordionHeadProps } from './Accordion.types.js';
 import { useAccordionItemContext } from './AccordionContext.js';
 
 const AccordionHead = forwardRef<HTMLButtonElement, AccordionHeadProps>(function AccordionHead(
-  { actions, children, className, dragHandle, onClick, search, ...buttonProps },
+  { actions, add, children, className, dragHandle, onClick, search, ...buttonProps },
   ref,
 ) {
   const { disabled, headerId, isOpen, onToggle, panelId } = useAccordionItemContext('Head');
@@ -40,8 +40,12 @@ const AccordionHead = forwardRef<HTMLButtonElement, AccordionHeadProps>(function
       ref={ref}
       type="button"
     >
-      <span aria-hidden="true" className="chayns-accordion__chevron">
-        <Icon icon="fa-chevron-right" />
+      <span
+        aria-hidden="true"
+        className="chayns-accordion__chevron"
+        data-add={add ? true : undefined}
+      >
+        <Icon icon={add ? 'fa-plus' : 'fa-chevron-right'} />
       </span>
       {children}
     </button>
