@@ -1,10 +1,19 @@
 import type { ComponentPropsWithRef, ReactNode } from 'react';
 
+export enum RadioGroupAppearances {
+  Default = 'default',
+  Cards = 'cards',
+}
+export const RADIO_GROUP_APPEARANCES = ['default', 'cards'] as const;
+export type RadioGroupAppearance = (typeof RADIO_GROUP_APPEARANCES)[number];
+
 /** Props for a labelled native radio fieldset. */
 export interface RadioGroupProps extends Omit<
   ComponentPropsWithRef<'fieldset'>,
   'children' | 'name'
 > {
+  /** Present the options as a responsive card grid. */
+  appearance?: RadioGroupAppearance;
   /** Optional visible, localized group label rendered as its legend. */
   label?: Exclude<ReactNode, boolean | null | undefined>;
   /** Shared native name forwarded to every Radio. */
@@ -31,6 +40,14 @@ export interface RadioProps extends Omit<
 
   /** Optional localized supporting text associated with the radio label. */
   description?: ReactNode;
+  /** Localized allowance on a card. */
+  quota?: ReactNode;
+  /** Formatted price on a card. */
+  price?: ReactNode;
+  /** Billing period including its localized separator. */
+  period?: ReactNode;
+  /** Informative card status independent of the checked state. */
+  status?: ReactNode;
 
   /** RadioGroup owns the input type and selection relationship. */
   type?: never;

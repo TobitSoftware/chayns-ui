@@ -104,7 +104,15 @@ export { default as Switch } from './components/switch/Switch.js';
 export type { SwitchProps } from './components/switch/Switch.types.js';
 
 export { default as RadioGroup } from './components/radio-group/RadioGroup.js';
-export type { RadioGroupProps, RadioProps } from './components/radio-group/RadioGroup.types.js';
+export {
+  RADIO_GROUP_APPEARANCES,
+  RadioGroupAppearances,
+} from './components/radio-group/RadioGroup.types.js';
+export type {
+  RadioGroupAppearance,
+  RadioGroupProps,
+  RadioProps,
+} from './components/radio-group/RadioGroup.types.js';
 
 export { default as SegmentedControl } from './components/segmented-control/SegmentedControl.js';
 export type {

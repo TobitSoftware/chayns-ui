@@ -86,3 +86,44 @@ describe('RadioGroup', () => {
     );
   });
 });
+
+it('separates card selection from status and skips disabled options', async () => {
+  const user = userEvent.setup();
+  const change = vi.fn();
+  render(
+    <RadioGroup
+      appearance="cards"
+      label="Paket"
+      name="plans"
+      defaultValue="a"
+      onValueChange={change}
+    >
+      <RadioGroup.Radio
+        value="a"
+        quota="100 Credits"
+        price="10,00 €"
+        period="/ Monat"
+        status="Aktuell"
+      >
+        Basis
+      </RadioGroup.Radio>
+      <RadioGroup.Radio value="b" disabled>
+        Pro
+      </RadioGroup.Radio>
+      <RadioGroup.Radio value="c" description="Mehr Speicher">
+        Plus
+      </RadioGroup.Radio>
+    </RadioGroup>,
+  );
+  const current = screen.getByRole('radio', { name: /Basis.*Aktuell.*100 Credits.*10,00 €/ });
+  await user.tab();
+  expect(current).toHaveFocus();
+  await user.keyboard('{ArrowRight}');
+  expect(change).toHaveBeenCalledWith('c');
+  expect(screen.getByRole('radio', { name: /Plus/ })).toHaveFocus();
+  expect(current).not.toBeChecked();
+  await user.click(screen.getByText('100 Credits'));
+  expect(current).toBeChecked();
+  expect(screen.getByRole('group')).not.toHaveAttribute('appearance');
+  expect(current).not.toHaveAttribute('price');
+});

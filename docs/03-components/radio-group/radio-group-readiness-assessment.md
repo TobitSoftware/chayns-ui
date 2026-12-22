@@ -29,3 +29,10 @@ Checked #picker radios; k20 ring and k10 dot scale with density; border, scale a
 ## Settings review · 2026-12-22
 
 [Bodywork mapping and confirmed decisions](../../02-design-system/settings-review.md). ComboBox Settings covers external naming. The existing --k12 spacing below a visible legend was verified in Chrome. Existing motion and reduced-motion behavior remain unchanged. No new public API approved.
+
+
+### RADIO-004 · READY · 2026-12-22
+
+RadioGroup erhält appearance cards. Radio nimmt quota, price, period und status auf. Nur die Anwendung bestätigt und bucht.
+
+[Bodywork reference](https://tappqa.tobit.com/Bodywork/Sidekick/#/settings/abo) checked on 2026-12-22 for package and usage states. See the component specification for token mapping. Storybook evidence: ThreeCards, FiveCards. No unresolved design review for this scope.

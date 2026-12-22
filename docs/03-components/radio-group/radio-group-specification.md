@@ -16,10 +16,13 @@
     "Switch"
   ],
   "sourceReferences": [
+    "https://tappqa.tobit.com/Bodywork/Sidekick/#/settings/abo",
     "https://tappqa.tobit.com/Bodywork/Designsystem/"
   ],
   "checkedOn": "2026-12-03",
   "stories": [
+    "Core/RadioGroup:ThreeCards",
+    "Core/RadioGroup:FiveCards",
     "Core/RadioGroup:Default",
     "Core/RadioGroup:Disabled"
   ],
@@ -55,7 +58,8 @@ RadioGroup expresses one selection from a related set of labelled options. It is
 ```ts
 interface RadioGroupProps
   extends Omit<React.ComponentPropsWithRef<'fieldset'>, 'children' | 'name'> {
-  label: Exclude<React.ReactNode, boolean | null | undefined>;
+  appearance?: RadioGroupAppearance;
+  label?: Exclude<React.ReactNode, boolean | null | undefined>;
   name: string;
   value?: string;
   defaultValue?: string;
@@ -68,13 +72,18 @@ interface RadioProps
     'children' | 'type' | 'name' | 'checked' | 'defaultChecked' | 'onChange'> {
   value: string;
   children: Exclude<React.ReactNode, boolean | null | undefined>;
+  description?: React.ReactNode;
+  quota?: React.ReactNode;
+  price?: React.ReactNode;
+  period?: React.ReactNode;
+  status?: React.ReactNode;
 }
 ```
 
 | Public surface | Rendered element / ref | Ownership |
 | --- | --- | --- |
 | Standard fieldset props including `disabled`, `className`, `data-*` and compatible `aria-*` | `<fieldset>` / `HTMLFieldSetElement` | forwarded unchanged |
-| `label` | `<legend>` | required visible group label |
+| `label` | `<legend>` | optional visible group label, otherwise provide an accessible name |
 | `name`, `value`, `defaultValue`, `onValueChange` | RadioGroup Context | owns native radio relationship and controlled/uncontrolled selection |
 | Standard radio props including `required`, `disabled`, `id`, `data-*` and compatible `aria-*` | `<input type="radio">` / `HTMLInputElement` | forwarded unchanged |
 | Radio `value` | native input value | required option identity |
@@ -102,3 +111,10 @@ Place `RadioGroup.Radio` only within `RadioGroup`. Put fieldset attributes on Ra
 ## Settings review · 2026-12-22
 
 Preserve the existing --k12 group gap between the optional legend and options. Native fieldset layout excludes legend from grid gap. Apply the same spacing directly to the legend. No spacing is reserved without it.
+
+
+### RADIO-004 · READY · 2026-12-22
+
+Use appearance default or cards, exported RadioGroupAppearances and RADIO_GROUP_APPEARANCES. Radio children supply the title. Optional, noninteractive ReactNode slots are description, quota, price, period and status. Supply fully localized values including period punctuation. Keep all visible text in the native label. Status is independent of selection. The fieldset owns grouping, value and disabled state. Input owns ref, focus, Space and native arrow navigation. No purchase event. Use three equal columns above 743px of fieldset width and one otherwise, including five options (3+2). Map cr-packs and cr-pack to k12 gap, k14/k16 padding, 1.5px input-border, 12px corners, k2 content gap, k15 title and k20/k10 radio. Use text instead of unavailable text-strong and text-3 for secondary text contrast. Hover uses text-3, checked uses accent at 5% and accent border. Preserve native disabled behavior and show the focus ring on the card. Disable decorative micro transitions for reduced motion.
+
+[Bodywork reference](https://tappqa.tobit.com/Bodywork/Sidekick/#/settings/abo) checked on 2026-12-22 for package and usage states. See the component specification for token mapping. Storybook evidence: ThreeCards, FiveCards. No unresolved design review for this scope.

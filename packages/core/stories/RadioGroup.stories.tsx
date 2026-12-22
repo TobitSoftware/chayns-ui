@@ -1,3 +1,4 @@
+import { expect, userEvent, within } from 'storybook/test';
 import { Radio } from './docs/Radio.js';
 import usage from '../../../docs/03-components/radio-group/radio-group-usage.md?raw';
 import type { Meta, StoryObj } from '@storybook/react-vite';
@@ -47,4 +48,53 @@ export const Disabled: Story = {
     'aria-label': 'Sichtbarkeit',
     name: 'visibility',
   },
+};
+
+const euro = new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' });
+const packages = [
+  { title: 'Basis', quota: '1 Mio. Credits', price: 50 },
+  { title: 'Team', quota: '5 Mio. Credits', price: 200 },
+  { title: 'Plus', quota: '10 Mio. Credits', price: 350 },
+  { title: 'Internationales Unternehmensentwicklungspaket', quota: '20 Mio. Credits', price: 625 },
+  { title: 'Enterprise', quota: '50 Mio. Credits', price: 1250 },
+];
+function Plans({ count }: { count: number }) {
+  return (
+    <RadioGroup name={'package-' + count} label="Paket" defaultValue="Team" appearance="cards">
+      {packages.slice(0, count).map(({ title, quota, price }) => (
+        <RadioGroup.Radio
+          key={title}
+          value={title}
+          quota={quota}
+          price={euro.format(price)}
+          period="/ Monat"
+          status={title === 'Team' ? 'Aktueller Tarif' : null}
+          description={count === 5 && title === 'Plus' ? 'Für mehrere Arbeitsbereiche' : null}
+          disabled={title === 'Enterprise'}
+        >
+          {title}
+        </RadioGroup.Radio>
+      ))}
+    </RadioGroup>
+  );
+}
+
+export const ThreeCards: Story = {
+  args: { children: null, name: 'package' },
+  render: () => <Plans count={3} />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const current = canvas.getByRole('radio', { name: /Team/ });
+    current.focus();
+    await userEvent.keyboard('{ArrowRight}');
+    const plus = canvas.getByRole('radio', { name: /Plus/ });
+    await expect(plus).toHaveFocus();
+    await expect(plus).toBeChecked();
+    await expect(current).not.toBeChecked();
+    await userEvent.keyboard('{ArrowLeft}');
+  },
+};
+export const FiveCards: Story = {
+  args: { children: null, name: 'package' },
+  render: () => <Plans count={5} />,
 };
