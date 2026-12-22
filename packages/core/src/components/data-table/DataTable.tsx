@@ -9,6 +9,7 @@ const DataTable = forwardRef<HTMLTableElement, DataTableProps>(function DataTabl
   {
     caption,
     actionLabel,
+    showActionLabel = false,
     columns,
     rows,
     emptyContent,
@@ -27,12 +28,15 @@ const DataTable = forwardRef<HTMLTableElement, DataTableProps>(function DataTabl
   const loadedIds = rows.map((row) => row.id);
   const selectedCount = loadedIds.filter((id) => ids.has(id)).length;
   const hasActions = rows.some((row) => row.action != null);
+  const visibleAction = hasActions && showActionLabel && !!actionLabel;
   const hasStatus = columns.some((column) => column.priority === 'status');
-  const tracks = (data: string[], controlWidth: string) =>
+  const tracks = (data: string[], controlWidth: string, compact = false) =>
     [
       selection && controlWidth,
       ...data,
-      hasActions && (actionLabel ? `max(42px, ${controlWidth})` : controlWidth),
+      visibleAction && !compact
+        ? 'fit-content(50%)'
+        : hasActions && (actionLabel ? `max(42px, ${controlWidth})` : controlWidth),
     ]
       .filter(Boolean)
       .join(' ');
@@ -45,7 +49,7 @@ const DataTable = forwardRef<HTMLTableElement, DataTableProps>(function DataTabl
       hasStatus ? ['minmax(180px, 1fr)', 'minmax(100px, .8fr)'] : ['minmax(0, 1fr)'],
       'var(--k44)',
     ),
-    '--chayns-table-narrow': tracks(['minmax(0, 1fr)'], 'var(--k32)'),
+    '--chayns-table-narrow': tracks(['minmax(0, 1fr)'], 'var(--k32)', true),
     '--chayns-table-detail-start': selection ? 2 : 1,
   } as CSSProperties;
 
@@ -121,7 +125,13 @@ const DataTable = forwardRef<HTMLTableElement, DataTableProps>(function DataTabl
       <table
         {...tableProps}
         ref={ref}
-        className={['chayns-data-table__table', className].filter(Boolean).join(' ')}
+        className={[
+          'chayns-data-table__table',
+          visibleAction && 'chayns-data-table__table--action-heading',
+          className,
+        ]
+          .filter(Boolean)
+          .join(' ')}
         aria-labelledby={labelledBy ?? (tableProps['aria-label'] ? undefined : titleId)}
       >
         <thead>
@@ -148,7 +158,11 @@ const DataTable = forwardRef<HTMLTableElement, DataTableProps>(function DataTabl
             {hasActions &&
               (actionLabel ? (
                 <th scope="col">
-                  <span className="chayns-data-table__action-label">{actionLabel}</span>
+                  {visibleAction ? (
+                    actionLabel
+                  ) : (
+                    <span className="chayns-data-table__action-label">{actionLabel}</span>
+                  )}
                 </th>
               ) : (
                 <td />

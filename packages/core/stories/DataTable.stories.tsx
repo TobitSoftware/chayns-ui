@@ -206,3 +206,64 @@ export const ModelActions: Story = {
     />
   ),
 };
+
+function ModelTable({ label }: { label: string }) {
+  return (
+    <DataTable
+      caption="Native Modelle"
+      showActionLabel
+      actionLabel={label}
+      columns={[{ id: 'name', label: 'Modell', priority: 'primary', width: '1fr' }]}
+      rows={['Alpha', 'Beta'].map((name) => ({
+        id: name,
+        cells: { name },
+        detail: 'EU',
+        action: (
+          <Switch hideLabel>
+            {label} – {name}
+          </Switch>
+        ),
+      }))}
+    />
+  );
+}
+
+export const VisibleActions: Story = {
+  render: () => <ModelTable label="Eingeblendet" />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const toggle = canvas.getByRole('checkbox', { name: 'Eingeblendet – Alpha' });
+    toggle.focus();
+    await userEvent.keyboard(' ');
+    await expect(toggle).toBeChecked();
+    await expect(toggle).toHaveFocus();
+    const header = canvas.queryByRole('columnheader', { name: 'Eingeblendet' });
+    if (header) {
+      await expect(header.getBoundingClientRect().left).toBe(
+        toggle.closest('td')!.getBoundingClientRect().left,
+      );
+      await expect(header.scrollWidth).toBeLessThanOrEqual(header.clientWidth);
+    }
+  },
+};
+
+export const LongActionHeading: Story = {
+  render: () => (
+    <ModelTable label="Automatische Veröffentlichung in allen angeschlossenen Organisationseinheiten" />
+  ),
+};
+
+export const CompactActions: Story = {
+  render: () => (
+    <div style={{ maxWidth: 320 }}>
+      <ModelTable label="Aktiv" />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.queryByRole('columnheader')).toBeNull();
+    const toggle = canvas.getByRole('checkbox', { name: 'Aktiv – Beta' });
+    await userEvent.click(toggle.closest('label')!);
+    await expect(toggle).toBeChecked();
+  },
+};

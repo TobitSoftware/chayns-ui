@@ -49,6 +49,8 @@ export interface DataTablePagination {
 export interface DataTableProps extends Omit<ComponentPropsWithRef<'table'>, 'children'> {
   /** Localized column header for trailing actions. */
   actionLabel?: string;
+  /** Show the action label while the column headers are visible. */
+  showActionLabel?: boolean;
   caption: string;
   columns: readonly DataTableColumn[];
   rows: readonly DataTableRow[];

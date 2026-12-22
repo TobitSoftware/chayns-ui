@@ -64,3 +64,5 @@ Wenn keine Dopplung erwünscht ist, markiere Hosting und Kosten beide als
 760 px abwärts beide Werte nur in der Detailzeile.
 
 Übergib `actionLabel="Aktiv"` für die Aktionsspalte und in `row.action` etwa `<Switch hideLabel>Aktiv – GPT-5</Switch>`. Der Name des Schalters bleibt auch ohne sichtbaren Tabellenkopf vollständig.
+
+Mit `showActionLabel` wird der vorhandene Spaltentitel sichtbar. Die Breite richtet sich nach dem Inhalt. Lange Übersetzungen umbrechen, sobald die Überschrift die halbe verfügbare Breite erreicht oder andere Spalten mehr Platz benötigen. Bis einschließlich 520 px Containerbreite entfällt der Kopf weiterhin. Benenne jede Aktion mit ihrem Modell. Beispiele für [sichtbare Titel](?path=/story/core-datatable--visible-actions), [lange Übersetzungen](?path=/story/core-datatable--long-action-heading) und die [kompakte Ansicht](?path=/story/core-datatable--compact-actions).

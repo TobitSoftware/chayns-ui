@@ -189,8 +189,33 @@
     display: none;
   }
 
+  /* Share the intrinsic action width with every row while the header is visible. */
+  @container (width > 520px) {
+    .chayns-data-table__table--action-heading {
+      display: grid;
+      grid-template-columns: var(--chayns-table-wide);
+    }
+
+    .chayns-data-table__table--action-heading :is(thead, tbody),
+    .chayns-data-table__table--action-heading tr {
+      display: grid;
+      grid-column: 1 / -1;
+      grid-template-columns: subgrid;
+    }
+
+    .chayns-data-table__table--action-heading thead th:last-child {
+      min-inline-size: max(42px, var(--k44));
+    }
+  }
+
+  @container (520px < width <= 760px) {
+    .chayns-data-table__table--action-heading {
+      grid-template-columns: var(--chayns-table-medium);
+    }
+  }
+
   @container (max-width: 760px) {
-    .chayns-data-table__table tr {
+    .chayns-data-table__table:where(:not(.chayns-data-table__table--action-heading)) tr {
       grid-template-columns: var(--chayns-table-medium);
     }
 

@@ -70,3 +70,33 @@ it('names the trailing column and switch even with visually hidden text', async 
   await user.keyboard(' ');
   expect(screen.getByRole('checkbox', { name: 'Active – GPT' })).toBeChecked();
 });
+
+it('opts into a visible header without remounting the action', async () => {
+  const user = userEvent.setup();
+  const table = (showActionLabel: boolean) => (
+    <DataTable
+      caption="Models"
+      actionLabel="Active"
+      showActionLabel={showActionLabel}
+      columns={[{ id: 'model', label: 'Model', priority: 'primary', width: '1fr' }]}
+      rows={[
+        {
+          id: 'a',
+          cells: { model: 'Alpha' },
+          detail: 'EU',
+          action: <Switch hideLabel>Active – Alpha</Switch>,
+        },
+      ]}
+    />
+  );
+  const { rerender } = render(table(false));
+  const header = screen.getByRole('columnheader', { name: 'Active' });
+  expect(header.querySelector('.chayns-data-table__action-label')).toBeInTheDocument();
+  await user.tab();
+  const toggle = screen.getByRole('checkbox', { name: 'Active – Alpha' });
+  rerender(table(true));
+  expect(toggle).toHaveFocus();
+  expect(header).toHaveTextContent('Active');
+  expect(header.querySelector('.chayns-data-table__action-label')).toBeNull();
+  expect(header).toHaveAttribute('scope', 'col');
+});
