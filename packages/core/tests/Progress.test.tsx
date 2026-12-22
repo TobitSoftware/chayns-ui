@@ -66,3 +66,50 @@ describe('Progress', () => {
     expect(html).not.toContain('tabindex');
   });
 });
+
+const part = { label: 'Team', color: 'var(--accent)', value: 30, valueText: '30 GB' };
+it('exposes absolute consumption, a visible legend and an optional remainder', () => {
+  const { rerender } = render(
+    <Progress
+      label="Speicher"
+      max={200}
+      value={30}
+      valueText="30 von 200 GB"
+      segments={[part]}
+      remainingLabel="Frei"
+      remainingValueText="170 GB"
+    />,
+  );
+  const bar = screen.getByRole('progressbar', { name: 'Speicher' });
+  expect(bar).toHaveAttribute('aria-valuenow', '30');
+  expect(bar).toHaveAttribute('aria-valuemax', '200');
+  expect(bar).toHaveAttribute('aria-valuetext', '30 von 200 GB');
+  expect(bar).toHaveAccessibleDescription(/Team 30 GB Frei 170 GB/);
+  expect(screen.getByText('15 %')).toBeInTheDocument();
+  expect(bar.firstChild).toHaveStyle({ width: '15%' });
+  rerender(
+    <Progress label="Speicher" max={30} value={30} valueText="30 von 30 GB" segments={[part]} />,
+  );
+  expect(screen.queryByText('Frei')).toBeNull();
+  expect(screen.getByText('100 %')).toBeInTheDocument();
+});
+it.each([
+  [0, 0, 0],
+  [10, 11, 11],
+  [10, 3, -1],
+  [10, 2, 1],
+  [10, NaN, NaN],
+  [Infinity, 0, 0],
+])('rejects invalid max %s, value %s and segment %s', (max, value, amount) => {
+  expect(() =>
+    renderToString(
+      <Progress
+        label="Usage"
+        value={value}
+        max={max}
+        valueText="Usage"
+        segments={[{ ...part, value: amount }]}
+      />,
+    ),
+  ).toThrow(RangeError);
+});

@@ -5,7 +5,7 @@
   "category": "Core",
   "status": "implemented",
   "useWhen": [
-    "Show a known determinate completion percentage with a visible label."
+    "Show determinate completion or the breakdown of a known total with a visible label."
   ],
   "doNotUseWhen": [
     "Do not use for unknown duration or placeholder content."
@@ -15,10 +15,13 @@
     "Skeleton"
   ],
   "sourceReferences": [
+    "https://tappqa.tobit.com/Bodywork/Sidekick/#/settings/abo",
     "https://tappqa.tobit.com/Bodywork/Designsystem/"
   ],
   "checkedOn": "2026-10-06",
   "stories": [
+    "Core/Progress:Consumption",
+    "Core/Progress:NarrowPercentage",
     "Core/Progress:Default",
     "Core/Progress:Complete"
   ],
@@ -32,7 +35,7 @@
 
 ## Selection guide
 
-Use when: Show a known determinate completion percentage with a visible label.
+Use when: Show determinate completion or the breakdown of a known total with a visible label.
 
 Do not use when: Do not use for unknown duration or placeholder content.
 
@@ -56,7 +59,7 @@ normalization.
 
 ## Use When
 
-Use Progress when completion is known as a percentage.
+Use Progress for a known percentage or usage against a known maximum.
 
 ## Do Not Use When
 
@@ -73,21 +76,31 @@ for known-layout placeholders; use Skeleton instead.
 ## Public API Contract
 
 ```ts
-export interface ProgressProps
-  extends Omit<
-    ComponentPropsWithRef<'div'>,
-    | 'aria-label'
-    | 'aria-labelledby'
-    | 'aria-valuemax'
-    | 'aria-valuemin'
-    | 'aria-valuenow'
-    | 'aria-valuetext'
-    | 'children'
-    | 'role'
-    | 'tabIndex'
-  > {
+import type { ComponentPropsWithRef } from 'react';
+
+type ProgressbarAriaProps =
+  | 'aria-label'
+  | 'aria-labelledby'
+  | 'aria-valuemax'
+  | 'aria-valuemin'
+  | 'aria-valuenow'
+  | 'aria-valuetext';
+
+export interface ProgressSegment {
   label: string;
-  rootProps?: Omit<ComponentPropsWithRef<'div'>, 'children'>;
+  value: number;
+  /** A CSS color, preferably a semantic token reference. */
+  color: string;
+  /** Localized reading of this segment's value. */
+  valueText: string;
+}
+
+interface ProgressBaseProps extends Omit<
+  ComponentPropsWithRef<'div'>,
+  ProgressbarAriaProps | 'children' | 'role' | 'tabIndex'
+> {
+  label: string;
+  rootProps?: Omit<ComponentPropsWithRef<'div'>, 'children'> & Record<`data-${string}`, unknown>;
   value: number;
   children?: never;
   role?: never;
@@ -99,9 +112,29 @@ export interface ProgressProps
   'aria-valuenow'?: never;
   'aria-valuetext'?: never;
 }
+
+interface SimpleProgress {
+  segments?: never;
+  max?: never;
+  valueText?: never;
+  remainingLabel?: never;
+  remainingValueText?: never;
+}
+
+type SegmentedProgress = {
+  segments: readonly ProgressSegment[];
+  max: number;
+  /** Localized consumption and maximum. */
+  valueText: string;
+} & (
+  | { remainingLabel: string; remainingValueText: string }
+  | { remainingLabel?: never; remainingValueText?: never }
+);
+
+export type ProgressProps = ProgressBaseProps & (SimpleProgress | SegmentedProgress);
 ```
 
-`value` accepts a percentage. Finite decimal values are rounded to the nearest
+Without segments, `value` accepts a percentage. Finite decimal values are rounded to the nearest
 integer and then clamped to 0 through 100. `NaN` becomes 0; positive and
 negative infinity become 100 and 0 respectively.
 
@@ -118,7 +151,7 @@ behavior. Consumers must not make the progressbar control interactive.
 
 ## Semantic and Accessibility Contract
 
-The control has `role="progressbar"`, `aria-valuemin="0"`,
+The simple control has `role="progressbar"`, `aria-valuemin="0"`,
 `aria-valuemax="100"`, and normalized `aria-valuenow`. It obtains its
 accessible name from the visible label through internal `aria-labelledby`.
 `aria-valuetext` mirrors the visible `"<value> %"` text. It creates no focus
@@ -132,11 +165,11 @@ The root and track fill available width. The label row uses:
 display: flex;
 justify-content: space-between;
 font-size: var(--fs-meta);
-color: var(--muted);
+color: var(--text-3);
 margin-bottom: 7px;
 ```
 
-The track is 8px high, fully rounded, and uses `--surface-alt`. The fill uses
+The simple track is 8px high, fully rounded, and uses `--surface-alt`. The fill uses
 `--accent`, is fully rounded, and occupies the normalized percentage width.
 Value changes have no transition, so reduced motion needs no separate style.
 It has no disabled, error, density, localization, RTL, or theme-specific
@@ -163,3 +196,10 @@ No blocking open decisions remain.
 Labels and percentage text use `--text-3` rather than `--muted`. The original
 light-mode muted value produced a 4.0:1 contrast on white, below WCAG 2.2 AA.
 The existing foreground token preserves secondary emphasis with sufficient contrast.
+
+
+### PROG-007 · READY · 2026-12-22
+
+Keep percentage normalization for simple progress. With segments, value is the consumed total, max is finite and positive, valueText is the formatted total including maximum. Each segment provides label, value, color and localized valueText. Require finite nonnegative parts summing to value within floating-point tolerance and value in [0,max]. Invalid data raises RangeError. Display remainingLabel and remainingValueText together for max minus value, or omit both. Consumer supplies token colors and localized text. Map cr-dist to k10 track on input-border, k2 gaps, k8 legend dots and k4/k16 wrapping legend. Keep the rounded percent together. Use accent on light surfaces and text on dark surfaces because the default dark accent reaches only 4.01:1 against surface. Stack the heading up to 743px. Direct props and ref remain on the named progressbar with absolute ARIA values. Link the visible text legend outside the bar as a description. No focus, keyboard interaction, animation or live region.
+
+[Bodywork reference](https://tappqa.tobit.com/Bodywork/Sidekick/#/settings/abo) checked on 2026-12-22 for package and usage states. See the component specification for token mapping. Storybook evidence: Consumption, NarrowPercentage. No unresolved design review for this scope.

@@ -18,3 +18,20 @@ export const invalidRole = <Progress label="Upload" role="status" value={64} />;
 export const invalidAriaLabel = <Progress aria-label="Upload" label="Upload" value={64} />;
 // @ts-expect-error Progress cannot become an interactive focus target
 export const invalidTabIndex = <Progress label="Upload" tabIndex={0} value={64} />;
+
+export const consumption = (
+  <Progress label="Quota" max={1000} value={0} valueText="0 / 1000" segments={[]} />
+);
+// @ts-expect-error Segmented progress requires the absolute maximum.
+export const missingMaximum = <Progress label="Quota" value={0} valueText="0" segments={[]} />;
+export const missingRest = (
+  // @ts-expect-error The remaining label requires a localized reading of the remainder.
+  <Progress
+    label="Quota"
+    max={1000}
+    value={0}
+    valueText="0 / 1000"
+    segments={[]}
+    remainingLabel="Free"
+  />
+);

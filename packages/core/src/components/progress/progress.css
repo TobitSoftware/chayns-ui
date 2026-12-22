@@ -25,4 +25,107 @@
     border-radius: inherit;
     background: var(--accent);
   }
+
+  .chayns-progress__label-row > :first-child {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .chayns-progress__label-row > :last-child {
+    flex: none;
+    white-space: nowrap;
+  }
+
+  .chayns-progress--segmented {
+    container: consumption / inline-size;
+    display: flex;
+    flex-direction: column;
+    gap: var(--k8);
+  }
+
+  .chayns-progress--segmented .chayns-progress__label-row {
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--k2) var(--k8);
+    margin: 0;
+    font-size: var(--fs-body);
+    color: var(--text);
+    line-height: 1.4;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .chayns-progress__total {
+    margin-inline-start: auto;
+    font-size: var(--fs-caption);
+    color: var(--text-3);
+    overflow-wrap: anywhere;
+  }
+
+  .chayns-progress--segmented .chayns-progress__label-row > :last-child {
+    min-inline-size: var(--k40);
+    text-align: end;
+    font-size: var(--fs-meta);
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  :where(.theme-dark) .chayns-progress--segmented .chayns-progress__label-row > :last-child {
+    color: var(--text);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :where(.theme-auto) .chayns-progress--segmented .chayns-progress__label-row > :last-child {
+      color: var(--text);
+    }
+  }
+
+  .chayns-progress--segmented .chayns-progress__bar {
+    display: flex;
+    gap: var(--k2);
+    height: var(--k10);
+    background: var(--input-border);
+  }
+
+  .chayns-progress--segmented .chayns-progress__bar > span {
+    min-inline-size: var(--k3);
+  }
+
+  .chayns-progress__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--k4) var(--k16);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--text-3);
+    font-size: var(--fs-caption);
+  }
+
+  .chayns-progress__legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--k6);
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .chayns-progress__legend li > :first-child {
+    flex: none;
+    inline-size: var(--k8);
+    block-size: var(--k8);
+    border-radius: 50%;
+    background: var(--input-border);
+  }
+
+  .chayns-progress__legend b {
+    font-weight: 500;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+  }
+
+  @container consumption (max-width:743px) {
+    .chayns-progress--segmented .chayns-progress__label-row > :first-child {
+      flex-basis: 100%;
+    }
+  }
 }

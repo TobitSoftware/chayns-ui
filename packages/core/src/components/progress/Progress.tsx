@@ -29,6 +29,11 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progress(
     children: _children,
     className,
     label,
+    segments,
+    max = 100,
+    remainingLabel,
+    remainingValueText,
+    valueText,
     role: _role,
     rootProps,
     tabIndex: _tabIndex,
@@ -48,10 +53,35 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progress(
   void _tabIndex;
 
   const labelId = useId();
-  const normalizedValue = normalizeValue(value);
-  const valueText = `${normalizedValue} %`;
+  const legendId = useId();
+  if (segments) {
+    const total = segments.reduce((sum, segment) => sum + segment.value, 0);
+    const tolerance = Number.EPSILON * Math.max(total, value) * segments.length;
+    if (
+      !Number.isFinite(max) ||
+      max <= 0 ||
+      !Number.isFinite(value) ||
+      value < 0 ||
+      value > max ||
+      !Number.isFinite(total) ||
+      segments.some((segment) => segment.value < 0) ||
+      Math.abs(total - value) > tolerance
+    ) {
+      throw new RangeError(
+        'Progress requires a positive maximum and nonnegative segments that sum to the value within range.',
+      );
+    }
+  }
+  const normalizedValue = segments ? value : normalizeValue(value);
+  const percentage = `${normalizeValue((normalizedValue / max) * 100)} %`;
   const { className: rootClassName, ...remainingRootProps } = rootProps ?? {};
-  const resolvedRootClassName = ['chayns-progress', rootClassName].filter(Boolean).join(' ');
+  const resolvedRootClassName = [
+    'chayns-progress',
+    segments && 'chayns-progress--segmented',
+    rootClassName,
+  ]
+    .filter(Boolean)
+    .join(' ');
   const resolvedProgressbarClassName = ['chayns-progress__bar', className]
     .filter(Boolean)
     .join(' ');
@@ -60,25 +90,66 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progress(
     <div {...remainingRootProps} className={resolvedRootClassName}>
       <div className="chayns-progress__label-row">
         <span id={labelId}>{label}</span>
-        <span aria-hidden="true">{valueText}</span>
+        {segments && (
+          <span className="chayns-progress__total" aria-hidden="true">
+            {valueText}
+          </span>
+        )}
+        <span aria-hidden="true">{percentage}</span>
       </div>
       <div
         {...progressbarProps}
         aria-labelledby={labelId}
-        aria-valuemax={100}
+        aria-describedby={
+          [progressbarProps['aria-describedby'], segments && legendId].filter(Boolean).join(' ') ||
+          undefined
+        }
+        aria-valuemax={max}
         aria-valuemin={0}
         aria-valuenow={normalizedValue}
-        aria-valuetext={valueText}
+        aria-valuetext={valueText ?? percentage}
         className={resolvedProgressbarClassName}
         ref={ref}
         role="progressbar"
       >
-        <div
-          aria-hidden="true"
-          className="chayns-progress__fill"
-          style={{ width: `${normalizedValue}%` }}
-        />
+        {segments ? (
+          segments.map(
+            (segment, index) =>
+              segment.value > 0 && (
+                <span
+                  key={index}
+                  aria-hidden="true"
+                  style={{
+                    width: `${(segment.value / max) * 100}%`,
+                    backgroundColor: segment.color,
+                  }}
+                />
+              ),
+          )
+        ) : (
+          <div
+            aria-hidden="true"
+            className="chayns-progress__fill"
+            style={{ width: `${normalizedValue}%` }}
+          />
+        )}
       </div>
+      {segments && (
+        <ul id={legendId} className="chayns-progress__legend">
+          {segments.map((segment, index) => (
+            <li key={index}>
+              <span aria-hidden="true" style={{ backgroundColor: segment.color }} />
+              <span>{segment.label}</span> <b>{segment.valueText}</b>
+            </li>
+          ))}
+          {remainingLabel != null && (
+            <li>
+              <span aria-hidden="true" />
+              <span>{remainingLabel}</span> <b>{remainingValueText}</b>
+            </li>
+          )}
+        </ul>
+      )}
     </div>
   );
 });

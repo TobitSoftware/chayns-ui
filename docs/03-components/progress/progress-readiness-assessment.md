@@ -31,3 +31,10 @@
 
 The Progress specification authorizes implementation within the documented
 contract.
+
+
+### PROG-007 · READY · 2026-12-22
+
+Progress unterstützt benannte Segmente, ein positives Maximum und eine optionale Restanzeige. Prozentzahl und Zeichen bleiben zusammen.
+
+[Bodywork reference](https://tappqa.tobit.com/Bodywork/Sidekick/#/settings/abo) checked on 2026-12-22 for package and usage states. See the component specification for token mapping. Storybook evidence: Consumption, NarrowPercentage. No unresolved design review for this scope.
