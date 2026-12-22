@@ -30,3 +30,7 @@ Checked #picker switches; 42 × 24 CSS-pixel track, k3 inset, white k18 knob, 18
 ### Administration · READY · 2026-12-16
 
 Exception for named table actions. hideLabel clips the content including optional description using the native checkbox hiding pattern. Keep required text, label association, focus and Space. Existing Bodywork mapping and reduced-motion rules remain in force. No new design review pending. Evidence: HiddenLabel.
+
+## Settings review · 2026-12-22
+
+[Bodywork mapping and confirmed decisions](../../02-design-system/settings-review.md). Multiline, Disabled and HiddenLabel cover --fs-body at weight 400 and native labels. Existing motion and reduced-motion behavior remain unchanged. No new public API approved.

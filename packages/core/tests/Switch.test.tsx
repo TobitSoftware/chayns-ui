@@ -61,3 +61,19 @@ describe('Switch', () => {
     expect(markup).toContain('Server setting');
   });
 });
+
+it('keeps the whole label clickable and preserves a hidden accessible name', async () => {
+  const user = userEvent.setup();
+  const { rerender } = render(<Switch description="Automatisch erstellen">Informationen</Switch>);
+  const input = screen.getByRole('checkbox', { name: /Informationen/ });
+  await user.click(screen.getByText('Automatisch erstellen'));
+  expect(input).toBeChecked();
+  rerender(
+    <Switch hideLabel disabled>
+      Aktiv für Modell A
+    </Switch>,
+  );
+  expect(screen.getByRole('checkbox', { name: 'Aktiv für Modell A' })).toBe(input);
+  await user.click(screen.getByText('Aktiv für Modell A'));
+  expect(input).toBeChecked();
+});

@@ -27,3 +27,7 @@ export const Disabled: Story = { args: { defaultChecked: true, disabled: true } 
 export const HiddenLabel: Story = {
   args: { children: 'Aktiv – GPT-5', hideLabel: true, description: null },
 };
+
+export const Multiline: Story = {
+  args: { children: 'Informationen automatisch erstellen', description: undefined },
+};

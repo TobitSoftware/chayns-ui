@@ -98,3 +98,7 @@ Runtime tests cover native prop forwarding, refs, controlled and uncontrolled se
 ## AI usage contract
 
 Place `RadioGroup.Radio` only within `RadioGroup`. Put fieldset attributes on RadioGroup and option-native attributes on Radio. Do not add arbitrary slots, custom menu semantics, local sizes or a nested visual-only component tree.
+
+## Settings review · 2026-12-22
+
+Preserve the existing --k12 group gap between the optional legend and options. Native fieldset layout excludes legend from grid gap. Apply the same spacing directly to the legend. No spacing is reserved without it.

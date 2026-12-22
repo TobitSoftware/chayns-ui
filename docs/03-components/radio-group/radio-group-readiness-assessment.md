@@ -25,3 +25,7 @@ RadioGroup is READY for only the linked contract.
 ## Bodywork review, 2026-12-03
 
 Checked #picker radios; k20 ring and k10 dot scale with density; border, scale and opacity use micro motion. The component stories listed in the specification are the runtime examples. The [December audit](../bodywork-audit-2026-12-03.md) distinguishes property comparisons from manual acceptance.
+
+## Settings review · 2026-12-22
+
+[Bodywork mapping and confirmed decisions](../../02-design-system/settings-review.md). ComboBox Settings covers external naming. The existing --k12 spacing below a visible legend was verified in Chrome. Existing motion and reduced-motion behavior remain unchanged. No new public API approved.
