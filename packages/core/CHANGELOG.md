@@ -1,5 +1,16 @@
 # @chayns-ui/core
 
+## 0.34.0
+
+### Minor Changes
+
+- 9e2ec40: Add responsive radio cards, segmented consumption with a text legend and wrapping static list rows with independent controls. Preserve composed option labels in single and multiple selections and keep percentage values together in narrow containers.
+- 183aeec: Add a static plus indicator with Accordion.add and Accordion.Head.add and opt into visible DataTable action headers with showActionLabel. Resume native Tab navigation from the ComboBox trigger. Keep multiple ComboBox selections open and focused. Restore regular closed Accordion and Switch labels, preserve Accordion action visibility in prefixed CSS and apply the existing RadioGroup gap below a legend.
+
+### Patch Changes
+
+- 89c4408: Keep the ActivityStatus label size stable when its letter reveal ends, fade back smoothly when an action returns quickly, and update a later text for the same action in place. ActivityStatus and ActivityDisclosure no longer throw for empty labels or empty and repeated IDs. They warn during development instead.
+
 ## 0.33.0
 
 ### Minor Changes

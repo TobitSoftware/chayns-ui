@@ -1,5 +1,16 @@
 # @chayns-ui/layout
 
+## 1.1.3
+
+### Patch Changes
+
+- 5398c50: Prevent global footer styles of the host page from overriding the text color, font size, margin and link styles of footers inside AppLayout.
+- 36289af: Hide a Tabs scroll button at the end of the list in browsers that round scroll positions to whole pixels, such as Safari. Before, the button stayed visible without any effect.
+- Updated dependencies [89c4408]
+- Updated dependencies [9e2ec40]
+- Updated dependencies [183aeec]
+  - @chayns-ui/core@0.34.0
+
 ## 1.1.2
 
 ### Patch Changes
