@@ -546,17 +546,30 @@ export const NavigationBadges: Story = {
         if (sampling) requestAnimationFrame(sampleBadges);
       };
       sampleBadges();
-      await userEvent.click(toggle);
-      const label = action.querySelector<HTMLElement>('.chayns-app-layout__label');
-      if (!label) throw new Error('Inbox label is missing.');
-      const fade = label.getAnimations().find((animation) => {
-        const effect = animation.effect;
-        return (
-          effect instanceof KeyframeEffect && effect.getKeyframes().some((key) => 'opacity' in key)
-        );
+      // Read the fade when it is created. A slow machine can finish it before the click resolves.
+      const fadeCreated = new Promise<EffectTiming>((resolve) => {
+        const handleRun = (event: TransitionEvent) => {
+          const label = event.target as HTMLElement;
+          if (
+            event.propertyName !== 'opacity' ||
+            !action.contains(label) ||
+            !label.matches('.chayns-app-layout__label')
+          )
+            return;
+          const fade = label
+            .getAnimations()
+            .find(
+              (animation) =>
+                animation instanceof CSSTransition && animation.transitionProperty === 'opacity',
+            );
+          if (!fade?.effect) return;
+          layout.removeEventListener('transitionrun', handleRun);
+          resolve(fade.effect.getTiming());
+        };
+        layout.addEventListener('transitionrun', handleRun);
       });
-      if (!fade?.effect) throw new Error('Navigation label fade is missing.');
-      const fadeTiming = fade.effect.getTiming();
+      await userEvent.click(toggle);
+      const fadeTiming = await fadeCreated;
       const micro = parseFloat(
         getComputedStyle(document.documentElement).getPropertyValue('--dur-micro'),
       );

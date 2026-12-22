@@ -79,8 +79,9 @@ export const AllKinds: Story = {
 export const SinglePerson: Story = {
   args: { ...shared, entries, kinds: ['person'], maxItems: 1, ownPersonId: 'p-1' },
 };
+let heldSearch: Promise<void> | undefined;
 const search: EntitySearch = async ({ query, kinds, signal }) => {
-  await new Promise((resolve) => setTimeout(resolve, 250));
+  await (heldSearch ?? new Promise((resolve) => setTimeout(resolve, 250)));
   signal.throwIfAborted();
   return entries.filter(
     (item) => kinds.includes(item.kind) && item.name.toLowerCase().includes(query.toLowerCase()),
@@ -91,10 +92,20 @@ export const Remote: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const input = canvas.getByRole('combobox');
-    await userEvent.type(input, 'Nord');
-    const loading = await canvas.findByText(labels.loading, {}, { timeout: 3000 });
-    await expect(loading.closest('[role="status"]')).toBeVisible();
-    await expect(input).toHaveFocus();
+    // Hold the response until the loading state is checked, however long that takes.
+    let releaseSearch: (() => void) | undefined;
+    heldSearch = new Promise((resolve) => {
+      releaseSearch = resolve;
+    });
+    try {
+      await userEvent.type(input, 'Nord');
+      const loading = await canvas.findByText(labels.loading, {}, { timeout: 3000 });
+      await expect(loading.closest('[role="status"]')).toBeVisible();
+      await expect(input).toHaveFocus();
+    } finally {
+      heldSearch = undefined;
+      releaseSearch?.();
+    }
     await within(document.body).findByRole(
       'option',
       { name: 'Studio Nord · Site' },

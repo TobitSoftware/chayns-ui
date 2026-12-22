@@ -345,10 +345,10 @@ export const ScrollableWithoutScrollbar: Story = {
         getComputedStyle(within(shell.parentElement!).getByRole('tabpanel')).borderTopLeftRadius,
       ).toBe('0px');
       list.scrollLeft = 5;
-      await waitFor(
-        async () =>
-          await expect(controls.getByRole('button', { name: 'Scroll left' })).toBeVisible(),
-      );
+      // The left button is still visible from the end position. Only the returning right
+      // button shows that the new position has been measured.
+      await controls.findByRole('button', { name: 'Scroll right' });
+      await expect(controls.getByRole('button', { name: 'Scroll left' })).toBeVisible();
       await userEvent.click(controls.getByRole('button', { name: 'Scroll left' }));
       await waitFor(
         async () =>

@@ -39,6 +39,36 @@ await new Promise((resolveReady, reject) => {
 });
 const origin = `http://127.0.0.1:${server.address().port}`;
 
+// Fetch each external font asset once and serve it from memory. Otherwise a single
+// network failure among thousands of requests fails the whole check.
+const externalAssets = new Map();
+async function fetchExternalAsset(url) {
+  for (let attempt = 1; ; attempt += 1) {
+    try {
+      const response = await fetch(url, { signal: AbortSignal.timeout(15_000) });
+      if (!response.ok) throw new Error(`${response.status} ${url}`);
+      return {
+        status: 200,
+        headers: {
+          'Access-Control-Allow-Origin': '*',
+          'Content-Type': response.headers.get('content-type') ?? 'application/octet-stream',
+        },
+        body: Buffer.from(await response.arrayBuffer()),
+      };
+    } catch (error) {
+      if (attempt === 4) throw error;
+      await new Promise((resolveWait) => setTimeout(resolveWait, attempt * 1000));
+    }
+  }
+}
+async function serveExternalAsset(route) {
+  const url = route.request().url();
+  if (!externalAssets.has(url)) externalAssets.set(url, fetchExternalAsset(url));
+  const asset = await externalAssets.get(url);
+  // The page can navigate away while the asset is loading.
+  await route.fulfill(asset).catch(() => undefined);
+}
+
 const compoundDocs = {
   'core-accordion': {
     AccordionGroup: ['openId', 'defaultOpenId', 'onOpenChange'],
@@ -96,6 +126,7 @@ try {
   ]) {
     const browser = await engine.launch();
     const context = await browser.newContext();
+    await context.route('https://api.chayns-static.space/**', serveExternalAsset);
     try {
       const page = await context.newPage();
       const errors = [];
@@ -115,6 +146,9 @@ try {
           errors.push(`${response.status()} ${response.url()}`);
       });
       for (const story of stories) {
+        // Leave the previous story first. WebKit reports its cancelled requests as page
+        // errors, which must not count for the next story.
+        await page.goto('about:blank');
         errors.length = 0;
         storyRequests = new WeakSet();
         await page.goto(`${origin}/iframe.html?id=${encodeURIComponent(story.id)}&viewMode=story`, {

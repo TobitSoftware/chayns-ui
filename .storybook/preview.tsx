@@ -2,6 +2,7 @@ import { useEffect, type ReactNode } from 'react';
 import type { Preview } from '@storybook/react-vite';
 
 import { resolveThemeColors } from '../packages/tokens/src';
+import { loadFonts } from './fonts';
 import '../packages/tokens/dist/baseline.css';
 import '../packages/tokens/dist/patch.css';
 import '../packages/core/src/styles.css';
@@ -132,6 +133,7 @@ const preview: Preview = {
     density: 'm',
     accessibilityMode: 'standard',
   },
+  loaders: [loadFonts],
   decorators: [
     (Story, context) => {
       const colorMode = String(context.globals.colorMode ?? 'light');

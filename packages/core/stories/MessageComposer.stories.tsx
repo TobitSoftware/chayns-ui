@@ -3,7 +3,7 @@ import VoiceMessageComposer from './examples/VoiceMessageComposer.js';
 import { installCaptureMocks, StoryRecognition, storyTrack } from './mocks/native-capture.js';
 import { composerLabels } from './examples/ComposerLabels.js';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, fn, userEvent, within, waitFor } from 'storybook/test';
+import { expect, spyOn, fn, userEvent, within, waitFor } from 'storybook/test';
 import usage from '../../../docs/03-components/message-composer/message-composer-usage.md?raw';
 import MessageComposer from '../src/components/message-composer/MessageComposer.js';
 import ControlledMessageComposer from './examples/ControlledMessageComposer.js';
@@ -422,6 +422,8 @@ export const ReversibleExpansion: Story = {
     const editor = canvas.getByRole('textbox');
     const root = editor.closest<HTMLElement>('.chayns-message-composer')!;
     const add = canvas.getByRole('button', { name: 'Hinzufügen' });
+    // Count started animations. Whether one is still running depends on the machine speed.
+    const animate = spyOn(add, 'animate');
     await userEvent.click(editor);
     await userEvent.type(editor, 'Erste Zeile');
     await userEvent.keyboard('{Shift>}{Enter}{/Shift}');
@@ -436,14 +438,12 @@ export const ReversibleExpansion: Story = {
             .some((keyframe) => 'height' in keyframe),
         ),
     ).toBe(false);
-    await expect(add.getAnimations().some((animation) => animation.playState === 'running')).toBe(
-      true,
-    );
+    await waitFor(() => expect(animate).toHaveBeenCalled());
+    animate.mockClear();
     await userEvent.keyboard('{Backspace}');
     await waitFor(() => expect(root).not.toHaveClass('chayns-message-composer--expanded'));
-    await expect(add.getAnimations().some((animation) => animation.playState === 'running')).toBe(
-      true,
-    );
+    await waitFor(() => expect(animate).toHaveBeenCalled());
+    animate.mockRestore();
     await expect(canvas.getByRole('textbox')).toBe(editor);
     await expect(editor).toHaveFocus();
     await expect(editor.textContent).toBe('Erste Zeile');

@@ -251,9 +251,10 @@ export const Addressing: Story = {
     await userEvent.click(popup.getByRole('option', { name: /Thomas Dahm/ }));
     await expect(canvas.getByRole('button', { name: 'Thomas Dahm entfernen' })).toBeVisible();
     const messengerIcon = canvas.getByRole('img', { name: 'Messenger' });
-    await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
-    await expect(getComputedStyle(messengerIcon).color).toBe(
-      getComputedStyle(messengerIcon.closest('.chayns-search-box__item')!).color,
+    await waitFor(() =>
+      expect(getComputedStyle(messengerIcon).color).toBe(
+        getComputedStyle(messengerIcon.closest('.chayns-search-box__item')!).color,
+      ),
     );
     await userEvent.click(ccToggle);
     await expect(canvas.queryByRole('combobox', { name: 'Cc' })).not.toBeInTheDocument();

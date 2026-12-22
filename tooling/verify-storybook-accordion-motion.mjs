@@ -72,7 +72,7 @@ export async function verifyAccordionMotion(context, origin, browserName) {
           };
 
           async function until(predicate) {
-            const deadline = performance.now() + 2000;
+            const deadline = performance.now() + 10_000;
             while (!predicate()) {
               if ((await frame()) > deadline)
                 throw new Error(`${scenario}: geometry did not settle`);
@@ -100,13 +100,27 @@ export async function verifyAccordionMotion(context, origin, browserName) {
           const overlaps = ['opening', 'nested', 'reverse'].includes(scenario);
           let triggered = !overlaps;
           let action = 1;
-          const deadline = performance.now() + 2000;
+          const deadline = performance.now() + 10_000;
+          const sought = new Set();
           let stable = 0;
           while (stable < 3) {
             const current = sample(await frame());
             const previous = frames.at(-1);
             frames.push(current);
-            if (!triggered && current.first >= current.intrinsic / 3 && current.first > 0) {
+            // A slow machine can skip every intermediate frame. Seek each transition to about a
+            // third of its height and read it synchronously, so it is always part of the samples.
+            const panel = active(first);
+            if (panel && !sought.has(panel) && scenario !== 'switch') {
+              sought.add(panel);
+              const animations = [panel, active(chevron)].filter(Boolean);
+              const progress = () => panel.effect.getComputedTiming().progress;
+              for (let step = 1; step < 20 && progress() < 1 / 3; step += 1)
+                for (const animation of animations)
+                  animation.currentTime = (duration(animation) * step) / 20;
+              frames.push(sample(current.time));
+            }
+            const latest = frames.at(-1);
+            if (!triggered && latest.first >= latest.intrinsic / 3 && latest.first > 0) {
               if (scenario === 'opening') element('load').click();
               if (scenario === 'nested') element('nested-header').click();
               if (scenario === 'reverse') header.click();
@@ -181,11 +195,12 @@ export async function verifyAccordionMotion(context, origin, browserName) {
             growth.some(({ progress }) => progress > 0 && progress < 1),
             `${label}: no intermediate animation progress in ${growth.length} frames`,
           );
-          const duration = timeline.at(-1)[0];
+          let animated = false;
           for (const current of growth) {
             const elapsed = current.time - before.time;
             // Idle frames may precede the resize or follow the completed animation.
-            const progress = current.progress ?? (elapsed >= duration ? 1 : 0);
+            const progress = current.progress ?? (animated ? 1 : 0);
+            animated ||= current.progress !== undefined;
             const expected = before.first + total * progress;
             assert.ok(
               Math.abs(current.first - expected) <= 1,
