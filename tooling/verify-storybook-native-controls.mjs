@@ -1,3 +1,4 @@
+import { verifyProfileImage } from './verify-storybook-profile-image.mjs';
 import { verifyResponsiveCore } from './verify-storybook-responsive-core.mjs';
 import {
   verifyAccordionActions,
@@ -33,6 +34,7 @@ export async function verifyNativeControls(page, origin) {
   }
 
   await verifyActivityChevrons(page, story);
+  await verifyProfileImage(page, story);
   await story('core-combobox--empty-selection');
   const provider = page.getByRole('button', { name: 'Anbietertyp' });
   await provider.waitFor();
