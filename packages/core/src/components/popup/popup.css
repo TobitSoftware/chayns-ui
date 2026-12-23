@@ -6,8 +6,8 @@
     box-sizing: border-box;
     overflow: auto;
     z-index: var(--z-popover);
-    min-inline-size: 14rem;
-    padding: var(--sp-2);
+    min-inline-size: 200px;
+    padding: var(--k6);
     border: 1px solid var(--disabled-border);
     border-radius: 12px;
     background: var(--surface);
@@ -18,16 +18,23 @@
     display: flex;
     inline-size: 100%;
     align-items: center;
-    gap: var(--sp-2);
-    min-block-size: var(--ctrl-h);
-    padding: var(--sp-2) var(--sp-4);
+    gap: var(--k12);
+    min-block-size: 24px;
+    padding: var(--k9) var(--k12);
     border: 0;
     border-radius: 8px;
     background: transparent;
     color: var(--text);
     font: inherit;
+    font-size: var(--fs-body);
     text-align: start;
     cursor: pointer;
+  }
+
+  .chayns-popup-list__item > .chayns-icon:first-child {
+    inline-size: 16px;
+    flex: none;
+    text-align: center;
   }
 
   .chayns-popup-list__item:hover,
@@ -91,7 +98,7 @@
     min-inline-size: 0;
     max-block-size: 100dvh;
     overflow: auto;
-    padding: var(--sp-2);
+    padding: var(--k6);
     border: 1px solid var(--disabled-border);
     border-radius: 12px;
     background: var(--surface);

@@ -103,3 +103,12 @@ Die Freigabe erweitert POPUP-012 ausschließlich auf ContextMenu mit seinem
 bestehenden B8-Vertrag. Geometrie, Tokens und Fallbacks bleiben unverändert.
 Abnahme über ContextMenu ScopedContent und die bestehenden Popup-Tests.
 POPUP-013 bleibt OPEN.
+
+## POPUP-016 · READY · 2026-12-23
+
+Nutzerauftrag zum Abgleich der Popup- und Menüabstände mit Bodywork.
+Geprüft wurde die `tobit-ds.css` des Sidekick-Prototyps, Werte und
+Token-Zuordnung stehen in der Specification. Abnahme über Core/Popup
+ActionList und ResponsiveAccount, Core/SplitButton Primary und
+Core/ContextMenu SecondaryActions. Keine neue API, Farbe oder Bewegung und
+keine offene Designfrage in diesem Umfang.

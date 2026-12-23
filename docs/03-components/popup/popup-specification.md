@@ -17,7 +17,7 @@
   "sourceReferences": [
     "https://tappqa.tobit.com/Bodywork/Designsystem/"
   ],
-  "checkedOn": "2026-12-15",
+  "checkedOn": "2026-12-23",
   "stories": [
     "Core/Popup:ActionList",
     "Core/Popup:KeyboardNavigation",
@@ -161,3 +161,27 @@ ContextMenu verwendet intern die Portal- und Positionslogik aus POPUP-012
 mit bedingtem Top Layer. Die Fokusübergabe erfolgt nach der Messung.
 Menürolle und Menübedienung bleiben erhalten. Die öffentliche Popup-API,
 PopupList und sonstige Aufrufer bleiben unverändert.
+
+## Bodywork-Abstände · POPUP-016 · 2026-12-23
+
+Referenz sind `.menu`, `.menu--fixed`, `.menu-item`, `.menu-icon` und
+`.popover-body` aus der `tobit-ds.css`, die der Sidekick-Prototyp unter
+https://tappqa.tobit.com/Bodywork/Sidekick/ds/tobit-ds.css ausliefert. Die
+Designsystem-Seite selbst antwortete am Prüftag mit HTTP 404.
+
+| Maß | Wert |
+| --- | --- |
+| Innenabstand der Fläche, auch im schwebenden Submenu | `--k6` |
+| Mindestbreite der Fläche | 200px |
+| Innenabstand der Zeile | `--k9` / `--k12` |
+| Abstand zwischen Icon und Text | `--k12` |
+| Icon-Spalte | 16px |
+| Schriftgröße der Zeile | `--fs-body` |
+
+Eine einzeilige Zeile misst damit bei Density M 34px statt 42px. Die
+Mindesthöhe von 24px sichert die Zielgröße nach WCAG 2.2 AA. Diese Maße
+ersetzen `--ctrl-h`, `--sp-2` und `--sp-4` aus POPUP-010/011. Sie gelten auch
+für SplitButton und das Kontextmenü der Tabs, die PopupList verwenden.
+ContextMenu erhält dadurch seinen spezifizierten `--k6`-Innenabstand, den
+zuvor die Popup-Basis überschrieb. Triggerabstand, Radien, Farben, Bewegung
+und Bedienung bleiben unverändert.

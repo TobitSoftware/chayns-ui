@@ -16,7 +16,7 @@
 .account-example__usage {
   display: grid;
   gap: var(--sp-3);
-  padding: var(--sp-2) var(--sp-4);
+  padding: var(--k9) var(--k12);
 }
 .account-example__usage > div:first-child {
   display: flex;
