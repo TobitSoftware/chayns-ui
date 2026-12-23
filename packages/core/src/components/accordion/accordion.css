@@ -127,6 +127,14 @@
     flex-direction: column;
   }
 
+  .chayns-accordion--list
+    > :is(.chayns-accordion__header, .chayns-accordion__search-header)
+    .chayns-accordion__head-content {
+    min-block-size: var(--k38);
+    justify-content: center;
+    line-height: 1.4;
+  }
+
   .chayns-accordion__subtitle {
     overflow: hidden;
     color: var(--text-3);

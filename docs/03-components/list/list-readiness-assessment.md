@@ -105,3 +105,10 @@ List.Item erhält appearance responsive für statische Einträge. Bis 320 px Zei
 Core/List NarrowTitles. Responsive only. Keep k16 margins and k12 spacing. At up to 320px allow Leading its own line when text needs room. Prefer language-based hyphenation, anywhere as final fallback including amounts. Test 255px rows, zoom and localized content.
 
 User-confirmed extension to the existing Bodywork mapping. DesignSystem returned HTTP 404. No pending design review, new motion or change to other native prop/ref contracts.
+
+## LIST-023 · READY
+
+Der Nutzerauftrag definiert Dicke und Farbe der Trennlinie zwischen
+List.Items. Das CSS nutzt den vorhandenen Theme-Token. Die Linie berührt
+weder Semantik noch Fokus, Aktionen oder Zeilenmaße. Die Story
+Core/List Default zeigt die Linie zwischen zwei Einträgen.

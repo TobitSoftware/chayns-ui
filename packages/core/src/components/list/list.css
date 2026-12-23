@@ -18,6 +18,15 @@
     border-radius: 12px;
   }
 
+  .chayns-list > .chayns-list-item:not([hidden]) ~ .chayns-list-item:not([hidden])::before {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    border-block-start: 1px solid var(--border-soft);
+    pointer-events: none;
+    content: '';
+  }
+
   .chayns-list-item--active {
     --chayns-list-active-text: var(--text);
 

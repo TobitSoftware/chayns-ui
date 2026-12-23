@@ -254,3 +254,11 @@ Use ListItemAppearances.Responsive with existing Leading, Body, Title, Descripti
 Core/List NarrowTitles. Responsive only. Keep k16 margins and k12 spacing. At up to 320px allow Leading its own line when text needs room. Prefer language-based hyphenation, anywhere as final fallback including amounts. Test 255px rows, zoom and localized content.
 
 User-confirmed extension to the existing Bodywork mapping. DesignSystem returned HTTP 404. No pending design review, new motion or change to other native prop/ref contracts.
+
+## LIST-023 · Trennlinien
+
+Zwischen den direkten, nicht per `hidden` ausgeblendeten Einträgen einer
+List verläuft eine Linie über die volle Zeilenbreite mit
+`1px solid var(--border-soft)`. Jeder Eintrag nach dem ersten zeichnet
+die Linie an seiner Block-Start-Kante. Die Linie ist dekorativ und belegt
+keinen Platz. Sie gilt für alle Darstellungen und folgt dem Theme.

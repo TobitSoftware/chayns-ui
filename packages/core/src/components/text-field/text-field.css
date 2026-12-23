@@ -6,7 +6,7 @@
     min-inline-size: 0;
     align-items: center;
     gap: var(--k8);
-    padding: var(--k6) var(--k12);
+    padding-inline: var(--k12);
     border: 1.5px solid var(--input-border);
     border-radius: 999px;
     background: var(--surface);
@@ -27,9 +27,10 @@
     background: transparent;
     color: var(--text);
     font: inherit;
+    line-height: calc(var(--fs-body) * 1.2);
     outline: none;
-    min-block-size: max(24px, var(--k24));
-    padding: 0;
+    padding-block: var(--input-pt, var(--input-py)) var(--input-pb, var(--input-py));
+    padding-inline: 0;
   }
 
   .chayns-text-field__search input::-webkit-search-cancel-button {
