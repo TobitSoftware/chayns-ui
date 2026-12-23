@@ -1,4 +1,4 @@
-import { Icon } from '@chayns-ui/core';
+import { ComboBox, Icon } from '@chayns-ui/core';
 import { EditorContent, useEditor } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
 import Highlight from '@tiptap/extension-highlight';
@@ -16,7 +16,6 @@ import {
   useRef,
   useState,
   type ChangeEvent,
-  type ReactNode,
 } from 'react';
 import InsertMenu from './InsertMenu.js';
 import {
@@ -190,8 +189,8 @@ interface ToolbarSelectProps {
   value: string;
   disabled: boolean;
   onChange: (value: string) => void;
-  children: ReactNode;
-  className?: string;
+  options: readonly { value: string; label: string }[];
+  className: string;
 }
 
 function ToolbarSelect({
@@ -199,25 +198,31 @@ function ToolbarSelect({
   value,
   disabled,
   onChange,
-  children,
+  options,
   className,
 }: ToolbarSelectProps) {
   return (
-    <span
-      className={['chayns-html-email-editor__select', className].filter(Boolean).join(' ')}
-      data-disabled={disabled || undefined}
+    <ComboBox
+      aria-label={label}
+      className={`chayns-html-email-editor__select ${className}`}
+      disabled={disabled}
+      onValueChange={(next) => {
+        // Picking the shown value again must not turn a default into explicit formatting.
+        if (next !== value) onChange(next);
+      }}
+      title={label}
+      value={value}
     >
-      <select
-        aria-label={label}
-        disabled={disabled}
-        onChange={(event) => onChange(event.currentTarget.value)}
-        title={label}
-        value={value}
-      >
-        {children}
-      </select>
-      <Icon icon="fa-chevron-down" active={false} className="chayns-html-email-editor__chevron" />
-    </span>
+      {options.map((option) => (
+        <ComboBox.Option
+          className="chayns-html-email-editor__select-option"
+          key={option.value}
+          value={option.value}
+        >
+          {option.label}
+        </ComboBox.Option>
+      ))}
+    </ComboBox>
   );
 }
 
@@ -457,13 +462,8 @@ const HtmlEmailEditor = forwardRef<HtmlEmailEditorRef, HtmlEmailEditorProps>(
             value={fontFamily}
             disabled={actionsDisabled}
             onChange={(next) => chain().setFontFamily(next).run()}
-          >
-            {fontFamilyOptions.map((family) => (
-              <option key={family} value={family}>
-                {family}
-              </option>
-            ))}
-          </ToolbarSelect>
+            options={fontFamilyOptions.map((family) => ({ value: family, label: family }))}
+          />
           <ToolbarSelect
             className="chayns-html-email-editor__select--format"
             label={labels.blockFormat}
@@ -476,12 +476,13 @@ const HtmlEmailEditor = forwardRef<HtmlEmailEditorRef, HtmlEmailEditorProps>(
                   .setHeading({ level: Number(next.slice(1)) as 1 | 2 | 3 })
                   .run();
             }}
-          >
-            <option value="paragraph">{labels.paragraph}</option>
-            <option value="h1">{labels.heading1}</option>
-            <option value="h2">{labels.heading2}</option>
-            <option value="h3">{labels.heading3}</option>
-          </ToolbarSelect>
+            options={[
+              { value: 'paragraph', label: labels.paragraph },
+              { value: 'h1', label: labels.heading1 },
+              { value: 'h2', label: labels.heading2 },
+              { value: 'h3', label: labels.heading3 },
+            ]}
+          />
           {marks.map((mark) => (
             <ToolbarButton
               key={mark.name}
@@ -498,14 +499,11 @@ const HtmlEmailEditor = forwardRef<HtmlEmailEditorRef, HtmlEmailEditorProps>(
             value={String(fontSize)}
             disabled={actionsDisabled}
             onChange={(next) => chain().setFontSize(`${next}${fontSizeUnit}`).run()}
-          >
-            {fontSizeOptions.map((size) => (
-              <option key={size} value={size}>
-                {size}
-                {fontSizeUnit}
-              </option>
-            ))}
-          </ToolbarSelect>
+            options={fontSizeOptions.map((size) => ({
+              value: String(size),
+              label: `${size}${fontSizeUnit}`,
+            }))}
+          />
           <ColorButton
             icon="fa-font"
             label={labels.textColor}

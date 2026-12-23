@@ -11,8 +11,8 @@
 - Specification Status: IMPLEMENTED (manual accessibility and visual review pending)
 - Owner / Responsible Area: chayns UI Business
 - Design Reference: toolbar reference image supplied by the user on 2026-12-14; Bodywork has no mail editor (see Bodywork audit 2026-12-03)
-- Relevant Decision IDs: HTMLMAIL-001–013, MARKDOWN-001 (link popup)
-- Foundation Dependencies: React, Tiptap 3.33.0 (HTMLMAIL-006), Core Icon/Popup/TextField/Button, context-menu CSS
+- Relevant Decision IDs: HTMLMAIL-001–014, MARKDOWN-001 (link popup)
+- Foundation Dependencies: React, Tiptap 3.33.0 (HTMLMAIL-006), Core Icon/ComboBox/Popup/TextField/Button, context-menu CSS
 - Related Components: MarkdownEditor
 - Last Reviewed: 2026-12-23
 - Consumer Guide: [html-email-editor-usage.md](./html-email-editor-usage.md)
@@ -48,7 +48,7 @@ The toolbar wraps onto further lines. The editor has no user resize handle; the 
 ## Semantic Contract
 
 - Content: ProseMirror contenteditable with `role="textbox"`, `aria-multiline="true"`, accessible name from `aria-label`/`aria-labelledby` (required, throws otherwise) and `aria-placeholder` when a placeholder is set.
-- Toolbar: `role="toolbar"` with localized name. All actions are native buttons with localized `aria-label` and `title`; toggles expose `aria-pressed`. Selects are native `<select>` elements with localized names.
+- Toolbar: `role="toolbar"` with localized name. All actions are native buttons with localized `aria-label` and `title`; toggles expose `aria-pressed`. Font family, block format and font size use the Core ComboBox (button trigger with portalled listbox) with localized names (HTMLMAIL-014).
 - Color controls are buttons opening a native `<input type="color">` that is hidden from the accessibility tree.
 - Insert menu: Core Popup trigger with `aria-haspopup="menu"`; content is `role="menu"` with `menuitem` buttons (context-menu styling and keyboard pattern). Link entry switches the same popup to the MARKDOWN-001 link form.
 
@@ -106,7 +106,7 @@ Consumer owns `value` and `backgroundColor`. Tiptap owns selection and history. 
 
 ## Design Tokens
 
-Frame `--border-soft`; toolbar `--surface-2`; separators `--border`; button hover `--hover`; pressed/expanded `--surface-alt`; select border `--input-border`, background `--surface`; icon color `--text-2`; placeholder inherits the canvas text color at 0.6 opacity (MarkdownEditor precedent); focus ring `--focus-ring-rgb`; spacing `--sp-1`–`--sp-4`. Buttons are 32px circles (pill radius 999px); selects use the documented MD radius (10px). The content canvas is white with black text because it previews the email, not the app theme. Editable regions use a 1px dashed `--accent` border with 6px (SM) radius.
+Frame `--border-soft`; toolbar `--surface-2`; separators `--border`; button hover `--hover`; pressed/expanded `--surface-alt`; select colors, border, radius, focus ring and popup come from the Core ComboBox; icon color `--text-2`; placeholder inherits the canvas text color at 0.6 opacity (MarkdownEditor precedent); focus ring `--focus-ring-rgb`; spacing `--sp-1`–`--sp-4`. Buttons are 32px circles (pill radius 999px); ComboBox triggers are reduced to the same 32px height with `--sp-3` inline padding and `--fs-body` text (HTMLMAIL-014). The content canvas is white with black text because it previews the email, not the app theme. Editable regions use a 1px dashed `--accent` border with 6px (SM) radius.
 
 ## Density Contract
 
@@ -126,19 +126,19 @@ Page styles must not replace the email font (HTMLMAIL-013). Paragraphs, lists, q
 
 ## Accessibility Contract
 
-Required accessible name, localized labels for every control, native buttons/selects, `aria-pressed` for toggles, visible focus ring, normal Tab order (no roving tabindex), menu keyboard pattern (Arrow keys, Home, End, Escape). Locked template content remains readable and navigable with the caret; only edits are rejected.
+Required accessible name, localized labels for every control, native buttons, Core ComboBox semantics for selects, `aria-pressed` for toggles, visible focus ring, normal Tab order (no roving tabindex), menu keyboard pattern (Arrow keys, Home, End, Escape). Locked template content remains readable and navigable with the caret; only edits are rejected.
 
 ## Keyboard Contract
 
-Native contenteditable behavior plus Tiptap defaults (Ctrl/Cmd+B/I/U, Ctrl/Cmd+Z/Y, Tab moves between table cells and adds a row at the end). With `restrictToEditableRegions`, Ctrl/Cmd+A inside a region selects only that region's content (HTMLMAIL-011). Insert menu: focus moves to the first item; ArrowUp/ArrowDown/Home/End move; Escape closes. Link form per MARKDOWN-001.
+Native contenteditable behavior plus Tiptap defaults (Ctrl/Cmd+B/I/U, Ctrl/Cmd+Z/Y, Tab moves between table cells and adds a row at the end). With `restrictToEditableRegions`, Ctrl/Cmd+A inside a region selects only that region's content (HTMLMAIL-011). Selects follow the Core ComboBox keyboard contract. Insert menu: focus moves to the first item; ArrowUp/ArrowDown/Home/End move; Escape closes. Link form per MARKDOWN-001.
 
 ## Focus Contract
 
-Toolbar buttons keep editor focus (mousedown prevented). Selects and color pickers restore editor focus when applying. `ref.focus()` focuses the editor.
+Toolbar buttons keep editor focus (mousedown prevented). Selects and color pickers restore editor focus when applying. Closing a select without a change, including picking the shown value again, returns focus to its trigger and leaves the document unchanged. `ref.focus()` focuses the editor.
 
 ## Motion Contract
 
-No component motion.
+No own motion. Selects use the Core ComboBox motion including its reduced-motion handling.
 
 ## Internationalization and Content Contract
 
@@ -146,7 +146,7 @@ All texts come through `labels`; German defaults exist for parity with MarkdownE
 
 ## Responsive and Layout Behavior
 
-Toolbar wraps; content scrolls inside the consumer-set height. No user resizing.
+Toolbar wraps; content scrolls inside the consumer-set height. Select triggers have fixed widths and truncate long values; their popup grows to its longest option so that labels stay on one line. No user resizing.
 
 ## Container Interaction
 
@@ -177,7 +177,7 @@ The editor rerenders the toolbar on transactions. Changing `restrictToEditableRe
 
 ## Dependencies
 
-HTMLMAIL-006 packages plus existing Tiptap packages; Core Icon, Popup, TextField, Button and context-menu CSS.
+HTMLMAIL-006 packages plus existing Tiptap packages; Core Icon, ComboBox, Popup, TextField, Button and context-menu CSS.
 
 ## Non-Goals
 
@@ -203,7 +203,7 @@ Unit tests cover accessible name requirement, roles/names, optional actions, con
 
 ## Visual Verification Contract
 
-Compare the Default story with the reference image: toolbar order, pill selects with chevrons, circular icon buttons, pressed fill on active alignment, separators, wrapping into a second row at narrow widths.
+Compare the Default story with the reference image: toolbar order, ComboBox selects with chevrons at button height, circular icon buttons, pressed fill on active alignment, separators, wrapping into a second row at narrow widths.
 
 ## AI Usage Contract
 
@@ -225,7 +225,7 @@ Do not assume built-in uploads, emoji picker, sending or a themed email canvas.
 
 ### Related decisions
 
-HTMLMAIL-001–013, MARKDOWN-001.
+HTMLMAIL-001–014, MARKDOWN-001.
 
 ## Open Decisions
 

@@ -1,4 +1,5 @@
 @import url('@chayns-ui/core/icon.css');
+@import url('@chayns-ui/core/combo-box.css');
 @import url('@chayns-ui/core/context-menu.css');
 
 .chayns-html-email-editor {
@@ -81,45 +82,36 @@
   pointer-events: none;
 }
 
+/* Core ComboBox trigger, reduced to the height of the toolbar buttons. */
 .chayns-html-email-editor__select {
-  position: relative;
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  border-radius: 10px;
-}
-
-.chayns-html-email-editor__select select {
   block-size: 32px;
-  box-sizing: border-box;
-  padding-block: 0;
-  padding-inline: var(--sp-3) calc(var(--sp-3) + 1em);
-  border: 1px solid var(--input-border);
-  border-radius: 10px;
-  background: var(--surface);
-  color: var(--text);
-  font: inherit;
+  min-block-size: 32px;
+  gap: var(--sp-1);
+  padding: 0 var(--sp-3);
   font-size: var(--fs-body);
-  cursor: pointer;
-  appearance: none;
 }
 
-.chayns-html-email-editor__select .chayns-html-email-editor__chevron {
-  position: absolute;
-  inset-inline-end: var(--sp-3);
-}
-
-.chayns-html-email-editor__select--font select {
+.chayns-html-email-editor__select--font {
   inline-size: 126px;
 }
 
-.chayns-html-email-editor__select--format select {
+.chayns-html-email-editor__select--format {
   inline-size: 136px;
 }
 
 /* Fits converted sizes such as "11.25pt" in every density. */
-.chayns-html-email-editor__select--size select {
+.chayns-html-email-editor__select--size {
   inline-size: calc(8ch + 2 * var(--sp-3) + 1em);
+}
+
+/* The list may be wider than its narrow trigger so that option labels stay on one line. */
+.chayns-combo-box__popup:has(> .chayns-html-email-editor__select-option) {
+  min-inline-size: max-content;
+}
+
+.chayns-html-email-editor__select-option {
+  gap: var(--sp-2);
+  white-space: nowrap;
 }
 
 .chayns-html-email-editor__separator {
@@ -227,14 +219,9 @@
   gap: var(--sp-2);
 }
 
-.chayns-html-email-editor__button:focus-visible,
-.chayns-html-email-editor__select:focus-within {
+.chayns-html-email-editor__button:focus-visible {
   outline: 2px solid rgb(var(--focus-ring-rgb));
   outline-offset: 1px;
-}
-
-.chayns-html-email-editor__select select:focus-visible {
-  outline: none;
 }
 
 .chayns-html-email-editor__button:not(:disabled):hover {
@@ -246,7 +233,6 @@
   background: var(--surface-alt);
 }
 
-.chayns-html-email-editor__select select:disabled {
-  cursor: not-allowed;
+.chayns-html-email-editor__select:disabled {
   opacity: 0.5;
 }

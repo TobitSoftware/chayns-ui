@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { pressTab } from './press-tab.mjs';
 
 export async function verifyAccordionActions(page, origin) {
   const url = `${origin}/iframe.html?id=core-accordion--header-actions&viewMode=story`;
@@ -52,7 +53,7 @@ export async function verifyAccordionActions(page, origin) {
   await header.click();
   await page.mouse.move(0, 0);
   await header.focus();
-  await page.keyboard.press('Tab');
+  await pressTab(page);
   assert.ok(await menu.evaluate((node) => node.matches(':focus')));
   await menu.press('Enter');
   await page.getByRole('menuitem', { name: 'Nach unten' }).waitFor();
@@ -60,7 +61,7 @@ export async function verifyAccordionActions(page, origin) {
   assert.equal(await opacity(), '1');
   await page.keyboard.press('Escape');
   await page.waitForFunction((node) => node.matches(':focus'), await menu.elementHandle());
-  await page.keyboard.press('Tab');
+  await pressTab(page);
   assert.ok(await grip.evaluate((node) => node.matches(':focus')));
   await grip.press('ArrowDown');
   await page.waitForFunction((node) => node.matches(':focus'), await grip.elementHandle());

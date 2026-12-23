@@ -4,6 +4,7 @@ import {
   verifyNestedReorder,
 } from './verify-storybook-accordion-actions.mjs';
 import assert from 'node:assert/strict';
+import { pressTab } from './press-tab.mjs';
 import { verifySegmentedControl } from './verify-storybook-segmented-control.mjs';
 
 export async function verifyNativeControls(page, origin) {
@@ -52,14 +53,14 @@ export async function verifyNativeControls(page, origin) {
   // Synthetic Tab resolves its target before keydown. Exercise native portal traversal.
   await story('core-combobox--tab-order');
   const category = page.getByRole('button', { name: 'Kategorie' });
-  for (const [key, name] of [
-    ['Tab', 'Weiter'],
-    ['Shift+Tab', 'Zurück'],
+  for (const [shift, name] of [
+    [false, 'Weiter'],
+    [true, 'Zurück'],
   ]) {
     await category.press('Enter');
     await page.getByRole('option', { name: 'Design' }).waitFor();
     await page.keyboard.press('Space');
-    await page.keyboard.press(key);
+    await pressTab(page, { shift });
     assert.equal(await category.getAttribute('aria-expanded'), 'false');
     assert.ok(await page.getByRole('button', { name }).evaluate((node) => node.matches(':focus')));
   }
@@ -230,7 +231,7 @@ export async function verifyNativeControls(page, origin) {
   await story('core-splitbutton--ghost-without-elevation');
   await ghostButtons.first().waitFor();
   for (const button of await ghostButtons.all()) {
-    await page.keyboard.press('Tab');
+    await pressTab(page);
     assert.equal(await button.evaluate((node) => node.matches(':focus-visible')), true);
     await button.hover();
     await button.evaluate((node) =>
@@ -407,7 +408,7 @@ async function verifyImageCropLoading(page, story) {
     });
     assert.ok(Math.abs(gap.gap - gap.spacing) <= 1, 'ImageCrop uses a single layout gap.');
     await page.getByRole('button', { name: 'Bild auswählen' }).focus();
-    await page.keyboard.press('Tab');
+    await pressTab(page);
     assert.equal(await crop.evaluate((node) => node === node.ownerDocument.activeElement), true);
   } finally {
     releaseImage();

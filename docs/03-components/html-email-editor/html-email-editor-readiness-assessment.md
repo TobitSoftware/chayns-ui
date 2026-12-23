@@ -9,16 +9,18 @@
 - Component Name: HtmlEmailEditor
 - Component Category: Business
 - Component Specification: [html-email-editor-specification.md](./html-email-editor-specification.md)
-- Relevant Decision IDs: HTMLMAIL-001–013, MARKDOWN-001
+- Relevant Decision IDs: HTMLMAIL-001–014, MARKDOWN-001
 - Review Context: user-supplied toolbar reference image and user decisions on 2026-12-14. Bodywork has no mail editor reference (Bodywork audit 2026-12-03).
 - Gate Date: 2026-12-14
-- Gate Result: READY for the documented scope (HTMLMAIL-001–013 confirmed)
+- Gate Result: READY for the documented scope (HTMLMAIL-001–014 confirmed)
 
 ## Gate Checks
 
 API, toolbar order, callbacks, fonts, sizes, color picker, dependencies, email output and sanitizing are confirmed by HTMLMAIL-001–007. Editable regions are confirmed in scope by HTMLMAIL-008 and are authored in HTML only.
 
 Font size unit and protection against page styles are confirmed by HTMLMAIL-012 and HTMLMAIL-013 (user request, 2026-12-23). Bodywork has no mail editor reference, so no Bodywork state, token or geometry applies. The font size select is wider so that values such as `11.25pt` fit in every density.
+
+The Core ComboBox in the toolbar, reduced to the toolbar button height, is confirmed by HTMLMAIL-014 (user request, 2026-12-23). States, tokens and popup follow the [ComboBox specification](../combo-box/combo-box-specification.md); only the trigger height, padding and widths are local.
 
 ## Blocking Items
 
@@ -29,6 +31,7 @@ None. HTMLMAIL-009 was confirmed by the user on 2026-12-14.
 - Unit tests: passing on 2026-12-23 (`packages/business/tests/HtmlEmailEditor.test.tsx`).
 - Browser (Storybook dev): typing, formatting, selects, indent, table, link form, color input, region locking and dark theme checked on 2026-12-14.
 - Browser (Chromium, 2026-12-23): PixelFontSize and PageStyles stories, select width in density M and L, paragraphs, lists, quotes, table cells, marks and headings against conflicting page styles.
+- Browser (Chromium, 2026-12-23): ComboBox triggers measure 32px like the toolbar buttons; option labels stay on one line; mouse and keyboard selection, preserved text selection, focus after selection and Escape, disabled state and wrapping at 375px checked.
 - Not run locally on 2026-12-14: `package:check`, `storybook:build`, `test:storybook`, tree-shaking and consumer checks (Windows environment: `corepack` spawn fails); docs check only with CRLF/path normalization.
 - Storybook: stories listed in the specification.
 - Pending: manual screen reader and keyboard review, designer visual review against the reference image.

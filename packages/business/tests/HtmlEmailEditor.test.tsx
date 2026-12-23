@@ -25,6 +25,11 @@ beforeAll(() => {
     });
 });
 
+function pickOption(trigger: HTMLElement, name: string) {
+  fireEvent.click(trigger);
+  fireEvent.click(screen.getByRole('option', { name }));
+}
+
 interface TestEditor {
   readonly state: {
     readonly doc: {
@@ -79,9 +84,9 @@ describe('HtmlEmailEditor', () => {
     expect(textbox).toHaveAttribute('aria-multiline', 'true');
     expect(textbox).toHaveAttribute('spellcheck', 'true');
     expect(screen.getByRole('toolbar', { name: 'Formatierung' })).toBeInTheDocument();
-    expect(screen.getByRole('combobox', { name: 'Schriftart' })).toHaveValue('Segoe UI');
-    expect(screen.getByRole('combobox', { name: 'Schriftgröße' })).toHaveValue('11');
-    expect(screen.getByRole('combobox', { name: 'Absatzformat' })).toHaveValue('paragraph');
+    expect(screen.getByRole('button', { name: 'Schriftart' })).toHaveTextContent('Segoe UI');
+    expect(screen.getByRole('button', { name: 'Schriftgröße' })).toHaveTextContent('11pt');
+    expect(screen.getByRole('button', { name: 'Absatzformat' })).toHaveTextContent('Normal');
   });
 
   it('shows optional actions only when their callbacks are provided', () => {
@@ -145,7 +150,7 @@ describe('HtmlEmailEditor', () => {
     renderEditor({ disabled: true, onAiClick: () => undefined });
     for (const name of ['KI', 'Fett', 'Einfügen', 'Rechtschreibprüfung', 'Rückgängig'])
       expect(screen.getByRole('button', { name })).toBeDisabled();
-    expect(screen.getByRole('combobox', { name: 'Schriftart' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Schriftart' })).toBeDisabled();
   });
 
   it('opens the insert menu with the configured entries', () => {
@@ -256,9 +261,7 @@ describe('HtmlEmailEditor', () => {
     act(() => {
       editor.commands.selectAll();
     });
-    fireEvent.change(screen.getByRole('combobox', { name: 'Absatzformat' }), {
-      target: { value: 'h2' },
-    });
+    pickOption(screen.getByRole('button', { name: 'Absatzformat' }), 'Überschrift 2');
     expect(ref.current?.getHTML()).toContain('<h2>Hallo</h2>');
     act(() => {
       editor.commands.selectAll();
@@ -321,9 +324,13 @@ describe('HtmlEmailEditor', () => {
 });
 
 describe('HtmlEmailEditor font size unit', () => {
-  const sizeSelect = () => screen.getByRole('combobox', { name: 'Schriftgröße' });
-  const optionLabels = () =>
-    Array.from(sizeSelect().querySelectorAll('option'), (option) => option.textContent);
+  const sizeSelect = () => screen.getByRole('button', { name: 'Schriftgröße' });
+  const optionLabels = () => {
+    fireEvent.click(sizeSelect());
+    const labels = screen.getAllByRole('option').map((option) => option.textContent);
+    fireEvent.click(sizeSelect());
+    return labels;
+  };
   const canvas = () => document.querySelector<HTMLElement>('.chayns-html-email-editor__content')!;
   const selectAll = () => {
     act(() => {
@@ -336,7 +343,7 @@ describe('HtmlEmailEditor font size unit', () => {
     expect(optionLabels()).toEqual(htmlEmailEditorDefaultFontSizes.map((size) => `${size}pt`));
     expect(canvas().style.fontSize).toBe('11pt');
     selectAll();
-    fireEvent.change(sizeSelect(), { target: { value: '14' } });
+    pickOption(sizeSelect(), '14pt');
     expect(ref.current?.getHTML()).toContain('font-size: 14pt');
   });
 
@@ -348,19 +355,26 @@ describe('HtmlEmailEditor font size unit', () => {
       fontSizeUnit: FontSizeUnits.Px,
     });
     expect(canvas()).toHaveStyle({ fontFamily: 'Roboto', fontSize: '15px' });
-    expect(screen.getByRole('combobox', { name: 'Schriftart' })).toHaveDisplayValue('Roboto');
-    expect(sizeSelect()).toHaveDisplayValue('15px');
+    expect(screen.getByRole('button', { name: 'Schriftart' })).toHaveTextContent('Roboto');
+    expect(sizeSelect()).toHaveTextContent('15px');
     expect(ref.current?.getEmailHTML()).toContain('font-size: 15px');
     selectAll();
-    fireEvent.change(sizeSelect(), { target: { value: '20' } });
+    pickOption(sizeSelect(), '20px');
     expect(ref.current?.getHTML()).toContain('font-size: 20px');
-    expect(sizeSelect()).toHaveDisplayValue('20px');
+    expect(sizeSelect()).toHaveTextContent('20px');
+  });
+
+  it('does not write the default size when it is picked again', () => {
+    const { ref } = renderEditor({ value: '<p>Hallo</p>' });
+    selectAll();
+    pickOption(sizeSelect(), '11pt');
+    expect(ref.current?.getHTML()).toBe('<p>Hallo</p>');
   });
 
   it('falls back to the px default list and size', () => {
     renderEditor({ fontSizeUnit: 'px' });
     expect(optionLabels()).toEqual(htmlEmailEditorDefaultFontSizesPx.map((size) => `${size}px`));
-    expect(sizeSelect()).toHaveDisplayValue('15px');
+    expect(sizeSelect()).toHaveTextContent('15px');
   });
 
   it.each([
@@ -373,7 +387,7 @@ describe('HtmlEmailEditor font size unit', () => {
     const { ref, onValueChange } = renderEditor({ value, fontSizeUnit });
     onValueChange.mockClear(); // Tiptap reports the unchanged value once on mount.
     selectAll();
-    expect(sizeSelect()).toHaveDisplayValue(shown);
+    expect(sizeSelect()).toHaveTextContent(shown);
     expect(ref.current?.getHTML()).toBe(value);
     expect(ref.current?.getEmailHTML()).toContain(`font-size: ${existing}`);
     expect(onValueChange).not.toHaveBeenCalled();
@@ -400,7 +414,7 @@ describe('HtmlEmailEditor font size unit', () => {
     );
     expect(getEditor()).toBe(editor);
     expect(canvas()).toHaveStyle({ fontFamily: 'Roboto', fontSize: '15px' });
-    expect(sizeSelect()).toHaveDisplayValue('15px');
+    expect(sizeSelect()).toHaveTextContent('15px');
     expect(ref.current?.getEmailHTML()).toContain('font-family: Roboto; font-size: 15px');
     expect(ref.current?.getHTML()).toBe(props.value);
     expect(props.onValueChange).not.toHaveBeenCalled();

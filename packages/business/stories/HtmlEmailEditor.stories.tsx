@@ -120,14 +120,16 @@ export const PageStyles: Story = {
     await userEvent.type(textbox, 'Standard');
     await waitFor(() => expect(canvas.getByText('Standard')).toHaveStyle(mailFont));
 
-    const size = canvas.getByRole('combobox', { name: 'Schriftgröße' });
-    await expect(size).toHaveDisplayValue('15px');
+    const size = canvas.getByRole('button', { name: 'Schriftgröße' });
+    await expect(size).toHaveTextContent('15px');
     await userEvent.tripleClick(canvas.getByText('Standard'));
-    await userEvent.selectOptions(size, '24');
+    await userEvent.click(size);
+    await userEvent.click(within(document.body).getByRole('option', { name: '24px' }));
     await waitFor(() =>
       expect(canvas.getByText('Standard')).toHaveStyle({ fontFamily: 'Roboto', fontSize: '24px' }),
     );
-    await userEvent.selectOptions(canvas.getByRole('combobox', { name: 'Schriftart' }), 'Georgia');
+    await userEvent.click(canvas.getByRole('button', { name: 'Schriftart' }));
+    await userEvent.click(within(document.body).getByRole('option', { name: 'Georgia' }));
     await waitFor(() =>
       expect(canvas.getByText('Standard')).toHaveStyle({ fontFamily: 'Georgia', fontSize: '24px' }),
     );
