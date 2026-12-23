@@ -32,7 +32,7 @@ export async function verifyActivity(context, origin, browserName) {
         await open(`core-activitystatus--${story}&globals=colorMode:${mode}`);
         const wave = await page.locator('.chayns-activity__shimmer').evaluate((element) => {
           const probe = globalThis.document.createElement('span');
-          probe.style.color = 'color-mix(in srgb, var(--text-3) 65%, var(--muted))';
+          probe.style.color = 'color-mix(in srgb, var(--text-3) 45%, var(--surface))';
           element.parentElement.append(probe);
           const middle = globalThis.getComputedStyle(probe).color;
           probe.remove();
@@ -42,6 +42,7 @@ export async function verifyActivity(context, origin, browserName) {
             backgroundColor,
             backgroundSize,
             backgroundRepeat,
+            webkitTextStrokeWidth,
             animationName,
           } = globalThis.getComputedStyle(element);
           return {
@@ -51,6 +52,7 @@ export async function verifyActivity(context, origin, browserName) {
             backgroundImage,
             backgroundSize,
             backgroundRepeat,
+            webkitTextStrokeWidth,
             animationName,
           };
         });
@@ -60,6 +62,7 @@ export async function verifyActivity(context, origin, browserName) {
         assert.equal(wave.backgroundSize, '64px 100%', description);
         assert.equal(wave.backgroundRepeat, 'no-repeat', description);
         assert(wave.backgroundImage.includes(wave.middle), description);
+        assert.equal(Number.parseFloat(wave.webkitTextStrokeWidth), 0, description);
       }
     }
 

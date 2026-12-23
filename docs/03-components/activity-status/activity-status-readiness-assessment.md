@@ -11,5 +11,5 @@ Reflow, Kontrast und Screenreader vor Veröffentlichung manuell prüfen.
 READY für ACTIVITY-009 vom 23.12.2026. Die Nutzerreferenz „Erstellt ein Bild“
 bestimmt die Richtung des Helligkeitswechsels. Die Galerie bleibt maßgeblich
 für die Bewegung. ImageGeneration und LongLabels zeigen die feste Breite
-mit stärkerem Zentrum aus `--text-3` und `--muted` in Light und Dark. Reduced Motion und Forced Colors bleiben ohne Shimmer.
+mit stärkerem Zentrum aus `--text-3` und `--surface` ohne Kontur in Light und Dark. Reduced Motion und Forced Colors bleiben ohne Shimmer.
 Keine offenen Designfragen.

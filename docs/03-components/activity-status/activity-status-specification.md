@@ -38,11 +38,13 @@ je Graphem, 450 ms Eintritt aus 5 px und anschließender Lichtwelle
 (100 Grad, 250 %, 2,2 s linear). ACTIVITY-009 vom 23.12.2026 behält die
 1.5em-Sterne, Richtung und Dauer bei. Die Welle ist unabhängig von der
 Textlänge immer `--k64` breit (64 px bei M). Sie läuft einmal vollständig
-von links nach rechts über den Text. Der Grundton ist `--text`. Die Mitte
-von 37,5 % bis 62,5 % der festen Welle mischt in sRGB 65 % `--text-3`
-mit 35 % `--muted`. Das hellt dunkle Schrift auf und dunkelt helle Schrift
-ab. Die Mischung erhält mindestens 4,5:1 auf `--surface`, `--surface-alt`
-und `--page` in Light und Dark. Die Akzentfarbe der Sterne bleibt unabhängig.
+von links nach rechts über den Text. Der Grundton ist `--text`. Die Welle läuft
+über `--text-3` bei 24 % und 76 % in ein helles beziehungsweise dunkles
+Zentrum bei 43–57 %. Dort mischen sich in sRGB 45 % `--text-3` mit 55 %
+`--surface`. Referenz ist die linke obere Variante des Nutzervergleichs vom
+23.12.2026 ohne Kontur. Die animierte Spitze unterschreitet kurzzeitig
+den Kontrast des statischen Textes. Bei erhöhtem Systemkontrast bleibt
+die Schrift einfarbig. Die Akzentfarbe der Sterne bleibt unabhängig.
 Keine animierte Breite oder
 Unschärfe. Der Shimmer verwendet die referenzierte Hintergrundbewegung
 als spezifische Ausnahme mit lesbaren Theme-Farben. Bei schnellen Änderungen
