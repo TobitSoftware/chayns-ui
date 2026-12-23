@@ -45,8 +45,8 @@ export async function verifyActivity(context, origin, browserName) {
       assert.equal(wave.animationName, 'chayns-activity-shine', description);
       assert(wave.backgroundImage.includes(wave.base), description);
       assert.equal(wave.backgroundSize, '200% 100%', description);
-      assert(wave.backgroundImage.includes(`${wave.middle} 40%`), description);
-      assert(wave.backgroundImage.includes('60%'), description);
+      assert(wave.backgroundImage.includes(`${wave.middle} 37.5%`), description);
+      assert(wave.backgroundImage.includes('62.5%'), description);
       const channels = (color) => color.match(/\d+/g).map(Number);
       const base = channels(wave.base);
       assert(

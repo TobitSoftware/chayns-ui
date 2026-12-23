@@ -88,9 +88,9 @@
       .chayns-activity__shimmer {
         background: linear-gradient(
           100deg,
-          var(--text) 34%,
-          var(--text-3) 40% 60%,
-          var(--text) 66%
+          var(--text) 31.5%,
+          var(--text-3) 37.5% 62.5%,
+          var(--text) 68.5%
         );
         background-size: 200% 100%;
         background-clip: text;
