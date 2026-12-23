@@ -1,5 +1,11 @@
 # @chayns-ui/core
 
+## 0.36.0
+
+### Minor Changes
+
+- 8ef42c7: Add ProfileImagePicker with direct image selection, async upload and delete callbacks, and a ContextMenu for existing images.
+
 ## 0.35.1
 
 ### Patch Changes
