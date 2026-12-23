@@ -1,5 +1,11 @@
 # @chayns-ui/layout
 
+## 1.2.0
+
+### Minor Changes
+
+- ba366f0: Improve nested navigation items in AppLayout. The disclosure button now follows the label, badges stay at the end of the row, and only the deepest visible entry on the active path is highlighted. Nested items are as high as root items, and parents of the active item show solid icons.
+
 ## 1.1.3
 
 ### Patch Changes

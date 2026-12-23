@@ -1,5 +1,11 @@
 # @chayns-ui/business
 
+## 0.10.0
+
+### Minor Changes
+
+- 22f108f: Use the Core ComboBox for font family, block format and font size in the HtmlEmailEditor toolbar instead of native selects. The controls match the height of the toolbar buttons. Tests that query these controls by the `combobox` role need to query a `button` instead.
+
 ## 0.9.0
 
 ### Minor Changes
