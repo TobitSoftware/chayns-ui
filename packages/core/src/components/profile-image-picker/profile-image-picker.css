@@ -1,0 +1,55 @@
+@import url('../avatar/avatar.css');
+@import url('../context-menu/context-menu.css');
+
+@layer chayns.components {
+  .chayns-profile-image-picker {
+    inline-size: min(100%, 2 * var(--k56));
+  }
+
+  .chayns-profile-image-picker__picture {
+    position: relative;
+    container-type: inline-size;
+    aspect-ratio: 1;
+  }
+
+  .chayns-profile-image-picker__picture > .chayns-avatar {
+    display: flex;
+    inline-size: 100%;
+    block-size: 100%;
+    font-size: 30cqi;
+  }
+
+  .chayns-profile-image-picker__action {
+    position: absolute;
+    inset-inline-end: calc(-1 * var(--k2));
+    inset-block-end: calc(-1 * var(--k2));
+    display: grid;
+    border-radius: 50%;
+    background: var(--surface-alt);
+  }
+
+  .chayns-profile-image-picker__action .chayns-context-menu__scope {
+    display: flex;
+  }
+
+  .chayns-profile-image-picker__picture[data-busy],
+  .chayns-profile-image-picker__picture[data-busy] .chayns-icon-button {
+    cursor: wait;
+  }
+
+  .chayns-profile-image-picker__status {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .chayns-profile-image-picker > [role='alert'] {
+    margin-block-start: var(--sp-2);
+    color: var(--on-danger);
+    font-size: var(--fs-meta);
+    overflow-wrap: anywhere;
+  }
+}

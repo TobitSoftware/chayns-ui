@@ -1,0 +1,96 @@
+.chayns-profile-image-example {
+  max-inline-size: 760px;
+  margin-inline: auto;
+}
+
+.chayns-profile-image-example__heading {
+  color: var(--text-2);
+}
+
+.chayns-profile-image-example__form {
+  container-type: inline-size;
+}
+
+.chayns-profile-image-example__grid,
+.chayns-profile-image-example__names {
+  display: grid;
+  gap: var(--sp-3);
+  min-inline-size: 0;
+}
+
+.chayns-profile-image-example__grid {
+  grid-template-columns: calc(2 * var(--k56)) minmax(0, 1fr);
+  column-gap: var(--sp-5);
+  align-items: center;
+}
+
+.chayns-profile-image-example__description {
+  grid-column: 1 / -1;
+}
+
+@container (max-width: 440px) {
+  .chayns-profile-image-example__grid {
+    grid-template-columns: calc(2 * var(--k44)) minmax(0, 1fr);
+    column-gap: var(--sp-3);
+  }
+}
+
+@container (max-width: 348px) {
+  .chayns-profile-image-example__grid {
+    grid-template-columns: calc(78 * var(--u)) minmax(0, 1fr);
+    column-gap: var(--k10);
+  }
+}
+
+@container (max-width: 315px) {
+  .chayns-profile-image-example__grid > .chayns-profile-image-picker {
+    grid-column: 1 / -1;
+    justify-self: center;
+    max-inline-size: calc(92 * var(--u));
+  }
+
+  .chayns-profile-image-example__names {
+    grid-column: 1 / -1;
+  }
+}
+
+@container (max-width: 250px) {
+  .chayns-profile-image-example__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.chayns-profile-image-confirm {
+  background: var(--surface);
+  color: var(--text);
+  border: 0;
+  border-radius: 12px;
+  padding: var(--sp-5);
+}
+
+.chayns-profile-image-confirm form > div {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin-block-start: var(--sp-5);
+}
+
+/* Keep room for the fields inside the three nested SideKick panels. */
+@media (width <= 590px) {
+  .chayns-storybook-preview:not(.chayns-storybook-preview--docs):has(
+      .chayns-profile-image-example
+    ) {
+    padding: var(--sp-2);
+  }
+
+  .chayns-profile-image-example .chayns-accordion__panel {
+    --chayns-accordion-content-start: var(--k10);
+    --chayns-accordion-content-end: var(--k10);
+  }
+}
+
+/* Let nested open panels reflow together when the available width changes. */
+.chayns-profile-image-example .chayns-accordion__panel[aria-hidden='false']:not([data-motion]) {
+  display: block;
+}
