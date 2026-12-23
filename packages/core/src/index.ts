@@ -145,6 +145,8 @@ export { default as AvatarGroup } from './components/avatar-group/AvatarGroup.js
 export { AVATAR_SIZES, AvatarSizes } from './components/avatar/Avatar.types.js';
 export type { AvatarProps, AvatarSize } from './components/avatar/Avatar.types.js';
 export type { AvatarGroupProps } from './components/avatar-group/AvatarGroup.types.js';
+export { default as ProfileImagePicker } from './components/profile-image-picker/ProfileImagePicker.js';
+export type { ProfileImagePickerProps } from './components/profile-image-picker/ProfileImagePicker.types.js';
 
 export { default as Attachment } from './components/attachment/Attachment.js';
 export type { AttachmentProps } from './components/attachment/Attachment.types.js';

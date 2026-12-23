@@ -989,3 +989,10 @@ Bodywork does not show. It is not stored in the repository because it contains r
 - RANGE-001 confirms a separate DateRangePicker using the existing trigger, calendar and dialog patterns when Reisezeitraum is unavailable.
 
 User decisions and technical scope are recorded in the corresponding component specifications.
+
+## ProfileImagePicker
+
+| ID | Category | Decision | Status | Source | Follow-up |
+| --- | --- | --- | --- | --- | --- |
+| PROFILE-001 | CORE | Ein rundes Agenten- oder Profilbild mit Aktion unten rechts. Bei vorhandenem Bild öffnet ContextMenu die Aktionen Ändern und Löschen. Ohne Bild öffnet Plus direkt die native Dateiauswahl. Die runde Ruhefläche verwendet dauerhaft die Hover-Farbe des ContextMenu (`--surface-alt`), damit sie auf Weiß sichtbar bleibt. Beide Auslöser übernehmen Iconfarbe, Größe und Hover des ContextMenu. | CONFIRMED | SideKick-Prototyp und Nutzerauftrag, 2026-12-23 | Keine Änderung der öffentlichen Avatar-Größen oder des Badge-Slots. |
+| PROFILE-002 | CORE | Ändern öffnet sofort dieselbe Einzelauswahl. Die Anwendung erhält die Datei direkt zum Upload und verantwortet auch Bestätigung und Löschen. Während der Aktion Wait-Cursor und Ladeindikator, keine sichtbare Status- oder Erfolgsmeldung darunter. | CONFIRMED | Nutzerauftrag und delegierte Callback-Aufteilung, 2026-12-23 | Interaktive Story mit lokalem Bildwechsel. |

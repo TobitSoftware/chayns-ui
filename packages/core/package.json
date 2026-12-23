@@ -71,6 +71,7 @@
     "./section-state.css": "./dist/section-state.css",
     "./toast-queue.css": "./dist/toast-queue.css",
     "./context-menu.css": "./dist/context-menu.css",
+    "./profile-image-picker.css": "./dist/profile-image-picker.css",
     "./approval-card.css": "./dist/approval-card.css",
     "./priority-row.css": "./dist/priority-row.css",
     "./task-row.css": "./dist/task-row.css",
