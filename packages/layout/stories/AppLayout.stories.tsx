@@ -660,3 +660,96 @@ export const Collapsed: Story = {
     ).toBeInTheDocument();
   },
 };
+
+export const NestedNavigation: Story = {
+  args: { children: null },
+  decorators: [
+    (Story) => (
+      <div className="chayns-storybook-example-layout">
+        <Story />
+      </div>
+    ),
+  ],
+  render: (args) => (
+    <AppLayout {...args}>
+      <AppLayout.Header>
+        <AppLayout.Logo src={logo} />
+      </AppLayout.Header>
+      <AppLayout.Navigation aria-label="Application navigation">
+        <AppLayout.Navigation.Item badge={<Badge>5</Badge>} icon="fa-inbox" label="Inbox">
+          <AppLayout.Navigation.Item icon="fa-folder" label="Customers" />
+          <AppLayout.Navigation.Item badge={<Badge>3</Badge>} icon="fa-folder" label="Internal">
+            <AppLayout.Navigation.Item
+              badge={<Badge>1</Badge>}
+              href="#budget"
+              icon="fa-folder"
+              isActive
+              label="Budget"
+            />
+            <AppLayout.Navigation.Item icon="fa-folder" label="Appointments" />
+          </AppLayout.Navigation.Item>
+          <AppLayout.Navigation.Item icon="fa-folder" label="Invoices and payment reminders" />
+        </AppLayout.Navigation.Item>
+        <AppLayout.Navigation.Item icon="fa-paper-plane" label="Outbox" />
+        <AppLayout.Navigation.Item icon="fa-calendar" label="Calendar" />
+      </AppLayout.Navigation>
+      <AppLayout.Footer>
+        <AppLayout.CollapseToggle
+          collapseLabel="Collapse navigation"
+          expandLabel="Expand navigation"
+        />
+      </AppLayout.Footer>
+      <AppLayout.Content>Workspace</AppLayout.Content>
+    </AppLayout>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const action = canvas.getByRole('button', { name: 'Inbox 5' });
+    const row = action.parentElement!;
+    const activeRows = () =>
+      [...canvasElement.querySelectorAll('.chayns-app-layout__row--active')].filter(
+        (element) => !element.closest('[inert]'),
+      );
+    const disclosure = canvas.getByRole('button', { name: 'Inbox', expanded: false });
+    const label = action.querySelector('.chayns-app-layout__label')!.getBoundingClientRect();
+    const badge = action.querySelector('.chayns-badge')!.getBoundingClientRect();
+    const toggle = disclosure.getBoundingClientRect();
+
+    // The action fills the row, the disclosure follows its label and the badge stays at the end.
+    await expect(
+      Math.abs(action.getBoundingClientRect().width - row.getBoundingClientRect().width),
+    ).toBeLessThan(1);
+    await expect(toggle.left - label.right).toBeGreaterThanOrEqual(0);
+    await expect(toggle.left - label.right).toBeLessThan(8);
+    await expect(badge.left).toBeGreaterThan(toggle.right);
+
+    // Only the deepest visible entry on the active path carries the surface.
+    await expect(activeRows()).toEqual([row]);
+    await userEvent.click(disclosure);
+    const internal = canvas.getByRole('button', { name: 'Internal 3' });
+    await expect(activeRows()).toEqual([internal.parentElement]);
+    await userEvent.click(canvas.getByRole('button', { name: 'Internal', expanded: false }));
+    const budget = canvas.getByRole('link', { name: 'Budget 1' });
+    await expect(activeRows()).toEqual([budget.parentElement]);
+    await expect(action).toHaveAttribute('aria-current', 'true');
+
+    await expect(
+      Math.abs(budget.getBoundingClientRect().height - action.getBoundingClientRect().height),
+    ).toBeLessThan(1);
+
+    // Ancestors show the Solid icon, as they do on hover.
+    for (const ancestor of [action, internal]) {
+      const icon = ancestor.querySelector('.chayns-app-layout__icon')!;
+      await expect(icon.querySelector('.chayns-icon__weight--active')).toBeVisible();
+      await expect(
+        icon.querySelector('.chayns-icon__weight:not(.chayns-icon__weight--active)'),
+      ).not.toBeVisible();
+    }
+
+    await userEvent.click(canvas.getByRole('button', { name: 'Collapse navigation' }));
+    await expect(canvas.queryByRole('button', { name: 'Inbox' })).not.toBeInTheDocument();
+    await expect(activeRows()).toEqual([row]);
+    await userEvent.click(canvas.getByRole('button', { name: 'Expand navigation' }));
+    await expect(activeRows()).toEqual([budget.parentElement]);
+  },
+};

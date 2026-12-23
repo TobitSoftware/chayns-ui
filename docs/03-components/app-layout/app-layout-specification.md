@@ -16,11 +16,12 @@
   "sourceReferences": [
     "https://tappqa.tobit.com/Bodywork/Designsystem/"
   ],
-  "checkedOn": "2026-12-10",
+  "checkedOn": "2026-12-23",
   "stories": [
     "Layout/AppLayout:MailWorkspace",
     "Layout/AppLayout:Collapsed",
-    "Layout/AppLayout:NavigationBadges"
+    "Layout/AppLayout:NavigationBadges",
+    "Layout/AppLayout:NestedNavigation"
   ],
   "combinations": [
     "Breadcrumb",
@@ -89,7 +90,31 @@ evidence: `Layout/AppLayout:NavigationSplitButton`.
 
 Navigation.Item has a required `label` for its own native action, optional `isHidden` to omit it entirely, and optional `children` containing recursive Navigation.Item elements. Items with children expose a separately labelled disclosure button; every disclosure starts closed and independent branches may remain open together. An `href` renders a link, otherwise Item renders a button. `isActive` sets `aria-current="page"`. The label supplies a native `title` unless the consumer provides one; rich ReactNode labels use their text content when available. Logo defaults to `alt=""`; collapsed labels remain accessible. Parts outside their documented parent throw in development.
 
-Navigation.Item optionally accepts `badge`, containing the existing Core `Badge`. It remains after the label at the inline end of the item; for expandable items it precedes the separate disclosure control. The supplied Badge owns its content, tone and accessible semantics; AppLayout disables its decorative hover effect. Both sidebar states use the compact count geometry: minimum `--k18` square, `--k4` inline padding, `--fs-caption`, weight 700 and the existing Badge pill radius. A single digit is round; longer content forms a pill. In the collapsed sidebar the Badge moves to the item's upper-end corner and extends `--k3` past its edge, while remaining inside the visible sidebar; content too wide for the item is visually ellipsized without changing its accessible text. Its position follows a straight path between both states with the existing AppLayout spring using `transform` only; the label retains its inline-start position while it is hidden and revealed. Reduced motion removes the transition. Nested Navigation.Items use the same contract. Storybook evidence: `Layout/AppLayout:NavigationBadges`.
+Navigation.Item optionally accepts `badge`, containing the existing Core `Badge`. It remains after the label at the inline end of the item; for expandable items it follows the separate disclosure control (LAYOUT-072). The supplied Badge owns its content, tone and accessible semantics; AppLayout disables its decorative hover effect. Both sidebar states use the compact count geometry: minimum `--k18` square, `--k4` inline padding, `--fs-caption`, weight 700 and the existing Badge pill radius. A single digit is round; longer content forms a pill. In the collapsed sidebar the Badge moves to the item's upper-end corner and extends `--k3` past its edge, while remaining inside the visible sidebar; content too wide for the item is visually ellipsized without changing its accessible text. Its position follows a straight path between both states with the existing AppLayout spring using `transform` only; the label retains its inline-start position while it is hidden and revealed. Reduced motion removes the transition. Nested Navigation.Items use the same contract. Storybook evidence: `Layout/AppLayout:NavigationBadges`.
+
+### Nested navigation items
+
+The user supplied the Bodywork "Sidebar: Unterordner im Eingang" HTML on 2026-12-23
+and asked AppLayout to adopt its principle. AppLayout keeps its own accent surface
+and sidebar width; the reference defines the following.
+
+- **Row:** The native action fills the whole row. The disclosure is a separate
+  button of `max(24px, --k24)`, `--k4` after the label; the Badge stays at the
+  inline end. Long labels are ellipsized before the disclosure and Badge.
+- **Hierarchy:** The first nested level is indented by `--k24`, deeper levels by
+  `--k16`. Nested rows use the root height `--ctrl-h` with `--k2` between them,
+  `--fs-meta` text, `--k14` icons and `--k6` inset and gap.
+- **Surface:** Hover, focus and active surfaces cover one row, never its children.
+  Only the deepest visible entry on the path to the active item has the active
+  surface. Every item on that path uses weight 500, and ancestors expose
+  `aria-current="true"`; the active link keeps `aria-current="page"`.
+  Ancestors show their Solid icon, as on hover.
+- **Collapsed sidebar:** Disclosures and nested items are hidden. The root item carries
+  the active surface for its branch, and open branches are restored on expanding.
+- **Motion:** Disclosure height and chevron rotation use `--dur-spring` and
+  `--spring-default`; Reduced Motion removes both.
+
+Storybook evidence: `Layout/AppLayout:NestedNavigation`.
 
 `Footer` is the lower sidebar region. It renders a native `<footer>` below the scrolling Navigation, separated by the sidebar divider. `Footer.Item` children reuse the native link/button contract of `Navigation.Item`; their labels remain accessible and provide the native `title`, while only their optional icons are visually rendered. `isHidden` always omits an item. Footer items are inline when expanded and stacked when collapsed; the `CollapseToggle` is at inline-end expanded and below the items collapsed. The divider-to-first-item spacing remains `--sp-2` in both states. Its icon is `fa-arrow-left-to-line` expanded and `fa-arrow-right-to-line` collapsed, and it exposes `aria-expanded` and localized labels. The root `onCollapsedChange` reports both transitions. Footer item, toggle and divider repositioning use FLIP animations from pre-toggle to post-layout bounds; the shell column width and footer translations use Web Animations with the same checked Bodywork spring duration and easing. Navigation labels stay in flow while the sidebar collapses and begin fading after `--dur-micro`; expanding reveals them immediately. Reduced motion disables these animations. Other direct Footer children remain consumer-owned and are hidden while collapsed. Footer forwards native footer props and ref. The user-provided Bodywork clipping was checked 2026-11-26 for ordering, icon-only presentation, toggle placement and glyphs; existing `--sp-2`, `--ctrl-h` and `--on-accent` provide the token mapping. Storybook evidence: `Layout/AppLayout:FooterNavigation`.
 

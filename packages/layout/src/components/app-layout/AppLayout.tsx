@@ -4,6 +4,7 @@ import {
   createContext,
   forwardRef,
   isValidElement,
+  useCallback,
   useContext,
   useId,
   useImperativeHandle,
@@ -39,6 +40,8 @@ interface LayoutMotionSnapshot {
 const LayoutContext = createContext<LayoutState | null>(null);
 const NavigationContext = createContext<'navigation' | 'footer' | null>(null);
 const FooterContext = createContext(false);
+/** Lets an active Navigation.Item mark every ancestor item, returning its cleanup. */
+const ActiveBranchContext = createContext<(() => () => void) | null>(null);
 function getTextContent(value: ReactNode): string | undefined {
   if (typeof value === 'string' || typeof value === 'number') return String(value);
   if (Array.isArray(value)) {
@@ -131,10 +134,26 @@ const NavigationItem = forwardRef<
     );
   const { collapsed } = useLayout('Navigation.Item');
   const [expanded, setExpanded] = useState(false);
+  const [activeDescendants, setActiveDescendants] = useState(0);
+  const registerActive = useContext(ActiveBranchContext);
+  const registerDescendant = useCallback(() => {
+    setActiveDescendants((count) => count + 1);
+    return () => setActiveDescendants((count) => count - 1);
+  }, []);
   const childrenId = useId();
-  const hasChildren = children !== undefined;
+  const hasActiveDescendant = activeDescendants > 0;
+  const isOnActivePath = !isHidden && (isActive || hasActiveDescendant);
+  useLayoutEffect(
+    () => (isOnActivePath ? registerActive?.() : undefined),
+    [isOnActivePath, registerActive],
+  );
   if (isHidden) return null;
   const footerItem = placement === 'footer';
+  const hasDisclosure = children !== undefined && !footerItem;
+  // Only the deepest visible entry on the active path carries the surface.
+  const hasActiveSurface =
+    isOnActivePath && !(hasActiveDescendant && hasDisclosure && expanded && !collapsed);
+  const ariaCurrent = hasActiveDescendant ? 'true' : undefined;
   const labelText = getTextContent(label);
   const actionTitle = props.title ?? labelText;
   const content = (
@@ -151,10 +170,11 @@ const NavigationItem = forwardRef<
     </span>
   );
   const badgeContent = badge ? cloneElement(badge, { disableHover: true }) : null;
+  const usesGrid = badge !== undefined || hasDisclosure;
   const actionClass = [
     'chayns-app-layout__action',
-    badge && 'chayns-app-layout__action--has-badge',
-    badge && icon && 'chayns-app-layout__action--has-badge-and-icon',
+    usesGrid && 'chayns-app-layout__action--grid',
+    usesGrid && icon && 'chayns-app-layout__action--grid-with-icon',
     footerItem && 'chayns-app-layout__footer-item',
     className,
   ]
@@ -163,13 +183,16 @@ const NavigationItem = forwardRef<
   const ItemWrapper = footerItem ? 'div' : 'li';
   return (
     <ItemWrapper
-      className={`chayns-app-layout__item${footerItem ? ' chayns-app-layout__footer-item-wrapper' : ''}${isActive ? ' chayns-app-layout__item--active' : ''}`}
+      className={`chayns-app-layout__item${footerItem ? ' chayns-app-layout__footer-item-wrapper' : ''}`}
     >
       <div
         className={[
           'chayns-app-layout__row',
           badge && 'chayns-app-layout__row--has-badge',
-          badge && hasChildren && !footerItem && 'chayns-app-layout__row--has-disclosure',
+          hasDisclosure && 'chayns-app-layout__row--has-disclosure',
+          isOnActivePath && 'chayns-app-layout__row--current',
+          hasActiveDescendant && 'chayns-app-layout__row--ancestor',
+          hasActiveSurface && 'chayns-app-layout__row--active',
         ]
           .filter(Boolean)
           .join(' ')}
@@ -177,7 +200,7 @@ const NavigationItem = forwardRef<
         {href !== undefined ? (
           <a
             {...(props as ComponentPropsWithRef<'a'>)}
-            aria-current={isActive ? 'page' : undefined}
+            aria-current={isActive ? 'page' : ariaCurrent}
             className={actionClass}
             href={href}
             title={actionTitle}
@@ -195,6 +218,7 @@ const NavigationItem = forwardRef<
         ) : (
           <button
             {...(props as ComponentPropsWithRef<'button'>)}
+            aria-current={(props as ComponentPropsWithRef<'button'>)['aria-current'] ?? ariaCurrent}
             aria-label={
               footerItem
                 ? ((props as ComponentPropsWithRef<'button'>)['aria-label'] ?? labelText)
@@ -215,7 +239,7 @@ const NavigationItem = forwardRef<
             ) : null}
           </button>
         )}
-        {hasChildren && !collapsed && !footerItem ? (
+        {hasDisclosure && !collapsed ? (
           <button
             aria-labelledby={`${childrenId}-label`}
             aria-controls={childrenId}
@@ -228,14 +252,16 @@ const NavigationItem = forwardRef<
           </button>
         ) : null}
       </div>
-      {hasChildren && !collapsed && !footerItem ? (
+      {hasDisclosure ? (
         <div
-          aria-hidden={!expanded}
+          aria-hidden={collapsed || !expanded}
           className={`chayns-app-layout__children${expanded ? ' chayns-app-layout__children--open' : ''}`}
           id={childrenId}
-          inert={!expanded}
+          inert={collapsed || !expanded}
         >
-          <ul className="chayns-app-layout__list">{children}</ul>
+          <ActiveBranchContext.Provider value={registerDescendant}>
+            <ul className="chayns-app-layout__list">{children}</ul>
+          </ActiveBranchContext.Provider>
         </div>
       ) : null}
     </ItemWrapper>

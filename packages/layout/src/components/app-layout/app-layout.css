@@ -147,8 +147,12 @@
     display: grid;
     grid-template-rows: 0fr;
     min-inline-size: 0;
-    padding-inline-start: var(--sp-4);
+    padding-inline-start: var(--k24);
     overflow: hidden;
+  }
+
+  .chayns-app-layout__children .chayns-app-layout__children {
+    padding-inline-start: var(--k16);
   }
 
   .chayns-app-layout__children--open {
@@ -164,16 +168,38 @@
     display: flex;
     align-items: stretch;
     min-inline-size: 0;
-  }
-
-  .chayns-app-layout__item {
-    min-inline-size: 0;
     border-radius: var(--k8);
   }
 
-  .chayns-app-layout__item:hover,
-  .chayns-app-layout__item:focus-within,
-  .chayns-app-layout__item--active {
+  .chayns-app-layout__children .chayns-app-layout__row {
+    margin-block-start: var(--k2);
+  }
+
+  .chayns-app-layout__children .chayns-app-layout__list {
+    gap: 0;
+  }
+
+  .chayns-app-layout__item {
+    --chayns-app-layout-item-inset: var(--sp-3);
+    --chayns-app-layout-item-gap: var(--sp-2);
+    --chayns-app-layout-item-icon: var(--icon);
+
+    min-inline-size: 0;
+  }
+
+  .chayns-app-layout__children .chayns-app-layout__item {
+    --chayns-app-layout-item-inset: var(--k6);
+    --chayns-app-layout-item-gap: var(--k6);
+    --chayns-app-layout-item-icon: var(--k14);
+  }
+
+  .chayns-app-layout__row--current {
+    font-weight: 500;
+  }
+
+  .chayns-app-layout__row:hover,
+  .chayns-app-layout__row:focus-within,
+  .chayns-app-layout__row--active {
     background: color-mix(in srgb, var(--on-accent) 12%, transparent);
   }
 
@@ -192,11 +218,11 @@
     display: flex;
     flex: 1;
     align-items: center;
-    gap: var(--sp-2);
+    gap: var(--chayns-app-layout-item-gap);
     min-block-size: var(--ctrl-h);
     min-inline-size: 0;
     max-inline-size: 100%;
-    padding: var(--sp-2) var(--sp-3);
+    padding: var(--sp-2) var(--chayns-app-layout-item-inset);
     border-radius: var(--k8);
     background: transparent;
     text-align: start;
@@ -204,7 +230,22 @@
     white-space: nowrap;
   }
 
-  .chayns-app-layout__action--has-badge {
+  .chayns-app-layout__children .chayns-app-layout__action {
+    font-size: var(--fs-meta);
+  }
+
+  .chayns-app-layout__icon {
+    pointer-events: none;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--chayns-app-layout-item-icon, var(--icon));
+    block-size: var(--icon);
+    line-height: 1;
+  }
+
+  .chayns-app-layout__action--grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     box-sizing: border-box;
@@ -220,32 +261,37 @@
     white-space: nowrap;
   }
 
-  .chayns-app-layout__action--has-badge > .chayns-app-layout__label {
+  .chayns-app-layout__action--grid > .chayns-app-layout__label {
     grid-area: 1 / 1;
-    margin-inline-start: var(--sp-3);
+    margin-inline-start: var(--chayns-app-layout-item-inset);
   }
 
-  .chayns-app-layout__action--has-badge-and-icon > .chayns-app-layout__label {
-    margin-inline-start: calc(var(--sp-3) + var(--icon) + var(--sp-2));
+  .chayns-app-layout__action--grid-with-icon > .chayns-app-layout__label {
+    margin-inline-start: calc(
+      var(--chayns-app-layout-item-inset) + var(--chayns-app-layout-item-icon) +
+        var(--chayns-app-layout-item-gap)
+    );
   }
 
-  .chayns-app-layout__action--has-badge > :where(.chayns-app-layout__icon) {
+  .chayns-app-layout__action--grid > :where(.chayns-app-layout__icon) {
     grid-area: 1 / 1;
-    margin-inline-start: var(--sp-3);
+    margin-inline-start: var(--chayns-app-layout-item-inset);
   }
 
   .chayns-app-layout__row--has-badge {
     position: relative;
   }
 
-  .chayns-app-layout__row--has-disclosure :where(.chayns-app-layout__disclosure) {
-    position: absolute;
-    inset-block: 0;
-    inset-inline-end: 0;
+  /* The action fills the row; the disclosure follows its label and the badge stays at the end. */
+  .chayns-app-layout__row--has-disclosure {
+    display: grid;
+    position: relative;
+    grid-template-columns: minmax(0, max-content) auto minmax(0, 1fr) auto;
   }
 
-  .chayns-app-layout__row--has-disclosure .chayns-app-layout__label {
-    padding-inline-end: var(--ctrl-h);
+  .chayns-app-layout__row--has-disclosure > .chayns-app-layout__action {
+    grid-area: 1 / 1 / 2 / -1;
+    grid-template-columns: subgrid;
   }
 
   .chayns-app-layout__badge {
@@ -260,11 +306,7 @@
   }
 
   .chayns-app-layout__row--has-disclosure .chayns-app-layout__badge {
-    transform: translateX(calc(-1 * var(--ctrl-h)));
-  }
-
-  .chayns-app-layout__row--has-disclosure:dir(rtl) .chayns-app-layout__badge {
-    transform: translateX(var(--ctrl-h));
+    grid-column: 4;
   }
 
   .chayns-app-layout__action .chayns-app-layout__badge > .chayns-badge {
@@ -306,12 +348,29 @@
 
   .chayns-app-layout__disclosure {
     display: inline-flex;
-    flex: none;
+    z-index: 1;
+    grid-area: 1 / 2;
     align-items: center;
+    align-self: center;
     justify-content: center;
-    min-inline-size: var(--ctrl-h);
-    border-radius: var(--k8);
+    box-sizing: border-box;
+    inline-size: max(24px, var(--k24));
+    block-size: max(24px, var(--k24));
+    margin: 0;
+    margin-inline-start: var(--k4);
+    padding: 0;
+    border-radius: var(--k6);
     background: transparent;
+  }
+
+  .chayns-app-layout__disclosure .chayns-app-layout__icon {
+    font-size: var(--fs-micro);
+  }
+
+  @media (hover: hover) {
+    .chayns-app-layout__disclosure:hover {
+      background: color-mix(in srgb, var(--on-accent) 12%, transparent);
+    }
   }
 
   .chayns-app-layout__collapse {
@@ -416,22 +475,12 @@
     box-shadow: inset 0 0 0 var(--focus-ring-size) var(--on-accent);
   }
 
-  .chayns-app-layout__icon {
-    pointer-events: none;
-    display: inline-flex;
-    flex: none;
-    align-items: center;
-    justify-content: center;
-    inline-size: var(--icon);
-    block-size: var(--icon);
-    line-height: 1;
-  }
-
   .chayns-app-layout__disclosure[aria-expanded='true'] .chayns-app-layout__icon {
     transform: rotate(180deg);
   }
 
   :where(
+      .chayns-app-layout__row--ancestor > .chayns-app-layout__action,
       .chayns-app-layout__action:active:not(:disabled),
       .chayns-app-layout__action:hover:not(:disabled),
       .chayns-app-layout__disclosure:active:not(:disabled),
@@ -444,6 +493,7 @@
   }
 
   :where(
+      .chayns-app-layout__row--ancestor > .chayns-app-layout__action,
       .chayns-app-layout__action:active:not(:disabled),
       .chayns-app-layout__action:hover:not(:disabled),
       .chayns-app-layout__disclosure:active:not(:disabled),
@@ -482,7 +532,7 @@
     padding-inline: var(--sp-3);
   }
 
-  .chayns-app-layout--collapsed .chayns-app-layout__action--has-badge {
+  .chayns-app-layout--collapsed .chayns-app-layout__action--grid {
     padding-inline: 0;
   }
 
@@ -513,10 +563,6 @@
     padding-inline-end: var(--sp-2);
   }
 
-  .chayns-app-layout--collapsed .chayns-app-layout__disclosure {
-    display: none;
-  }
-
   .chayns-app-layout--collapsed .chayns-app-layout__children {
     display: none;
   }
@@ -536,11 +582,11 @@
     }
 
     .chayns-app-layout__children {
-      transition: grid-template-rows 160ms ease;
+      transition: grid-template-rows var(--dur-spring) var(--spring-default);
     }
 
     .chayns-app-layout__disclosure .chayns-app-layout__icon {
-      transition: transform 160ms ease;
+      transition: transform var(--dur-spring) var(--spring-default);
     }
   }
 

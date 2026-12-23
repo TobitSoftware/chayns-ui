@@ -1,5 +1,22 @@
 # AppLayout — Component Implementation Readiness Gate
 
+## Nested navigation presentation — 2026-12-23
+
+**READY** for the user-requested adoption of the supplied Bodywork reference
+"Sidebar: Unterordner im Eingang" (HTML file checked 2026-12-23). Checked states:
+expanded and collapsed sidebar, open and closed levels, hover, active entry with
+visible and hidden ancestors, badges and Reduced Motion. The specification section
+"Nested navigation items" records geometry, tokens, semantics and focus behavior.
+
+After review on 2026-12-23 the user decided these differences from the reference:
+nested rows use the root row height, ancestors of the active item show Solid icons,
+the disclosure has more distance from the label, and disclosures exist only in the
+expanded sidebar, so there is no collapsed flyout. The ancestor icon is a confirmed
+exception to Regular at rest (ICON-001). The public API is unchanged and no token is
+added. Storybook evidence: `Layout/AppLayout:NestedNavigation`.
+Manual screenreader checks remain required before release. No design-review point
+remains open for this scope.
+
 ## Navigation SplitButton motion correction — 2026-12-15
 
 **READY** for the user-requested timing correction: the primary action's width

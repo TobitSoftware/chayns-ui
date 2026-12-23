@@ -270,6 +270,43 @@ describe('AppLayout', () => {
     );
   });
 
+  it('marks only the deepest visible entry of the active path', async () => {
+    const user = userEvent.setup();
+    const WrappedItem = () => <AppLayout.Navigation.Item href="/budget" isActive label="Budget" />;
+    render(
+      <AppLayout>
+        <AppLayout.Navigation>
+          <AppLayout.Navigation.Item label="Inbox">
+            <WrappedItem />
+          </AppLayout.Navigation.Item>
+          <AppLayout.Navigation.Item label="Outbox" />
+        </AppLayout.Navigation>
+      </AppLayout>,
+    );
+    const [inbox, disclosure] = screen.getAllByRole('button', { name: 'Inbox' });
+    expect(inbox).toHaveAttribute('aria-current', 'true');
+    expect(inbox!.parentElement).toHaveClass('chayns-app-layout__row--active');
+    expect(screen.getByRole('button', { name: 'Outbox' })).not.toHaveAttribute('aria-current');
+
+    await user.click(disclosure!);
+    const budget = screen.getByRole('link', { name: 'Budget' });
+    expect(budget).toHaveAttribute('aria-current', 'page');
+    expect(budget.parentElement).toHaveClass('chayns-app-layout__row--active');
+    expect(inbox).toHaveAttribute('aria-current', 'true');
+    expect(inbox!.parentElement).not.toHaveClass('chayns-app-layout__row--active');
+  });
+
+  it('offers disclosures only while expanded and restores open branches', async () => {
+    const user = userEvent.setup();
+    render(<Example />);
+    await user.click(screen.getByRole('button', { name: 'Posteingang', expanded: false }));
+    await user.click(screen.getByRole('button', { name: 'Einklappen' }));
+    expect(screen.getAllByRole('button', { name: 'Posteingang' })).toHaveLength(1);
+    expect(screen.queryByRole('button', { name: 'Gelesen' })).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Ausklappen' }));
+    expect(screen.getByRole('button', { name: 'Gelesen' })).toBeInTheDocument();
+  });
+
   it('rejects Navigation.Item outside Navigation', () => {
     expect(() => render(<AppLayout.Navigation.Item label="X" />)).toThrow(
       'AppLayout.Navigation.Item must be rendered within AppLayout.Navigation or AppLayout.Footer.',
