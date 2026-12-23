@@ -1,5 +1,12 @@
 # @chayns-ui/core
 
+## 0.35.1
+
+### Patch Changes
+
+- 8e099bf: Make the ActivityStatus shimmer lighter on dark text and darker on light text, independent of the accent color.
+- 3889e24: Match the spacing of Popup, PopupList, Popup.Submenu and ContextMenu with Bodywork. Menu rows are now 34px instead of 42px high at density M.
+
 ## 0.35.0
 
 ### Minor Changes
