@@ -566,6 +566,7 @@ Diese bestätigten Teilentscheidungen ersetzen keine komponentenspezifische READ
 | ACC-021 | ACC | Accordion.Head erhält optionale actions und dragHandle neben dem Aufklappbutton. Alle aktivierten Köpfe zeigen sie bei Hover oder Fokus, auf Touch dauerhaft. Core rendert den Griff als benannten Button mit nativen Props und Ref. Die Anwendung verschiebt das gesamte Accordion und verantwortet Tastatur und Drag. | CONFIRMED | Nutzerentscheidung, 2026-12-21 | Gilt auch geöffnet, verschachtelt und mit Suche. ACC-020 bleibt bestehen. |
 | ACC-022 | ACC | Bei Platzmangel in Köpfen mit Aktionen wechselt die geöffnete Suche unter Titel und Aktionen in eine zweite Zeile über die verfügbare Breite. | CONFIRMED | Nutzerentscheidung, 2026-12-21 | Die Breite des einzelnen Accordions entscheidet, auch bei Verschachtelung. |
 | ACC-023 | ACC | Accordion und Accordion.Head ersetzen mit add das Chevron im selben Slot durch ein statisches Plus. Das Panel behält seine Motion. | CONFIRMED | User, 2026-12-22 | Settings |
+| ACC-024 | ACC | Accordion im Listenstil nutzt für Köpfe mit Bild, mit Untertitel oder mit beidem dieselbe reguläre Zeilenhöhe. | CONFIRMED | Nutzerauftrag | Gemeinsame Höhe aus dem k38-Leading-Bereich und dem bestehenden Kopf-Padding. |
 
 ## Dialogs
 
@@ -739,6 +740,7 @@ Diese bestätigten Teilentscheidungen ersetzen keine komponentenspezifische READ
 | LIST-013 | LIST | Hover-action backgrounds inherit the current List.Item background color, including hover/current states and consumer styling, rather than assigning separate hover/surface-alt colors. | CONFIRMED | Explicit user confirmation, 2026-12-08 | Hidden overlays do not paint over resting content; icon backgrounds remain transparent. |
 | LIST-014 | LIST | List.Item accepts optional boolean active (default false). Active rows use accent-201 in both appearances, overriding hover and the existing current background. Hover-action overlays inherit the active row background; icon buttons remain transparent. | CONFIRMED | User instruction, 2026-12-09 | Visual state only; no automatic ARIA, selection, focus or interaction changes. |
 | LIST-015 | LIST | List.Item erhält appearance responsive für statische Einträge. Bis 320 px Zeilenbreite wechseln Aktionen rechtsbündig in die nächste Zeile. | CONFIRMED | User, 2026-12-22 | Settings |
+| LIST-023 | LIST | Zwischen List.Items derselben List verläuft eine dekorative Trennlinie mit `1px solid var(--border-soft)`. | CONFIRMED | Nutzerauftrag | Gilt für alle Darstellungen ohne zusätzlichen DOM-Knoten oder Änderung der Zeilenmaße. |
 
 ## Avatar
 
@@ -971,7 +973,7 @@ Bodywork does not show. It is not stored in the repository because it contains r
 | ADMIN-004 | UI | ImageCrop verwendet ausschließlich outputSize für Seitenverhältnis und PNG-Größe. Datei oder URL, Verschieben per Pointer und Pfeiltasten sowie 1–4× über Zoom-Slider und Plus/Minus. | CONFIRMED | User, 2026-12-16 | Komponenten-Spezifikation und Storybook |
 | ADMIN-005 | UI | ValueScale ist ein schreibgeschütztes meter mit lokalisierten Namen und Wert sowie ausschließlich erreichten Symbolen in geerbter Typografie. | CONFIRMED | User, 2026-12-16 | Komponenten-Spezifikation und Storybook |
 | ADMIN-006 | UI | Switch.hideLabel verbirgt die Pflichtbeschriftung nur visuell. DataTable.actionLabel beschriftet die Aktionsspalte. Prioritäten, Detailzeile und Sortierung bleiben unverändert. | CONFIRMED | User, 2026-12-16 | Komponenten-Spezifikation und Storybook |
-| ADMIN-007 | UI | TextField mit type=search, clearLabel, value und onValueChange verwendet die Pille aus ACC-012. Escape und Löschbutton leeren bei bestehendem Text und halten den Fokus. | CONFIRMED | User, 2026-12-16 | Komponenten-Spezifikation und Storybook |
+| ADMIN-007 | UI | TextField mit type=search, clearLabel, value und onValueChange verwendet die Pille aus ACC-012. Escape und Löschbutton leeren bei bestehendem Text und halten den Fokus. Die sichtbare Feldhöhe entspricht in allen Dichten der Standard-TextField-Eingabefläche. | CONFIRMED | Nutzerentscheidungen vom 16. und 23.12.2026 | Komponenten-Spezifikation und Storybook |
 | ADMIN-008 | UI | ComboBox.Option.icon ist dekorativ und erscheint auch bei Einfachauswahl im Trigger. Icon.iconStyle fixiert Regular, Solid, Light, Duotone Solid oder Sharp Solid für Vorschauen. | CONFIRMED | User, 2026-12-16 | Komponenten-Spezifikation und Storybook |
 | ADMIN-009 | UI | Segment.count erhält lokalisierte Zähltexte einschließlich 0 als neutrales kleines Badge. Inaktive Kurzansichten verbergen Text und Zahl nur visuell. | CONFIRMED | User, 2026-12-16 | Komponenten-Spezifikation und Storybook |
 | ADMIN-010 | UI | Keine Buttons und Links in Accordion-Kopfslots. Aktionen stehen in Accordion.Content. Die separate Geschwistersuche bleibt unverändert. | CONFIRMED | User, 2026-12-16 | Komponenten-Spezifikation und Storybook |
