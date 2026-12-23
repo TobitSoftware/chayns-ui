@@ -89,7 +89,7 @@
         background: linear-gradient(
           100deg,
           var(--text) 32%,
-          var(--accent) 44% 56%,
+          var(--text-3) 44% 56%,
           var(--text) 68%
         );
         background-size: 250% 100%;

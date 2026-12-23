@@ -35,3 +35,7 @@ Volltext wird unabhängig vom visuellen Übergang höflich angekündigt.
 
 Dieselbe ID behalten, wenn der Text einer Aktion erst später geladen wird. Der
 neue Text erscheint dann ohne Überblendung. Eine neue ID blendet über.
+
+Die Lichtwelle hellt dunklen Text auf und dunkelt hellen Text ab. Das Theme
+steuert sie automatisch. Bei reduzierter Bewegung oder erzwungenen Systemfarben
+bleibt der Text ohne Lichtwelle lesbar.
