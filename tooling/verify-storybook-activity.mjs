@@ -66,6 +66,17 @@ export async function verifyActivity(context, origin, browserName) {
       }
     }
 
+    await open(`${status}&globals=accessibilityMode:high-contrast`);
+    const highContrast = await page.locator('.chayns-activity__shimmer').evaluate((element) => {
+      const style = globalThis.getComputedStyle(element);
+      return [
+        style.animationName,
+        style.backgroundImage,
+        style.color === globalThis.getComputedStyle(element.parentElement).color,
+      ];
+    });
+    assert.deepEqual(highContrast, ['none', 'none', true], browserName);
+
     for (const { label, width, scale } of [
       { label: 'Tarif: AVATAR Wort', width: 1000, scale: 1 },
       { label: 'Der E-Mail-Entwurf-Vorschlag wird erstellt', width: 210, scale: 1 },

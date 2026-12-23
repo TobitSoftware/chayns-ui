@@ -42,9 +42,10 @@ von links nach rechts über den Text. Der Grundton ist `--text`. Die Welle läuf
 über `--text-3` bei 24 % und 76 % in ein helles beziehungsweise dunkles
 Zentrum bei 43–57 %. Dort mischen sich in sRGB 45 % `--text-3` mit 55 %
 `--surface`. Referenz ist die linke obere Variante des Nutzervergleichs vom
-23.12.2026 ohne Kontur. Die animierte Spitze unterschreitet kurzzeitig
-den Kontrast des statischen Textes. Bei erhöhtem Systemkontrast bleibt
-die Schrift einfarbig. Die Akzentfarbe der Sterne bleibt unabhängig.
+23.12.2026 ohne Kontur. Ausdrückliche Nutzerfreigabe vom 23.12.2026
+für Core 0.35.1: Nur die bewegte Spitze darf kurzzeitig unter 4,5:1 fallen
+(auf Weiß etwa 2:1). Bei erhöhtem Systemkontrast und in `.theme-high-contrast`
+bleibt der Text einfarbig ohne Shimmer. Die Akzentfarbe der Sterne bleibt unabhängig.
 Keine animierte Breite oder
 Unschärfe. Der Shimmer verwendet die referenzierte Hintergrundbewegung
 als spezifische Ausnahme mit lesbaren Theme-Farben. Bei schnellen Änderungen

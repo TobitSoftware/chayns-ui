@@ -37,5 +37,5 @@ Dieselbe ID behalten, wenn der Text einer Aktion erst später geladen wird. Der
 neue Text erscheint dann ohne Überblendung. Eine neue ID blendet über.
 
 Die Lichtwelle ist bei kurzen und langen Texten gleich breit. Sie hellt dunklen Text auf und dunkelt hellen Text ab. Das Theme
-steuert sie automatisch. Bei reduzierter Bewegung oder erzwungenen Systemfarben
+steuert sie automatisch. Bei erhöhtem Kontrast, reduzierter Bewegung oder erzwungenen Systemfarben
 bleibt der Text ohne Lichtwelle lesbar.
