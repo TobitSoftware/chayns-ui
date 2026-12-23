@@ -12,6 +12,9 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 export const Running: Story = {};
+export const ImageGeneration: Story = {
+  args: { action: { id: 'image', label: 'Erstellt ein Bild' } },
+};
 export const LongLabels: Story = {
   args: {
     action: {

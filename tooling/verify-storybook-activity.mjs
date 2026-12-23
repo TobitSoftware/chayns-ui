@@ -27,6 +27,33 @@ export async function verifyActivity(context, origin, browserName) {
     );
 
   try {
+    for (const mode of ['light', 'dark']) {
+      await open(`core-activitystatus--image-generation&globals=colorMode:${mode}`);
+      const wave = await page.locator('.chayns-activity__shimmer').evaluate((element) => {
+        // Resolve both theme tokens in the browser's own color serialization.
+        const probe = globalThis.document.createElement('span');
+        probe.style.color = 'var(--text-3)';
+        element.parentElement.append(probe);
+        const middle = globalThis.getComputedStyle(probe).color;
+        probe.remove();
+        const base = globalThis.getComputedStyle(element.parentElement).color;
+        const { backgroundImage, animationName } = globalThis.getComputedStyle(element);
+        return { base, middle, backgroundImage, animationName };
+      });
+      const description = `${browserName} ${mode}: ${JSON.stringify(wave)}`;
+      assert.equal(wave.animationName, 'chayns-activity-shine', description);
+      assert(wave.backgroundImage.includes(wave.base), description);
+      assert(wave.backgroundImage.includes(wave.middle), description);
+      const channels = (color) => color.match(/\d+/g).map(Number);
+      const base = channels(wave.base);
+      assert(
+        channels(wave.middle).every((value, i) =>
+          mode === 'light' ? value > base[i] : value < base[i],
+        ),
+        description,
+      );
+    }
+
     for (const { label, width, scale } of [
       { label: 'Tarif: AVATAR Wort', width: 1000, scale: 1 },
       { label: 'Der E-Mail-Entwurf-Vorschlag wird erstellt', width: 210, scale: 1 },
