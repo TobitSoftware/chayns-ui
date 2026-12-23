@@ -8,8 +8,8 @@ Reduced Motion. Keine offenen Designentscheidungen im beschriebenen Umfang.
 Storybook-Abnahme über Running und LongLabels sowie Sequence bei ActivityDisclosure. Prüfen auf schnelle Wechsel, 15er-Runden, Aufräumen, Shimmer und statische Ausgabe.
 Reflow, Kontrast und Screenreader vor Veröffentlichung manuell prüfen.
 
-READY für ACTIVITY-006 vom 23.12.2026. Die Nutzerreferenz „Erstellt ein Bild“
+READY für ACTIVITY-009 vom 23.12.2026. Die Nutzerreferenz „Erstellt ein Bild“
 bestimmt die Richtung des Helligkeitswechsels. Die Galerie bleibt maßgeblich
-für die Bewegung. Die Story ImageGeneration zeigt den Verlauf mit `--text-3`
-in Light und Dark. Reduced Motion und Forced Colors bleiben ohne Shimmer.
+für die Bewegung. ImageGeneration und LongLabels zeigen die feste Breite
+mit stärkerem Zentrum aus `--text-3` und `--muted` in Light und Dark. Reduced Motion und Forced Colors bleiben ohne Shimmer.
 Keine offenen Designfragen.

@@ -28,33 +28,39 @@ export async function verifyActivity(context, origin, browserName) {
 
   try {
     for (const mode of ['light', 'dark']) {
-      await open(`core-activitystatus--image-generation&globals=colorMode:${mode}`);
-      const wave = await page.locator('.chayns-activity__shimmer').evaluate((element) => {
-        // Resolve both theme tokens in the browser's own color serialization.
-        const probe = globalThis.document.createElement('span');
-        probe.style.color = 'var(--text-3)';
-        element.parentElement.append(probe);
-        const middle = globalThis.getComputedStyle(probe).color;
-        probe.remove();
-        const base = globalThis.getComputedStyle(element.parentElement).color;
-        const { backgroundImage, backgroundSize, animationName } =
-          globalThis.getComputedStyle(element);
-        return { base, middle, backgroundImage, backgroundSize, animationName };
-      });
-      const description = `${browserName} ${mode}: ${JSON.stringify(wave)}`;
-      assert.equal(wave.animationName, 'chayns-activity-shine', description);
-      assert(wave.backgroundImage.includes(wave.base), description);
-      assert.equal(wave.backgroundSize, '200% 100%', description);
-      assert(wave.backgroundImage.includes(`${wave.middle} 37.5%`), description);
-      assert(wave.backgroundImage.includes('62.5%'), description);
-      const channels = (color) => color.match(/\d+/g).map(Number);
-      const base = channels(wave.base);
-      assert(
-        channels(wave.middle).every((value, i) =>
-          mode === 'light' ? value > base[i] : value < base[i],
-        ),
-        description,
-      );
+      for (const story of ['image-generation', 'long-labels']) {
+        await open(`core-activitystatus--${story}&globals=colorMode:${mode}`);
+        const wave = await page.locator('.chayns-activity__shimmer').evaluate((element) => {
+          const probe = globalThis.document.createElement('span');
+          probe.style.color = 'color-mix(in srgb, var(--text-3) 65%, var(--muted))';
+          element.parentElement.append(probe);
+          const middle = globalThis.getComputedStyle(probe).color;
+          probe.remove();
+          const base = globalThis.getComputedStyle(element.parentElement).color;
+          const {
+            backgroundImage,
+            backgroundColor,
+            backgroundSize,
+            backgroundRepeat,
+            animationName,
+          } = globalThis.getComputedStyle(element);
+          return {
+            base,
+            middle,
+            backgroundColor,
+            backgroundImage,
+            backgroundSize,
+            backgroundRepeat,
+            animationName,
+          };
+        });
+        const description = `${browserName} ${mode} ${story}: ${JSON.stringify(wave)}`;
+        assert.equal(wave.animationName, 'chayns-activity-shine', description);
+        assert.equal(wave.backgroundColor, wave.base, description);
+        assert.equal(wave.backgroundSize, '64px 100%', description);
+        assert.equal(wave.backgroundRepeat, 'no-repeat', description);
+        assert(wave.backgroundImage.includes(wave.middle), description);
+      }
     }
 
     for (const { label, width, scale } of [

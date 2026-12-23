@@ -9,8 +9,8 @@
  "alternatives":["Progress","Accordion"],
  "combinations":["MessageBubble"],
  "sourceReferences":["../activity-disclosure/design-review.md","activity-status-readiness-assessment.md"],
- "checkedOn":"2026-12-15",
- "stories":["Core/ActivityStatus:Running","Core/ActivityStatus:LongLabels"]
+ "checkedOn":"2026-12-23",
+ "stories":["Core/ActivityStatus:Running","Core/ActivityStatus:ImageGeneration","Core/ActivityStatus:LongLabels"]
 }
 ---
 
@@ -35,13 +35,14 @@ starten die Sterne nicht neu. Beim Entfernen enden alle Timer.
 
 Referenz für den Kopf ist textB der Galerie mit Ausblenden, 28 ms Versatz
 je Graphem, 450 ms Eintritt aus 5 px und anschließender Lichtwelle
-(100 Grad, 250 %, 2,2 s linear). ACTIVITY-006 vom 23.12.2026 behält die
-1.5em-Sterne, Richtung und Dauer bei. Für eine deutlichere Welle ist der
-Verlauf 200 % breit. Er zeigt `--text` bis 31,5 % und ab 68,5 %. Die Mitte von
-37,5 % bis 62,5 % nutzt `--text-3`. Damit wechseln gleichzeitig 50 % der
-Textbreite vollständig die Helligkeit. Die kürzeren Übergänge betonen
-die Bewegung bei gleicher Lesbarkeit. Die Welle hellt dunklen Text auf
-und dunkelt hellen Text ab. Die Akzentfarbe der Sterne bleibt unabhängig.
+(100 Grad, 250 %, 2,2 s linear). ACTIVITY-009 vom 23.12.2026 behält die
+1.5em-Sterne, Richtung und Dauer bei. Die Welle ist unabhängig von der
+Textlänge immer `--k64` breit (64 px bei M). Sie läuft einmal vollständig
+von links nach rechts über den Text. Der Grundton ist `--text`. Die Mitte
+von 37,5 % bis 62,5 % der festen Welle mischt in sRGB 65 % `--text-3`
+mit 35 % `--muted`. Das hellt dunkle Schrift auf und dunkelt helle Schrift
+ab. Die Mischung erhält mindestens 4,5:1 auf `--surface`, `--surface-alt`
+und `--page` in Light und Dark. Die Akzentfarbe der Sterne bleibt unabhängig.
 Keine animierte Breite oder
 Unschärfe. Der Shimmer verwendet die referenzierte Hintergrundbewegung
 als spezifische Ausnahme mit lesbaren Theme-Farben. Bei schnellen Änderungen

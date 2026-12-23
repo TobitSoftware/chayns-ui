@@ -59,11 +59,11 @@
 
   @keyframes chayns-activity-shine {
     from {
-      background-position: 100% 0;
+      background-position: calc(-1 * var(--k64)) 0;
     }
 
     to {
-      background-position: 0 0;
+      background-position: calc(100% + var(--k64)) 0;
     }
   }
 
@@ -84,15 +84,17 @@
   }
 
   @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-    @supports (background-clip: text) {
+    @supports (background-clip: text) and (color: color-mix(in srgb, currentColor, transparent)) {
       .chayns-activity__shimmer {
-        background: linear-gradient(
+        background-color: var(--text);
+        background-image: linear-gradient(
           100deg,
-          var(--text) 31.5%,
-          var(--text-3) 37.5% 62.5%,
-          var(--text) 68.5%
+          var(--text),
+          color-mix(in srgb, var(--text-3) 65%, var(--muted)) 37.5% 62.5%,
+          var(--text)
         );
-        background-size: 200% 100%;
+        background-repeat: no-repeat;
+        background-size: var(--k64) 100%;
         background-clip: text;
         color: transparent;
         animation: chayns-activity-shine 2.2s linear infinite;
