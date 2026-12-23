@@ -214,3 +214,11 @@ ACC-023. Optional boolean add on Accordion (shorthand) or Accordion.Head (compou
 Core/Accordion NestedReorder. ACC-021 remains the default. Group reorder provides the grip instead of dragHandle for stable id children. At up to 320px with actions, reserve a separate wrapping action row, retaining hover, focus and coarse pointer visibility and search placement. Preserve k10/k16 spacing and visible focus. Use lang hyphenation. See AccordionGroup for interaction.
 
 User-confirmed extension to the existing Bodywork mapping. DesignSystem returned HTTP 404. No pending design review, new motion or change to other native prop/ref contracts.
+
+## ACC-024 · READY
+
+Die Nutzerkorrektur vereinheitlicht die Listenhöhe auf Basis der bestehenden
+Bodywork-Listenreferenz (`k38` Leading und vorhandenes Kopf-Padding).
+Der Textbereich reserviert `k38` mit dem Zeilenabstand der List. Die Story
+Core/Accordion List vergleicht Bild und Titel mit Bild, Titel und Untertitel,
+auch nach einem Wechsel des geöffneten Eintrags. Keine neue API oder Motion.

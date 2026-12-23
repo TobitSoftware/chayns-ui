@@ -189,11 +189,19 @@ export const List: Story = {
       <Accordion appearance="list" id="budget">
         <Accordion.Head>
           <Accordion.Head.Leading>
-            <Avatar name="Eva Sommer" size="small" />
+            <Avatar name="Eva Sommer" size="small" src="./profile-image-agent.svg" />
           </Accordion.Head.Leading>
           <Accordion.Head.Content subtitle="Freigabe durch Eva Sommer" title="Q3-Budget" />
         </Accordion.Head>
         <Accordion.Content>Das Budget wurde geprüft und kann verwendet werden.</Accordion.Content>
+      </Accordion>
+      <Accordion
+        appearance="list"
+        id="entwurf"
+        title="Entwurf"
+        leading={<Avatar name="Eva Sommer" size="small" src="./profile-image-agent.svg" />}
+      >
+        <Accordion.Content>Der Entwurf ist zur Bearbeitung geöffnet.</Accordion.Content>
       </Accordion>
       <Accordion appearance="list" id="planung">
         <Accordion.Head>
@@ -209,6 +217,22 @@ export const List: Story = {
       </Accordion>
     </AccordionGroup>
   ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const twoLines = canvas.getByRole('button', { name: /Q3-Budget/ });
+    const oneLine = canvas.getByRole('button', { name: /Entwurf/ });
+    await expect(oneLine.getBoundingClientRect().height).toBe(
+      twoLines.getBoundingClientRect().height,
+    );
+
+    await userEvent.click(oneLine);
+    await expect(oneLine).toHaveAttribute('aria-expanded', 'true');
+    await expect(twoLines).toHaveAttribute('aria-expanded', 'false');
+    await expect(oneLine.getBoundingClientRect().height).toBe(
+      twoLines.getBoundingClientRect().height,
+    );
+    await userEvent.click(twoLines);
+  },
 };
 
 export const NestedGroup: Story = {

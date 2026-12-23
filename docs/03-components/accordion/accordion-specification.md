@@ -479,3 +479,13 @@ ACC-023. Optional boolean add on Accordion (shorthand) or Accordion.Head (compou
 Core/Accordion NestedReorder. ACC-021 remains the default. Group reorder provides the grip instead of dragHandle for stable id children. At up to 320px with actions, reserve a separate wrapping action row, retaining hover, focus and coarse pointer visibility and search placement. Preserve k10/k16 spacing and visible focus. Use lang hyphenation. See AccordionGroup for interaction.
 
 User-confirmed extension to the existing Bodywork mapping. DesignSystem returned HTTP 404. No pending design review, new motion or change to other native prop/ref contracts.
+
+## ACC-024 · Einheitliche Höhe im Listenstil
+
+Die einzeilige und die zweizeilige Darstellung nutzen in S, M und L
+denselben regulären Kopfbereich. Der Textbereich reserviert `--k38`, passend
+zum vorhandenen Leading-Bereich. Ein einzelner Titel sitzt mittig. Für Titel
+und Untertitel gilt der Zeilenabstand 1.4 wie im List-Eintrag, damit beide
+Zeilen in denselben Bereich passen. Das vorhandene Kopf-Padding kommt hinzu.
+Längere Titel dürfen bei wenig Platz wie bisher umbrechen und den Kopf bei
+Bedarf vergrößern. Der Untertitel behält seine vorhandene Ellipse.
