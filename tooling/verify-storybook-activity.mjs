@@ -37,13 +37,16 @@ export async function verifyActivity(context, origin, browserName) {
         const middle = globalThis.getComputedStyle(probe).color;
         probe.remove();
         const base = globalThis.getComputedStyle(element.parentElement).color;
-        const { backgroundImage, animationName } = globalThis.getComputedStyle(element);
-        return { base, middle, backgroundImage, animationName };
+        const { backgroundImage, backgroundSize, animationName } =
+          globalThis.getComputedStyle(element);
+        return { base, middle, backgroundImage, backgroundSize, animationName };
       });
       const description = `${browserName} ${mode}: ${JSON.stringify(wave)}`;
       assert.equal(wave.animationName, 'chayns-activity-shine', description);
       assert(wave.backgroundImage.includes(wave.base), description);
-      assert(wave.backgroundImage.includes(wave.middle), description);
+      assert.equal(wave.backgroundSize, '200% 100%', description);
+      assert(wave.backgroundImage.includes(`${wave.middle} 40%`), description);
+      assert(wave.backgroundImage.includes('60%'), description);
       const channels = (color) => color.match(/\d+/g).map(Number);
       const base = channels(wave.base);
       assert(

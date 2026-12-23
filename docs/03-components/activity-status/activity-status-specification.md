@@ -36,10 +36,12 @@ starten die Sterne nicht neu. Beim Entfernen enden alle Timer.
 Referenz für den Kopf ist textB der Galerie mit Ausblenden, 28 ms Versatz
 je Graphem, 450 ms Eintritt aus 5 px und anschließender Lichtwelle
 (100 Grad, 250 %, 2,2 s linear). ACTIVITY-006 vom 23.12.2026 behält die
-1.5em-Sterne und die Breite der Lichtwelle bei. Der Verlauf zeigt `--text` bis
-32 % und ab 68 %. Die Mitte von 44 % bis 56 % nutzt `--text-3` und wird so
-bei dunkler Schrift heller, bei heller Schrift dunkler. Die Akzentfarbe
-der Sterne beeinflusst den Verlauf nicht.
+1.5em-Sterne, Richtung und Dauer bei. Für eine deutlichere Welle ist der
+Verlauf 200 % breit. Er zeigt `--text` bis 34 % und ab 66 %. Die Mitte von
+40 % bis 60 % nutzt `--text-3`. Damit wechseln gleichzeitig 40 % der
+Textbreite vollständig die Helligkeit. Die kürzeren Übergänge betonen
+die Bewegung bei gleicher Lesbarkeit. Die Welle hellt dunklen Text auf
+und dunkelt hellen Text ab. Die Akzentfarbe der Sterne bleibt unabhängig.
 Keine animierte Breite oder
 Unschärfe. Der Shimmer verwendet die referenzierte Hintergrundbewegung
 als spezifische Ausnahme mit lesbaren Theme-Farben. Bei schnellen Änderungen
