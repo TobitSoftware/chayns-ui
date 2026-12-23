@@ -117,8 +117,9 @@
   inline-size: 136px;
 }
 
+/* Fits converted sizes such as "11.25pt" in every density. */
 .chayns-html-email-editor__select--size select {
-  inline-size: 80px;
+  inline-size: calc(8ch + 2 * var(--sp-3) + 1em);
 }
 
 .chayns-html-email-editor__separator {
@@ -144,6 +145,30 @@
   outline: none;
   overflow-wrap: break-word;
   white-space: pre-wrap;
+}
+
+/*
+ * The email font must reach the text even when the surrounding page styles these elements.
+ * Fonts and sizes picked in the toolbar are inline styles of a span and keep precedence.
+ */
+.chayns-html-email-editor__content > *,
+.chayns-html-email-editor__content [contenteditable],
+.chayns-html-email-editor__content
+  [contenteditable]
+  :is(p, div, ul, ol, li, blockquote, table, tbody, tr, td, th, a, strong, em, u, s, mark),
+.chayns-html-email-editor__content [contenteditable] :is(h1, h2, h3, sup, sub),
+.chayns-html-email-editor__content [contenteditable] span:not([style*='font-family']) {
+  font-family: inherit !important;
+}
+
+/* Headings, superscript and subscript keep their own size. */
+.chayns-html-email-editor__content > *,
+.chayns-html-email-editor__content [contenteditable],
+.chayns-html-email-editor__content
+  [contenteditable]
+  :is(p, div, ul, ol, li, blockquote, table, tbody, tr, td, th, a, strong, em, u, s, mark),
+.chayns-html-email-editor__content [contenteditable] span:not([style*='font-size']) {
+  font-size: inherit !important;
 }
 
 .chayns-html-email-editor__content [contenteditable] > :first-child {

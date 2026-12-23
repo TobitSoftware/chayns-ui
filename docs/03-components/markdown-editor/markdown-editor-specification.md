@@ -1,5 +1,5 @@
 ---
-{"id": "markdown-editor-component", "type": "module-design", "title": "MarkdownEditor Component Specification", "name": "MarkdownEditor", "package": "@chayns-ui/business", "category": "Business", "status": "implemented", "useWhen": ["A controlled Markdown input with an extensible formatting toolbar is needed."], "doNotUseWhen": ["Use TextArea for plain text or RichTextEditor for structured mention documents."], "alternatives": ["TextArea", "RichTextEditor", "MessageComposer"], "combinations": [], "sourceReferences": ["https://tappqa.tobit.com/Bodywork/Designsystem/", "./markdown-editor-usage.md"], "checkedOn": "2026-11-26", "stories": ["Business/MarkdownEditor:Default", "Business/MarkdownEditor:ReplyDraft", "Business/MarkdownEditor:CustomToolbar", "Business/MarkdownEditor:ReadOnly", "Business/MarkdownEditor:Disabled"], "references": ["markdown-editor-usage"]}
+{"id": "markdown-editor-component", "type": "module-design", "title": "MarkdownEditor Component Specification", "name": "MarkdownEditor", "package": "@chayns-ui/business", "category": "Business", "status": "implemented", "useWhen": ["A controlled Markdown input with an extensible formatting toolbar is needed."], "doNotUseWhen": ["Use TextArea for plain text or RichTextEditor for structured mention documents."], "alternatives": ["TextArea", "RichTextEditor", "MessageComposer"], "combinations": [], "sourceReferences": ["https://tappqa.tobit.com/Bodywork/Designsystem/", "./markdown-editor-usage.md"], "checkedOn": "2026-12-23", "stories": ["Business/MarkdownEditor:Default", "Business/MarkdownEditor:ReplyDraft", "Business/MarkdownEditor:CustomToolbar", "Business/MarkdownEditor:MailFont", "Business/MarkdownEditor:PageStyles", "Business/MarkdownEditor:ReadOnly", "Business/MarkdownEditor:Disabled"], "references": ["markdown-editor-usage"]}
 ---
 
 # MarkdownEditor – Component Specification
@@ -11,10 +11,10 @@
 - Specification Status: IMPLEMENTED (link popup verification pending)
 - Owner / Responsible Area: chayns UI Business
 - Design Reference: Consumer wrapper owns visual surface; compact toolbar follows the supplied reference image
-- Relevant Decision IDs: MARKDOWN-001
+- Relevant Decision IDs: MARKDOWN-001, MARKDOWN-002
 - Foundation Dependencies: React, Tiptap, FontAwesome icon CSS, accessibility foundations
 - Related Components: RichTextEditor, MessageComposer
-- Last Reviewed: 2026-10-28
+- Last Reviewed: 2026-12-23
 - Consumer Guide: [markdown-editor-usage.md](./markdown-editor-usage.md)
 
 ## Purpose
@@ -72,6 +72,7 @@ Disabled and read-only each block editing/actions. Active formatting does not ov
 - Save applies the link; Remove Link unsets it; Cancel, Escape, and outside press discard unsaved changes. Enter in the URL field saves. Popup actions and fields are buttons/inputs with consumer-localized labels through `linkLabels`.
 - Link URL accepts relative URLs and schemes such as HTTP(S), `mailto:`, and `tel:` without normalization; `javascript:` and `data:` schemes are rejected.
 - `placeholder`, `readOnly`, `disabled` configure content behavior.
+- `defaultFontFamily?: string`, `defaultFontSize?: number` and `fontSizeUnit?: 'pt' | 'px'` (`FontSizeUnits`, default `'pt'`) set the font of text and placeholder only (MARKDOWN-002). They never change the Markdown value or the HTML and add no toolbar control.
 - Compatible native div props are forwarded to the root; `children`, `onChange`, and `role` are excluded. Accessible name is applied to the contenteditable control.
 - Ref exposes `getHTML()` and `focus()`.
 
@@ -108,7 +109,9 @@ Surface, background, border, and text color are inherited from wrapper/environme
 
 ## Typography Contract
 
-Typography is inherited. Placeholder, custom item labels, and required popup labels are consumer-localizable.
+Typography is inherited by default. With `defaultFontFamily` or `defaultFontSize`, the content area uses that font and later prop changes apply without recreating the editor. Page styles for paragraphs, lists, quotes, table cells or inline marks do not replace a font set by props; only the property that was set is protected. Headings use the family but keep their own size. The placeholder is rendered inside the empty paragraph and therefore always matches the typed text.
+
+Placeholder, custom item labels, and required popup labels are consumer-localizable.
 
 ## Accessibility Contract
 
@@ -176,7 +179,7 @@ See controlled value, ref, and toolbar examples in [the Usage Guide](./markdown-
 
 ## Test Contract
 
-Test controlled Markdown updates/parsing, imperative HTML/focus ref, default/custom toolbar behavior, shortcut modifiers, disabled/read-only, accessible naming, link popup creation/edit/removal/cancel, required labels and URL validation, and long-content wrapping.
+Test controlled Markdown updates/parsing, imperative HTML/focus ref, default/custom toolbar behavior, shortcut modifiers, disabled/read-only, accessible naming, link popup creation/edit/removal/cancel, required labels and URL validation, long-content wrapping, font props with later changes, and the empty state of the placeholder. The PageStyles story checks placeholder and typed text against conflicting page styles in a real browser.
 
 ## Visual Verification Contract
 
@@ -202,7 +205,7 @@ Do not invent surface styling, Markdown underline syntax, or uncontrolled behavi
 
 ### Related decisions
 
-MARKDOWN-001.
+MARKDOWN-001, MARKDOWN-002.
 
 ## Open Decisions
 

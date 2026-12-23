@@ -70,6 +70,8 @@ function ArticleEditor() {
 }
 ```
 
+Mit `defaultFontFamily`, `defaultFontSize` und `fontSizeUnit` (`pt` als Standard oder `px`) zeigt der Editor Text und Platzhalter in einer festen Schrift, zum Beispiel der eingestellten E-Mail-Schrift: `defaultFontFamily="Roboto" defaultFontSize={15} fontSizeUnit="px"`. Der Markdown-Wert enthält diese Angaben nicht. Ohne die Props erbt der Editor die Schrift der Umgebung. Die Werte dürfen sich später ändern, und Styles der Seite, etwa für `p`, überschreiben sie nicht.
+
 `ref.current.getHTML()` liefert das aktuelle HTML; `ref.current.focus()` fokussiert den Editor.
 
 Die Story `Business/MarkdownEditor:ReplyDraft` zeigt einen längeren Antwortentwurf in einem gerundeten Storybook-Wrapper. Rahmen, Rundung und Fokusdarstellung gehören nur zur Story und ändern die Editor-Komponente nicht.

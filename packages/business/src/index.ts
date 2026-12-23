@@ -23,9 +23,12 @@ export {
   default as HtmlEmailEditor,
   htmlEmailEditorDefaultFontFamilies,
   htmlEmailEditorDefaultFontSizes,
+  htmlEmailEditorDefaultFontSizesPx,
   htmlEmailEditorDefaultLabels,
 } from './components/html-email-editor/HtmlEmailEditor.js';
+export { FontSizeUnits } from './components/html-email-editor/HtmlEmailEditor.types.js';
 export type {
+  FontSizeUnit,
   HtmlEmailEditorImage,
   HtmlEmailEditorLabels,
   HtmlEmailEditorProps,

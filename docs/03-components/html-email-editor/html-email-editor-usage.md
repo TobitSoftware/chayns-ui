@@ -64,7 +64,36 @@ function ReplyEditor() {
 }
 ```
 
-Alle Texte lassen sich über `labels` überschreiben; ohne Angabe gelten deutsche Standardtexte (`htmlEmailEditorDefaultLabels`). `fontFamilies`, `defaultFontFamily` (Segoe UI), `fontSizes` und `defaultFontSize` (11 pt) passen die Auswahllisten an. KI, Bild, Anhang und Hintergrundfarbe erscheinen nur, wenn der jeweilige Callback gesetzt ist.
+Alle Texte lassen sich über `labels` überschreiben; ohne Angabe gelten deutsche Standardtexte (`htmlEmailEditorDefaultLabels`). `fontFamilies`, `defaultFontFamily` (Segoe UI), `fontSizes` und `defaultFontSize` passen die Auswahllisten und die Standardschrift an. KI, Bild, Anhang und Hintergrundfarbe erscheinen nur, wenn der jeweilige Callback gesetzt ist.
+
+Größen gelten standardmäßig in pt (Standardgröße 11). Mit `fontSizeUnit="px"` gelten `fontSizes`, `defaultFontSize`, neu gewählte Größen und `getEmailHTML()` in px; ohne eigene Angaben gelten dann `htmlEmailEditorDefaultFontSizesPx` und 15 px. Vorhandene Größen in der anderen Einheit rechnet die Toolbar nur für die Anzeige um, das HTML bleibt unverändert. Alle Schrift-Props dürfen sich später ändern, zum Beispiel nach dem Laden der Einstellungen.
+
+```tsx
+import '@chayns-ui/core/styles.css';
+import '@chayns-ui/business/styles.css';
+import { useState } from 'react';
+import { FontSizeUnits, HtmlEmailEditor } from '@chayns-ui/business';
+
+function PixelEditor() {
+  const [html, setHtml] = useState('');
+
+  return (
+    <HtmlEmailEditor
+      aria-label="E-Mail verfassen"
+      value={html}
+      onValueChange={setHtml}
+      fontFamilies={['Arial', 'Georgia', 'Roboto']}
+      defaultFontFamily="Roboto"
+      defaultFontSize={15}
+      fontSizeUnit={FontSizeUnits.Px}
+    />
+  );
+}
+```
+
+Styles der umgebenden Seite, etwa für `p`, ändern die Standardschrift im Editor nicht. Nimm die Standardschrift auch in `fontFamilies` auf, damit sie immer auswählbar bleibt.
+
+[Schriftgröße in px ansehen](?path=/story/business-htmlemaileditor--pixel-font-size).
 
 [Editierbare Bereiche ansehen](?path=/story/business-htmlemaileditor--editable-regions).
 

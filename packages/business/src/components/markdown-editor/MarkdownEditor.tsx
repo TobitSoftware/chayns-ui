@@ -10,6 +10,7 @@ import {
   useLayoutEffect,
   useRef,
   useState,
+  type CSSProperties,
   type FormEvent,
   type KeyboardEvent,
 } from 'react';
@@ -148,6 +149,16 @@ function isUnsafeHref(href: string) {
   // eslint-disable-next-line no-control-regex -- Strip ASCII controls before checking the URL scheme.
   const normalizedScheme = href.replace(/[\u0000-\u0020\u007f]/g, '');
   return /^(?:javascript|data):/i.test(normalizedScheme);
+}
+
+function isEmptyDocument(editor: Editor) {
+  const { doc } = editor.state;
+  const first = doc.firstChild;
+  return doc.childCount === 1 && first?.type.name === 'paragraph' && first.content.size === 0;
+}
+
+function toCssString(value: string) {
+  return `"${value.replace(/["\\]/g, '\\$&').replace(/\r?\n/g, '\\a ')}"`;
 }
 
 interface LinkDraft {
@@ -319,6 +330,9 @@ const MarkdownEditor = forwardRef<MarkdownEditorRef, MarkdownEditorProps>(functi
     items = markdownEditorDefaultItems,
     linkLabels = defaultLinkLabels,
     placeholder,
+    defaultFontFamily,
+    defaultFontSize,
+    fontSizeUnit = 'pt',
     readOnly = false,
     disabled = false,
     className,
@@ -381,6 +395,12 @@ const MarkdownEditor = forwardRef<MarkdownEditorRef, MarkdownEditorProps>(functi
   }
   const editorItems = items;
   void revision;
+
+  const contentStyle: CSSProperties & Record<`--${string}`, string> = {
+    ...(defaultFontFamily ? { fontFamily: defaultFontFamily } : {}),
+    ...(defaultFontSize === undefined ? {} : { fontSize: `${defaultFontSize}${fontSizeUnit}` }),
+    ...(placeholder ? { '--chayns-markdown-editor-placeholder': toCssString(placeholder) } : {}),
+  };
 
   function handleItemClick(item: MarkdownEditorToolbarItem) {
     item.onClick(editor);
@@ -461,7 +481,13 @@ const MarkdownEditor = forwardRef<MarkdownEditorRef, MarkdownEditorProps>(functi
           );
         })}
       </div>
-      <div className="chayns-markdown-editor__content">
+      <div
+        className="chayns-markdown-editor__content"
+        data-empty={placeholder && isEmptyDocument(editor) ? true : undefined}
+        data-font-family={defaultFontFamily ? true : undefined}
+        data-font-size={defaultFontSize === undefined ? undefined : true}
+        style={contentStyle}
+      >
         <EditorContent
           editor={editor}
           onKeyDown={(event) => {

@@ -12,3 +12,10 @@
   overflow: auto;
   white-space: pre-wrap;
 }
+
+/* Simulates an application whose global styles hit the editor content. */
+.chayns-storybook-example-html-email-editor--page-styles
+  :is(p, li, blockquote, td, th, strong, span) {
+  font-family: 'Courier New', monospace;
+  font-size: 10px;
+}

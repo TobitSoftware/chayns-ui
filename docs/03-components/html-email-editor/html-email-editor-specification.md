@@ -1,5 +1,5 @@
 ---
-{"id": "html-email-editor-component", "type": "module-design", "title": "HtmlEmailEditor Component Specification", "name": "HtmlEmailEditor", "package": "@chayns-ui/business", "category": "Business", "status": "implemented", "useWhen": ["A controlled HTML email body with full formatting toolbar, insert menu and optional editable template regions is needed."], "doNotUseWhen": ["Use MarkdownEditor for Markdown values, TextArea for plain text or RichTextEditor for structured mention documents."], "alternatives": ["MarkdownEditor", "TextArea", "RichTextEditor"], "combinations": [], "sourceReferences": ["./html-email-editor-usage.md", "./html-email-editor-readiness-assessment.md"], "checkedOn": "2026-12-14", "stories": ["Business/HtmlEmailEditor:Default", "Business/HtmlEmailEditor:Formatted", "Business/HtmlEmailEditor:EditableRegions", "Business/HtmlEmailEditor:ReadOnly", "Business/HtmlEmailEditor:Disabled"], "references": ["html-email-editor-usage"]}
+{"id": "html-email-editor-component", "type": "module-design", "title": "HtmlEmailEditor Component Specification", "name": "HtmlEmailEditor", "package": "@chayns-ui/business", "category": "Business", "status": "implemented", "useWhen": ["A controlled HTML email body with full formatting toolbar, insert menu and optional editable template regions is needed."], "doNotUseWhen": ["Use MarkdownEditor for Markdown values, TextArea for plain text or RichTextEditor for structured mention documents."], "alternatives": ["MarkdownEditor", "TextArea", "RichTextEditor"], "combinations": [], "sourceReferences": ["./html-email-editor-usage.md", "./html-email-editor-readiness-assessment.md"], "checkedOn": "2026-12-23", "stories": ["Business/HtmlEmailEditor:Default", "Business/HtmlEmailEditor:Formatted", "Business/HtmlEmailEditor:PixelFontSize", "Business/HtmlEmailEditor:PageStyles", "Business/HtmlEmailEditor:EditableRegions", "Business/HtmlEmailEditor:ReadOnly", "Business/HtmlEmailEditor:Disabled"], "references": ["html-email-editor-usage"]}
 ---
 
 # HtmlEmailEditor – Component Specification
@@ -11,10 +11,10 @@
 - Specification Status: IMPLEMENTED (manual accessibility and visual review pending)
 - Owner / Responsible Area: chayns UI Business
 - Design Reference: toolbar reference image supplied by the user on 2026-12-14; Bodywork has no mail editor (see Bodywork audit 2026-12-03)
-- Relevant Decision IDs: HTMLMAIL-001–011, MARKDOWN-001 (link popup)
+- Relevant Decision IDs: HTMLMAIL-001–013, MARKDOWN-001 (link popup)
 - Foundation Dependencies: React, Tiptap 3.33.0 (HTMLMAIL-006), Core Icon/Popup/TextField/Button, context-menu CSS
 - Related Components: MarkdownEditor
-- Last Reviewed: 2026-12-14
+- Last Reviewed: 2026-12-23
 - Consumer Guide: [html-email-editor-usage.md](./html-email-editor-usage.md)
 
 ## Purpose
@@ -80,8 +80,9 @@ Disabled and read-only disable every action, including AI, spell check and backg
 | `labels` | `Partial<HtmlEmailEditorLabels>` | German defaults (`htmlEmailEditorDefaultLabels`) | All visible and accessible texts. |
 | `fontFamilies` | `readonly string[]` | `htmlEmailEditorDefaultFontFamilies` | HTMLMAIL-005. |
 | `defaultFontFamily` | `string` | `'Segoe UI'` | Canvas font and email wrapper font. |
-| `fontSizes` | `readonly number[]` | `htmlEmailEditorDefaultFontSizes` (pt) | |
-| `defaultFontSize` | `number` | `11` | pt. |
+| `fontSizeUnit` | `'pt' \| 'px'` (`FontSizeUnits`) | `'pt'` | Unit of `fontSizes`, `defaultFontSize`, newly set sizes and email HTML (HTMLMAIL-012). |
+| `fontSizes` | `readonly number[]` | pt: `htmlEmailEditorDefaultFontSizes`; px: `htmlEmailEditorDefaultFontSizesPx` | In `fontSizeUnit`. |
+| `defaultFontSize` | `number` | pt: `11`; px: `15` | In `fontSizeUnit`. Canvas size and email wrapper size. |
 | `backgroundColor` / `onBackgroundColorChange` | `string` / callback | – | Controlled email background; toolbar control shown with callback. |
 | `onAiClick` | `() => void` | – | Shows the AI button. |
 | `onInsertImage` | `() => Promise<{src, alt} \| null>` | – | Shows the image entry; unsafe `src` is ignored. |
@@ -117,7 +118,11 @@ Toolbar follows the theme tokens. The email canvas is theme-independent (white/b
 
 ## Typography Contract
 
-Toolbar text uses `--fs-body`. Canvas uses `defaultFontFamily` and `defaultFontSize`; formatting marks override per selection.
+Toolbar text uses `--fs-body`. Canvas uses `defaultFontFamily` and `defaultFontSize` in `fontSizeUnit`; formatting marks override per selection. Later changes of these props apply without recreating the editor.
+
+Existing `pt` and `px` sizes are shown in `fontSizeUnit` (1px = 0.75pt). Converted sizes are rounded to two decimals for display only; the HTML keeps its original size and unit. Other units show the default size.
+
+Page styles must not replace the email font (HTMLMAIL-013). Paragraphs, lists, quotes, table cells, regions, inline marks and spans without an own font inherit the canvas font through `!important` rules. Fonts and sizes picked in the toolbar are inline span styles and keep precedence. Headings, superscript and subscript inherit the family but keep their own size.
 
 ## Accessibility Contract
 
@@ -137,7 +142,7 @@ No component motion.
 
 ## Internationalization and Content Contract
 
-All texts come through `labels`; German defaults exist for parity with MarkdownEditor. Font sizes are rendered as `<n>pt`.
+All texts come through `labels`; German defaults exist for parity with MarkdownEditor. Font sizes are rendered as `<n>pt` or `<n>px`, depending on `fontSizeUnit`.
 
 ## Responsive and Layout Behavior
 
@@ -194,7 +199,7 @@ See [the Usage Guide](./html-email-editor-usage.md).
 
 ## Test Contract
 
-Unit tests cover accessible name requirement, roles/names, optional actions, controlled parsing, sanitizing, spell check toggle, disabled state, insert menu entries, link form, image callback, table insertion, block format, text color, list indentation, editable region markers, rejected edits outside regions, region contents, region-scoped select all, controlled replacement in restricted mode, email HTML output and URL validation. Browser checks (Storybook) covered typing, toolbar formatting, selects, indent, table, link form, color input event, region locking and the dark theme.
+Unit tests cover accessible name requirement, roles/names, optional actions, controlled parsing, sanitizing, spell check toggle, disabled state, insert menu entries, link form, image callback, table insertion, block format, text color, list indentation, editable region markers, rejected edits outside regions, region contents, region-scoped select all, controlled replacement in restricted mode, email HTML output and URL validation. Browser checks (Storybook) covered typing, toolbar formatting, selects, indent, table, link form, color input event, region locking and the dark theme. Unit tests also cover both font size units, conversion of existing sizes and later prop changes. The PageStyles story checks placeholder, typed text and picked fonts against conflicting page styles in a real browser.
 
 ## Visual Verification Contract
 
@@ -220,7 +225,7 @@ Do not assume built-in uploads, emoji picker, sending or a themed email canvas.
 
 ### Related decisions
 
-HTMLMAIL-001–011, MARKDOWN-001.
+HTMLMAIL-001–013, MARKDOWN-001.
 
 ## Open Decisions
 

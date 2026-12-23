@@ -176,4 +176,57 @@ describe('MarkdownEditor', () => {
     expect(onClick).toHaveBeenCalledOnce();
     expect(screen.queryByRole('button', { name: 'Fett' })).not.toBeInTheDocument();
   });
+
+  it('applies and updates the default font without changing the Markdown value', () => {
+    const onValueChange = vi.fn();
+    const ref = createRef<MarkdownEditorRef>();
+    const props = {
+      ref,
+      'aria-label': 'Editor',
+      value: '# Titel\n\nText',
+      onValueChange,
+    };
+    const { rerender } = render(<MarkdownEditor {...props} />);
+    const textbox = screen.getByRole('textbox', { name: 'Editor' });
+    const content = textbox.closest<HTMLElement>('.chayns-markdown-editor__content')!;
+    expect(content).not.toHaveAttribute('style');
+    expect(content).not.toHaveAttribute('data-font-family');
+    expect(content).not.toHaveAttribute('data-font-size');
+    const html = ref.current?.getHTML();
+    onValueChange.mockClear(); // Tiptap reports the unchanged value once on mount.
+
+    rerender(
+      <MarkdownEditor
+        {...props}
+        defaultFontFamily="Roboto"
+        defaultFontSize={15}
+        fontSizeUnit="px"
+      />,
+    );
+    expect(screen.getByRole('textbox', { name: 'Editor' })).toBe(textbox);
+    expect(content).toHaveStyle({ fontFamily: 'Roboto', fontSize: '15px' });
+    expect(content).toHaveAttribute('data-font-family');
+    expect(content).toHaveAttribute('data-font-size');
+
+    rerender(<MarkdownEditor {...props} defaultFontSize={12} />);
+    expect(content.style.fontSize).toBe('12pt');
+    expect(content).not.toHaveAttribute('data-font-family');
+    expect(ref.current?.getHTML()).toBe(html);
+    expect(onValueChange).not.toHaveBeenCalled();
+    expect(screen.queryByRole('combobox')).not.toBeInTheDocument();
+  });
+
+  it('marks the content as empty only while the placeholder applies', () => {
+    const props = { 'aria-label': 'Editor', onValueChange: () => undefined };
+    const { rerender } = render(<MarkdownEditor {...props} value="" placeholder={'Sag "Hallo"'} />);
+    const content = document.querySelector<HTMLElement>('.chayns-markdown-editor__content')!;
+    expect(content).toHaveAttribute('data-empty');
+    expect(content.style.getPropertyValue('--chayns-markdown-editor-placeholder')).toBe(
+      '"Sag \\"Hallo\\""',
+    );
+    rerender(<MarkdownEditor {...props} value="Text" placeholder="Hinweis" />);
+    expect(content).not.toHaveAttribute('data-empty');
+    rerender(<MarkdownEditor {...props} value="" />);
+    expect(content).not.toHaveAttribute('data-empty');
+  });
 });

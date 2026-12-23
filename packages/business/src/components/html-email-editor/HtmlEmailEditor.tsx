@@ -28,6 +28,7 @@ import {
 } from './extensions/EditableRegion.js';
 import { Indent } from './extensions/Indent.js';
 import type {
+  FontSizeUnit,
   HtmlEmailEditorLabels,
   HtmlEmailEditorProps,
   HtmlEmailEditorRef,
@@ -97,6 +98,17 @@ export const htmlEmailEditorDefaultFontFamilies: readonly string[] = [
 export const htmlEmailEditorDefaultFontSizes: readonly number[] = [
   8, 9, 10, 11, 12, 14, 16, 18, 20, 24, 28, 36,
 ];
+
+export const htmlEmailEditorDefaultFontSizesPx: readonly number[] = [
+  10, 11, 12, 13, 14, 15, 16, 18, 20, 24, 28, 32, 36, 48,
+];
+
+const fontSizeDefaults = {
+  pt: { sizes: htmlEmailEditorDefaultFontSizes, size: 11 },
+  px: { sizes: htmlEmailEditorDefaultFontSizesPx, size: 15 },
+} as const;
+
+const ptPerPx = 0.75;
 
 type BlockFormat = 'paragraph' | 'h1' | 'h2' | 'h3';
 
@@ -229,10 +241,13 @@ function isEmptyDocument(editor: Editor) {
   return doc.childCount === 1 && first?.type.name === 'paragraph' && first.content.size === 0;
 }
 
-function parsePt(value: unknown) {
-  if (typeof value !== 'string') return undefined;
-  const match = /^(\d+(?:\.\d+)?)pt$/.exec(value.trim());
-  return match ? Number(match[1]) : undefined;
+/** Reads a pt or px size in the requested unit; converted sizes are rounded to two decimals. */
+function parseFontSize(value: string | undefined, unit: FontSizeUnit) {
+  const match = /^(\d+(?:\.\d+)?)(pt|px)$/i.exec(value?.trim() ?? '');
+  if (!match) return undefined;
+  const size = Number(match[1]);
+  if (match[2]?.toLowerCase() === unit) return size;
+  return Math.round((unit === 'pt' ? size * ptPerPx : size / ptPerPx) * 100) / 100;
 }
 
 function textStyleAttribute(editor: Editor, name: 'color' | 'fontFamily' | 'fontSize') {
@@ -255,8 +270,9 @@ const HtmlEmailEditor = forwardRef<HtmlEmailEditorRef, HtmlEmailEditorProps>(
       labels: labelOverrides,
       fontFamilies = htmlEmailEditorDefaultFontFamilies,
       defaultFontFamily = 'Segoe UI',
-      fontSizes = htmlEmailEditorDefaultFontSizes,
-      defaultFontSize = 11,
+      fontSizeUnit = 'pt',
+      fontSizes = fontSizeDefaults[fontSizeUnit].sizes,
+      defaultFontSize = fontSizeDefaults[fontSizeUnit].size,
       backgroundColor,
       onBackgroundColorChange,
       onAiClick,
@@ -362,7 +378,8 @@ const HtmlEmailEditor = forwardRef<HtmlEmailEditorRef, HtmlEmailEditorProps>(
         getEmailHTML: () =>
           toEmailHtml(editor?.getHTML() ?? '', {
             fontFamily: defaultFontFamily,
-            fontSizePt: defaultFontSize,
+            fontSize: defaultFontSize,
+            fontSizeUnit,
             ...(backgroundColor ? { backgroundColor } : {}),
           }),
         getRegionContents: () =>
@@ -375,7 +392,7 @@ const HtmlEmailEditor = forwardRef<HtmlEmailEditorRef, HtmlEmailEditorProps>(
           editor?.commands.focus();
         },
       }),
-      [editor, defaultFontFamily, defaultFontSize, backgroundColor],
+      [editor, defaultFontFamily, defaultFontSize, fontSizeUnit, backgroundColor],
     );
 
     if (!ariaLabel && !ariaLabelledBy)
@@ -394,7 +411,8 @@ const HtmlEmailEditor = forwardRef<HtmlEmailEditorRef, HtmlEmailEditorProps>(
     const fontFamilyOptions = fontFamilies.includes(fontFamily)
       ? fontFamilies
       : [...fontFamilies, fontFamily];
-    const fontSize = parsePt(textStyleAttribute(editor, 'fontSize')) ?? defaultFontSize;
+    const fontSize =
+      parseFontSize(textStyleAttribute(editor, 'fontSize'), fontSizeUnit) ?? defaultFontSize;
     const fontSizeOptions = fontSizes.includes(fontSize)
       ? fontSizes
       : [...fontSizes, fontSize].sort((a, b) => a - b);
@@ -479,11 +497,12 @@ const HtmlEmailEditor = forwardRef<HtmlEmailEditorRef, HtmlEmailEditorProps>(
             label={labels.fontSize}
             value={String(fontSize)}
             disabled={actionsDisabled}
-            onChange={(next) => chain().setFontSize(`${next}pt`).run()}
+            onChange={(next) => chain().setFontSize(`${next}${fontSizeUnit}`).run()}
           >
             {fontSizeOptions.map((size) => (
               <option key={size} value={size}>
-                {size}pt
+                {size}
+                {fontSizeUnit}
               </option>
             ))}
           </ToolbarSelect>
@@ -612,7 +631,7 @@ const HtmlEmailEditor = forwardRef<HtmlEmailEditorRef, HtmlEmailEditorProps>(
           className="chayns-html-email-editor__content"
           style={{
             fontFamily: defaultFontFamily,
-            fontSize: `${defaultFontSize}pt`,
+            fontSize: `${defaultFontSize}${fontSizeUnit}`,
             ...(backgroundColor ? { backgroundColor } : {}),
           }}
         >

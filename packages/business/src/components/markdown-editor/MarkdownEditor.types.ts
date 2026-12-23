@@ -1,5 +1,6 @@
 import type { Editor } from '@tiptap/core';
 import type * as React from 'react';
+import type { FontSizeUnit } from '../html-email-editor/HtmlEmailEditor.types.js';
 type ButtonIcon = `fa-${string}` | `fab fa-${string}` | `ts-${string}`;
 
 export interface MarkdownEditorShortcut {
@@ -48,6 +49,12 @@ export interface MarkdownEditorProps extends Omit<
   items?: readonly MarkdownEditorToolbarItem[];
   linkLabels?: MarkdownEditorLinkLabels;
   placeholder?: string;
+  /** Font of text and placeholder. Inherited when omitted; never part of the Markdown value. */
+  defaultFontFamily?: string;
+  /** Font size of text and placeholder in fontSizeUnit. Inherited when omitted. */
+  defaultFontSize?: number;
+  /** Unit of defaultFontSize. */
+  fontSizeUnit?: FontSizeUnit;
   readOnly?: boolean;
   disabled?: boolean;
 }

@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { MarkdownEditor, markdownEditorDefaultItems } from '@chayns-ui/business';
 import type { MarkdownEditorProps, MarkdownEditorRef } from '@chayns-ui/business';
 import '@chayns-ui/business/styles.css';
@@ -118,6 +119,22 @@ const meta = {
       description: 'Optional hint shown while the document is empty.',
       table: { category: 'Content' },
     },
+    defaultFontFamily: {
+      control: 'text',
+      description: 'Font of text and placeholder. Inherited when omitted.',
+      table: { category: 'Typography' },
+    },
+    defaultFontSize: {
+      control: 'number',
+      description: 'Font size of text and placeholder in fontSizeUnit. Inherited when omitted.',
+      table: { category: 'Typography' },
+    },
+    fontSizeUnit: {
+      control: 'inline-radio',
+      options: ['pt', 'px'],
+      description: 'Unit of defaultFontSize.',
+      table: { category: 'Typography', defaultValue: { summary: 'pt' } },
+    },
     readOnly: {
       control: 'boolean',
       description: 'Keeps content readable while preventing editing and toolbar actions.',
@@ -176,6 +193,52 @@ export const CustomToolbar: Story = {
       description: {
         story:
           'Providing items replaces the default toolbar. This example keeps bold, italic, and link.',
+      },
+    },
+  },
+};
+
+export const MailFont: Story = {
+  name: 'Schrift für E-Mails',
+  args: { defaultFontFamily: 'Roboto', defaultFontSize: 15, fontSizeUnit: 'px' },
+  parameters: {
+    docs: {
+      description: {
+        story: 'The font props style text and placeholder only; the Markdown value is unchanged.',
+      },
+    },
+  },
+};
+
+export const PageStyles: Story = {
+  name: 'Styles der umgebenden Seite',
+  args: { ...MailFont.args },
+  render: (args) => (
+    <div className="chayns-storybook-example-markdown-editor--page-styles">
+      <ControlledMarkdownEditor {...args} />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const textbox = canvas.getByRole('textbox', { name: 'Markdown bearbeiten' });
+    const placeholder = getComputedStyle(textbox.querySelector('p')!, '::before');
+    await expect(placeholder.content).toBe('"Markdown eingeben"');
+    await expect(placeholder.fontFamily).toBe('Roboto');
+    await expect(placeholder.fontSize).toBe('15px');
+
+    await userEvent.click(textbox);
+    await userEvent.type(textbox, 'Standard');
+    await waitFor(() =>
+      expect(within(textbox).getByText('Standard')).toHaveStyle({
+        fontFamily: 'Roboto',
+        fontSize: '15px',
+      }),
+    );
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: 'The font props also apply when the application styles paragraphs globally.',
       },
     },
   },

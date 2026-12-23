@@ -1,5 +1,5 @@
 ---
-{"id": "html-email-editor-readiness", "type": "module-design", "title": "HtmlEmailEditor Readiness Assessment", "name": "HtmlEmailEditor", "package": "@chayns-ui/business", "category": "Business", "status": "active", "useWhen": ["Assess implementation readiness of HtmlEmailEditor."], "doNotUseWhen": ["This assessment is not a separate component for consumer selection."], "alternatives": [], "combinations": [], "sourceReferences": ["./html-email-editor-specification.md"], "checkedOn": "2026-12-14", "stories": ["Business/HtmlEmailEditor:Default"]}
+{"id": "html-email-editor-readiness", "type": "module-design", "title": "HtmlEmailEditor Readiness Assessment", "name": "HtmlEmailEditor", "package": "@chayns-ui/business", "category": "Business", "status": "active", "useWhen": ["Assess implementation readiness of HtmlEmailEditor."], "doNotUseWhen": ["This assessment is not a separate component for consumer selection."], "alternatives": [], "combinations": [], "sourceReferences": ["./html-email-editor-specification.md"], "checkedOn": "2026-12-23", "stories": ["Business/HtmlEmailEditor:Default", "Business/HtmlEmailEditor:PixelFontSize", "Business/HtmlEmailEditor:PageStyles"]}
 ---
 
 # HtmlEmailEditor – Readiness Assessment
@@ -9,14 +9,16 @@
 - Component Name: HtmlEmailEditor
 - Component Category: Business
 - Component Specification: [html-email-editor-specification.md](./html-email-editor-specification.md)
-- Relevant Decision IDs: HTMLMAIL-001–011, MARKDOWN-001
+- Relevant Decision IDs: HTMLMAIL-001–013, MARKDOWN-001
 - Review Context: user-supplied toolbar reference image and user decisions on 2026-12-14. Bodywork has no mail editor reference (Bodywork audit 2026-12-03).
 - Gate Date: 2026-12-14
-- Gate Result: READY for the documented scope (HTMLMAIL-001–011 confirmed)
+- Gate Result: READY for the documented scope (HTMLMAIL-001–013 confirmed)
 
 ## Gate Checks
 
 API, toolbar order, callbacks, fonts, sizes, color picker, dependencies, email output and sanitizing are confirmed by HTMLMAIL-001–007. Editable regions are confirmed in scope by HTMLMAIL-008 and are authored in HTML only.
+
+Font size unit and protection against page styles are confirmed by HTMLMAIL-012 and HTMLMAIL-013 (user request, 2026-12-23). Bodywork has no mail editor reference, so no Bodywork state, token or geometry applies. The font size select is wider so that values such as `11.25pt` fit in every density.
 
 ## Blocking Items
 
@@ -24,8 +26,9 @@ None. HTMLMAIL-009 was confirmed by the user on 2026-12-14.
 
 ## Verification Status
 
-- Unit tests: 23 passing (`packages/business/tests/HtmlEmailEditor.test.tsx`).
+- Unit tests: passing on 2026-12-23 (`packages/business/tests/HtmlEmailEditor.test.tsx`).
 - Browser (Storybook dev): typing, formatting, selects, indent, table, link form, color input, region locking and dark theme checked on 2026-12-14.
-- Not run locally: `package:check`, `storybook:build`, `test:storybook`, tree-shaking and consumer checks (Windows environment: `corepack` spawn fails); docs check only with CRLF/path normalization.
+- Browser (Chromium, 2026-12-23): PixelFontSize and PageStyles stories, select width in density M and L, paragraphs, lists, quotes, table cells, marks and headings against conflicting page styles.
+- Not run locally on 2026-12-14: `package:check`, `storybook:build`, `test:storybook`, tree-shaking and consumer checks (Windows environment: `corepack` spawn fails); docs check only with CRLF/path normalization.
 - Storybook: stories listed in the specification.
 - Pending: manual screen reader and keyboard review, designer visual review against the reference image.

@@ -1,7 +1,11 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { createRef } from 'react';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
-import HtmlEmailEditor from '../src/components/html-email-editor/HtmlEmailEditor.js';
+import HtmlEmailEditor, {
+  htmlEmailEditorDefaultFontSizes,
+  htmlEmailEditorDefaultFontSizesPx,
+} from '../src/components/html-email-editor/HtmlEmailEditor.js';
+import { FontSizeUnits } from '../src/components/html-email-editor/HtmlEmailEditor.types.js';
 import type { HtmlEmailEditorRef } from '../src/components/html-email-editor/HtmlEmailEditor.types.js';
 import {
   isSafeImageSrc,
@@ -316,6 +320,93 @@ describe('HtmlEmailEditor', () => {
   });
 });
 
+describe('HtmlEmailEditor font size unit', () => {
+  const sizeSelect = () => screen.getByRole('combobox', { name: 'Schriftgröße' });
+  const optionLabels = () =>
+    Array.from(sizeSelect().querySelectorAll('option'), (option) => option.textContent);
+  const canvas = () => document.querySelector<HTMLElement>('.chayns-html-email-editor__content')!;
+  const selectAll = () => {
+    act(() => {
+      getEditor().commands.selectAll();
+    });
+  };
+
+  it('keeps pt as the default unit', () => {
+    const { ref } = renderEditor({ value: '<p>Hallo</p>' });
+    expect(optionLabels()).toEqual(htmlEmailEditorDefaultFontSizes.map((size) => `${size}pt`));
+    expect(canvas().style.fontSize).toBe('11pt');
+    selectAll();
+    fireEvent.change(sizeSelect(), { target: { value: '14' } });
+    expect(ref.current?.getHTML()).toContain('font-size: 14pt');
+  });
+
+  it('uses px for canvas, toolbar, new sizes and email HTML', () => {
+    const { ref } = renderEditor({
+      value: '<p>Hallo</p>',
+      defaultFontFamily: 'Roboto',
+      defaultFontSize: 15,
+      fontSizeUnit: FontSizeUnits.Px,
+    });
+    expect(canvas()).toHaveStyle({ fontFamily: 'Roboto', fontSize: '15px' });
+    expect(screen.getByRole('combobox', { name: 'Schriftart' })).toHaveDisplayValue('Roboto');
+    expect(sizeSelect()).toHaveDisplayValue('15px');
+    expect(ref.current?.getEmailHTML()).toContain('font-size: 15px');
+    selectAll();
+    fireEvent.change(sizeSelect(), { target: { value: '20' } });
+    expect(ref.current?.getHTML()).toContain('font-size: 20px');
+    expect(sizeSelect()).toHaveDisplayValue('20px');
+  });
+
+  it('falls back to the px default list and size', () => {
+    renderEditor({ fontSizeUnit: 'px' });
+    expect(optionLabels()).toEqual(htmlEmailEditorDefaultFontSizesPx.map((size) => `${size}px`));
+    expect(sizeSelect()).toHaveDisplayValue('15px');
+  });
+
+  it.each([
+    ['pt', '15px', '11.25pt'],
+    ['px', '12pt', '16px'],
+    ['px', '11pt', '14.67px'],
+    ['px', '13.5px', '13.5px'],
+  ] as const)('shows in %s the existing size %s as %s', (fontSizeUnit, existing, shown) => {
+    const value = `<p><span style="font-size: ${existing};">Hallo</span></p>`;
+    const { ref, onValueChange } = renderEditor({ value, fontSizeUnit });
+    onValueChange.mockClear(); // Tiptap reports the unchanged value once on mount.
+    selectAll();
+    expect(sizeSelect()).toHaveDisplayValue(shown);
+    expect(ref.current?.getHTML()).toBe(value);
+    expect(ref.current?.getEmailHTML()).toContain(`font-size: ${existing}`);
+    expect(onValueChange).not.toHaveBeenCalled();
+  });
+
+  it('applies later prop changes without recreating the editor', () => {
+    const ref = createRef<HtmlEmailEditorRef>();
+    const props = {
+      ref,
+      'aria-label': 'E-Mail',
+      value: '<p>Hallo <span style="font-family: Georgia; font-size: 24px;">Welt</span></p>',
+      onValueChange: vi.fn(),
+    };
+    const { rerender } = render(<HtmlEmailEditor {...props} />);
+    const editor = getEditor();
+    props.onValueChange.mockClear(); // Tiptap reports the unchanged value once on mount.
+    rerender(
+      <HtmlEmailEditor
+        {...props}
+        defaultFontFamily="Roboto"
+        defaultFontSize={15}
+        fontSizeUnit="px"
+      />,
+    );
+    expect(getEditor()).toBe(editor);
+    expect(canvas()).toHaveStyle({ fontFamily: 'Roboto', fontSize: '15px' });
+    expect(sizeSelect()).toHaveDisplayValue('15px');
+    expect(ref.current?.getEmailHTML()).toContain('font-family: Roboto; font-size: 15px');
+    expect(ref.current?.getHTML()).toBe(props.value);
+    expect(props.onValueChange).not.toHaveBeenCalled();
+  });
+});
+
 describe('email HTML utilities', () => {
   it('validates link and image URLs', () => {
     expect(isUnsafeHref('java\nscript:alert(1)')).toBe(true);
@@ -330,7 +421,8 @@ describe('email HTML utilities', () => {
   it('inlines table borders for email clients', () => {
     const html = toEmailHtml('<table><tbody><tr><td><p>a</p></td></tr></tbody></table>', {
       fontFamily: 'Arial',
-      fontSizePt: 11,
+      fontSize: 11,
+      fontSizeUnit: 'pt',
     });
     expect(html).toContain('border-collapse: collapse');
     expect(html).toContain('border: 1px solid');

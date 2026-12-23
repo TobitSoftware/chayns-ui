@@ -52,3 +52,10 @@
 .chayns-storybook-example-markdown-editor__output button {
   justify-self: start;
 }
+
+/* Simulates an application whose global styles hit the editor content. */
+.chayns-storybook-example-markdown-editor--page-styles
+  :is(p, li, blockquote, td, th, strong, span) {
+  font-family: 'Courier New', monospace;
+  font-size: 10px;
+}

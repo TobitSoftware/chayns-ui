@@ -1,4 +1,5 @@
 import { editableRegionAttribute } from '../extensions/EditableRegion.js';
+import type { FontSizeUnit } from '../HtmlEmailEditor.types.js';
 
 function normalizedScheme(url: string) {
   // eslint-disable-next-line no-control-regex -- Strip ASCII controls before checking the URL scheme.
@@ -24,7 +25,8 @@ function quoteFontFamily(fontFamily: string) {
 
 export interface EmailHtmlOptions {
   fontFamily: string;
-  fontSizePt: number;
+  fontSize: number;
+  fontSizeUnit: FontSizeUnit;
   backgroundColor?: string;
 }
 
@@ -63,7 +65,7 @@ export function toEmailFragment(html: string) {
 export function toEmailHtml(html: string, options: EmailHtmlOptions) {
   const wrapper = document.createElement('div');
   wrapper.style.fontFamily = quoteFontFamily(options.fontFamily);
-  wrapper.style.fontSize = `${options.fontSizePt}pt`;
+  wrapper.style.fontSize = `${options.fontSize}${options.fontSizeUnit}`;
   if (options.backgroundColor) wrapper.style.backgroundColor = options.backgroundColor;
   wrapper.appendChild(inlineEmailStyles(html));
   return wrapper.outerHTML;

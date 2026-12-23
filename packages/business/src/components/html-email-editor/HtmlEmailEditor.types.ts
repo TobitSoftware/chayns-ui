@@ -1,5 +1,12 @@
 import type * as React from 'react';
 
+/** Named configuration values; the literal prop values remain supported. */
+export enum FontSizeUnits {
+  Pt = 'pt',
+  Px = 'px',
+}
+export type FontSizeUnit = 'pt' | 'px';
+
 export interface HtmlEmailEditorImage {
   readonly src: string;
   readonly alt: string;
@@ -79,10 +86,12 @@ export interface HtmlEmailEditorProps extends Omit<
   labels?: Partial<HtmlEmailEditorLabels>;
   fontFamilies?: readonly string[];
   defaultFontFamily?: string;
-  /** Font sizes in pt. */
+  /** Selectable font sizes in fontSizeUnit. The default list depends on the unit. */
   fontSizes?: readonly number[];
-  /** Default font size in pt. */
+  /** Default font size in fontSizeUnit. Defaults to 11 for pt and 15 for px. */
   defaultFontSize?: number;
+  /** Unit of fontSizes, defaultFontSize, newly set sizes and the email HTML. */
+  fontSizeUnit?: FontSizeUnit;
   /** Email background color; the toolbar control is shown when onBackgroundColorChange is set. */
   backgroundColor?: string | undefined;
   onBackgroundColorChange?: (color: string) => void;

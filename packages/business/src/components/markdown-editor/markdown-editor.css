@@ -121,8 +121,33 @@
   white-space: pre-wrap;
 }
 
-.chayns-markdown-editor__content [contenteditable='true']:empty::before {
-  content: attr(data-placeholder);
+/* Rendered inside the empty paragraph, so it always matches the typed text. */
+.chayns-markdown-editor__content[data-empty] [contenteditable='true'] > p::before {
+  float: left;
+  block-size: 0;
+  content: var(--chayns-markdown-editor-placeholder);
   opacity: 0.6;
   pointer-events: none;
+}
+
+/*
+ * A font set by props must reach the text even when the surrounding page styles these elements.
+ * Without the props the typography is inherited from the page as before.
+ */
+.chayns-markdown-editor__content[data-font-family] > *,
+.chayns-markdown-editor__content[data-font-family] [contenteditable],
+.chayns-markdown-editor__content[data-font-family]
+  [contenteditable]
+  :is(p, ul, ol, li, blockquote, table, tbody, tr, td, th, a, strong, em, u, s, span),
+.chayns-markdown-editor__content[data-font-family] [contenteditable] :is(h1, h2, h3, h4, h5, h6) {
+  font-family: inherit !important;
+}
+
+/* Headings keep their own size. */
+.chayns-markdown-editor__content[data-font-size] > *,
+.chayns-markdown-editor__content[data-font-size] [contenteditable],
+.chayns-markdown-editor__content[data-font-size]
+  [contenteditable]
+  :is(p, ul, ol, li, blockquote, table, tbody, tr, td, th, a, strong, em, u, s, span) {
+  font-size: inherit !important;
 }
