@@ -56,8 +56,11 @@ async function fetchExternalAsset(url) {
         body: Buffer.from(await response.arrayBuffer()),
       };
     } catch (error) {
-      if (attempt === 4) throw error;
-      await new Promise((resolveWait) => setTimeout(resolveWait, attempt * 1000));
+      // Space out retries so a short CDN outage does not exhaust them in six seconds.
+      if (attempt === 5) throw error;
+      const delay = 1000 * 2 ** (attempt - 1);
+      console.warn(`Retrying ${url} in ${delay}ms after ${error.message}`);
+      await new Promise((resolveWait) => setTimeout(resolveWait, delay));
     }
   }
 }

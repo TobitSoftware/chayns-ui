@@ -87,6 +87,7 @@ Das UI Decision Register ist die zentrale, kompakte Übersicht konkreter Entsche
 | ACTIVITY-006 | CORE | Auch die einzelnen aufklappbaren Schritte verwenden den Chevron des Kopfes. Geschlossen zeigt er nach rechts, offen nach unten. Beim Schritt bleibt er hinter dem Text. | CONFIRMED | Nutzerauftrag, 2026-12-18 | Bewegung und Reduced Motion wie im Kopf. |
 | ACTIVITY-007 | CORE | Der Wechsel zum Shimmer verändert die Labelmaße nicht. Kehrt eine Aktion während der Ausblendung zurück, bleibt die Deckkraft stetig. Ein später geladener Text derselben ID blendet nicht über. Leere oder doppelte Laufzeitdaten werfen nicht, sondern warnen in der Entwicklung. | CONFIRMED | Nutzerauftrag, 2026-12-22 | [ActivityStatus](../03-components/activity-status/activity-status-specification.md) |
 | ACTIVITY-008 | CORE | Unbenannte Daten in ActivityDisclosure: Schritte ohne Text entfallen samt Details, ohne completedLabel entfällt die gesamte Ausgabe. Core erfindet keinen Ersatztext. | CONFIRMED | Nutzerentscheidung, 2026-12-22 | [Vertrag](../03-components/activity-disclosure/activity-disclosure-specification.md) |
+| ACTIVITY-009 | UI | ActivityStatus behält die 1.5em-Sterne. Die Lichtwelle hat eine feste Breite unabhängig von der Textlänge. Das Zentrum hellt dunklen Text stärker auf und dunkelt hellen Text stärker ab. | CONFIRMED | Nutzerkorrektur, 2026-12-23 | [Specification](../03-components/activity-status/activity-status-specification.md) |
 
 ## Typewriter
 

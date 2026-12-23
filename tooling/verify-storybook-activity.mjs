@@ -27,6 +27,56 @@ export async function verifyActivity(context, origin, browserName) {
     );
 
   try {
+    for (const mode of ['light', 'dark']) {
+      for (const story of ['image-generation', 'long-labels']) {
+        await open(`core-activitystatus--${story}&globals=colorMode:${mode}`);
+        const wave = await page.locator('.chayns-activity__shimmer').evaluate((element) => {
+          const probe = globalThis.document.createElement('span');
+          probe.style.color = 'color-mix(in srgb, var(--text-3) 45%, var(--surface))';
+          element.parentElement.append(probe);
+          const middle = globalThis.getComputedStyle(probe).color;
+          probe.remove();
+          const base = globalThis.getComputedStyle(element.parentElement).color;
+          const {
+            backgroundImage,
+            backgroundColor,
+            backgroundSize,
+            backgroundRepeat,
+            webkitTextStrokeWidth,
+            animationName,
+          } = globalThis.getComputedStyle(element);
+          return {
+            base,
+            middle,
+            backgroundColor,
+            backgroundImage,
+            backgroundSize,
+            backgroundRepeat,
+            webkitTextStrokeWidth,
+            animationName,
+          };
+        });
+        const description = `${browserName} ${mode} ${story}: ${JSON.stringify(wave)}`;
+        assert.equal(wave.animationName, 'chayns-activity-shine', description);
+        assert.equal(wave.backgroundColor, wave.base, description);
+        assert.equal(wave.backgroundSize, '64px 100%', description);
+        assert.equal(wave.backgroundRepeat, 'no-repeat', description);
+        assert(wave.backgroundImage.includes(wave.middle), description);
+        assert.equal(Number.parseFloat(wave.webkitTextStrokeWidth), 0, description);
+      }
+    }
+
+    await open(`${status}&globals=accessibilityMode:high-contrast`);
+    const highContrast = await page.locator('.chayns-activity__shimmer').evaluate((element) => {
+      const style = globalThis.getComputedStyle(element);
+      return [
+        style.animationName,
+        style.backgroundImage,
+        style.color === globalThis.getComputedStyle(element.parentElement).color,
+      ];
+    });
+    assert.deepEqual(highContrast, ['none', 'none', true], browserName);
+
     for (const { label, width, scale } of [
       { label: 'Tarif: AVATAR Wort', width: 1000, scale: 1 },
       { label: 'Der E-Mail-Entwurf-Vorschlag wird erstellt', width: 210, scale: 1 },

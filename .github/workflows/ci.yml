@@ -11,7 +11,8 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # Installing Playwright system packages can take 20 minutes on a slow mirror.
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
       # Install pnpm (version from the packageManager field) BEFORE setup-node,

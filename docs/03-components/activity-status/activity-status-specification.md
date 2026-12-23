@@ -9,8 +9,8 @@
  "alternatives":["Progress","Accordion"],
  "combinations":["MessageBubble"],
  "sourceReferences":["../activity-disclosure/design-review.md","activity-status-readiness-assessment.md"],
- "checkedOn":"2026-12-15",
- "stories":["Core/ActivityStatus:Running","Core/ActivityStatus:LongLabels"]
+ "checkedOn":"2026-12-23",
+ "stories":["Core/ActivityStatus:Running","Core/ActivityStatus:ImageGeneration","Core/ActivityStatus:LongLabels"]
 }
 ---
 
@@ -35,9 +35,17 @@ starten die Sterne nicht neu. Beim Entfernen enden alle Timer.
 
 Referenz für den Kopf ist textB der Galerie mit Ausblenden, 28 ms Versatz
 je Graphem, 450 ms Eintritt aus 5 px und anschließender Lichtwelle
-(100 Grad, 250 %, 2,2 s linear). Die aktuelle Nutzerentscheidung erhöht die
-Sterne auf 1.5em und verstärkt die Lichtwelle mit `--text` bis 32 % und ab
-68 % sowie einer durchgehend sichtbaren `--accent`-Zone von 44 % bis 56 %.
+(100 Grad, 250 %, 2,2 s linear). ACTIVITY-009 vom 23.12.2026 behält die
+1.5em-Sterne, Richtung und Dauer bei. Die Welle ist unabhängig von der
+Textlänge immer `--k64` breit (64 px bei M). Sie läuft einmal vollständig
+von links nach rechts über den Text. Der Grundton ist `--text`. Die Welle läuft
+über `--text-3` bei 24 % und 76 % in ein helles beziehungsweise dunkles
+Zentrum bei 43–57 %. Dort mischen sich in sRGB 45 % `--text-3` mit 55 %
+`--surface`. Referenz ist die linke obere Variante des Nutzervergleichs vom
+23.12.2026 ohne Kontur. Ausdrückliche Nutzerfreigabe vom 23.12.2026
+für Core 0.35.1: Nur die bewegte Spitze darf kurzzeitig unter 4,5:1 fallen
+(auf Weiß etwa 2:1). Bei erhöhtem Systemkontrast und in `.theme-high-contrast`
+bleibt der Text einfarbig ohne Shimmer. Die Akzentfarbe der Sterne bleibt unabhängig.
 Keine animierte Breite oder
 Unschärfe. Der Shimmer verwendet die referenzierte Hintergrundbewegung
 als spezifische Ausnahme mit lesbaren Theme-Farben. Bei schnellen Änderungen
