@@ -12,6 +12,7 @@ import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 import { Badge, BUTTON_VARIANTS, SplitButton } from '@chayns-ui/core';
 
 import { AppLayout } from '../src/components/app-layout/AppLayout.js';
+import { AppLayoutAppearances } from '../src/components/app-layout/AppLayout.types.js';
 
 const logo =
   'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="132" height="32" viewBox="0 0 132 32"%3E%3Crect width="132" height="32" rx="8" fill="%230f6d7e"/%3E%3Ctext x="12" y="22" fill="white" font-family="Arial" font-size="16" font-weight="700"%3ETobit.one%3C/text%3E%3C/svg%3E';
@@ -751,5 +752,91 @@ export const NestedNavigation: Story = {
     await expect(activeRows()).toEqual([row]);
     await userEvent.click(canvas.getByRole('button', { name: 'Expand navigation' }));
     await expect(activeRows()).toEqual([budget.parentElement]);
+  },
+};
+
+export const SurfaceAppearance: Story = {
+  args: { appearance: AppLayoutAppearances.Surface, children: null },
+  decorators: [
+    (Story) => (
+      <div className="chayns-storybook-example-layout">
+        <Story />
+      </div>
+    ),
+  ],
+  render: (args) => (
+    <AppLayout {...args}>
+      <AppLayout.Header>
+        <AppLayout.Logo src={logo} />
+      </AppLayout.Header>
+      <AppLayout.Navigation
+        aria-label="Application navigation"
+        splitButton={
+          <SplitButton
+            icon="fa-plus"
+            items={[{ icon: 'fa-clock', text: 'Schedule', onClick: fn() }]}
+            variant="primary"
+          >
+            Create
+          </SplitButton>
+        }
+      >
+        <AppLayout.Navigation.Item href="#home" icon="fa-house" isActive label="Home" />
+        <AppLayout.Navigation.Item
+          badge={<Badge tone="accent">5</Badge>}
+          icon="fa-inbox"
+          label="Inbox"
+        >
+          <AppLayout.Navigation.Item icon="fa-folder" label="Archive" />
+        </AppLayout.Navigation.Item>
+        <AppLayout.Navigation.Item icon="fa-calendar" label="Calendar" />
+      </AppLayout.Navigation>
+      <AppLayout.Footer>
+        <AppLayout.Footer.Item icon="fa-gear" label="Settings" />
+        <AppLayout.Footer.Item href="#help" icon="fa-circle-question" label="Help" />
+        <AppLayout.CollapseToggle
+          collapseLabel="Collapse navigation"
+          expandLabel="Expand navigation"
+        />
+      </AppLayout.Footer>
+      <AppLayout.Content>
+        <div className="chayns-storybook-example-layout-content">Workspace</div>
+      </AppLayout.Content>
+    </AppLayout>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const root = canvasElement.querySelector<HTMLElement>('.chayns-app-layout')!;
+    const expectColor = async (
+      element: Element,
+      property: 'backgroundColor' | 'color',
+      token: string,
+    ) => {
+      const probe = document.createElement('span');
+      probe.style[property] = `var(${token})`;
+      root.appendChild(probe);
+      const expected = getComputedStyle(probe)[property];
+      probe.remove();
+      await expect(getComputedStyle(element)[property]).toBe(expected);
+    };
+    const home = canvas.getByRole('link', { name: 'Home' });
+    const calendar = canvas.getByRole('button', { name: 'Calendar' });
+
+    await expectColor(root, 'backgroundColor', '--surface');
+    await expectColor(calendar, 'color', '--text-3');
+    await expectColor(canvas.getByRole('link', { name: 'Help' }), 'color', '--text-3');
+    await expectColor(home.parentElement!, 'backgroundColor', '--tint');
+    await expectColor(
+      home,
+      'color',
+      document.documentElement.classList.contains('theme-dark') ? '--text' : '--accent',
+    );
+    await expect(home.querySelector('.chayns-icon__weight--active')).toBeVisible();
+    await expect(home.offsetHeight).toBe(calendar.offsetHeight);
+    await expect(calendar.querySelector('.chayns-icon__weight--active')).not.toBeVisible();
+    for (const button of canvas.getAllByRole('button', { name: 'Create' })) {
+      await expectColor(button, 'backgroundColor', '--accent');
+    }
+    await expectColor(canvas.getByRole('main'), 'backgroundColor', '--page');
   },
 };

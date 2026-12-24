@@ -1,5 +1,20 @@
 # AppLayout — Component Implementation Readiness Gate
 
+## Surface appearance — 2026-12-24
+
+**READY** for the user-confirmed `appearance` prop with `accent` (default) and
+`surface`. The reference is the user's sidebar screenshot of 2026-12-24, which
+replaces a Bodywork reference for this appearance. Checked states: light, expanded,
+selected item, badge, SplitButton and footer. The user confirmed the written proposal
+for dark mode, the content area and Attached Tabs. The specification section
+"Appearance" records the token mapping; no token is added. Reduced Motion, density,
+semantics and keyboard behavior are unchanged.
+
+Storybook evidence: `Layout/AppLayout:SurfaceAppearance` and
+`Layout/AppLayout + Tabs:SurfaceWorkspace`. Manual screenreader checks remain
+required before release. No design-review point remains open for the shell; the
+Attached Tabs surface is under `DESIGN REVIEW` in the Tabs readiness assessment.
+
 ## Nested navigation presentation — 2026-12-23
 
 **READY** for the user-requested adoption of the supplied Bodywork reference

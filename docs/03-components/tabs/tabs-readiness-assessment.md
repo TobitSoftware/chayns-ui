@@ -187,3 +187,14 @@ selection updates, unchanged motion and Reduced Motion, and Storybook
 `Layout/AppLayout + Tabs:Workspace` and `WorkspaceScrolled` evidence. Bodywork returned 404 on
 2026-12-14. No design-review point remains within this bounded correction;
 browser visual checks remain necessary for release.
+
+## Attached Tabs in a surface AppLayout — 2026-12-24
+
+READY for the color mapping confirmed by the user on 2026-12-24 and recorded in the
+specification. It reuses `--hover`, `--text-3` and `--accent`; no token, API, state or
+interaction is added. Storybook evidence: `Layout/AppLayout + Tabs:SurfaceWorkspace`.
+
+`DESIGN REVIEW` (visual check, 2026-12-24): in light mode `--hover` on `--page` makes
+inactive tabs almost indistinguishable from the strip, and the panel border sits
+directly beside the content border. The strip background, or another inactive-tab
+surface, needs a user decision before release.

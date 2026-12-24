@@ -4,16 +4,49 @@
 
 @layer chayns.components {
   .chayns-app-layout {
+    --chayns-app-layout-bg: var(--accent);
+    --chayns-app-layout-fg: var(--on-accent);
+    --chayns-app-layout-hover-bg: color-mix(in srgb, var(--on-accent) 12%, transparent);
+    --chayns-app-layout-hover-fg: var(--on-accent);
+    --chayns-app-layout-active-bg: color-mix(in srgb, var(--on-accent) 12%, transparent);
+    --chayns-app-layout-active-fg: var(--on-accent);
+    --chayns-app-layout-focus: var(--on-accent);
+    --chayns-app-layout-divider: color-mix(in srgb, var(--on-accent) 35%, transparent);
+    --chayns-app-layout-split-button-bg: color-mix(in srgb, var(--on-accent) 12%, transparent);
+
     display: grid;
     grid-template: calc(var(--k56) + var(--k2)) minmax(0, 1fr) / calc(172 * var(--u)) minmax(0, 1fr);
     grid-template-areas:
       'header header'
       'sidebar content';
     min-block-size: 100%;
-    background: var(--accent);
-    color: var(--on-accent);
+    background: var(--chayns-app-layout-bg);
+    color: var(--chayns-app-layout-fg);
     height: 100%;
     width: 100%;
+  }
+
+  .chayns-app-layout--surface {
+    --chayns-app-layout-bg: var(--surface);
+    --chayns-app-layout-fg: var(--text-3);
+    --chayns-app-layout-hover-bg: transparent;
+    --chayns-app-layout-hover-fg: var(--chayns-app-layout-active-fg);
+    --chayns-app-layout-active-bg: var(--tint);
+    --chayns-app-layout-active-fg: var(--accent);
+    --chayns-app-layout-focus: var(--accent);
+    --chayns-app-layout-divider: var(--border);
+    --chayns-app-layout-split-button-bg: var(--accent);
+  }
+
+  /* The default accent misses 4.5:1 on --surface and --tint in dark mode. */
+  :where(.theme-dark) .chayns-app-layout--surface {
+    --chayns-app-layout-active-fg: var(--chayns-scope-tab, var(--text));
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :where(.theme-auto) .chayns-app-layout--surface {
+      --chayns-app-layout-active-fg: var(--chayns-scope-tab, var(--text));
+    }
   }
 
   .chayns-app-layout__header {
@@ -105,7 +138,7 @@
   }
 
   .chayns-app-layout__split-button .chayns-button--primary:not(:disabled, :active) {
-    background: color-mix(in srgb, var(--on-accent) 12%, transparent);
+    background: var(--chayns-app-layout-split-button-bg);
     color: var(--on-accent);
   }
 
@@ -198,9 +231,19 @@
   }
 
   .chayns-app-layout__row:hover,
-  .chayns-app-layout__row:focus-within,
-  .chayns-app-layout__row--active {
-    background: color-mix(in srgb, var(--on-accent) 12%, transparent);
+  .chayns-app-layout__row:focus-within {
+    background: var(--chayns-app-layout-hover-bg);
+  }
+
+  .chayns-app-layout__row:hover {
+    color: var(--chayns-app-layout-hover-fg);
+  }
+
+  .chayns-app-layout__row.chayns-app-layout__row--active {
+    --chayns-app-layout-focus: var(--chayns-app-layout-active-fg);
+
+    background: var(--chayns-app-layout-active-bg);
+    color: var(--chayns-app-layout-active-fg);
   }
 
   .chayns-app-layout__action,
@@ -215,6 +258,7 @@
   }
 
   .chayns-app-layout__action {
+    box-sizing: border-box;
     display: flex;
     flex: 1;
     align-items: center;
@@ -369,7 +413,7 @@
 
   @media (hover: hover) {
     .chayns-app-layout__disclosure:hover {
-      background: color-mix(in srgb, var(--on-accent) 12%, transparent);
+      background: var(--chayns-app-layout-hover-bg);
     }
   }
 
@@ -403,7 +447,7 @@
     inset-block-start: 0;
     inset-inline: calc(-1 * var(--sp-2));
     block-size: 1px;
-    background: color-mix(in srgb, var(--on-accent) 35%, transparent);
+    background: var(--chayns-app-layout-divider);
     pointer-events: none;
   }
 
@@ -463,7 +507,8 @@
   }
 
   .chayns-app-layout__collapse:hover {
-    background: color-mix(in srgb, var(--on-accent) 12%, transparent);
+    background: var(--chayns-app-layout-hover-bg);
+    color: var(--chayns-app-layout-hover-fg);
   }
 
   :where(
@@ -472,7 +517,7 @@
     .chayns-app-layout__collapse
   ):focus-visible {
     outline: none;
-    box-shadow: inset 0 0 0 var(--focus-ring-size) var(--on-accent);
+    box-shadow: inset 0 0 0 var(--focus-ring-size) var(--chayns-app-layout-focus);
   }
 
   .chayns-app-layout__disclosure[aria-expanded='true'] .chayns-app-layout__icon {
@@ -481,6 +526,7 @@
 
   :where(
       .chayns-app-layout__row--ancestor > .chayns-app-layout__action,
+      .chayns-app-layout--surface .chayns-app-layout__row--active > .chayns-app-layout__action,
       .chayns-app-layout__action:active:not(:disabled),
       .chayns-app-layout__action:hover:not(:disabled),
       .chayns-app-layout__disclosure:active:not(:disabled),
@@ -494,6 +540,7 @@
 
   :where(
       .chayns-app-layout__row--ancestor > .chayns-app-layout__action,
+      .chayns-app-layout--surface .chayns-app-layout__row--active > .chayns-app-layout__action,
       .chayns-app-layout__action:active:not(:disabled),
       .chayns-app-layout__action:hover:not(:disabled),
       .chayns-app-layout__disclosure:active:not(:disabled),
@@ -513,6 +560,13 @@
     border-start-start-radius: var(--k12);
     background: var(--accent);
     color: var(--on-accent);
+  }
+
+  .chayns-app-layout--surface > .chayns-app-layout__content {
+    border-block-start: 1px solid var(--border);
+    border-inline-start: 1px solid var(--border);
+    background: var(--page);
+    color: var(--text);
   }
 
   .chayns-app-layout--collapsed .chayns-app-layout__sidebar {
@@ -619,4 +673,9 @@
 .chayns-app-layout footer a {
   color: revert;
   letter-spacing: revert;
+}
+
+/* Link items share the footer foreground instead of the reverted browser link color. */
+.chayns-app-layout footer a.chayns-app-layout__footer-item {
+  color: inherit;
 }

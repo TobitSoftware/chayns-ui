@@ -388,7 +388,15 @@ const CollapseToggle = forwardRef<HTMLButtonElement, AppLayoutCollapseToggleProp
   },
 );
 const Root = forwardRef<HTMLDivElement, AppLayoutProps>(function Root(
-  { children, className, collapsed, defaultCollapsed = false, onCollapsedChange, ...props },
+  {
+    appearance = 'accent',
+    children,
+    className,
+    collapsed,
+    defaultCollapsed = false,
+    onCollapsedChange,
+    ...props
+  },
   ref,
 ) {
   const [internal, setInternal] = useState(defaultCollapsed);
@@ -524,7 +532,12 @@ const Root = forwardRef<HTMLDivElement, AppLayoutProps>(function Root(
     >
       <div
         {...props}
-        className={['chayns-app-layout', isCollapsed && 'chayns-app-layout--collapsed', className]
+        className={[
+          'chayns-app-layout',
+          `chayns-app-layout--${appearance}`,
+          isCollapsed && 'chayns-app-layout--collapsed',
+          className,
+        ]
           .filter(Boolean)
           .join(' ')}
         ref={rootElement}

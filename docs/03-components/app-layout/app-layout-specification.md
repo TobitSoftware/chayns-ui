@@ -16,12 +16,13 @@
   "sourceReferences": [
     "https://tappqa.tobit.com/Bodywork/Designsystem/"
   ],
-  "checkedOn": "2026-12-23",
+  "checkedOn": "2026-12-24",
   "stories": [
     "Layout/AppLayout:MailWorkspace",
     "Layout/AppLayout:Collapsed",
     "Layout/AppLayout:NavigationBadges",
-    "Layout/AppLayout:NestedNavigation"
+    "Layout/AppLayout:NestedNavigation",
+    "Layout/AppLayout:SurfaceAppearance"
   ],
   "combinations": [
     "Breadcrumb",
@@ -91,6 +92,45 @@ evidence: `Layout/AppLayout:NavigationSplitButton`.
 Navigation.Item has a required `label` for its own native action, optional `isHidden` to omit it entirely, and optional `children` containing recursive Navigation.Item elements. Items with children expose a separately labelled disclosure button; every disclosure starts closed and independent branches may remain open together. An `href` renders a link, otherwise Item renders a button. `isActive` sets `aria-current="page"`. The label supplies a native `title` unless the consumer provides one; rich ReactNode labels use their text content when available. Logo defaults to `alt=""`; collapsed labels remain accessible. Parts outside their documented parent throw in development.
 
 Navigation.Item optionally accepts `badge`, containing the existing Core `Badge`. It remains after the label at the inline end of the item; for expandable items it follows the separate disclosure control (LAYOUT-072). The supplied Badge owns its content, tone and accessible semantics; AppLayout disables its decorative hover effect. Both sidebar states use the compact count geometry: minimum `--k18` square, `--k4` inline padding, `--fs-caption`, weight 700 and the existing Badge pill radius. A single digit is round; longer content forms a pill. In the collapsed sidebar the Badge moves to the item's upper-end corner and extends `--k3` past its edge, while remaining inside the visible sidebar; content too wide for the item is visually ellipsized without changing its accessible text. Its position follows a straight path between both states with the existing AppLayout spring using `transform` only; the label retains its inline-start position while it is hidden and revealed. Reduced motion removes the transition. Nested Navigation.Items use the same contract. Storybook evidence: `Layout/AppLayout:NavigationBadges`.
+
+### Appearance
+
+The root accepts `appearance?: AppLayoutAppearance` (`'accent' | 'surface'`), also
+exported as `AppLayoutAppearances` and `APP_LAYOUT_APPEARANCES`. The default
+`accent` is the existing presentation. The appearance only changes colors and the
+selected icon's weight; geometry, motion, semantics, keyboard and focus order are
+identical. Individual color props are deliberately not offered (LAYOUT-073).
+
+| Role | `accent` | `surface` |
+| --- | --- | --- |
+| Header and sidebar | `--accent` | `--surface` |
+| Text and icons | `--on-accent` | `--text-3` |
+| Row, disclosure and collapse hover | 12% `--on-accent` background | `--accent` text and icons, `--text` in dark mode; no background |
+| Row focus | 12% `--on-accent` background | Focus ring only |
+| Selected row | 12% `--on-accent` | `--tint`, unchanged on hover |
+| Selected foreground | `--on-accent` | `--accent`; `--text` in dark mode |
+| Selected icon | Regular at rest | Solid |
+| Footer divider | 35% `--on-accent` | `--border` |
+| Focus ring | `--on-accent` | `--accent`; the selected foreground on a selected row |
+| Primary SplitButton | 12% `--on-accent` | `--accent` with `--on-accent` |
+| Content | `--accent` / `--on-accent` | `--page` / `--text`, `--border` at block-start and inline-start |
+
+On 2026-12-24 the user specified the `surface` hover: `--accent` text and icons, no
+background, and no additional background on the selected item. In dark mode `--accent`
+on `--surface` reaches only 4.0:1, so hover uses the same `--text` exception as the
+selected foreground. Link and button items share the `--ctrl-h` row height.
+
+The dark foreground exception exists because `--accent` on `--tint` misses 4.5:1
+there with the default accent. Text uses `--text-3` rather than `--muted`, which
+only reaches 4.0:1 on the light `--surface`. The SplitButton keeps its sidebar hover
+contract: only the icon weight changes. Link-based Footer.Items inherit the row
+foreground in both appearances instead of the browser link color. A Badge with `tone="accent"` matches the
+reference; its tone remains owned by the consumer.
+
+Reference: user-supplied sidebar screenshot, 2026-12-24 (light, expanded, selected
+item, badge, SplitButton, footer). Dark mode, content and Tabs follow the user's
+confirmation of the written proposal on the same day. Storybook evidence:
+`Layout/AppLayout:SurfaceAppearance`, `Layout/AppLayout + Tabs:SurfaceWorkspace`.
 
 ### Nested navigation items
 

@@ -558,3 +558,19 @@ checks include dark mode, S/M/L,
 scroll controls, zoom and forced colors. Bodywork returned 404 when checked
 2026-12-14; the supplied screenshot and existing component tokens are the
 authorized reference for this correction.
+
+## Attached Tabs in a surface AppLayout — 2026-12-24
+
+Inside `AppLayout` with `appearance="surface"`, inactive Attached tabs and the area
+behind the rounded panel corner use `--hover`; inactive tabs, `Tabs.Add` and the
+scroll controls use `--text-3`. The reorder line uses `--accent`, and the remove
+hover on inactive tabs uses the active tab's existing 14% `--accent` mix. The former
+`--on-accent` colors would be unreadable on `--page`. Active, disabled, focus, corner
+geometry and motion contracts are unchanged, as are Underline Tabs and Tabs elsewhere.
+Confirmed by the user on 2026-12-24 (LAYOUT-074). Storybook evidence:
+`Layout/AppLayout + Tabs:SurfaceWorkspace`.
+
+`DESIGN REVIEW` (visual check, 2026-12-24): in light mode `--hover` on `--page` makes
+inactive tabs almost indistinguishable from the strip, and the panel border sits
+directly beside the content border. The strip background, or another inactive-tab
+surface, needs a user decision before release.

@@ -77,6 +77,17 @@
     cursor: pointer;
   }
 
+  :where(
+      .chayns-app-layout--surface
+        .chayns-tabs--attached
+        > .chayns-tabs__list-shell
+        > .chayns-tabs__list
+    )
+    > .chayns-tabs__tab {
+    background: var(--hover);
+    color: var(--text-3);
+  }
+
   .chayns-tabs__reorder-marker {
     position: absolute;
     inset-block: 0;
@@ -89,6 +100,16 @@
 
   .chayns-tabs__reorder-marker[hidden] {
     display: none;
+  }
+
+  :where(
+      .chayns-app-layout--surface
+        .chayns-tabs--attached
+        > .chayns-tabs__list-shell
+        > .chayns-tabs__list
+    )
+    > .chayns-tabs__reorder-marker {
+    background: var(--accent);
   }
 
   .chayns-tabs--underline .chayns-tabs__reorder-marker {
@@ -134,6 +155,17 @@
     background: transparent;
   }
 
+  :where(.chayns-app-layout--surface .chayns-tabs--attached) > .chayns-tabs__add,
+  :where(
+      .chayns-app-layout--surface
+        .chayns-tabs--attached
+        > .chayns-tabs__list-shell
+        > .chayns-tabs__scroll-slot
+    )
+    > .chayns-tabs__scroll {
+    color: var(--text-3);
+  }
+
   .chayns-tabs__add {
     position: absolute;
     inset-block-start: 0;
@@ -174,6 +206,13 @@
       background: color-mix(in srgb, var(--on-accent) 14%, transparent);
     }
 
+    :where(
+        .chayns-app-layout--surface
+          .chayns-tabs--attached
+          > .chayns-tabs__list-shell
+          > .chayns-tabs__list
+      )
+      .chayns-tabs__remove:hover,
     .chayns-tabs__tab--active .chayns-tabs__remove:hover {
       background: color-mix(in srgb, var(--accent) 14%, transparent);
     }
@@ -216,6 +255,15 @@
     background: color-mix(in srgb, var(--on-accent) 10%, transparent);
     pointer-events: none;
     content: '';
+  }
+
+  .chayns-app-layout--surface
+    > .chayns-app-layout__content
+    .chayns-tabs--attached:has(
+      > .chayns-tabs__list-shell
+        > .chayns-tabs__list:not(.chayns-tabs__list--first-visible-selected)
+    )::before {
+    background: var(--hover);
   }
 
   .chayns-tabs__tab:disabled,

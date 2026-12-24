@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event';
 import { Badge, SplitButton } from '@chayns-ui/core';
 import { describe, expect, it, vi } from 'vitest';
 import { AppLayout } from '../src/components/app-layout/AppLayout.js';
+import { AppLayoutAppearances } from '../src/components/app-layout/AppLayout.types.js';
 
 function Example({
   onCollapsedChange = vi.fn(),
@@ -30,6 +31,20 @@ function Example({
   );
 }
 describe('AppLayout', () => {
+  it('defaults to the accent appearance and keeps consumer classes with surface', () => {
+    const { container, rerender } = render(<AppLayout>Content</AppLayout>);
+    expect(container.firstElementChild).toHaveClass('chayns-app-layout--accent');
+
+    rerender(
+      <AppLayout appearance={AppLayoutAppearances.Surface} className="custom">
+        Content
+      </AppLayout>,
+    );
+    expect(container.firstElementChild).toHaveClass('chayns-app-layout--surface', 'custom');
+    expect(container.firstElementChild).not.toHaveClass('chayns-app-layout--accent');
+    expect(container.firstElementChild).not.toHaveAttribute('appearance');
+  });
+
   it('places a controlled split button before navigation items and preserves its primary action', async () => {
     const user = userEvent.setup();
     const primaryClick = vi.fn();

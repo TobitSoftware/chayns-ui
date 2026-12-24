@@ -7,8 +7,19 @@ import type {
 } from '@chayns-ui/core';
 import type { ComponentPropsWithRef, ReactElement, ReactNode } from 'react';
 
+/** Named configuration values; the literal prop values and the value list are equivalent. */
+export enum AppLayoutAppearances {
+  Accent = 'accent',
+  Surface = 'surface',
+}
+
+export const APP_LAYOUT_APPEARANCES = ['accent', 'surface'] as const;
+export type AppLayoutAppearance = (typeof APP_LAYOUT_APPEARANCES)[number];
+
 export interface AppLayoutProps extends Omit<ComponentPropsWithRef<'div'>, 'children'> {
   children: ReactNode;
+  /** accent colors the shell; surface keeps it neutral and tints the selected item. */
+  appearance?: AppLayoutAppearance;
   collapsed?: boolean;
   defaultCollapsed?: boolean;
   onCollapsedChange?: (collapsed: boolean) => void;

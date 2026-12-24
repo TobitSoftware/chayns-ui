@@ -1,5 +1,10 @@
 export { AppLayout } from './components/app-layout/AppLayout.js';
+export {
+  APP_LAYOUT_APPEARANCES,
+  AppLayoutAppearances,
+} from './components/app-layout/AppLayout.types.js';
 export type {
+  AppLayoutAppearance,
   AppLayoutCollapseToggleProps,
   AppLayoutContentProps,
   AppLayoutFooterItemProps,

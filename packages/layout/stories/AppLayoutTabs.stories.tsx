@@ -148,3 +148,34 @@ export const WorkspaceScrolled: Story = {
     await waitForTabPanels(canvasElement);
   },
 };
+
+export const SurfaceWorkspace: Story = {
+  ...Workspace,
+  render: () => (
+    <AppLayout appearance="surface">
+      <AppLayout.Navigation aria-label="Application navigation">
+        <AppLayout.Navigation.Item icon="fa-inbox" isActive label="Inbox" />
+        <AppLayout.Navigation.Item icon="fa-calendar" label="Calendar" />
+      </AppLayout.Navigation>
+      <AppLayout.CollapseToggle
+        collapseLabel="Collapse navigation"
+        expandLabel="Expand navigation"
+      />
+      <AppLayout.Content>
+        <Tabs defaultValue="inbox">
+          <Tabs.List
+            aria-label="Workspace tabs"
+            scrollLeftLabel="Scroll left"
+            scrollRightLabel="Scroll right"
+          >
+            <Tabs.Tab value="inbox">Inbox</Tabs.Tab>
+            <Tabs.Tab value="calendar">Calendar</Tabs.Tab>
+          </Tabs.List>
+          <Tabs.Add aria-label="Add tab" />
+          <Tabs.Panel value="inbox">Meetings and conversations</Tabs.Panel>
+          <Tabs.Panel value="calendar">Your calendar</Tabs.Panel>
+        </Tabs>
+      </AppLayout.Content>
+    </AppLayout>
+  ),
+};
