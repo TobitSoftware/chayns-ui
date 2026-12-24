@@ -16,7 +16,7 @@
   "sourceReferences": [
     "https://tappqa.tobit.com/Bodywork/Designsystem/"
   ],
-  "checkedOn": "2026-12-03",
+  "checkedOn": "2026-12-24",
   "stories": [
     "Core/Avatar:Initials",
     "Core/Avatar:DarkInitials",
@@ -24,7 +24,8 @@
     "Core/Avatar:Small",
     "Core/Avatar:WithImage",
     "Core/Avatar:WithImageBackgroundColor",
-    "Core/Avatar:WithBadge"
+    "Core/Avatar:WithBadge",
+    "Core/Avatar:Clickable"
   ],
   "combinations": [
     "List",
@@ -137,6 +138,12 @@ Meaningful image content requires a localized accessible name. A badge is
 always decorative and must not contain interactive controls. An interactive
 status or control belongs outside Avatar and must not be nested in a ListItem
 row action.
+
+With `onClick`, Avatar shows `cursor: pointer` and, on devices with hover,
+`box-shadow: 0 0 0 2px var(--accent-200)` (AVATAR-009, user decision 2026-12-24). This
+is presentation only: the root stays `role="img"` without a focus target or keyboard
+activation. An action must therefore be operable through a surrounding native button
+or link, as in `AppLayout.Footer.Item`. Storybook evidence: `Core/Avatar:Clickable`.
 
 ## Open Decisions
 

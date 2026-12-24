@@ -1,5 +1,14 @@
 # AppLayout — Component Implementation Readiness Gate
 
+## Footer avatar — 2026-12-24
+
+**READY** for the user-requested Avatar beside the footer items, moving like them.
+Reference: the user's sidebar screenshot of 2026-12-24 for the expanded state; the
+collapsed state follows the existing stacked footer items. It reuses `--ctrl-h`, the
+Avatar `small` size and the existing FLIP motion; no token is added. The `avatar` slot
+follows the `badge` slot; its name and shape await user review before release.
+Storybook evidence: `Layout/AppLayout:FooterAvatar`.
+
 ## Surface appearance — 2026-12-24
 
 **READY** for the user-confirmed `appearance` prop with `accent` (default) and

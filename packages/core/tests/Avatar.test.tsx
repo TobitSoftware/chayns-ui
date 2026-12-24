@@ -1,10 +1,22 @@
 import { createRef } from 'react';
 import { fireEvent, render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import Avatar, { getColorFromInitials } from '../src/components/avatar/Avatar.js';
 
 describe('Avatar', () => {
+  it('uses the clickable presentation only with onClick', () => {
+    const onClick = vi.fn();
+    const { rerender } = render(<Avatar name="Peter Schmidt" />);
+    const avatar = screen.getByRole('img', { name: 'Peter Schmidt' });
+    expect(avatar).not.toHaveClass('chayns-avatar--clickable');
+
+    rerender(<Avatar name="Peter Schmidt" onClick={onClick} />);
+    expect(avatar).toHaveClass('chayns-avatar--clickable');
+    fireEvent.click(avatar);
+    expect(onClick).toHaveBeenCalledOnce();
+  });
+
   it('renders initials from the first and last name words', () => {
     render(<Avatar name="Peter Schmidt" />);
 

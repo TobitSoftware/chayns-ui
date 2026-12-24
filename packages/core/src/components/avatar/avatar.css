@@ -49,6 +49,16 @@
     font-size: var(--fs-bodyl);
   }
 
+  .chayns-avatar--clickable {
+    cursor: pointer;
+  }
+
+  @media (hover: hover) {
+    .chayns-avatar--clickable:hover {
+      box-shadow: 0 0 0 2px var(--accent-200);
+    }
+  }
+
   .chayns-avatar__image {
     display: block;
     inline-size: 100%;

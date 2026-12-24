@@ -1,7 +1,7 @@
 import { createRef } from 'react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { Badge, SplitButton } from '@chayns-ui/core';
+import { Avatar, Badge, SplitButton } from '@chayns-ui/core';
 import { describe, expect, it, vi } from 'vitest';
 import { AppLayout } from '../src/components/app-layout/AppLayout.js';
 import { AppLayoutAppearances } from '../src/components/app-layout/AppLayout.types.js';
@@ -364,6 +364,28 @@ describe('AppLayout', () => {
       screen.getByRole('button', { name: 'Home' }).querySelector('.chayns-app-layout__icon'),
     ).not.toHaveAttribute('title');
     expect(screen.getByRole('link', { name: 'Settings' })).toHaveAttribute('title', 'Settings');
+  });
+
+  it('renders an avatar footer item named only by its label in both states', async () => {
+    const user = userEvent.setup();
+    render(
+      <AppLayout>
+        <AppLayout.Footer>
+          <AppLayout.Footer.Item
+            avatar={<Avatar name="Alex Morgan" />}
+            href="#profile"
+            label="Profile"
+          />
+          <AppLayout.CollapseToggle collapseLabel="Collapse" expandLabel="Expand" />
+        </AppLayout.Footer>
+      </AppLayout>,
+    );
+
+    const profile = screen.getByRole('link', { name: 'Profile' });
+    expect(profile.querySelector('.chayns-avatar--small')).not.toBeNull();
+    expect(profile.closest('[data-footer-motion-key]')).not.toBeNull();
+    await user.click(screen.getByRole('button', { name: 'Collapse' }));
+    expect(screen.getByRole('link', { name: 'Profile' })).toBe(profile);
   });
 
   it('places Footer content and CollapseToggle in the sidebar footer', async () => {

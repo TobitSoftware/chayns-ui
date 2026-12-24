@@ -1,5 +1,6 @@
 import usage from '../../../docs/03-components/avatar/avatar-usage.md?raw';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
 
 import { AVATAR_SIZES } from '../src/components/avatar/Avatar.types.js';
 import Avatar from '../src/components/avatar/Avatar.js';
@@ -64,4 +65,8 @@ export const WithBadge: Story = {
     badge: <span aria-hidden="true">✉</span>,
     name: 'Peter Schmidt',
   },
+};
+
+export const Clickable: Story = {
+  args: { name: 'Peter Schmidt', onClick: fn() },
 };

@@ -12,7 +12,14 @@ import {
   useRef,
   useState,
 } from 'react';
-import type { ComponentPropsWithRef, ReactNode, Ref } from 'react';
+import type {
+  ComponentPropsWithRef,
+  ForwardRefExoticComponent,
+  PropsWithoutRef,
+  ReactNode,
+  Ref,
+  RefAttributes,
+} from 'react';
 import { SplitButton } from '@chayns-ui/core';
 import type {
   AppLayoutCollapseToggleProps,
@@ -122,9 +129,20 @@ const Navigation = forwardRef<HTMLElement, AppLayoutNavigationProps>(function Na
 });
 const NavigationItem = forwardRef<
   HTMLAnchorElement | HTMLButtonElement,
-  AppLayoutNavigationItemProps
+  AppLayoutNavigationItemProps & { avatar?: AppLayoutFooterItemProps['avatar'] }
 >(function NavigationItem(
-  { badge, children, className, href, icon, isActive = false, isHidden = false, label, ...props },
+  {
+    avatar,
+    badge,
+    children,
+    className,
+    href,
+    icon,
+    isActive = false,
+    isHidden = false,
+    label,
+    ...props
+  },
   ref,
 ) {
   const placement = useContext(NavigationContext);
@@ -170,6 +188,13 @@ const NavigationItem = forwardRef<
     </span>
   );
   const badgeContent = badge ? cloneElement(badge, { disableHover: true }) : null;
+  const leading = avatar ? (
+    <span aria-hidden="true" className="chayns-app-layout__avatar">
+      {cloneElement(avatar, { size: 'small' })}
+    </span>
+  ) : icon ? (
+    <AppLayoutIcon icon={icon} />
+  ) : null;
   const usesGrid = badge !== undefined || hasDisclosure;
   const actionClass = [
     'chayns-app-layout__action',
@@ -206,7 +231,7 @@ const NavigationItem = forwardRef<
             title={actionTitle}
             ref={ref as Ref<HTMLAnchorElement>}
           >
-            {icon ? <AppLayoutIcon icon={icon} /> : null}
+            {leading}
             {content}
             {badgeContent ? (
               <>
@@ -229,7 +254,7 @@ const NavigationItem = forwardRef<
             className={actionClass}
             type="button"
           >
-            {icon ? <AppLayoutIcon icon={icon} /> : null}
+            {leading}
             {content}
             {badgeContent ? (
               <>
@@ -267,6 +292,11 @@ const NavigationItem = forwardRef<
     </ItemWrapper>
   );
 });
+/** Public contract: the avatar is reserved for Footer.Item. */
+const PublicNavigationItem: ForwardRefExoticComponent<
+  PropsWithoutRef<AppLayoutNavigationItemProps> &
+    RefAttributes<HTMLAnchorElement | HTMLButtonElement>
+> = NavigationItem;
 const FooterItem = forwardRef<HTMLAnchorElement | HTMLButtonElement, AppLayoutFooterItemProps>(
   function FooterItem(props, ref) {
     useLayout('Footer.Item');
@@ -494,7 +524,11 @@ const Root = forwardRef<HTMLDivElement, AppLayoutProps>(function Root(
       const previous = key ? snapshot.rects.get(key) : undefined;
       if (!previous || typeof node.animate !== 'function') return;
       const rect = node.getBoundingClientRect();
-      const x = previous.left - rect.left;
+      // Items may change width, so compare centers. The divider starts at the sidebar's left edge.
+      const x =
+        key === 'divider'
+          ? previous.left - rect.left
+          : previous.left + previous.width / 2 - (rect.left + rect.width / 2);
       const y = previous.top - rect.top;
       if (x || y) {
         node.animate(
@@ -573,5 +607,5 @@ export const AppLayout = Object.assign(Root, {
   Footer: Object.assign(Footer, { Item: FooterItem }),
   Header,
   Logo,
-  Navigation: Object.assign(Navigation, { Item: NavigationItem }),
+  Navigation: Object.assign(Navigation, { Item: PublicNavigationItem }),
 });

@@ -54,3 +54,11 @@ The Medien examples distinguish individual k36/k44/k52 tiles from default group
 tiles sized to ctrl-h with a 10px overlap. Core/Avatar and Core/AvatarGroup show
 the size, theme and overflow cases. The S/M/L reference check measures the
 outer width and height including the group's surface border.
+
+## Clickable presentation - 2026-12-24
+
+READY for the user-specified cursor and hover ring of an Avatar with `onClick`
+(AVATAR-009). It reuses `--accent-200`; no API, token or motion is added. Bodywork
+returned HTTP 404 on 2026-12-24, so the user's instruction is the reference. Semantics
+and focus are unchanged. Storybook evidence: `Core/Avatar:Clickable` and
+`Layout/AppLayout:FooterAvatar`. No unresolved design-review point remains.

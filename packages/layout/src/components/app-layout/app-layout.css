@@ -466,14 +466,25 @@
 
   .chayns-app-layout__footer-item {
     box-sizing: border-box;
-    flex: none;
+    flex: 0 1 var(--ctrl-h);
     justify-content: center;
-    inline-size: var(--ctrl-h);
+    min-inline-size: 0;
     block-size: var(--ctrl-h);
     min-block-size: var(--ctrl-h);
     padding: 0;
     border: 0;
     text-decoration: none;
+  }
+
+  .chayns-app-layout__avatar {
+    display: inline-flex;
+    flex: none;
+  }
+
+  @media (hover: hover) {
+    .chayns-app-layout__action:hover:not(:disabled) > .chayns-app-layout__avatar > .chayns-avatar {
+      box-shadow: 0 0 0 2px var(--accent-200);
+    }
   }
 
   .chayns-app-layout--collapsed .chayns-app-layout__footer {
@@ -484,7 +495,7 @@
   .chayns-app-layout--collapsed .chayns-app-layout__footer-items {
     flex: none;
     flex-direction: column;
-    align-items: center;
+    align-items: flex-start;
     inline-size: 100%;
     overflow: visible;
   }
@@ -497,12 +508,42 @@
     flex: none;
   }
 
+  /*
+   * The expanded width is fixed, because the sidebar column is still animating when the
+   * items move. Following it would bend their path.
+   */
+  .chayns-app-layout:not(.chayns-app-layout--collapsed)
+    .chayns-app-layout__footer-divider
+    + .chayns-app-layout__footer-items {
+    flex: none;
+    inline-size: calc(172 * var(--u) - 2 * var(--sp-2));
+  }
+
+  .chayns-app-layout:not(.chayns-app-layout--collapsed)
+    .chayns-app-layout__footer-divider
+    + .chayns-app-layout__footer-items:not(:last-child) {
+    inline-size: calc(172 * var(--u) - 2 * var(--sp-2) - var(--ctrl-h));
+  }
+
+  /* Items share the remaining width so that they never cover the toggle. */
+  .chayns-app-layout__footer-items > .chayns-app-layout__footer-motion {
+    flex: 0 1 var(--ctrl-h);
+    min-inline-size: 0;
+  }
+
+  .chayns-app-layout--collapsed
+    .chayns-app-layout__footer-items
+    > .chayns-app-layout__footer-motion {
+    flex: none;
+    inline-size: var(--ctrl-h);
+  }
+
   .chayns-app-layout__footer-toggle {
     margin-inline-start: auto;
   }
 
   .chayns-app-layout--collapsed .chayns-app-layout__footer-toggle {
-    align-self: center;
+    align-self: flex-start;
     margin-inline-start: 0;
   }
 
@@ -584,6 +625,16 @@
     max-inline-size: 100%;
     justify-content: flex-start;
     padding-inline: var(--sp-3);
+  }
+
+  .chayns-app-layout__footer-items
+    > .chayns-app-layout__footer-motion:has(.chayns-app-layout__avatar) {
+    flex-shrink: 0;
+  }
+
+  .chayns-app-layout--collapsed .chayns-app-layout__footer-item {
+    justify-content: center;
+    padding: 0;
   }
 
   .chayns-app-layout--collapsed .chayns-app-layout__action--grid {

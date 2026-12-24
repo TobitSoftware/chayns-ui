@@ -46,7 +46,14 @@ const Avatar = forwardRef<HTMLSpanElement, AvatarProps>(function Avatar(
     <span
       {...spanProps}
       aria-label={alt ?? name}
-      className={['chayns-avatar', `chayns-avatar--${size}`, className].filter(Boolean).join(' ')}
+      className={[
+        'chayns-avatar',
+        `chayns-avatar--${size}`,
+        spanProps.onClick && 'chayns-avatar--clickable',
+        className,
+      ]
+        .filter(Boolean)
+        .join(' ')}
       role="img"
       ref={ref}
       style={initialsColorStyle}

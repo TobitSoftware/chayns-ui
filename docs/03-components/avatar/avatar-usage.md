@@ -32,3 +32,5 @@ nicht die deterministische Farbe des Initialen-Fallbacks.
 ## Besonderheiten
 
 Ein fehlgeschlagenes Bild verwendet ebenfalls den Fallback. `alt` kann den zugänglichen Namen überschreiben. Der optionale `badge`-Inhalt ist dekorativ: Seine Bedeutung muss zusätzlich als Text verfügbar sein. `size` ist eine bestätigte Designvariante und unabhängig von der globalen Nutzerdichte.
+
+Mit `onClick` zeigt der Avatar einen Zeiger-Cursor und beim Hover einen Ring. Er bleibt dabei ein Bild ohne Tastaturfokus. Für eine zugängliche Aktion den Avatar in einen nativen Button oder Link setzen, in der AppLayout-Sidebar zum Beispiel über `AppLayout.Footer.Item`.

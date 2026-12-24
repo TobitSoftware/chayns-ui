@@ -9,7 +9,7 @@ import { AppLayoutCollapseToggle } from './docs/AppLayoutCollapseToggle.js';
 import usage from '../../../docs/03-components/app-layout/app-layout-usage.md?raw';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
-import { Badge, BUTTON_VARIANTS, SplitButton } from '@chayns-ui/core';
+import { Avatar, Badge, BUTTON_VARIANTS, SplitButton } from '@chayns-ui/core';
 
 import { AppLayout } from '../src/components/app-layout/AppLayout.js';
 import { AppLayoutAppearances } from '../src/components/app-layout/AppLayout.types.js';
@@ -838,5 +838,87 @@ export const SurfaceAppearance: Story = {
       await expectColor(button, 'backgroundColor', '--accent');
     }
     await expectColor(canvas.getByRole('main'), 'backgroundColor', '--page');
+  },
+};
+
+export const FooterAvatar: Story = {
+  args: { appearance: AppLayoutAppearances.Surface, children: null },
+  decorators: [
+    (Story) => (
+      <div className="chayns-storybook-example-layout">
+        <Story />
+      </div>
+    ),
+  ],
+  render: (args) => (
+    <AppLayout {...args}>
+      <AppLayout.Header>
+        <AppLayout.Logo src={logo} />
+      </AppLayout.Header>
+      <AppLayout.Navigation aria-label="Application navigation">
+        <AppLayout.Navigation.Item icon="fa-house" isActive label="Home" />
+        <AppLayout.Navigation.Item icon="fa-inbox" label="Inbox" />
+      </AppLayout.Navigation>
+      <AppLayout.Footer>
+        <AppLayout.Footer.Item avatar={<Avatar name="Alex Morgan" />} label="Profile" />
+        <AppLayout.Footer.Item icon="fa-gear" label="Settings" />
+        <AppLayout.Footer.Item icon="fa-circle-question" label="Help" />
+        <AppLayout.CollapseToggle
+          collapseLabel="Collapse navigation"
+          expandLabel="Expand navigation"
+        />
+      </AppLayout.Footer>
+      <AppLayout.Content>
+        <div className="chayns-storybook-example-layout-content">Workspace</div>
+      </AppLayout.Content>
+    </AppLayout>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const profile = canvas.getByRole('button', { name: 'Profile' });
+    const settings = canvas.getByRole('button', { name: 'Settings' });
+    const help = canvas.getByRole('button', { name: 'Help' });
+    const rect = (element: Element) => element.getBoundingClientRect();
+    const motion = (element: Element) =>
+      element
+        .closest('[data-footer-motion-key]')!
+        .getAnimations()
+        .find(({ effect }) =>
+          (effect as KeyframeEffect).getKeyframes()[0]?.transform?.toString().includes('translate'),
+        );
+
+    const avatarLeft = rect(profile.querySelector('.chayns-avatar')!).left;
+    const checkMotion = async () => {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const avatarMotion = motion(profile);
+      const itemMotion = motion(settings);
+      await expect(avatarMotion).toBeDefined();
+      await expect(itemMotion).toBeDefined();
+      await expect(avatarMotion!.effect!.getTiming()).toEqual(itemMotion!.effect!.getTiming());
+      // The leading avatar keeps its horizontal position while the sidebar changes width.
+      const avatar = profile.querySelector('.chayns-avatar')!;
+      while (avatarMotion!.playState === 'running') {
+        await expect(Math.abs(rect(avatar).left - avatarLeft)).toBeLessThan(1);
+        await new Promise((resolve) => requestAnimationFrame(resolve));
+      }
+      await Promise.all([avatarMotion!.finished, itemMotion!.finished]);
+    };
+
+    const toggle = canvas.getByRole('button', { name: 'Collapse navigation' });
+    await expect(rect(profile).right).toBeLessThanOrEqual(rect(settings).left);
+    await expect(rect(help).right).toBeLessThanOrEqual(rect(toggle).left);
+    await userEvent.click(toggle);
+    await checkMotion();
+    await expect(profile).toBeVisible();
+    await expect(rect(profile).bottom).toBeLessThanOrEqual(rect(settings).top);
+    await expect(Math.abs(rect(profile).left - rect(settings).left)).toBeLessThan(1);
+    const avatar = rect(profile.querySelector('.chayns-avatar')!);
+    const item = rect(profile);
+    await expect(
+      Math.abs(avatar.left + avatar.width / 2 - (item.left + item.width / 2)),
+    ).toBeLessThan(1);
+    await userEvent.click(canvas.getByRole('button', { name: 'Expand navigation' }));
+    await checkMotion();
+    await expect(rect(profile).right).toBeLessThanOrEqual(rect(settings).left);
   },
 };

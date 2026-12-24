@@ -1,4 +1,6 @@
 import type {
+  Avatar as CoreAvatar,
+  AvatarProps,
   Badge as CoreBadge,
   BadgeProps,
   ButtonIcon,
@@ -53,7 +55,15 @@ export type AppLayoutNavigationItemProps = NavigationItemContent &
 type OmitBadge<T> = T extends unknown ? Omit<T, 'badge'> : never;
 export type AppLayoutContentProps = ComponentPropsWithRef<'main'>;
 export type AppLayoutFooterProps = ComponentPropsWithRef<'footer'>;
-export type AppLayoutFooterItemProps = OmitBadge<AppLayoutNavigationItemProps>;
+export type AppLayoutFooterItemProps = OmitBadge<AppLayoutNavigationItemProps> &
+  (
+    | {
+        /** Shows a small Core Avatar instead of an icon; `label` remains the accessible name. */
+        avatar: ReactElement<AvatarProps, typeof CoreAvatar>;
+        icon?: never;
+      }
+    | { avatar?: never }
+  );
 export interface AppLayoutCollapseToggleProps extends Omit<
   ComponentPropsWithRef<'button'>,
   'children' | 'type' | 'aria-label'
