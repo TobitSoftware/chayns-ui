@@ -1,5 +1,11 @@
 # @chayns-ui/core
 
+## 0.36.2
+
+### Patch Changes
+
+- f4a46ea: Show a pointer cursor and a hover ring on Avatars with `onClick`.
+
 ## 0.36.1
 
 ### Patch Changes

@@ -1,5 +1,19 @@
 # @chayns-ui/layout
 
+## 1.3.0
+
+### Minor Changes
+
+- f4a46ea: Add an `avatar` slot to AppLayout.Footer.Item. The avatar moves with the other footer items when the sidebar collapses and shows a ring on hover. Footer items now shrink instead of covering the CollapseToggle when space is tight.
+- ca9323b: Add `appearance` to AppLayout. `surface` shows the header and sidebar on a neutral surface with a tinted selected item, and Attached Tabs inside it adapt their colors. The default `accent` is unchanged.
+
+  Footer items with `href` now use the footer text color instead of the browser link color in both appearances. Navigation items with `href` now have the same height as button items.
+
+### Patch Changes
+
+- Updated dependencies [f4a46ea]
+  - @chayns-ui/core@0.36.2
+
 ## 1.2.0
 
 ### Minor Changes
