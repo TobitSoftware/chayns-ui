@@ -1,13 +1,6 @@
 import { ComboBox, Icon } from '@chayns-ui/core';
 import { EditorContent, useEditor } from '@tiptap/react';
-import StarterKit from '@tiptap/starter-kit';
-import Highlight from '@tiptap/extension-highlight';
 import Image from '@tiptap/extension-image';
-import Subscript from '@tiptap/extension-subscript';
-import Superscript from '@tiptap/extension-superscript';
-import { TableKit } from '@tiptap/extension-table';
-import TextAlign from '@tiptap/extension-text-align';
-import { TextStyleKit } from '@tiptap/extension-text-style';
 import type { Editor } from '@tiptap/core';
 import {
   forwardRef,
@@ -25,6 +18,9 @@ import {
   hasEditableRegion,
   isInsideEditableRegion,
 } from './extensions/EditableRegion.js';
+import { EmailContainer } from './extensions/EmailContainer.js';
+import { emailFormatting, EmailStarterKit } from './extensions/EmailStyles.js';
+import { emailTable } from './extensions/EmailTable.js';
 import { Indent } from './extensions/Indent.js';
 import type {
   FontSizeUnit,
@@ -33,6 +29,8 @@ import type {
   HtmlEmailEditorRef,
 } from './HtmlEmailEditor.types.js';
 import { isSafeImageSrc, isUnsafeHref, toEmailFragment, toEmailHtml } from './utils/email-html.js';
+import { omitStyleProperties } from './utils/email-style.js';
+import { inheritedStyle } from './utils/selection-style.js';
 
 type IconName = Parameters<typeof Icon>[0]['icon'];
 
@@ -191,6 +189,8 @@ interface ToolbarSelectProps {
   onChange: (value: string) => void;
   options: readonly { value: string; label: string }[];
   className: string;
+  /** The shown value is only a fallback, so picking it is a real change. */
+  isFallback?: boolean;
 }
 
 function ToolbarSelect({
@@ -200,6 +200,7 @@ function ToolbarSelect({
   onChange,
   options,
   className,
+  isFallback = false,
 }: ToolbarSelectProps) {
   return (
     <ComboBox
@@ -208,7 +209,7 @@ function ToolbarSelect({
       disabled={disabled}
       onValueChange={(next) => {
         // Picking the shown value again must not turn a default into explicit formatting.
-        if (next !== value) onChange(next);
+        if (next !== value || isFallback) onChange(next);
       }}
       title={label}
       value={value}
@@ -260,7 +261,18 @@ function textStyleAttribute(editor: Editor, name: 'color' | 'fontFamily' | 'font
   return typeof value === 'string' && value ? value : undefined;
 }
 
+/** Shows a single quoted family like the unquoted entries of the font list. */
+function displayFontFamily(value: string | undefined) {
+  return value?.replace(/^(["'])([^"',]*)\1$/, '$2');
+}
+
 function toHexColor(value: string | undefined, fallback: string) {
+  const rgb = /^rgb\((\d+), (\d+), (\d+)\)$/.exec(value ?? '');
+  if (rgb)
+    return `#${rgb
+      .slice(1)
+      .map((channel) => Number(channel).toString(16).padStart(2, '0'))
+      .join('')}`;
   return value && /^#[0-9a-f]{6}$/i.test(value) ? value : fallback;
 }
 
@@ -304,20 +316,17 @@ const HtmlEmailEditor = forwardRef<HtmlEmailEditorRef, HtmlEmailEditorProps>(
     const editor = useEditor(
       {
         extensions: [
-          StarterKit.configure({
+          EmailStarterKit.configure({
             heading: { levels: [1, 2, 3] },
             link: {
               openOnClick: false,
               isAllowedUri: (url, context) => context.defaultValidate(url) && !isUnsafeHref(url),
             },
           }),
-          TextStyleKit.configure({ backgroundColor: false, lineHeight: false }),
-          Highlight.configure({ multicolor: true }),
-          Subscript,
-          Superscript,
-          TextAlign.configure({ types: ['heading', 'paragraph'] }),
+          ...emailFormatting,
           Indent,
-          TableKit.configure({ table: { resizable: false } }),
+          ...emailTable,
+          EmailContainer,
           Image.extend({
             parseHTML() {
               return [
@@ -328,7 +337,8 @@ const HtmlEmailEditor = forwardRef<HtmlEmailEditorRef, HtmlEmailEditorProps>(
                 },
               ];
             },
-          }),
+            // Inline images keep their links and the alignment of their paragraph.
+          }).configure({ inline: true }),
           EditableRegion.configure({ locked: restrictToEditableRegions }),
         ],
         content: value,
@@ -412,16 +422,22 @@ const HtmlEmailEditor = forwardRef<HtmlEmailEditorRef, HtmlEmailEditorProps>(
     const actionsDisabled = disabled || readOnly || locked;
     const chain = () => editor.chain().focus();
 
-    const fontFamily = textStyleAttribute(editor, 'fontFamily') ?? defaultFontFamily;
+    const fontFamily =
+      displayFontFamily(
+        textStyleAttribute(editor, 'fontFamily') ?? inheritedStyle(editor, 'font-family'),
+      ) ?? defaultFontFamily;
     const fontFamilyOptions = fontFamilies.includes(fontFamily)
       ? fontFamilies
       : [...fontFamilies, fontFamily];
-    const fontSize =
-      parseFontSize(textStyleAttribute(editor, 'fontSize'), fontSizeUnit) ?? defaultFontSize;
+    const explicitFontSize =
+      textStyleAttribute(editor, 'fontSize') ?? inheritedStyle(editor, 'font-size');
+    const parsedFontSize = parseFontSize(explicitFontSize, fontSizeUnit);
+    const fontSize = parsedFontSize ?? defaultFontSize;
     const fontSizeOptions = fontSizes.includes(fontSize)
       ? fontSizes
       : [...fontSizes, fontSize].sort((a, b) => a - b);
     const inList = editor.isActive('listItem');
+    const inheritedAlignment = inheritedStyle(editor, 'text-align');
     const alignments = [
       { value: 'left', icon: 'fa-align-left' as IconName, label: labels.alignLeft },
       { value: 'center', icon: 'fa-align-center' as IconName, label: labels.alignCenter },
@@ -470,11 +486,25 @@ const HtmlEmailEditor = forwardRef<HtmlEmailEditorRef, HtmlEmailEditorProps>(
             value={currentBlockFormat(editor)}
             disabled={actionsDisabled}
             onChange={(next) => {
-              if (next === 'paragraph') chain().setParagraph().run();
-              else
-                chain()
-                  .setHeading({ level: Number(next.slice(1)) as 1 | 2 | 3 })
-                  .run();
+              const formatted =
+                next === 'paragraph'
+                  ? chain().setParagraph()
+                  : chain().setHeading({ level: Number(next.slice(1)) as 1 | 2 | 3 });
+              // The new format brings its own size and weight.
+              formatted
+                .command(({ tr }) => {
+                  tr.doc.nodesBetween(tr.selection.from, tr.selection.to, (node, position) => {
+                    if (!['paragraph', 'heading'].includes(node.type.name)) return;
+                    const style = omitStyleProperties(node.attrs.style, [
+                      'font-size',
+                      'font-weight',
+                      'line-height',
+                    ]);
+                    if (style !== node.attrs.style) tr.setNodeAttribute(position, 'style', style);
+                  });
+                  return true;
+                })
+                .run();
             }}
             options={[
               { value: 'paragraph', label: labels.paragraph },
@@ -497,6 +527,7 @@ const HtmlEmailEditor = forwardRef<HtmlEmailEditorRef, HtmlEmailEditorProps>(
             className="chayns-html-email-editor__select--size"
             label={labels.fontSize}
             value={String(fontSize)}
+            isFallback={!!explicitFontSize && parsedFontSize === undefined}
             disabled={actionsDisabled}
             onChange={(next) => chain().setFontSize(`${next}${fontSizeUnit}`).run()}
             options={fontSizeOptions.map((size) => ({
@@ -507,7 +538,10 @@ const HtmlEmailEditor = forwardRef<HtmlEmailEditorRef, HtmlEmailEditorProps>(
           <ColorButton
             icon="fa-font"
             label={labels.textColor}
-            value={toHexColor(textStyleAttribute(editor, 'color'), '#000000')}
+            value={toHexColor(
+              textStyleAttribute(editor, 'color') ?? inheritedStyle(editor, 'color'),
+              '#000000',
+            )}
             disabled={actionsDisabled}
             onChange={(color) => chain().setColor(color).run()}
           />
@@ -549,8 +583,11 @@ const HtmlEmailEditor = forwardRef<HtmlEmailEditorRef, HtmlEmailEditorProps>(
               label={alignment.label}
               active={
                 editor.isActive({ textAlign: alignment.value }) ||
-                (alignment.value === 'left' &&
-                  !alignments.some((other) => editor.isActive({ textAlign: other.value })))
+                (!alignments.some((other) => editor.isActive({ textAlign: other.value })) &&
+                  alignment.value ===
+                    (alignments.some((other) => other.value === inheritedAlignment)
+                      ? inheritedAlignment
+                      : 'left'))
               }
               disabled={actionsDisabled}
               onClick={() => chain().setTextAlign(alignment.value).run()}

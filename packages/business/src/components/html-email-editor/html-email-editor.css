@@ -127,6 +127,9 @@
   flex: 1 1 auto;
   min-block-size: 0;
   overflow: auto;
+
+  /* Email styles such as transforms and negative margins cannot paint outside the canvas. */
+  contain: paint;
   padding: var(--sp-4);
   background: #fff;
   color: #000;
@@ -141,15 +144,43 @@
 
 /*
  * The email font must reach the text even when the surrounding page styles these elements.
- * Fonts and sizes picked in the toolbar are inline styles of a span and keep precedence.
+ * Fonts and sizes from the toolbar or the template are inline styles and keep precedence.
  */
 .chayns-html-email-editor__content > *,
 .chayns-html-email-editor__content [contenteditable],
 .chayns-html-email-editor__content
   [contenteditable]
-  :is(p, div, ul, ol, li, blockquote, table, tbody, tr, td, th, a, strong, em, u, s, mark),
-.chayns-html-email-editor__content [contenteditable] :is(h1, h2, h3, sup, sub),
-.chayns-html-email-editor__content [contenteditable] span:not([style*='font-family']) {
+  :is(
+    p,
+    div,
+    section,
+    header,
+    footer,
+    main,
+    article,
+    center,
+    ul,
+    ol,
+    li,
+    blockquote,
+    table,
+    tbody,
+    tr,
+    td,
+    th,
+    a,
+    strong,
+    em,
+    u,
+    s,
+    mark,
+    span,
+    h1,
+    h2,
+    h3,
+    sup,
+    sub
+  ):not([style*='font-family'], [style*='font:']) {
   font-family: inherit !important;
 }
 
@@ -158,8 +189,32 @@
 .chayns-html-email-editor__content [contenteditable],
 .chayns-html-email-editor__content
   [contenteditable]
-  :is(p, div, ul, ol, li, blockquote, table, tbody, tr, td, th, a, strong, em, u, s, mark),
-.chayns-html-email-editor__content [contenteditable] span:not([style*='font-size']) {
+  :is(
+    p,
+    div,
+    section,
+    header,
+    footer,
+    main,
+    article,
+    center,
+    ul,
+    ol,
+    li,
+    blockquote,
+    table,
+    tbody,
+    tr,
+    td,
+    th,
+    a,
+    strong,
+    em,
+    u,
+    s,
+    mark,
+    span
+  ):not([style*='font-size'], [style*='font:']) {
   font-size: inherit !important;
 }
 
@@ -176,20 +231,41 @@
   pointer-events: none;
 }
 
-.chayns-html-email-editor__content table {
+/* Only tables without own layout; see "Table defaults" in the component specification. */
+.chayns-html-email-editor__default-table {
   border-collapse: collapse;
 }
 
-.chayns-html-email-editor__content td,
-.chayns-html-email-editor__content th {
+.chayns-html-email-editor__default-table > tbody > tr > :is(td, th) {
   min-inline-size: 3em;
   padding: var(--sp-1);
   border: 1px solid currentcolor;
   vertical-align: top;
 }
 
+/* A nested table follows the alignment of its cell; its own inline margins win. */
+.chayns-html-email-editor__content
+  :is(td, th):is([align='center' i], [align='right' i])
+  > table:not([align]) {
+  margin-left: auto;
+}
+
+.chayns-html-email-editor__content :is(td, th)[align='center' i] > table:not([align]) {
+  margin-right: auto;
+}
+
 .chayns-html-email-editor__content img {
   max-inline-size: 100%;
+}
+
+/* The editor's caret helpers would add empty lines around a block image. */
+.chayns-html-email-editor__content
+  :is(img[style*='display: block'], :has(> img[style*='display: block']))
+  ~ br[class~='ProseMirror-trailingBreak'],
+.chayns-html-email-editor__content
+  :has(> img[style*='display: block'])
+  > img[class~='ProseMirror-separator'] {
+  display: none !important;
 }
 
 .chayns-html-email-editor__content [class~='ProseMirror-selectednode'] {

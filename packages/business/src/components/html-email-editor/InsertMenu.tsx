@@ -33,6 +33,8 @@ interface LinkDraft {
   from: number;
   to: number;
   isExistingLink: boolean;
+  /** The link wraps an image, so only its URL can be edited. */
+  hasImage: boolean;
 }
 
 function InsertMenu({
@@ -73,7 +75,11 @@ function InsertMenu({
       editor.chain().extendMarkRange('link').run();
       range = { from: editor.state.selection.from, to: editor.state.selection.to };
     }
-    setDraft({ ...range, isExistingLink: !!currentHref });
+    let hasImage = false;
+    editor.state.doc.nodesBetween(range.from, range.to, (node) => {
+      if (node.type.name === 'image') hasImage = true;
+    });
+    setDraft({ ...range, isExistingLink: !!currentHref, hasImage });
     setText(editor.state.doc.textBetween(range.from, range.to, ' ') || currentHref);
     setHref(currentHref);
     setView('link');
@@ -83,11 +89,27 @@ function InsertMenu({
     event.preventDefault();
     if (!draft || hasError) return;
     const linkText = text || href;
-    editor
-      .chain()
-      .focus()
-      .insertContentAt({ from: draft.from, to: draft.to }, [{ type: 'text', text: linkText }])
-      .setTextSelection({ from: draft.from, to: draft.from + linkText.length })
+    const { doc } = editor.state;
+    const range = { from: draft.from, to: draft.to };
+    const unchanged =
+      draft.hasImage ||
+      (draft.isExistingLink && doc.textBetween(draft.from, draft.to, ' ') === linkText);
+    // Editing a link keeps its style and the formatting of its text.
+    const marks = draft.isExistingLink
+      ? (doc.nodeAt(draft.from)?.marks ?? []).map(
+          (mark) => mark.toJSON() as { type: string; attrs?: Record<string, unknown> },
+        )
+      : [];
+    const chain = editor.chain().focus();
+    if (!unchanged)
+      chain.insertContentAt(range, [
+        { type: 'text', text: linkText, ...(marks.length ? { marks } : {}) },
+      ]);
+    chain
+      .setTextSelection({
+        from: draft.from,
+        to: unchanged ? draft.to : draft.from + linkText.length,
+      })
       .setLink({ href })
       .run();
     close();
@@ -230,12 +252,14 @@ function InsertMenu({
           </div>
         ) : (
           <form className="chayns-html-email-editor__link-form" onSubmit={saveLink}>
-            <TextField
-              aria-label={labels.linkText}
-              placeholder={labels.linkText}
-              value={text}
-              onChange={(event) => setText(event.currentTarget.value)}
-            />
+            {draft?.hasImage ? null : (
+              <TextField
+                aria-label={labels.linkText}
+                placeholder={labels.linkText}
+                value={text}
+                onChange={(event) => setText(event.currentTarget.value)}
+              />
+            )}
             <TextField
               ref={urlRef}
               aria-label={labels.linkUrl}

@@ -97,8 +97,18 @@ Styles der umgebenden Seite, etwa für `p`, ändern die Standardschrift im Edito
 
 [Editierbare Bereiche ansehen](?path=/story/business-htmlemaileditor--editable-regions).
 
+### Mailvorlagen
+
+Der Editor erwartet **Inline-Styles**. Er behält alle gültigen Angaben an Absätzen, Listen, Links, Bildern, Tabellen und Containern wie `div` oder `section`, dazu HTML-Attribute wie `width`, `bgcolor` und `align`. `<style>`-Blöcke, Klassen und Media Queries werden nicht unterstützt. Wandle sie vorher in Inline-Styles um.
+
+- **Toolbar:** Änderungen über die Toolbar gewinnen immer gegen Styles aus der Vorlage.
+- **Tabellen:** Standardrahmen und -abstände bekommt nur eine Tabelle ohne eigene Layout-Angaben. Sobald sie selbst, eine Spalte, Zeile oder Zelle ein Attribut wie `width` oder `align` oder einen Style wie `padding` oder `border` hat, bleibt sie unverändert. Reine Textformatierung zählt nicht. Für Layout-Tabellen ohne weitere Angaben reicht `role="presentation"`.
+- **Entfernt werden:** `position` außer `static` und `relative`, `z-index`, `behavior`, `expression()` und unsichere Bildquellen in `url()`.
+
+[Vorlage mit Tabellen-, Container- und Spaltenlayout ansehen](?path=/story/business-htmlemaileditor--template-layout).
+
 ## Besonderheiten
 
-Eingelesenes HTML wird bereinigt: Nur bekannte Elemente und Attribute bleiben erhalten, unsichere Links und Bildquellen werden entfernt. Mit `<div data-editable-region="id">` lassen sich bearbeitbare Bereiche markieren; `restrictToEditableRegions` sperrt alles außerhalb. Die Markierungen bleiben in `value` erhalten und werden in `getEmailHTML()` entfernt. Im gesperrten Modus markiert Strg+A nur den aktuellen Bereich. `ref.current.getRegionContents()` liefert die Bereichsinhalte als `{ id: html }`. Der Editor kann von Nutzenden nicht in der Größe verändert werden.
+Eingelesenes HTML wird bereinigt: Nur bekannte Elemente, Attribute und sichere Inline-Styles bleiben erhalten, unsichere Links und Bildquellen werden entfernt. Mit `<div data-editable-region="id">` lassen sich bearbeitbare Bereiche markieren; `restrictToEditableRegions` sperrt alles außerhalb. Die Markierungen bleiben in `value` erhalten und werden in `getEmailHTML()` entfernt. Im gesperrten Modus markiert Strg+A nur den aktuellen Bereich. `ref.current.getRegionContents()` liefert die Bereichsinhalte als `{ id: html }`. Der Editor kann von Nutzenden nicht in der Größe verändert werden.
 
 Wichtig: Sperre und Bereinigung im Editor sind keine Sicherheitsgrenze. Über die Browser-Konsole oder direkte Requests lassen sie sich umgehen. Bereinige das HTML deshalb serverseitig. Bei Vorlagen schickst du am besten nur `getRegionContents()` an den Server und setzt die Mail dort aus der eigenen Vorlage zusammen.

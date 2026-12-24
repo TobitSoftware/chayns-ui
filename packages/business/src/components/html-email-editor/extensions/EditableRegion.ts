@@ -1,6 +1,7 @@
 import { Node, getHTMLFromFragment } from '@tiptap/core';
 import type { Node as ProseMirrorNode } from '@tiptap/pm/model';
 import { Plugin, PluginKey, TextSelection, type Transaction } from '@tiptap/pm/state';
+import { wrapLooseContent } from '../utils/loose-content.js';
 
 export const editableRegionAttribute = 'data-editable-region';
 export const externalContentMeta = 'htmlEmailEditorExternalContent';
@@ -87,7 +88,7 @@ export const EditableRegion = Node.create<EditableRegionOptions>({
     };
   },
   parseHTML() {
-    return [{ tag: `div[${editableRegionAttribute}]` }];
+    return [{ tag: `div[${editableRegionAttribute}]`, contentElement: wrapLooseContent }];
   },
   renderHTML({ HTMLAttributes }) {
     return ['div', HTMLAttributes, 0];

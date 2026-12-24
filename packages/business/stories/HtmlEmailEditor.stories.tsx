@@ -12,6 +12,28 @@ const templateValue = `<p>Hallo,</p>
 <p>Ihre Bestellung wird in den nächsten Tagen versendet.</p>
 <div data-editable-region="signature"><p>Viele Grüße<br>Ihr Team</p></div>`;
 
+const logo =
+  'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
+
+const layoutValue = `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color: #eef2f7">
+<tr><td align="center" style="padding: 16px">
+<table role="presentation" cellpadding="0" cellspacing="0" style="width: 100%; max-width: 650px; background: #ffffff; font-family: Georgia, serif">
+<tr><td align="center" style="padding: 24px 24px 0"><a href="https://example.com"><img src="${logo}" alt="Logo" width="120" height="40" style="display: block; border-radius: 8px"></a></td></tr>
+<tr><td style="padding: 24px; font-size: 20px">Tabellenlayout mit 650px</td></tr>
+</table>
+</td></tr>
+</table>
+<div style="max-width: 600px; margin: 0 auto; padding: 24px; box-sizing: border-box; border-radius: 16px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25); background: linear-gradient(135deg, #1d4ed8, #7c3aed); color: #ffffff">
+<h2 style="margin: 0 0 8px">Container mit Verlauf</h2>
+<p style="margin: 0 0 16px">Abgerundet, mit Schatten und zentriert.</p>
+<a href="https://example.com" style="display: inline-block; padding: 12px 24px; border-radius: 8px; background-color: #ffffff; color: #1d4ed8; font-weight: 700; text-decoration: none">Jetzt ansehen</a>
+</div>
+<div style="display: flex; gap: 16px; max-width: 600px; margin: 24px auto 0">
+<div style="flex: 1; padding: 16px; box-sizing: border-box; background-color: #dcfce7">Linke Spalte</div>
+<div style="flex: 1; padding: 16px; box-sizing: border-box; background-color: #fef9c3">Rechte Spalte</div>
+</div>
+<table><tr><th>Artikel</th><th>Menge</th></tr><tr><td>Einfache Tabelle</td><td>2</td></tr></table>`;
+
 function ControlledHtmlEmailEditor(props: Partial<HtmlEmailEditorProps>) {
   const [value, setValue] = useState(props.value ?? '');
   const [backgroundColor, setBackgroundColor] = useState<string | undefined>();
@@ -133,6 +155,56 @@ export const PageStyles: Story = {
     await waitFor(() =>
       expect(canvas.getByText('Standard')).toHaveStyle({ fontFamily: 'Georgia', fontSize: '24px' }),
     );
+  },
+};
+
+export const TemplateLayout: Story = {
+  args: { value: layoutValue },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const textbox = await canvas.findByRole('textbox', { name: 'E-Mail verfassen' });
+    const box = (element: Element | null | undefined) => {
+      if (!element) throw new Error('Layout element missing');
+      return element.getBoundingClientRect();
+    };
+    const expectCentered = async (inner: DOMRect, outer: DOMRect) => {
+      await expect(
+        Math.abs(inner.left - outer.left - (outer.right - inner.right)),
+      ).toBeLessThanOrEqual(2);
+    };
+
+    const layout = canvas.getByText('Tabellenlayout mit 650px').closest('table');
+    await expect(box(layout).width).toBeLessThanOrEqual(650);
+    await expectCentered(box(layout), box(layout?.parentElement));
+    await expect(canvas.getByText('Tabellenlayout mit 650px')).toHaveStyle({
+      fontFamily: 'Georgia, serif',
+      fontSize: '20px',
+    });
+    await expect(layout?.querySelector('td')).toHaveStyle({ borderTopWidth: '0px' });
+
+    const image = canvas.getByRole('img', { name: 'Logo' });
+    await expect(image.closest('a')).toHaveAttribute('href', 'https://example.com');
+    const imageCell = box(image.closest('td'));
+    await expect(imageCell.bottom - box(image).bottom).toBeLessThanOrEqual(1);
+
+    const container = canvas.getByRole('heading', { name: 'Container mit Verlauf' }).parentElement;
+    await expect(box(container).width).toBeLessThanOrEqual(600);
+    await expectCentered(box(container), box(textbox));
+
+    await expect(canvas.getByRole('link', { name: 'Jetzt ansehen' })).toHaveStyle({
+      display: 'inline-block',
+      paddingLeft: '24px',
+      backgroundColor: 'rgb(255, 255, 255)',
+    });
+
+    const left = box(canvas.getByText('Linke Spalte').parentElement);
+    const right = box(canvas.getByText('Rechte Spalte').parentElement);
+    await expect(Math.abs(left.top - right.top)).toBeLessThanOrEqual(1);
+    await expect(right.left - left.right).toBeCloseTo(16, 0);
+
+    await expect(canvas.getByRole('cell', { name: 'Einfache Tabelle' })).toHaveStyle({
+      borderTopWidth: '1px',
+    });
   },
 };
 
