@@ -60,4 +60,12 @@ describe('DayAgenda', () => {
     await user.keyboard(' ');
     expect(onSelect.mock.calls).toEqual([['select'], ['select']]);
   });
+
+  it('shows a decorative header icon and no legend without sources', () => {
+    const { container } = render(<DayAgenda dayLabel="Heute" icon="fa-calendar" groups={[]} />);
+
+    const heading = screen.getByRole('heading', { name: 'Heute', level: 3 });
+    expect(heading.querySelector('.chayns-icon')).toHaveAttribute('aria-hidden', 'true');
+    expect(container.querySelector('.chayns-day-agenda__sources')).not.toBeInTheDocument();
+  });
 });

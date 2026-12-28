@@ -63,7 +63,18 @@ function AgendaEventCard({
 AgendaEventCard.displayName = 'AgendaEventCard';
 
 const DayAgenda = forwardRef<HTMLDivElement, DayAgendaProps>(function DayAgenda(
-  { dayLabel, groups, allDay, sources, previous, next, recurringLabel, className, ...rootProps },
+  {
+    dayLabel,
+    icon,
+    groups,
+    allDay,
+    sources,
+    previous,
+    next,
+    recurringLabel,
+    className,
+    ...rootProps
+  },
   ref,
 ) {
   return (
@@ -73,7 +84,8 @@ const DayAgenda = forwardRef<HTMLDivElement, DayAgendaProps>(function DayAgenda(
       className={['chayns-day-agenda', className].filter(Boolean).join(' ')}
     >
       <div className="chayns-day-agenda__header">
-        <span role="heading" aria-level={3}>
+        <span className="chayns-day-agenda__heading" role="heading" aria-level={3}>
+          {icon ? <Icon icon={icon} interactive={false} /> : null}
           {dayLabel}
         </span>
         <div className="chayns-day-agenda__navigation">

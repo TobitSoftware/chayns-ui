@@ -17,9 +17,10 @@
     "../bodywork-implementation-decisions-2026-12-03.md",
     "../../01-decisions/ui-decision-register.md"
   ],
-  "checkedOn": "2026-12-14",
+  "checkedOn": "2026-12-28",
   "stories": [
     "Core/DayAgenda:Day",
+    "Core/DayAgenda:IconHeader",
     "Core/DayAgenda:MultiDayList"
   ]
 }
@@ -55,3 +56,14 @@ shows the Regular `fa-arrows-rotate` icon before the title, named by the
 DayAgenda `recurringLabel` prop. A multi-day list stacks DayAgendas without
 `previous`/`next`. Storybook `MultiDayList` covers the extension; unit tests
 cover link precedence, selection, details, status attributes and colour.
+
+## Header icon — 2026-12-28
+
+CAL-017 adds the optional `icon` prop: a Regular, decorative Icon before
+`dayLabel` inside the heading, in the heading's text colour and size, with
+`--k10` gap. It is hidden from assistive technology, so the accessible name
+stays `dayLabel`. Omitting `sources` (or passing an empty array) removes the
+whole legend row including its divider. Together with omitted
+`previous`/`next` the header shows only icon and text. No motion.
+The Bodywork #kalender URL returned HTTP 404 on 2026-12-28, so the icon has no
+checked Bodywork reference. Storybook `IconHeader` and a unit test cover it.

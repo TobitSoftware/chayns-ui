@@ -22,6 +22,17 @@
     font-weight: 700;
   }
 
+  .chayns-day-agenda__heading {
+    display: flex;
+    min-inline-size: 0;
+    align-items: center;
+    gap: var(--k10);
+  }
+
+  .chayns-day-agenda__heading > .chayns-icon {
+    flex: none;
+  }
+
   .chayns-day-agenda__navigation {
     display: flex;
     align-items: center;

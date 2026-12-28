@@ -28,3 +28,5 @@ import { DayAgenda } from '@chayns-ui/core';
 ## Besonderheiten
 
 Die Anwendung liefert Zeiten, Quellen und lokalisierte Beschriftungen. Für eine Listenansicht über mehrere Tage werden mehrere DayAgendas ohne `previous`/`next` gestapelt. `onSelect` öffnet einen Termin in der Anwendung; `statusLabel` nennt den Status als Text, `recurringLabel` benennt das Serien-Icon.
+
+Für einen Header nur mit Icon und Text setzt du `icon` und lässt `sources`, `previous` und `next` weg. Ohne `sources` entfällt die Legende komplett.

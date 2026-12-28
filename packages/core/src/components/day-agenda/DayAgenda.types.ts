@@ -1,5 +1,6 @@
 import type { ComponentPropsWithRef } from 'react';
 
+import type { ButtonIcon } from '../button/Button.types.js';
 import type {
   CalendarEventResponse,
   CalendarEventStatus,
@@ -52,8 +53,11 @@ export interface AgendaGroup {
 
 export interface DayAgendaProps extends Omit<ComponentPropsWithRef<'div'>, 'children'> {
   dayLabel: string;
+  /** Decorative icon before `dayLabel`. */
+  icon?: ButtonIcon;
   groups: readonly AgendaGroup[];
   allDay?: { label: string; events: readonly AgendaEvent[] };
+  /** Source legend below the header; omit it to hide the legend. */
   sources?: readonly { label: string; tone: AgendaSourceTone }[];
   previous?: { label: string; navigate: () => void };
   next?: { label: string; navigate: () => void };

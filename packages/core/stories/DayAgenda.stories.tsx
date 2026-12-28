@@ -69,6 +69,10 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 export const Day: Story = {};
 
+export const IconHeader: Story = {
+  args: { dayLabel: 'Heute', icon: 'fa-calendar', sources: [] },
+};
+
 type AgendaListArgs = DayAgendaProps & { onSelectEvent: (id: string) => void };
 
 function AgendaList({ onSelectEvent, ...args }: AgendaListArgs) {
