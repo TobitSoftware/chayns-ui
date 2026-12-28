@@ -174,7 +174,9 @@
     min-block-size: calc(18 * var(--u));
     margin: 0;
     padding: var(--k4) var(--k6);
-    overflow: hidden;
+
+    /* The unlayered chayns base CSS sets button { overflow: visible }. */
+    overflow: hidden !important;
     border: 0;
     border-inline-start: 2px solid var(--chayns-calendar-time-grid-event-color, var(--muted));
     border-radius: 6px;

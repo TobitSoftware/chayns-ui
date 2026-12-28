@@ -75,7 +75,9 @@ Events: 2px inline-start border in the event colour, 12% `color-mix` tint over
 padding, 2px outer insets, minimum 18u. The title line holds the recurrence icon
 (Regular `fa-arrows-rotate`, informative) and the title with ellipsis. The
 detail line shows `formatTimeRange · location` (CAL-007). Events of at most 30
-minutes are single-line. Overlapping events form clusters with equal columns
+minutes are single-line. Content never paints outside its event: the clipping is
+`!important` because the unlayered chayns base CSS sets `overflow: visible` on
+buttons, which would otherwise win over the component layer. Overlapping events form clusters with equal columns
 (CAL-008). Colour is free and falls back to `--muted` (CAL-002).
 
 Today's date uses the Bodywork `.calw-date.is-today` treatment: a 32u `--accent` circle (pill for wider dates) with `--on-accent` text. Plain `--accent` text, as in the screenshot, fails AA contrast in the dark theme. On today's column a 2px `--danger` now line is
