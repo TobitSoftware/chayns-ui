@@ -24,6 +24,7 @@
     "Core/RadioGroup:ThreeCards",
     "Core/RadioGroup:FiveCards",
     "Core/RadioGroup:Default",
+    "Core/RadioGroup:InAccordion",
     "Core/RadioGroup:Disabled"
   ],
   "combinations": [
@@ -47,7 +48,7 @@ Alternatives: ComboBox, Checkbox, Switch.
 - Component Category: Core
 - Specification Status: READY FOR IMPLEMENTATION
 - Design Reference: Bodywork Design System `radio`, retrieved 2026-09-17
-- Relevant Decisions: CORE-010–012, INPUT-008, RADIO-001–003, A11Y-001–007
+- Relevant Decisions: CORE-010–012, INPUT-008, RADIO-001–005, A11Y-001–007
 
 ## Purpose and boundary
 
@@ -118,3 +119,11 @@ Preserve the existing --k12 group gap between the optional legend and options. N
 Use appearance default or cards, exported RadioGroupAppearances and RADIO_GROUP_APPEARANCES. Radio children supply the title. Optional, noninteractive ReactNode slots are description, quota, price, period and status. Supply fully localized values including period punctuation. Keep all visible text in the native label. Status is independent of selection. The fieldset owns grouping, value and disabled state. Input owns ref, focus, Space and native arrow navigation. No purchase event. Use three equal columns above 743px of fieldset width and one otherwise, including five options (3+2). Map cr-packs and cr-pack to k12 gap, k14/k16 padding, 1.5px input-border, 12px corners, k2 content gap, k15 title and k20/k10 radio. Use text instead of unavailable text-strong and text-3 for secondary text contrast. Hover uses text-3, checked uses accent at 5% and accent border. Preserve native disabled behavior and show the focus ring on the card. Disable decorative micro transitions for reduced motion.
 
 [Bodywork reference](https://tappqa.tobit.com/Bodywork/Sidekick/#/settings/abo) checked on 2026-12-22 for package and usage states. See the component specification for token mapping. Storybook evidence: ThreeCards, FiveCards. No unresolved design review for this scope.
+
+### RADIO-005 · Host styles · 2026-12-28
+
+For `default` and `cards`, keep fieldset padding, margin and border at zero
+and the legend at `--text` even with unlayered host fieldset and legend rules.
+In `Accordion.Content` align both legend and options with the content edge.
+Keep the `--k12` legend gap and the existing Bodywork radio and card states.
+Verify Core/RadioGroup:InAccordion with host styles confined to the browser test.

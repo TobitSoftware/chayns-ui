@@ -67,6 +67,7 @@ export async function verifyNativeControls(page, origin) {
     assert.ok(await page.getByRole('button', { name }).evaluate((node) => node.matches(':focus')));
   }
 
+  await verifyRadioHostStyles(page, story);
   await verifyAccordionHover(page, story);
   await verifyAccordionActions(page, origin);
   const previousSize = page.viewportSize();
@@ -640,5 +641,46 @@ async function verifyCalendarRange(page, story) {
   } finally {
     await page.setViewportSize(viewport);
     await page.emulateMedia({ reducedMotion: null });
+  }
+}
+
+async function verifyRadioHostStyles(page, story) {
+  await story('core-radiogroup--in-accordion');
+  const groups = page.locator('fieldset.chayns-radio-group');
+  await groups.first().waitFor();
+  const host = await page.addStyleTag({
+    content: `
+      fieldset { padding: 0.35em 0.75em 0.625em }
+      legend { color: inherit; display: table; padding: 0 }
+    `,
+  });
+  try {
+    for (const mode of ['light', 'dark']) {
+      const results = await groups.evaluateAll((fields, mode) => {
+        const root = globalThis.document.documentElement;
+        root.classList.remove('theme-light', 'theme-dark');
+        root.classList.add('theme-' + mode);
+        return fields.map((field) => {
+          const style = globalThis.getComputedStyle(field);
+          const legend = field.querySelector('legend');
+          const options = field.querySelector('.chayns-radio-group__options');
+          return {
+            padding: style.padding,
+            margin: style.margin,
+            border: style.borderWidth,
+            text:
+              globalThis.getComputedStyle(legend).color ===
+              globalThis.getComputedStyle(field.querySelector('label')).color,
+            aligned: [legend, options].every(
+              (node) => node.getBoundingClientRect().left === field.getBoundingClientRect().left,
+            ),
+          };
+        });
+      }, mode);
+      const expected = { padding: '0px', margin: '0px', border: '0px', text: true, aligned: true };
+      assert.deepEqual(results, Array(4).fill(expected), mode);
+    }
+  } finally {
+    await host.evaluate((style) => style.remove());
   }
 }

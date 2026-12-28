@@ -521,6 +521,7 @@ Diese bestätigten Teilentscheidungen ersetzen keine komponentenspezifische READ
 | RADIO-002 | RADIO | RadioGroup.Radio benötigt immer ein sichtbares `children`-Label. | CONFIRMED | User decision, 2026-09-17 | |
 | RADIO-003 | RADIO | RadioGroup benötigt ein sichtbares `label`; es wird als native `legend` gerendert. | CONFIRMED | User decision, 2026-09-17 | |
 | RADIO-004 | RADIO | RadioGroup erhält appearance cards. Radio nimmt quota, price, period und status auf. Nur die Anwendung bestätigt und bucht. | CONFIRMED | User, 2026-12-22 | Settings |
+| RADIO-005 | RADIO | Bei default und cards bleiben Innenabstand, Außenabstand und Rahmen des Fieldsets auch unter ungelayerten Host-Regeln null. Die Legende nutzt --text, auch in Accordion.Content. | CONFIRMED | Jannik, 2026-12-28 | Der Abstand unter der Legende bleibt --k12. |
 | SEGMENT-001 | SEGMENT | SegmentedControl ist eine Single-Selection-`radiogroup`. `SegmentedControl.Segment` rendert einen nativen Button mit `role="radio"` und verwendet Roving Focus. | CONFIRMED | User decision, 2026-09-17 | Keyboard-, State-, Native-Prop- und Label-Vertrag spezifizieren. |
 | SEGMENT-002 | SEGMENT | SegmentedControl.Segment benötigt immer ein sichtbares `children`-Label. | CONFIRMED | User decision, 2026-09-17 | |
 | SEGMENT-003 | SEGMENT | SegmentedControl benötigt ein sichtbares `label`; eine Auswahl wird über `value` (controlled) oder `defaultValue` (uncontrolled) verpflichtend festgelegt. | CONFIRMED | User decision, 2026-09-17 | |

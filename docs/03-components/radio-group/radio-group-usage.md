@@ -32,6 +32,12 @@ import { RadioGroup } from '@chayns-ui/core';
 
 `value`/`onValueChange` ist kontrolliert, `defaultValue` bestimmt die Anfangsauswahl. Eine Gruppe benötigt einen zugänglichen Namen, sichtbare Radio-Labels erklären die Optionen. Native Pfeiltastenbedienung bleibt erhalten; die Anwendung interpretiert den ausgewählten Wert und verarbeitet das Formular.
 
+### Im Accordion
+
+Setze die Gruppe direkt in `Accordion.Content`. Bei `default` und `cards` beginnen
+Legende und Optionen an der Inhaltskante. Auch mit globalem chayns-Stylesheet
+bleibt das Fieldset ohne Abstände und Rahmen. Die Legende nutzt `--text` (RADIO-005).
+
 ### Karten
 
 Verwende `appearance="cards"` oder `RadioGroupAppearances.Cards` für vergleichbare Angebote. Das native Radio liegt in der anklickbaren Karte. Der Titel ist das sichtbare Kind. `description`, `quota`, `price`, `period` und `status` enthalten aufgelöste, nicht interaktive Inhalte. Gib den Zeitraum mit dem zur Sprache passenden Trennzeichen an. Der Status beschreibt den bestehenden Vertrag und bleibt beim Auswählen eines anderen Angebots stehen.

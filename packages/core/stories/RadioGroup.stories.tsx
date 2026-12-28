@@ -1,3 +1,4 @@
+import Accordion from '../src/components/accordion/Accordion.js';
 import { expect, userEvent, within } from 'storybook/test';
 import { Radio } from './docs/Radio.js';
 import usage from '../../../docs/03-components/radio-group/radio-group-usage.md?raw';
@@ -97,4 +98,32 @@ export const ThreeCards: Story = {
 export const FiveCards: Story = {
   args: { children: null, name: 'package' },
   render: () => <Plans count={5} />,
+};
+
+export const InAccordion: Story = {
+  args: { children: null, name: 'access' },
+  render: () => {
+    function choices(scope: string) {
+      return (
+        <div className="chayns-storybook-example-stack">
+          <RadioGroup name={scope + '-access'} label="Sichtbarkeit" defaultValue="members">
+            <RadioGroup.Radio value="all">Alle Personen</RadioGroup.Radio>
+            <RadioGroup.Radio value="members">Nur Mitglieder</RadioGroup.Radio>
+          </RadioGroup>
+          <RadioGroup name={scope + '-role'} label="Rolle" appearance="cards" defaultValue="reader">
+            <RadioGroup.Radio value="reader">Lesen</RadioGroup.Radio>
+            <RadioGroup.Radio value="editor">Bearbeiten</RadioGroup.Radio>
+          </RadioGroup>
+        </div>
+      );
+    }
+    return (
+      <div className="chayns-storybook-example-stack">
+        {choices('site')}
+        <Accordion title="Projektzugriff" defaultOpen>
+          <Accordion.Content>{choices('project')}</Accordion.Content>
+        </Accordion>
+      </div>
+    );
+  },
 };
