@@ -160,6 +160,25 @@ export async function verifyNestedReorder(page, origin) {
 }
 
 export async function verifyAlignedBadges(page, origin) {
+  await checkBadgeLayout(page, origin, true);
+
+  // Rename the function in both the @supports condition and the declaration.
+  // Replacing CSS.supports in JavaScript would not affect the stylesheet.
+  const styles = origin + '/**/*.css';
+  const withoutSign = async (route) => {
+    const response = await route.fetch();
+    const body = (await response.text()).replaceAll(/\bsign\(/g, 'unsupported-sign(');
+    await route.fulfill({ response, body });
+  };
+  await page.route(styles, withoutSign);
+  try {
+    await checkBadgeLayout(page, origin, false);
+  } finally {
+    await page.unroute(styles, withoutSign);
+  }
+}
+
+async function checkBadgeLayout(page, origin, hasSign) {
   await page.mouse.move(0, 0);
   await page.goto(origin + '/iframe.html?id=core-accordion--aligned-badges&viewMode=story');
   const groups = page.locator('.chayns-accordion-group');
@@ -172,24 +191,33 @@ export async function verifyAlignedBadges(page, origin) {
       const header = group
         .locator(':scope > .chayns-accordion > .chayns-accordion__header')
         .first();
-      for (const width of [360, 207]) {
+      for (const width of [207, 286, 320, 321, 360]) {
         await group.evaluate((node, width) => {
           node.style.width = width + 2 + 'px';
         }, width);
-        const insets = await group.evaluate((node) =>
-          Array.from(
-            node.querySelectorAll(
-              ':scope > .chayns-accordion > .chayns-accordion__header .chayns-badge',
+        const { insets, stacked, overflow } = await group.evaluate((node) => {
+          const row = node.querySelector(':scope > .chayns-accordion');
+          const button = row.querySelector('.chayns-accordion__header');
+          const strip = row.querySelector('.chayns-accordion__actions');
+          return {
+            insets: Array.from(
+              node.querySelectorAll(
+                ':scope > .chayns-accordion > .chayns-accordion__header .chayns-badge',
+              ),
+              (badge) =>
+                node.getBoundingClientRect().right - 1 - badge.getBoundingClientRect().right,
             ),
-            (badge) => node.getBoundingClientRect().right - 1 - badge.getBoundingClientRect().right,
-          ),
-        );
+            stacked:
+              strip.getBoundingClientRect().top >= button.getBoundingClientRect().bottom - 0.1,
+            overflow: [node, row, strip].some((el) => el.scrollWidth > el.clientWidth + 1),
+          };
+        });
+        const context = `sign=${hasSign}, depth ${depth}, width ${width}`;
+        assert.equal(stacked, width === 207 || (!hasSign && width <= 320), context);
+        assert.equal(overflow, false, context);
         assert.equal(insets.length, 2);
         for (const inset of insets)
-          assert.ok(
-            Math.abs(inset - (depth ? 12 : 16)) < 0.1,
-            `depth ${depth}, width ${width}, inset ${inset}`,
-          );
+          assert.ok(Math.abs(inset - (depth ? 12 : 16)) < 0.1, `${context}, inset ${inset}`);
         await header.hover();
         const badge = await header.locator('.chayns-badge').boundingBox();
         const menu = await action.locator('button').boundingBox();

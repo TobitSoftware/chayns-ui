@@ -485,18 +485,28 @@
 
 @layer chayns.components {
   @container chayns-accordion-search (max-width: 320px) {
-    /* Span both columns only if the controls and their gap leave less than 180px. */
+    /* Keep a separate action row when the browser cannot calculate the threshold. */
     .chayns-accordion
       > :is(.chayns-accordion__header, .chayns-accordion__search-header):has(
         + .chayns-accordion__actions
       ),
     .chayns-accordion > .chayns-accordion__actions {
-      --chayns-accordion-stacked: max(
-        0,
-        sign(180px + var(--chayns-accordion-actions-width, 0px) + var(--k10) - 100cqi)
-      );
+      --chayns-accordion-stacked: 1;
 
       grid-column: span calc(1 + var(--chayns-accordion-stacked));
+    }
+
+    @supports (order: sign(1px)) {
+      .chayns-accordion
+        > :is(.chayns-accordion__header, .chayns-accordion__search-header):has(
+          + .chayns-accordion__actions
+        ),
+      .chayns-accordion > .chayns-accordion__actions {
+        --chayns-accordion-stacked: max(
+          0,
+          sign(180px + var(--chayns-accordion-actions-width, 0px) + var(--k10) - 100cqi)
+        );
+      }
     }
 
     .chayns-accordion__search-header:has(+ .chayns-accordion__actions) {

@@ -511,6 +511,10 @@ disclosure. Otherwise wrap actions onto their own end-aligned row with
 At density M a menu needs 54 px including separation, a menu and grip 80 px.
 Both fit at 286 and 320 px and wrap at 207 px. Keep the wide layout above 320 px.
 
+Without CSS `sign()`, keep the separate action row through 320 px. Apply the
+180 px calculation only when `@supports (order: sign(1px))` matches. Keep the
+ACC-025 badge insets in both cases.
+
 Keep the open search on its own full row per ACC-022 and retain tab order,
 language-aware hyphenation, SSR and ACC-021 visibility and motion. Resizing
 the head or its controls must settle without alternating layouts. Verify

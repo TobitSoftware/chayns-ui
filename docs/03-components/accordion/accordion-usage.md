@@ -111,8 +111,9 @@ Menü oder IconButton bleiben in `Accordion.Head.actions`. Bis einschließlich
 320 px bleiben Aktionen und Griff neben dem Titel, wenn nach Abzug ihrer
 Breite samt Abstand mindestens 180 px für den Aufklappbutton übrig sind
 (ACC-026). Bei Dichte M passen Menü und Griff bei 286 px daneben, bei 207 px
-stehen sie unter dem Titel. Die offene Suche behält bis 320 px ihre eigene
-Zeile. Gib die Textsprache für die Silbentrennung an.
+stehen sie unter dem Titel. Browser ohne CSS `sign()` behalten bis einschließlich
+320 px die separate Aktionszeile. Die offene Suche behält bis 320 px ihre
+eigene Zeile. Gib die Textsprache für die Silbentrennung an.
 
 ```tsx
 import '@chayns-ui/core/styles.css';
