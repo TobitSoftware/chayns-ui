@@ -30,7 +30,7 @@ They are not acceptance evidence for the proposed rich-text implementation.
 | --- | --- | --- |
 | Surface, twoLine | gap/padding k12, max-width 960px, blur 20px, 0.5px border, radius 24px | Preserve those source values; spacing uses sp-3, existing k values for explicitly evidenced control measures. |
 | oneLine idle | padding k11/k12, pill 999px | Preserve; layout is a design variant, no local density size prop. |
-| oneLine wraps | grid text above actions, gap k12/k8, radius 24px | Preserve visual arrangement; DOM reading/focus order must match it. |
+| oneLine wraps or has attachments (SIDEKICK-036) | grid text above actions, gap k12/k8, radius 24px | Preserve visual arrangement; DOM reading/focus order must match it. |
 | Editor | padding k4/k8, fs-bodyl, line-height 1.4, one to ten lines | Replace textarea with RichTextEditor using exactly these outer text metrics; after ten lines scroll internally. No native manual resize. |
 | Prompt chip | height k28, gap k4, padding-inline k12, fs-body, 0.5px border, pill | Preserve; native button with external action instead of Bodywork prefill. |
 | Add | k28 square, 0.5px border, icon k10 | Preserve; composer-owned native button, not a new IconButton size. |

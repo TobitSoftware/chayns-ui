@@ -37,6 +37,7 @@
 
     "Core/MessageComposer:TwoLine",
     "Core/MessageComposer:OneLine",
+    "Core/MessageComposer:OneLineAttachments",
     "Core/MessageComposer:PromptActions",
     "Core/MessageComposer:AddMenu",
     "Core/MessageComposer:DictationLifecycle",
@@ -174,6 +175,9 @@ the public `Attachment` component. `onRemove` and `onDownload` independently
 control the corresponding actions; each visible action requires its complete
 localized accessible label. The consumer updates the controlled array after
 removal. Draft submission continues to snapshot ordered attachment IDs only.
+In `oneLine`, any attachment selects the expanded text-over-actions arrangement
+with its 24px radius, regardless of text length. Removing the last attachment
+returns to the pill arrangement unless the text wraps (SIDEKICK-036).
 Upload, picker, validation, progress, persistence and retry remain external.
 
 ## Loading, Async and Error Contract

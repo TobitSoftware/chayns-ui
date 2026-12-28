@@ -62,7 +62,9 @@ const MessageComposer = forwardRef<HTMLDivElement, MessageComposerProps>(
       () => (voiceStart.current ? voiceStart.current.focus() : focusEditor()),
       editor,
     );
-    const expanded = useComposerLayout(root, editor, layout === 'oneLine');
+    const isOneLine = layout === 'oneLine';
+    const isTextWrapped = useComposerLayout(root, editor, isOneLine);
+    const expanded = isTextWrapped || (isOneLine && attachments.length > 0);
     useComposerMotion(root, capture.isActive);
     const preserveRemovedFocus = useRemovedActionFocus(root, focusEditor);
     const isLocked = !!disabled || !!readOnly || capture.isActive;
@@ -137,7 +139,7 @@ const MessageComposer = forwardRef<HTMLDivElement, MessageComposerProps>(
           {...rootProps}
           className={[
             'chayns-message-composer',
-            `chayns-message-composer--${layout === 'oneLine' ? 'one-line' : 'two-line'}`,
+            `chayns-message-composer--${isOneLine ? 'one-line' : 'two-line'}`,
             expanded ? 'chayns-message-composer--expanded' : '',
             rootProps?.className,
           ]
@@ -160,9 +162,7 @@ const MessageComposer = forwardRef<HTMLDivElement, MessageComposerProps>(
               className="chayns-message-composer__row"
               data-can-send={canSend && !capture.isActive ? true : undefined}
             >
-              {layout === 'oneLine' && !expanded
-                ? [addElement, editorElement]
-                : [editorElement, addElement]}
+              {isOneLine && !expanded ? [addElement, editorElement] : [editorElement, addElement]}
               <ComposerPrompts
                 isDictating={isDictating}
                 capture={capture}

@@ -73,6 +73,9 @@ Attachments sind Datei-Daten (`id`, `name`, `mimeType`, Byte-`size` und
 die Core-`Attachment`-Darstellung. Preview, `onDownload` und `onRemove` sind
 optional; Entfernen aktualisiert der Consumer über den Callback des Items.
 Download- und Remove-Labels sind vollständige lokalisierte Accessible Names.
+Im Layout `oneLine` wechselt der Composer mit dem ersten Attachment in die
+mehrzeilige Anordnung und nach dem Entfernen des letzten wieder zurück, sofern
+der Text in eine Zeile passt.
 
 
 X verwirft die gesamte Diktier-Sitzung; der Haken übernimmt den finalen Text ohne Versand. Das Mikrofon pausiert und setzt fort. Die Core-Stories DictationRecording und DictationPaused zeigen diese Zustände mit ausdrücklich simulierter Browser-Erkennung.

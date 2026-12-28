@@ -73,3 +73,10 @@ gates or newly invented component decisions.
 ## Bodywork refresh, 2026-12-03
 
 READY for the user-confirmed motion update to oneLine and twoLine. The current KI & Sidekick section, `resizeSkField` and `.sk-input`, action, menu and Reduced Motion rules establish intrinsic surface height and spring translation, including interruption. Token mapping is in the shared SideKick visual contract. Core/MessageComposer:ReversibleExpansion and StableActionTransitions exercise the shared interaction. Business/SideKickInput:OneLine and Default show the public layouts. The earlier capture-specific manual checks remain outstanding.
+
+## oneLine with attachments, 2026-12-28
+
+READY within SIDEKICK-036. The user confirmed that `oneLine` uses its existing
+multiline arrangement while attachments are present. Geometry, tokens, motion and
+DOM order are those of the documented wrapped state; no new value is introduced.
+Core/MessageComposer:OneLineAttachments covers adding and removing an attachment.

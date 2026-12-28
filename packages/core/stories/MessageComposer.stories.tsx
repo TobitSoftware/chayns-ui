@@ -99,6 +99,34 @@ export const TwoLine: Story = {
   },
 };
 export const OneLine: Story = { args: { layout: 'oneLine' } };
+export const OneLineAttachments: Story = {
+  args: {
+    layout: 'oneLine',
+    placeholder: 'Frag irgendetwas',
+    actions: [{ id: 'files', label: 'Dateien', icon: 'fa-paperclip' }],
+    onAction: () => undefined,
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const root = canvas.getByRole('textbox').closest<HTMLElement>('.chayns-message-composer')!;
+    const surface = root.querySelector('.chayns-message-composer__surface')!;
+    const upload = () =>
+      userEvent.upload(
+        canvas.getByLabelText('Anhänge auswählen'),
+        new File(['Bericht'], 'Bericht.txt', { type: 'text/plain' }),
+      );
+    await expect(getComputedStyle(surface).borderRadius).toBe('999px');
+    await upload();
+    await expect(root).toHaveClass('chayns-message-composer--expanded');
+    await expect(getComputedStyle(surface).borderRadius).toBe('24px');
+    await userEvent.click(canvas.getByRole('button', { name: 'Bericht.txt entfernen' }));
+    await expect(root).not.toHaveClass('chayns-message-composer--expanded');
+    await expect(getComputedStyle(surface).borderRadius).toBe('999px');
+    await waitFor(() => expect(canvas.getByRole('textbox')).toHaveFocus());
+    await upload();
+    await expect(canvas.getByText('Bericht.txt')).toBeVisible();
+  },
+};
 export const TwoLineInteractions: Story = {
   ...TwoLine,
   beforeEach: () => installCaptureMocks(),

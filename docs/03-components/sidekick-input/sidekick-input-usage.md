@@ -52,7 +52,7 @@ function SideKickComposer() {
 }
 ```
 
-`layout={MessageComposerLayouts.OneLine}` zeigt die kompakte Eingabe im laufenden Chat. Bei Umbruch wechselt sie selbstständig in die mehrzeilige Anordnung. `TwoLine` zeigt das Textfeld von Anfang an über der Aktionsleiste. Beide wachsen bis zu zehn Textzeilen. [Kompakte Eingabe](?path=/story/business-sidekickinput--one-line) · [Neuer Chat](?path=/story/business-sidekickinput--default).
+`layout={MessageComposerLayouts.OneLine}` zeigt die kompakte Eingabe im laufenden Chat. Bei Umbruch oder vorhandenen Attachments wechselt sie selbstständig in die mehrzeilige Anordnung. `TwoLine` zeigt das Textfeld von Anfang an über der Aktionsleiste. Beide wachsen bis zu zehn Textzeilen. [Kompakte Eingabe](?path=/story/business-sidekickinput--one-line) · [Neuer Chat](?path=/story/business-sidekickinput--default).
 
 ## Besonderheiten
 
