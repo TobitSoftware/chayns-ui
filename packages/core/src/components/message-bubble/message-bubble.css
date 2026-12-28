@@ -224,6 +224,7 @@
   }
 
   .chayns-message-bubble__actions .chayns-icon-button:is(:hover, :active):not(:disabled) {
+    background: transparent;
     transform: none;
   }
 
