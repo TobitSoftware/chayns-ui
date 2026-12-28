@@ -50,7 +50,10 @@ lokalisierte Namen dieser Buttons. Sie müssen auch bei bestehenden Verwendungen
 ergänzt werden. Jeder Klick scrollt zum nächsten teilweise oder vollständig
 verdeckten Tab, ohne die Auswahl zu ändern. Verschwindet ein fokussierter
 Scroll-Button am Rand, erhält der gegenüberliegende Button den Fokus; die
-Scrollposition bleibt erhalten. Ausgeblendete Buttons belegen keinen Platz.
+Scrollposition bleibt erhalten. Die Pfeile liegen über der Leiste und ändern
+deren Breite nicht. Tab-Inhalte blenden nur an den Seiten mit Pfeil weich aus.
+Bei Attached ist der Verlauf kürzer, damit die Form der Kacheln erkennbar bleibt.
+Der Button zum Hinzufügen bleibt außerhalb dieses Bereichs.
 Auch die Tastaturnavigation erreicht Tabs außerhalb des sichtbaren Bereichs.
 
 Bei Attached Tabs im AppLayout folgt die obere linke Ecke der Inhaltsfläche dem
