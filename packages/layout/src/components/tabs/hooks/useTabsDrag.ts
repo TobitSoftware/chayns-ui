@@ -3,6 +3,7 @@ import type { DragEvent, PointerEvent } from 'react';
 import type { TabsContextValue } from '../TabsContext.js';
 
 interface DragState {
+  shell: HTMLElement | null;
   value: string;
   index: number;
   order: string[];
@@ -27,7 +28,10 @@ export default function useTabsDrag(
   const removeStart = useRef(false);
   const currentTabs = useRef(tabs);
   const clear = useCallback(() => {
-    if (drag.current?.frame) cancelAnimationFrame(drag.current.frame);
+    if (drag.current) {
+      cancelAnimationFrame(drag.current.frame);
+      drag.current.shell?.classList.remove('chayns-tabs__list-shell--dragging');
+    }
     drag.current = null;
     if (marker.current) marker.current.hidden = true;
   }, [marker]);
@@ -119,6 +123,7 @@ export default function useTabsDrag(
     );
     edges.push(rects.at(-1)?.right ?? 0);
     const state: DragState = {
+      shell: list.parentElement,
       value: entry[0],
       index: original,
       order: entries.map(([value]) => value),
@@ -134,6 +139,7 @@ export default function useTabsDrag(
       time: 0,
     };
     drag.current = state;
+    state.shell?.classList.add('chayns-tabs__list-shell--dragging');
     event.dataTransfer.effectAllowed = 'move';
     event.dataTransfer.setData('text/plain', entry[0]);
     state.frame = requestAnimationFrame(tick);

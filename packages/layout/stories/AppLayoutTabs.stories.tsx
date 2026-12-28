@@ -95,13 +95,13 @@ export const WorkspaceScrolled: Story = {
               scrollLeftLabel="Scroll left"
               scrollRightLabel="Scroll right"
             >
-              {['one', 'two', 'three'].map((value) => (
+              {['one', 'two', 'three', 'four', 'five'].map((value) => (
                 <Tabs.Tab key={value} value={value} style={{ minInlineSize: 120 }}>
                   {value}
                 </Tabs.Tab>
               ))}
             </Tabs.List>
-            {['one', 'two', 'three'].map((value) => (
+            {['one', 'two', 'three', 'four', 'five'].map((value) => (
               <Tabs.Panel key={value} value={value}>
                 {value} content
               </Tabs.Panel>
@@ -121,11 +121,12 @@ export const WorkspaceScrolled: Story = {
     await waitFor(
       async () => await expect(getComputedStyle(panel()).borderTopLeftRadius).toBe('0px'),
     );
-    list.scrollLeft = first.offsetWidth - 20;
+    const overlay = canvas.getByRole('button', { name: 'Scroll right' }).offsetWidth;
+    list.scrollLeft = first.offsetWidth - overlay - 20;
     await waitFor(
       async () =>
         await expect(first.getBoundingClientRect().right).toBeGreaterThan(
-          list.getBoundingClientRect().left,
+          list.getBoundingClientRect().left + overlay,
         ),
     );
     await expect(getComputedStyle(panel()).borderTopLeftRadius).toBe('0px');

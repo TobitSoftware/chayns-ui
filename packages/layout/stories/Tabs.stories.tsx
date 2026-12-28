@@ -299,7 +299,10 @@ export const ScrollableWithoutScrollbar: Story = {
       const rightBounds = controls
         .getByRole('button', { name: 'Scroll right' })
         .getBoundingClientRect();
-      await expect(rightBounds.left).toBeGreaterThanOrEqual(list.getBoundingClientRect().right - 1);
+      const viewport = list.getBoundingClientRect();
+      await expect(rightBounds.left).toBeLessThan(viewport.right);
+      await expect(Math.abs(rightBounds.right - viewport.right)).toBeLessThan(1);
+      await expect(getComputedStyle(list).maskImage).toContain('linear-gradient');
       await expect(rightBounds.right).toBeLessThanOrEqual(add.getBoundingClientRect().left + 1);
       await expect(controls.queryByRole('button', { name: 'Scroll left' })).toBeNull();
       await expect(
@@ -311,6 +314,12 @@ export const ScrollableWithoutScrollbar: Story = {
         async () =>
           await expect(controls.getByRole('button', { name: 'Scroll left' })).toBeVisible(),
       );
+      const leftBounds = controls
+        .getByRole('button', { name: 'Scroll left' })
+        .getBoundingClientRect();
+      await expect(Math.abs(leftBounds.left - viewport.left)).toBeLessThan(1);
+      await expect(list.getBoundingClientRect().left).toBe(viewport.left);
+      await expect(list.getBoundingClientRect().width).toBe(viewport.width);
       await expect(within(list).getByRole('tab', { name: 'Tab one' })).toHaveAttribute(
         'aria-selected',
         'true',
@@ -338,7 +347,17 @@ export const ScrollableWithoutScrollbar: Story = {
         Math.abs(list.getBoundingClientRect().right - add.getBoundingClientRect().left),
       ).toBeLessThan(1);
       await expect(controls.getByRole('button', { name: 'Scroll left' })).toBeVisible();
+      await expect(list.getBoundingClientRect().left).toBe(viewport.left);
+      await expect(list.getBoundingClientRect().width).toBe(viewport.width);
       first.focus();
+      await userEvent.keyboard('{ArrowRight}');
+      const second = within(list).getByRole('tab', { name: 'Tab two' });
+      await expect(second).toHaveFocus();
+      await waitFor(async () => {
+        const bounds = second.getBoundingClientRect();
+        await expect(bounds.left).toBeGreaterThanOrEqual(leftBounds.right - 1);
+        await expect(bounds.right).toBeLessThanOrEqual(rightBounds.left + 1);
+      });
       await userEvent.keyboard('{End}');
       await expect(within(list).getByRole('tab', { name: 'Tab five' })).toHaveFocus();
       await expect(
@@ -361,8 +380,7 @@ export const ScrollableWithoutScrollbar: Story = {
       );
       await userEvent.click(first);
       list.scrollLeft = list.scrollWidth - list.clientWidth - 40;
-      // The right button was already visible at the start. Wait for the left
-      // button to mount and the list to compensate for its width before clicking.
+      // Wait until the observer has measured the new offset.
       await controls.findByRole('button', { name: 'Scroll left' });
       await waitFor(
         async () =>
@@ -429,6 +447,7 @@ export const ScrollableOversizedTab: Story = {
       async () => await expect(controls.queryByRole('button', { name: 'Scroll right' })).toBeNull(),
     );
     await expect(controls.queryByRole('button', { name: 'Scroll left' })).toBeNull();
+    await expect(getComputedStyle(list).maskImage).toBe('none');
     sizing.style.width = '60px';
     await waitFor(async () => await expect(list.clientWidth).toBeLessThan(64));
     await expect(controls.queryByRole('button', { name: 'Scroll right' })).toBeNull();

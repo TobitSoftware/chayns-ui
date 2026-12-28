@@ -14,25 +14,33 @@
   }
 
   .chayns-tabs__list-shell {
+    position: relative;
     grid-area: 1 / 1;
     display: flex;
     min-inline-size: 0;
   }
 
   .chayns-tabs:has(> .chayns-tabs__add) > .chayns-tabs__list-shell {
-    padding-inline-end: var(--k32);
+    margin-inline-end: var(--k32);
   }
 
   .chayns-tabs__scroll-slot {
     position: absolute;
-    visibility: hidden;
+    z-index: 2;
+    inset-block-start: 0;
     inline-size: var(--k32);
   }
 
-  .chayns-tabs__scroll-slot--visible {
-    position: static;
-    visibility: visible;
-    flex: 0 0 var(--k32);
+  .chayns-tabs__scroll-slot:first-child {
+    inset-inline-start: 0;
+  }
+
+  .chayns-tabs__scroll-slot:last-child {
+    inset-inline-end: 0;
+  }
+
+  .chayns-tabs__list-shell--dragging > .chayns-tabs__scroll-slot {
+    pointer-events: none;
   }
 
   .chayns-tabs__list {
@@ -48,6 +56,47 @@
     padding-inline-end: var(--k8);
     background: transparent;
     scrollbar-width: none;
+  }
+
+  /* Fade the scroll layer only. The chevrons and Add stay sharp on any surface. */
+  .chayns-tabs__list--fade-left,
+  .chayns-tabs__list--fade-right {
+    --chayns-tabs-edge: var(--k48);
+    --chayns-tabs-fade-limit: min(var(--chayns-tabs-edge), var(--k44));
+    --chayns-tabs-fade-width: calc(min(50%, var(--chayns-tabs-fade-limit)) - var(--k28));
+    --chayns-tabs-fade-quarter: calc(var(--k28) + var(--chayns-tabs-fade-width) / 4);
+    --chayns-tabs-fade-three-quarters: calc(var(--k28) + var(--chayns-tabs-fade-width) * 0.75);
+    --chayns-tabs-fade-start: #000 0%;
+    --chayns-tabs-fade-end: #000 100%;
+    --chayns-tabs-mask: linear-gradient(
+      to right,
+      var(--chayns-tabs-fade-start),
+      var(--chayns-tabs-fade-end)
+    );
+
+    /* stylelint-disable-next-line property-no-vendor-prefix -- Layout ships unprocessed CSS for Chromium 111. */
+    -webkit-mask-image: var(--chayns-tabs-mask);
+    mask-image: var(--chayns-tabs-mask);
+    scroll-padding-inline: var(--chayns-tabs-edge);
+  }
+
+  .chayns-tabs--underline > :where(.chayns-tabs__list-shell) > .chayns-tabs__list {
+    --chayns-tabs-fade-limit: calc(var(--chayns-tabs-edge) + var(--k6));
+  }
+
+  .chayns-tabs__list--fade-left {
+    --chayns-tabs-fade-start:
+      transparent var(--k28), rgb(0 0 0 / 15%) var(--chayns-tabs-fade-quarter),
+      rgb(0 0 0 / 85%) var(--chayns-tabs-fade-three-quarters),
+      #000 min(50%, var(--chayns-tabs-fade-limit));
+  }
+
+  .chayns-tabs__list--fade-right {
+    --chayns-tabs-fade-end:
+      #000 max(50%, 100% - var(--chayns-tabs-fade-limit)),
+      rgb(0 0 0 / 85%) calc(100% - var(--chayns-tabs-fade-three-quarters)),
+      rgb(0 0 0 / 15%) calc(100% - var(--chayns-tabs-fade-quarter)),
+      transparent calc(100% - var(--k28));
   }
 
   .chayns-tabs__list::-webkit-scrollbar {
@@ -408,6 +457,11 @@
   }
 
   @container (max-width: 20rem) {
+    .chayns-tabs__list--fade-left,
+    .chayns-tabs__list--fade-right {
+      --chayns-tabs-edge: var(--k36);
+    }
+
     .chayns-tabs:not(.chayns-tabs--underline) .chayns-tabs__label {
       position: absolute;
       inline-size: 1px;

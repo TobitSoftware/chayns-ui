@@ -7,7 +7,6 @@ import type { TabsContextValue } from '../TabsContext.js';
 const CLIP_TOLERANCE = 1;
 
 interface ScrollState {
-  reserved: boolean;
   left: boolean;
   right: boolean;
   firstVisibleSelected: boolean;
@@ -22,7 +21,6 @@ export default function useTabsScroll(
   tabs: TabsContextValue,
 ) {
   const [state, setState] = useState<ScrollState>({
-    reserved: false,
     left: false,
     right: false,
     firstVisibleSelected: false,
@@ -30,7 +28,6 @@ export default function useTabsScroll(
   const latest = useRef(tabs);
   const pending = useRef<number | undefined>(undefined);
   const restoreFocus = useRef<'left' | 'right' | undefined>(undefined);
-  const anchor = useRef<{ left: number; scroll: number } | undefined>(undefined);
 
   useLayoutEffect(() => {
     latest.current = tabs;
@@ -44,65 +41,70 @@ export default function useTabsScroll(
     let frame: number | undefined;
     const resize = typeof ResizeObserver === 'function' ? new ResizeObserver(schedule) : undefined;
 
+    // Bounds are relative to the scroll content. Scrolling changes only the offset,
+    // so measuring every tab and sorting DOM order again on each frame is unnecessary.
+    let items: { value: string; left: number; right: number }[] = [];
+    let width = 0;
+    let button = 0;
+    let extension = 0;
+    let dirty = true;
+
     function measure() {
-      if (!list || !shell || !slot) return;
-      const zoom = list.currentCSSZoom ?? 1;
-      const bounds = list.getBoundingClientRect();
-      const listLeft = bounds.left + list.clientLeft * zoom;
-      const listRight = listLeft + list.clientWidth * zoom;
-      const entries = latest.current.orderedTabs().filter(([, tab]) => list.contains(tab));
-      for (const [, tab] of entries) resize?.observe(tab);
-      const rects = entries.map(([, tab]) => tab.getBoundingClientRect());
-      const shellStyles = getComputedStyle(shell);
-      const listStyles = getComputedStyle(list);
-      const extension =
-        latest.current.appearance === 'underline'
-          ? (parseFloat(listStyles.paddingLeft) || 0) * zoom
-          : 0;
-      const fullWidth =
-        shell.clientWidth -
-        (parseFloat(shellStyles.paddingLeft) || 0) -
-        (parseFloat(shellStyles.paddingRight) || 0);
-      const contentEnd =
-        rects.length === 0
-          ? 0
-          : Math.max(...rects.map((rect) => (rect.right + extension - listLeft) / zoom)) +
-            list.scrollLeft;
-      const reserved = contentEnd > fullWidth + 0.5 && fullWidth > slot.offsetWidth * 2;
-      const firstVisibleIndex =
-        list.clientWidth > 0
-          ? rects.findIndex(
-              (rect) => rect.width > 0 && rect.right > listLeft && rect.left < listRight,
-            )
-          : -1;
-      const next = {
-        reserved,
-        left:
-          reserved &&
-          rects.some((rect) => rect.left - extension < listLeft - CLIP_TOLERANCE * zoom),
-        right:
-          reserved &&
-          rects.some((rect) => rect.right + extension > listRight + CLIP_TOLERANCE * zoom),
-        firstVisibleSelected:
-          firstVisibleIndex >= 0 && entries[firstVisibleIndex]?.[0] === latest.current.value,
-      };
-      if (state.left !== next.left) anchor.current = { left: bounds.left, scroll: list.scrollLeft };
-      if (document.activeElement === leftRef.current && !next.left) restoreFocus.current = 'left';
-      if (document.activeElement === rightRef.current && !next.right)
-        restoreFocus.current = 'right';
+      if (!list || !slot) return;
+      const offset = list.scrollLeft;
+      if (dirty) {
+        dirty = false;
+        const zoom = list.currentCSSZoom ?? 1;
+        const origin = list.getBoundingClientRect().left;
+        const start = offset - list.clientLeft;
+        width = list.clientWidth;
+        button = slot.offsetWidth;
+        extension =
+          latest.current.appearance === 'underline'
+            ? parseFloat(getComputedStyle(list).paddingLeft) || 0
+            : 0;
+        items = latest.current.orderedTabs().flatMap(([value, tab]) => {
+          if (!list.contains(tab)) return [];
+          resize?.observe(tab);
+          const rect = tab.getBoundingClientRect();
+          if (!rect.width) return [];
+          return [
+            {
+              value,
+              left: (rect.left - origin) / zoom + start,
+              right: (rect.right - origin) / zoom + start,
+            },
+          ];
+        });
+      }
+      const start = (items[0]?.left ?? 0) - extension;
+      const end = (items.at(-1)?.right ?? 0) + extension;
+      const overflow = width > button * 2 && end > width + CLIP_TOLERANCE;
+      const left = overflow && offset > Math.max(0, start);
+      const right = overflow && end > offset + width + CLIP_TOLERANCE;
+      const visibleStart = offset + (left ? button : 0);
+      const visibleEnd = offset + width - (right ? button : 0);
+      const first = items.find((item) => item.right > visibleStart && item.left < visibleEnd);
+      const firstVisibleSelected = width > 0 && !!first && first.value === latest.current.value;
+      if (document.activeElement === leftRef.current && !left) restoreFocus.current = 'left';
+      if (document.activeElement === rightRef.current && !right) restoreFocus.current = 'right';
       setState((current) => {
         if (
-          current.reserved === next.reserved &&
-          current.left === next.left &&
-          current.right === next.right &&
-          current.firstVisibleSelected === next.firstVisibleSelected
+          current.left === left &&
+          current.right === right &&
+          current.firstVisibleSelected === firstVisibleSelected
         )
           return current;
-        return next;
+        return { left, right, firstVisibleSelected };
       });
     }
 
     function schedule() {
+      dirty = true;
+      requestMeasure();
+    }
+
+    function requestMeasure() {
       if (frame !== undefined) return;
       frame = requestAnimationFrame(() => {
         frame = undefined;
@@ -115,7 +117,24 @@ export default function useTabsScroll(
     function scrolled() {
       if (pending.current !== undefined && Math.abs(list!.scrollLeft - pending.current) < 0.5)
         clearPending();
-      schedule();
+      requestMeasure();
+    }
+    // Native focus scrolling can leave a partially visible tab under a chevron.
+    function revealFocus(event: FocusEvent) {
+      const tab = event.target;
+      if (!list || !(tab instanceof HTMLElement) || !tab.matches('[role="tab"]:focus-visible'))
+        return;
+      const edge = parseFloat(getComputedStyle(list).scrollPaddingLeft) || 0;
+      if (!edge) return;
+      clearPending();
+      const zoom = list.currentCSSZoom ?? 1;
+      const bounds = list.getBoundingClientRect();
+      const rect = tab.getBoundingClientRect();
+      const start = (rect.left - bounds.left) / zoom - list.clientLeft - extension - edge;
+      const end =
+        (rect.right - bounds.left) / zoom - list.clientLeft + extension + edge - list.clientWidth;
+      if (start < 0 && end <= 0) list.scrollLeft += start;
+      else if (end > 0 && start >= 0) list.scrollLeft += end;
     }
     const mutations = new MutationObserver(schedule);
     mutations.observe(list, { childList: true, subtree: true, characterData: true });
@@ -123,6 +142,7 @@ export default function useTabsScroll(
     resize?.observe(shell);
     resize?.observe(list);
     resize?.observe(slot);
+    list.addEventListener('focusin', revealFocus);
     list.addEventListener('scroll', scrolled, { passive: true });
     list.addEventListener('scrollend', clearPending);
     list.addEventListener('pointerdown', clearPending);
@@ -133,6 +153,7 @@ export default function useTabsScroll(
       if (frame !== undefined) cancelAnimationFrame(frame);
       resize?.disconnect();
       mutations.disconnect();
+      list.removeEventListener('focusin', revealFocus);
       list.removeEventListener('scroll', scrolled);
       list.removeEventListener('scrollend', clearPending);
       list.removeEventListener('pointerdown', clearPending);
@@ -145,34 +166,10 @@ export default function useTabsScroll(
     rightRef,
     shellRef,
     slotRef,
-    state.left,
-    state.reserved,
+    tabs.appearance,
     tabs.registryVersion,
     tabs.value,
   ]);
-
-  useLayoutEffect(() => {
-    const list = listRef.current;
-    const previous = anchor.current;
-    anchor.current = undefined;
-    if (!list || !previous || previous.scroll <= 0) return;
-    const zoom = list.currentCSSZoom ?? 1;
-    const shift = (list.getBoundingClientRect().left - previous.left) / zoom;
-    if (!shift) return;
-    list.scrollLeft = previous.scroll + shift;
-    if (pending.current !== undefined) {
-      pending.current = Math.max(
-        0,
-        Math.min(list.scrollWidth - list.clientWidth, pending.current + shift),
-      );
-      list.scrollTo({
-        left: pending.current,
-        behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-          ? 'instant'
-          : 'smooth',
-      });
-    }
-  }, [listRef, state.left]);
 
   useLayoutEffect(() => {
     const removed = restoreFocus.current;
@@ -197,15 +194,16 @@ export default function useTabsScroll(
     if (!list) return;
     const zoom = list.currentCSSZoom ?? 1;
     const bounds = list.getBoundingClientRect();
-    const left = bounds.left + list.clientLeft * zoom;
+    const styles = getComputedStyle(list);
+    const edge = Math.min(parseFloat(styles.scrollPaddingLeft) || 0, (list.clientWidth - 1) / 2);
+    const left = bounds.left + (list.clientLeft + edge) * zoom;
     const current = list.scrollLeft;
     const start = pending.current ?? current;
     const shift = (start - current) * zoom;
-    const right = left + list.clientWidth * zoom;
+    const available = list.clientWidth - 2 * edge;
+    const right = left + available * zoom;
     const extension =
-      latest.current.appearance === 'underline'
-        ? (parseFloat(getComputedStyle(list).paddingLeft) || 0) * zoom
-        : 0;
+      latest.current.appearance === 'underline' ? (parseFloat(styles.paddingLeft) || 0) * zoom : 0;
     const rects = latest.current
       .orderedTabs()
       .filter(([, tab]) => list.contains(tab))
@@ -220,8 +218,8 @@ export default function useTabsScroll(
         ? (candidate.right + extension - right - shift) / zoom
         : (candidate.left - extension - left - shift) / zoom;
     const step =
-      (candidate.width + 2 * extension) / zoom > list.clientWidth
-        ? direction * Math.min(Math.abs(distance), list.clientWidth)
+      (candidate.width + 2 * extension) / zoom > available
+        ? direction * Math.min(Math.abs(distance), available)
         : distance;
     const target = Math.max(0, Math.min(list.scrollWidth - list.clientWidth, start + step));
     pending.current = target;
