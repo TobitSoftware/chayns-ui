@@ -27,8 +27,8 @@ export function useAccordionMotion(forwardedRef: ForwardedRef<HTMLDivElement>) {
     const inlineSize = () => view.getComputedStyle(inner).inlineSize;
     const rowSize = () => Number.parseFloat(view.getComputedStyle(panel).gridTemplateRows);
     let open = isOpen();
-    let size = intrinsicSize();
-    let width = inlineSize();
+    let size = 0;
+    let width = '';
     let animation: Animation | undefined;
     let target = 0;
     let turn: Animation | undefined;
@@ -159,20 +159,23 @@ export function useAccordionMotion(forwardedRef: ForwardedRef<HTMLDivElement>) {
       if (next === open) return;
       const from = rowSize();
       open = next;
-      size = intrinsicSize();
+      if (open) {
+        size = intrinsicSize();
+        width = inlineSize();
+      }
       animateRow(from, open ? size : 0, true);
     });
     visibility.observe(panel, { attributes: true, attributeFilter: ['aria-hidden'] });
 
     const resize = new ResizeObserver(() => {
+      if (!open || reduced.matches) return;
       const next = intrinsicSize();
       const nextWidth = inlineSize();
       const reflowed = nextWidth !== width;
       width = nextWidth;
       if (next === size) return;
       size = next;
-      if (!open) return;
-      if (reflowed || reduced.matches) settle(size);
+      if (reflowed) settle(size);
       else if (hasMovingDescendant()) followDescendant(size);
       else if (Math.abs(size - (animation ? target : rowSize())) > 1) animateRow(rowSize(), size);
       else if (!animation) settle(size);
@@ -181,8 +184,11 @@ export function useAccordionMotion(forwardedRef: ForwardedRef<HTMLDivElement>) {
 
     const motionPreference = () => {
       open = isOpen();
-      size = intrinsicSize();
-      width = inlineSize();
+      // Closed panels use a zero row. Read their content only when opened.
+      if (open && !reduced.matches) {
+        size = intrinsicSize();
+        width = inlineSize();
+      }
       settle(open ? size : 0);
       settleTurn();
     };

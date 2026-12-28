@@ -123,24 +123,26 @@ function HeadActions({
     const node = strip.current;
     const root = node?.parentElement;
     if (!node || !root || typeof ResizeObserver === 'undefined') return;
-    const measure = () => {
-      // Keep fractional border-box widths at the reflow threshold.
-      const width = getComputedStyle(node).width;
-      if (root.style.getPropertyValue('--chayns-accordion-actions-width') !== width) {
-        root.style.setProperty('--chayns-accordion-actions-width', width);
-      }
+    let width = '';
+    const apply = (next: string) => {
+      if (width === next) return;
+      width = next;
+      root.style.setProperty('--chayns-accordion-actions-width', width);
     };
-    measure();
-    // Reflow can resize both the strip and an observed parent panel.
-    // Keep the initial layout synchronous and later writes out of observer delivery.
+    // Read sibling widths together after mount, then write before the first paint.
+    measureStrip(node, apply);
+    // Preserve fractional widths and avoid scheduling the initial observation twice.
     let frame = 0;
-    const observer = new ResizeObserver(() => {
+    const observer = new ResizeObserver(([entry]) => {
+      const size = entry?.borderBoxSize[0]?.inlineSize;
+      const next = size === undefined ? getComputedStyle(node).width : size + 'px';
       cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(measure);
+      if (next !== width) frame = requestAnimationFrame(() => apply(next));
     });
     observer.observe(node, { box: 'border-box' });
     return () => {
       observer.disconnect();
+      pendingStrips.delete(node);
       cancelAnimationFrame(frame);
       root.style.removeProperty('--chayns-accordion-actions-width');
     };
@@ -162,6 +164,22 @@ function HeadActions({
       )}
     </div>
   );
+}
+
+const pendingStrips = new Map<HTMLElement, (width: string) => void>();
+
+function measureStrip(node: HTMLElement, apply: (width: string) => void) {
+  if (!pendingStrips.size) {
+    queueMicrotask(() => {
+      const widths = Array.from(pendingStrips, ([strip, write]) => {
+        const width = getComputedStyle(strip).width;
+        return () => write(width);
+      });
+      pendingStrips.clear();
+      for (const write of widths) write();
+    });
+  }
+  pendingStrips.set(node, apply);
 }
 
 HeadActions.displayName = 'AccordionHeadActions';
