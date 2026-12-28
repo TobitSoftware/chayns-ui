@@ -198,8 +198,15 @@ point the thumb uses `--border` and the track remains transparent, as requested
 by the user. This color has approximately 1.2:1 contrast against `--surface` in
 the light theme; it must not be relied on as the only way to operate the
 scrollable area. Native appearance on touch/forced-colors devices was also
-confirmed. Any coarse pointer restores the
-native appearance, including on hybrid devices. On the document element, hover
+confirmed. Since 2026-12-28 this applies only to devices whose primary input
+cannot hover: the user rejected the native track background and arrow buttons
+seen on Windows, so hybrid devices (hover plus touchscreen) now use the same
+thin, transparent-track scrollbar as other desktops. Chromium on Windows also
+draws arrow buttons with `scrollbar-width: thin`. As chosen by the user
+(2026-12-28), the `@chayns-ui/tokens` entry point therefore marks `html` with
+`data-chayns-win` in Chromium on Windows only, and `::-webkit-scrollbar` rules
+render the scrollbar without buttons there. Its measures follow the native thin
+scrollbar (`--k10` wide, `--k2` inset); macOS keeps its native scrollbars. On the document element, hover
 means hovering anywhere in the viewport and focus-within includes page focus.
 Browsers without support retain their native behavior. Component-specific
 hidden-scrollbar rules retain precedence. No list-specific `both-edges` or

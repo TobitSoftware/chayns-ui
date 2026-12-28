@@ -10,7 +10,8 @@
     "directory": "packages/tokens"
   },
   "sideEffects": [
-    "**/*.css"
+    "**/*.css",
+    "./dist/index.js"
   ],
   "files": [
     "dist",

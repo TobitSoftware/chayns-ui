@@ -50,9 +50,12 @@ describe('generated token CSS', () => {
     expect(baseline).toContain('scrollbar-width: thin;');
     expect(baseline).toContain('scrollbar-color: transparent transparent;');
     expect(baseline).toContain('scrollbar-color: var(--border) transparent;');
-    expect(baseline).toContain('and (any-pointer: coarse)');
-    expect(baseline).toContain('scrollbar-width: auto;');
-    expect(baseline).toContain('scrollbar-color: auto;');
+    expect(baseline).not.toContain('any-pointer: coarse');
+    // Native scrollbars and ::-webkit-scrollbar only ever apply to marked Windows documents.
+    expect(baseline).toContain('::-webkit-scrollbar-button');
+    for (const line of baseline.split('\n').filter((text) => text.includes('::-webkit-'))) {
+      expect(line).toContain('[data-chayns-win]');
+    }
   });
 
   it('contains the standalone Bodywork motion tokens', async () => {

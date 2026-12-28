@@ -369,3 +369,16 @@ export function resolveThemeColors(accentColor: string): ThemeColors {
     '--theme-accent-high-contrast-dark-rgb': rgbValue(highContrastDarkAccent),
   };
 }
+
+/**
+ * Marks Chromium on Windows for scrollbar.css, because CSS alone can neither
+ * remove its scrollbar arrow buttons nor tell it apart from macOS.
+ */
+function markWindowsChromium(): void {
+  if (typeof document === 'undefined') return;
+  if (/Windows NT.*Chrome\//.test(navigator.userAgent)) {
+    document.documentElement.dataset.chaynsWin = '';
+  }
+}
+
+markWindowsChromium();

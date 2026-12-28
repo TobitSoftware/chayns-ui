@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { cssVar, hasColorContrast, resolveThemeColors } from './index.js';
 
@@ -58,5 +58,29 @@ describe('resolveThemeColors', () => {
 
   it('rejects invalid accent colors', () => {
     expect(() => resolveThemeColors('#005eb')).toThrow('accentColor must be a #RRGGBB hex color.');
+  });
+});
+
+describe('Windows scrollbar marker', () => {
+  const chrome = 'AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36';
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+    delete document.documentElement.dataset.chaynsWin;
+  });
+
+  it.each([
+    ['Chromium on Windows', `Mozilla/5.0 (Windows NT 10.0; Win64; x64) ${chrome}`, true],
+    ['Chromium on macOS', `Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) ${chrome}`, false],
+    [
+      'Firefox on Windows',
+      'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:146.0) Gecko/20100101 Firefox/146.0',
+      false,
+    ],
+  ])('handles %s', async (_name, userAgent, marked) => {
+    vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(userAgent);
+    vi.resetModules();
+    await import('./index.js');
+    expect(document.documentElement.hasAttribute('data-chayns-win')).toBe(marked);
   });
 });

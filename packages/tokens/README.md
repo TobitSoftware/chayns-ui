@@ -17,14 +17,20 @@ const buttonPadding = cssVar('--btn-py');
 The baseline also applies global native scrollbar styles. On hover-capable devices
 outside forced-colors mode, thin scrollbars are transparent until the scroll
 container is hovered or contains focus, then use `--border` for the thumb and a
-transparent track. Devices
-with a coarse pointer, including hybrid touch devices, and forced-colors modes
+transparent track. This includes hybrid devices such as Windows laptops with a
+touchscreen. Devices whose primary input cannot hover and forced-colors modes
 retain native scrollbar appearance. The document scrollbar becomes visible
 when the pointer is over the page or focus is within it.
 With `scrollbar-gutter: auto`, containers using `overflow: auto` reserve space
 for classic scrollbars only when their content overflows.
 Overlay scrollbars do not reserve space; unsupported browsers keep their native
 behavior. Component styles that explicitly hide scrollbars still take precedence.
+
+Chromium on Windows draws arrow buttons on standard scrollbars. Importing
+`@chayns-ui/tokens` (for example for `resolveThemeColors`) sets `data-chayns-win`
+on `html` in Chrome and Edge on Windows, and the CSS then renders the same
+scrollbar without them. Applications that use only the CSS add
+`import '@chayns-ui/tokens';` to their entry point. Other platforms are unaffected.
 
 The application sets the returned CSS variables and one of `.theme-light`, `.theme-dark`, or
 `.theme-auto` on `html`. `.theme-auto` uses `prefers-color-scheme` to select Light or Dark mode.

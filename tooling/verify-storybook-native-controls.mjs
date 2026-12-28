@@ -321,9 +321,7 @@ async function verifyScrollbars(page) {
       overflowing: node.scrollHeight > node.clientHeight,
       gutter: style.scrollbarGutter,
       scrollbarWidth: style.scrollbarWidth,
-      desktop: globalThis.matchMedia(
-        '(hover: hover) and (forced-colors: none) and (not (any-pointer: coarse))',
-      ).matches,
+      desktop: globalThis.matchMedia('(hover: hover) and (forced-colors: none)').matches,
     };
   });
   assert.ok(initial.overflowing);

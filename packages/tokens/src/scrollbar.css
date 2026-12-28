@@ -13,11 +13,46 @@
       scrollbar-color: var(--border) transparent;
     }
 
-    @media (any-pointer: coarse) {
-      :where(*) {
-        scrollbar-width: auto;
-        scrollbar-color: auto;
-      }
+    /* Chromium on Windows draws arrow buttons on standard scrollbars. The entry
+       point of this package marks it so that only there the pseudo-elements
+       replace them; they would turn macOS overlay scrollbars into classic ones.
+       The measures match the native thin scrollbar. */
+    :where(*):where([data-chayns-win], [data-chayns-win] *) {
+      scrollbar-width: auto;
+      scrollbar-color: auto;
+    }
+
+    :where(*):where([data-chayns-win], [data-chayns-win] *)::-webkit-scrollbar {
+      width: var(--k10);
+      height: var(--k10);
+      background: transparent;
+    }
+
+    :where(*):where([data-chayns-win], [data-chayns-win] *)::-webkit-scrollbar-button {
+      display: none;
+    }
+
+    :where(*):where([data-chayns-win], [data-chayns-win] *)::-webkit-scrollbar-track,
+    :where(*):where([data-chayns-win], [data-chayns-win] *)::-webkit-scrollbar-corner {
+      background: transparent;
+    }
+
+    :where(*):where([data-chayns-win], [data-chayns-win] *)::-webkit-scrollbar-thumb {
+      border: var(--k2) solid transparent;
+      border-radius: var(--k5);
+      background: transparent;
+      background-clip: padding-box;
+    }
+
+    /* The page scrollbar takes its style from body, which is not hovered while
+       the pointer is on the scrollbar itself. */
+    :where(*):where([data-chayns-win]:hover > body)::-webkit-scrollbar-thumb {
+      background-color: var(--border);
+    }
+
+    :where(*):where([data-chayns-win], [data-chayns-win] *):hover::-webkit-scrollbar-thumb,
+    :where(*):where([data-chayns-win], [data-chayns-win] *):focus-within::-webkit-scrollbar-thumb {
+      background-color: var(--border);
     }
   }
 }
