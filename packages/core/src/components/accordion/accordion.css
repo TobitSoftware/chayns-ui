@@ -353,6 +353,7 @@
       display: contents;
 
       > .chayns-accordion__header {
+        grid-column: inherit;
         min-block-size: 0;
         padding: var(--k10) var(--k10) var(--k10) var(--k16);
       }
@@ -383,6 +384,7 @@
 
   .chayns-accordion__actions {
     display: flex;
+    box-sizing: border-box;
     align-items: center;
     gap: var(--k10);
     padding-inline-end: var(--k16);
@@ -437,8 +439,11 @@
     .chayns-accordion__header:has(+ .chayns-accordion__actions) > .chayns-accordion__trailing {
       /* Measuring the controls must not animate the initial position. */
       --chayns-accordion-shift: calc(
-        var(--chayns-accordion-actions-width, var(--chayns-accordion-content-end)) -
-          var(--chayns-accordion-content-end) + var(--k10)
+        (
+            var(--chayns-accordion-actions-width, var(--chayns-accordion-content-end)) -
+              var(--chayns-accordion-content-end) + var(--k10)
+          ) *
+          (1 - var(--chayns-accordion-stacked, 0))
       );
 
       position: relative;
@@ -482,9 +487,21 @@
 
 @layer chayns.components {
   @container chayns-accordion-search (max-width: 320px) {
-    .chayns-accordion > .chayns-accordion__header:has(+ .chayns-accordion__actions),
-    .chayns-accordion > .chayns-accordion__search-header:has(+ .chayns-accordion__actions) {
-      grid-column: 1 / -1;
+    /* Span both columns only if the controls and their gap leave less than 180px. */
+    .chayns-accordion
+      > :is(.chayns-accordion__header, .chayns-accordion__search-header):has(
+        + .chayns-accordion__actions
+      ),
+    .chayns-accordion > .chayns-accordion__actions {
+      --chayns-accordion-stacked: max(
+        0,
+        sign(180px + var(--chayns-accordion-actions-width, 0px) + var(--k10) - 100cqi)
+      );
+
+      grid-column: span calc(1 + var(--chayns-accordion-stacked));
+    }
+
+    .chayns-accordion__search-header:has(+ .chayns-accordion__actions) {
       grid-template-columns: minmax(0, 1fr);
     }
 
@@ -493,26 +510,21 @@
       display: none;
     }
 
-    .chayns-accordion > .chayns-accordion__header:has(+ .chayns-accordion__actions) {
-      padding-inline-end: var(--chayns-accordion-content-end);
-
-      > .chayns-accordion__trailing {
-        --chayns-accordion-shift: 0px;
-      }
-    }
-
-    .chayns-accordion--open
-      > .chayns-accordion__search-header:has(+ .chayns-accordion__actions)
-      > .chayns-accordion__header {
-      grid-column: 1 / -1;
-    }
-
-    .chayns-accordion:has(> .chayns-accordion__actions) > .chayns-accordion__actions {
-      grid-column: 1 / -1;
-      grid-row: auto;
+    .chayns-accordion > .chayns-accordion__actions {
+      /* Keep the measured width independent of which row the strip occupies. */
+      inline-size: max-content;
+      max-inline-size: 100%;
+      justify-self: end;
       flex-wrap: wrap;
       justify-content: flex-end;
-      padding-block-end: var(--k10);
+      padding-block-end: calc(var(--chayns-accordion-stacked) * var(--k10));
+    }
+
+    .chayns-accordion > .chayns-accordion__header:has(+ .chayns-accordion__actions) {
+      padding-inline-end: calc(
+        var(--k10) + var(--chayns-accordion-stacked) *
+          (var(--chayns-accordion-content-end) - var(--k10))
+      );
     }
 
     .chayns-accordion__title {

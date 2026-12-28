@@ -100,16 +100,24 @@ function HeadActions({
     const root = node?.parentElement;
     if (!node || !root || typeof ResizeObserver === 'undefined') return;
     const measure = () => {
-      const width = `${node.offsetWidth}px`;
+      // Keep fractional border-box widths at the reflow threshold.
+      const width = getComputedStyle(node).width;
       if (root.style.getPropertyValue('--chayns-accordion-actions-width') !== width) {
         root.style.setProperty('--chayns-accordion-actions-width', width);
       }
     };
     measure();
-    const observer = new ResizeObserver(measure);
+    // Reflow can resize both the strip and an observed parent panel.
+    // Keep the initial layout synchronous and later writes out of observer delivery.
+    let frame = 0;
+    const observer = new ResizeObserver(() => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(measure);
+    });
     observer.observe(node, { box: 'border-box' });
     return () => {
       observer.disconnect();
+      cancelAnimationFrame(frame);
       root.style.removeProperty('--chayns-accordion-actions-width');
     };
   }, []);

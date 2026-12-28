@@ -3,6 +3,7 @@ import { verifyResponsiveCore } from './verify-storybook-responsive-core.mjs';
 import {
   verifyAccordionActions,
   verifyAlignedBadges,
+  verifyResponsiveActions,
   verifyNestedReorder,
 } from './verify-storybook-accordion-actions.mjs';
 import assert from 'node:assert/strict';
@@ -72,6 +73,7 @@ export async function verifyNativeControls(page, origin) {
   await verifyAccordionHover(page, story);
   await verifyAccordionActions(page, origin);
   await verifyAlignedBadges(page, origin);
+  await verifyResponsiveActions(page, origin);
   const previousSize = page.viewportSize();
   await verifyNestedReorder(page, origin);
   await verifyResponsiveCore(page, origin);
@@ -263,6 +265,14 @@ async function verifyAccordionHover(page, story) {
     const header = page.getByRole('button', { name: title });
     await header.waitFor();
     await page.locator('body:not(.sb-preparing-story)').waitFor();
+    // List.play reopens the budget item. Let it finish before testing the closed state.
+    if (id === 'list') {
+      await page.waitForFunction(
+        () =>
+          globalThis.__STORYBOOK_ADDONS_CHANNEL__.last('storyRendered')?.[0] ===
+          'core-accordion--list',
+      );
+    }
     const surface = hasSearch ? page.locator('.chayns-accordion__search-header') : header;
     if ((await header.getAttribute('aria-expanded')) === 'true') await header.click();
     await page.mouse.move(0, 0);

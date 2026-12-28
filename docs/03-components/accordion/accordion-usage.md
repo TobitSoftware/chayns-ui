@@ -107,9 +107,12 @@ Mit `<Accordion add title="Hinzufügen">` oder `<Accordion.Head add>` steht ein 
 
 Für die SideKick-Verwaltung übernimmt [AccordionGroup](../accordion-group/accordion-group-usage.md)
 mit `reorder` die Bedienung. Entferne `dragHandle`, `onDragOver` und `onDrop`.
-Menü oder IconButton bleiben in `Accordion.Head.actions`. Bis 320 px Kopfbreite
-reserviert Core dafür eine zweite Zeile, auch während die Aktionen ausgeblendet
-sind. Gib die Textsprache für die Silbentrennung an.
+Menü oder IconButton bleiben in `Accordion.Head.actions`. Bis einschließlich
+320 px bleiben Aktionen und Griff neben dem Titel, wenn nach Abzug ihrer
+Breite samt Abstand mindestens 180 px für den Aufklappbutton übrig sind
+(ACC-026). Bei Dichte M passen Menü und Griff bei 286 px daneben, bei 207 px
+stehen sie unter dem Titel. Die offene Suche behält bis 320 px ihre eigene
+Zeile. Gib die Textsprache für die Silbentrennung an.
 
 ```tsx
 import '@chayns-ui/core/accordion.css';

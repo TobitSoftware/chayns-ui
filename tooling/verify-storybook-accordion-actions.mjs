@@ -202,3 +202,115 @@ export async function verifyAlignedBadges(page, origin) {
     await page.emulateMedia({ reducedMotion: null });
   }
 }
+
+export async function verifyResponsiveActions(page, origin) {
+  await page.goto(origin + '/iframe.html?id=core-accordion--responsive-actions&viewMode=story');
+  const group = page.locator('.chayns-accordion-group');
+  await group.waitFor();
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  try {
+    for (const density of ['m', 's', 'l']) {
+      for (const mode of ['light', 'dark']) {
+        await group.evaluate(
+          (node, theme) => {
+            node.ownerDocument.documentElement.className = theme;
+          },
+          'theme-' + mode + ' theme-density-' + density,
+        );
+        const widths = [207, 286, 320, 321];
+        if (density === 'm') widths.push(233, 234, 259, 260, 259, 234);
+        if (density === 'l') widths.push(269, 270);
+        for (const width of widths) {
+          const rows = await group.evaluate(async (node, width) => {
+            node.style.width = width + 2 + 'px';
+            const frame = () => new Promise((resolve) => globalThis.requestAnimationFrame(resolve));
+            await frame();
+            await frame();
+            return Array.from(node.querySelectorAll(':scope > .chayns-accordion'), (row) => {
+              const header = row.querySelector('.chayns-accordion__header');
+              const strip = row.querySelector('.chayns-accordion__actions');
+              const title = row.querySelector('.chayns-accordion__title');
+              const search = row.querySelector('.chayns-accordion__search');
+              const button = header.getBoundingClientRect();
+              const actions = strip.getBoundingClientRect();
+              const field = search?.getBoundingClientRect();
+              return {
+                id: row.id,
+                grip: !!strip.querySelector('.chayns-accordion__grip'),
+                stacked: actions.top >= button.bottom - 0.1,
+                overflow: [row, header, title, strip].some(
+                  (el) => el.scrollWidth > el.clientWidth + 1,
+                ),
+                searchBelow: field && field.top >= button.bottom - 0.1,
+                overlap:
+                  field &&
+                  field.left < actions.right &&
+                  field.right > actions.left &&
+                  field.top < actions.bottom &&
+                  field.bottom > actions.top,
+              };
+            });
+          }, width);
+          assert.equal(rows.length, 3);
+          for (const row of rows) {
+            const context = [row.id, width, density, mode].join(' ');
+            const scale = { s: 0.9, m: 1, l: 1.125 }[density];
+            const stacked = width < 180 + (row.grip ? 80 : 54) * scale;
+            assert.equal(row.stacked, stacked, context);
+            assert.equal(row.overflow, false, context);
+            if (row.id === 'Archiv') {
+              assert.equal(row.searchBelow, width <= 320, context);
+              assert.equal(row.overlap, false, context);
+            }
+          }
+        }
+      }
+    }
+
+    // Resize just the menu. A stretched strip would feed the entire row width
+    // back into the measurement and trap the actions on the second row.
+    const samples = await group.evaluate(async (node) => {
+      node.ownerDocument.documentElement.className = 'theme-light theme-density-m';
+      node.style.width = '288px';
+      const header = node.querySelector('#Team-header');
+      const menu = node.querySelector('#Team .chayns-accordion__actions button');
+      const samples = [];
+      for (const width of [80, 81, 80]) {
+        menu.style.inlineSize = width + 'px';
+        await new Promise((resolve) => globalThis.requestAnimationFrame(resolve));
+        for (let frame = 0; frame < 3; frame++) {
+          await new Promise((resolve) => globalThis.requestAnimationFrame(resolve));
+          samples.push(menu.getBoundingClientRect().top >= header.getBoundingClientRect().bottom);
+        }
+      }
+      return samples;
+    });
+    assert.deepEqual(samples, [false, false, false, true, true, true, false, false, false]);
+
+    const search = page.getByRole('searchbox');
+    await page.locator('#Archiv-header').focus();
+    await pressTab(page);
+    assert.ok(await search.evaluate((node) => node.matches(':focus')));
+    await pressTab(page);
+    const menu = page.getByRole('button', { name: 'Aktionen für Archiv' });
+    assert.ok(await menu.evaluate((node) => node.matches(':focus')));
+    await menu.press('Enter');
+    await page.getByRole('menuitem').waitFor();
+    assert.equal(
+      await page
+        .locator('#Archiv > .chayns-accordion__actions')
+        .evaluate((node) => globalThis.getComputedStyle(node).opacity),
+      '1',
+    );
+    await page.keyboard.press('Escape');
+    await page.waitForFunction((node) => node.matches(':focus'), await menu.elementHandle());
+    await pressTab(page);
+    assert.ok(
+      await page
+        .locator('#Archiv .chayns-accordion__grip')
+        .evaluate((node) => node.matches(':focus')),
+    );
+  } finally {
+    await page.emulateMedia({ reducedMotion: null });
+  }
+}

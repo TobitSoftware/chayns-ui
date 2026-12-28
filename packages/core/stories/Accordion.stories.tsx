@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import Badge from '../src/components/badge/Badge.js';
 import ContextMenu from '../src/components/context-menu/ContextMenu.js';
+import { ResponsiveActions as ResponsiveActionsExample } from './examples/AccordionActions.js';
 import { NestedReorder as ReorderExample } from './examples/NestedReorder.js';
 import { AddEntry } from './examples/AddEntry.js';
 import { AccordionActions } from './examples/AccordionActions.js';
@@ -618,3 +619,5 @@ export const AlignedBadges: Story = {
     );
   },
 };
+
+export const ResponsiveActions: Story = { render: () => <ResponsiveActionsExample /> };

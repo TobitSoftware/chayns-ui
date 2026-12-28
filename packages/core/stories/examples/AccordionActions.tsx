@@ -1,3 +1,4 @@
+import Avatar from '../../src/components/avatar/Avatar.js';
 import { useRef, useState } from 'react';
 import Accordion from '../../src/components/accordion/Accordion.js';
 import AccordionGroup from '../../src/components/accordion-group/AccordionGroup.js';
@@ -111,3 +112,73 @@ export function AccordionActions() {
     </div>
   );
 }
+
+export function ResponsiveActions() {
+  const [query, setQuery] = useState('');
+  const [order, setOrder] = useState(['Team', 'Erinnerungsverarbeitung', 'Archiv']);
+  return (
+    <Accordion
+      title="Verwaltung"
+      defaultOpen
+      lang="de"
+      className="chayns-storybook-example-accordion"
+    >
+      <Accordion.Content>
+        <AccordionGroup
+          defaultOpenId="Archiv"
+          reorder={{
+            order,
+            canMove: (id, index) => id !== 'Team' && index > 0,
+            handleLabel: (id) => id + ' verschieben',
+            instructions:
+              'Mit Eingabe aufnehmen, mit Pfeiltasten bewegen und mit Eingabe ablegen. Escape bricht ab.',
+            announcement: (id, index, total) =>
+              id + ' an Position ' + (index + 1) + ' von ' + total,
+            onReorder: () => setOrder(['Team', ...order.slice(1).reverse()]),
+          }}
+        >
+          {order.map((name) => (
+            <Accordion id={name} key={name}>
+              <Accordion.Head
+                {...(name === 'Archiv'
+                  ? {
+                      search: {
+                        'aria-label': 'Archiv durchsuchen',
+                        value: query,
+                        onChange: (event) => setQuery(event.currentTarget.value),
+                      },
+                    }
+                  : {})}
+                actions={
+                  <ContextMenu
+                    aria-label={'Aktionen für ' + name}
+                    items={[
+                      { id: 'copy', text: 'Kopieren', icon: 'fa-copy', onClick: () => undefined },
+                    ]}
+                  />
+                }
+              >
+                {name === 'Team' && (
+                  <Accordion.Head.Leading>
+                    <Avatar name="Eva Sommer" size="small" src="./profile-image-agent.svg" />
+                  </Accordion.Head.Leading>
+                )}
+                <Accordion.Head.Content
+                  title={name}
+                  subtitle={name === 'Team' ? 'Eva Sommer' : undefined}
+                />
+              </Accordion.Head>
+              <Accordion.Content>
+                {name === 'Archiv'
+                  ? ['Alpha', 'Beta'].filter((item) => item.includes(query)).join(', ')
+                  : 'Aktuelle Einträge'}
+              </Accordion.Content>
+            </Accordion>
+          ))}
+        </AccordionGroup>
+      </Accordion.Content>
+    </Accordion>
+  );
+}
+
+ResponsiveActions.displayName = 'ResponsiveActions';

@@ -28,6 +28,7 @@
     "Core/Accordion:AlignedBadges",
     "Core/Accordion:HeaderActionFocus",
     "Core/Accordion:WithSearch",
+    "Core/Accordion:ResponsiveActions",
     "Core/Accordion:SearchHeaderHover",
     "Core/Accordion:DefaultOpen",
     "Core/Accordion:Grouped",
@@ -477,7 +478,7 @@ ACC-023. Optional boolean add on Accordion (shorthand) or Accordion.Head (compou
 
 ## ACC-022 · READY · 2026-12-22
 
-Core/Accordion NestedReorder. ACC-021 remains the default. Group reorder provides the grip instead of dragHandle for stable id children. At up to 320px with actions, reserve a separate wrapping action row, retaining hover, focus and coarse pointer visibility and search placement. Preserve k10/k16 spacing and visible focus. Use lang hyphenation. See AccordionGroup for interaction.
+Core/Accordion NestedReorder. ACC-021 remains the default. Group reorder provides the grip instead of dragHandle for stable id children. ACC-026 supersedes the unconditional action row up to 320px. Retain hover, focus and coarse pointer visibility and search placement. Preserve k10/k16 spacing and visible focus. Use lang hyphenation. See AccordionGroup for interaction.
 
 User-confirmed extension to the existing Bodywork mapping. DesignSystem returned HTTP 404. No pending design review, new motion or change to other native prop/ref contracts.
 
@@ -499,3 +500,18 @@ depth one, `--k12` when wrapped). For inline actions, move Trailing clear of
 the controls on reveal using ACC-021 motion, immediately with reduced motion.
 On a separate row actions take no horizontal space from the title. Keep
 the action inset at `--k16` in both layouts. Verify Core/Accordion:AlignedBadges.
+
+## ACC-026 · Action reflow · 2026-12-28
+
+At up to 320 CSS px of Accordion content width, subtract the intrinsic action
+strip width (including grip, gaps and end padding) and the existing `--k10`
+separation. Keep controls inline if at least 180 CSS px remain for the
+disclosure. Otherwise wrap actions onto their own end-aligned row with
+`--k10` bottom padding. Hidden and visible controls occupy the same space.
+At density M a menu needs 54 px including separation, a menu and grip 80 px.
+Both fit at 286 and 320 px and wrap at 207 px. Keep the wide layout above 320 px.
+
+Keep the open search on its own full row per ACC-022 and retain tab order,
+language-aware hyphenation, SSR and ACC-021 visibility and motion. Resizing
+the head or its controls must settle without alternating layouts. Verify
+Core/Accordion:ResponsiveActions, NestedReorder and HeaderActions.

@@ -211,7 +211,7 @@ ACC-023. Optional boolean add on Accordion (shorthand) or Accordion.Head (compou
 
 ## ACC-022 · READY · 2026-12-22
 
-Core/Accordion NestedReorder. ACC-021 remains the default. Group reorder provides the grip instead of dragHandle for stable id children. At up to 320px with actions, reserve a separate wrapping action row, retaining hover, focus and coarse pointer visibility and search placement. Preserve k10/k16 spacing and visible focus. Use lang hyphenation. See AccordionGroup for interaction.
+Core/Accordion NestedReorder. ACC-021 remains the default. Group reorder provides the grip instead of dragHandle for stable id children. ACC-026 supersedes the unconditional action row up to 320px. Retain hover, focus and coarse pointer visibility and search placement. Preserve k10/k16 spacing and visible focus. Use lang hyphenation. See AccordionGroup for interaction.
 
 User-confirmed extension to the existing Bodywork mapping. DesignSystem returned HTTP 404. No pending design review, new motion or change to other native prop/ref contracts.
 
@@ -230,3 +230,13 @@ insets from ACC-019 and the action states reviewed for ACC-021. Compare badge
 edges in Core/Accordion:AlignedBadges at rest (`--k16`, wrapped `--k12`) with
 inline and stacked controls. Check clearance on hover and focus, including
 reduced motion. No open design review.
+
+## ACC-026 · READY · 2026-12-28
+
+Jannik confirmed the 180 px threshold for the combined state absent from
+Bodywork. Keep the ACC-021 control sizes, `--k10` separation, `--k16` action
+inset and ACC-022 search row. Verify Core/Accordion:ResponsiveActions at 207,
+286, 320 and 321 px and around the measured boundary for menu and grip.
+Check long German labels, subtitle, avatar, search, overflow, focus, touch,
+density and reduced motion alongside HeaderActions and NestedReorder.
+No open design review.
