@@ -1,5 +1,14 @@
 # @chayns-ui/layout
 
+## 2.0.1
+
+### Patch Changes
+
+- 472be7b: Share the tab order across tab controls to avoid sorting the DOM for every tab.
+- Updated dependencies [783393c]
+- Updated dependencies [62114ef]
+  - @chayns-ui/core@0.38.1
+
 ## 2.0.0
 
 ### Major Changes

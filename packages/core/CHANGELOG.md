@@ -1,5 +1,16 @@
 # @chayns-ui/core
 
+## 0.38.1
+
+### Patch Changes
+
+- 783393c: Reduce repeated layout reads in accordions, share message timestamp contrast measurements, speed up multiple selection in combo boxes and stop redrawing paused dictation waveforms.
+- 62114ef: Keep radio groups flush with their container and preserve legend colors under global host styles.
+
+  Align accordion badges with adjacent entries while actions are hidden.
+
+  Keep narrow accordion actions inline when the disclosure has at least 180 px available. Browsers without CSS `sign()` keep a separate action row up to 320 px.
+
 ## 0.38.0
 
 ### Minor Changes
