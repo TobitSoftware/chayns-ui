@@ -524,3 +524,18 @@ Keep the open search on its own full row per ACC-022 and retain tab order,
 language-aware hyphenation, SSR and ACC-021 visibility and motion. Resizing
 the head or its controls must settle without alternating layouts. Verify
 Core/Accordion:ResponsiveActions, NestedReorder and HeaderActions.
+
+## ACC-027 · Single icon action · 2026-12-28
+
+A direct `IconButton` in `Accordion.Head.actions` matches the ACC-021
+Bodywork menu trigger in every density and depth. Use a `--k28` square,
+8 px radius and `--fs-body` icon size. Keep the variant's foreground and
+background, including hover, focus, disabled and loading states. Only the
+menu trigger uses the muted action color. Leave other IconButtons and the
+`--k16` grip with its extended target and `--k10` gap unchanged.
+
+For equal content, inline actions must not change header height. Keep the
+ACC-021 focus and touch behavior with a target of at least 24 × 24 CSS px,
+ACC-025 counter alignment and ACC-026 reflow based on the measured width.
+At M the inline thresholds are 234 px alone and 260 px with a grip.
+Verify DeleteAction, DeleteActionDark and ResponsiveActions.

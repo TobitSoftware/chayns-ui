@@ -571,6 +571,7 @@ Diese bestätigten Teilentscheidungen ersetzen keine komponentenspezifische READ
 | ACC-024 | ACC | Accordion im Listenstil nutzt für Köpfe mit Bild, mit Untertitel oder mit beidem dieselbe reguläre Zeilenhöhe. | CONFIRMED | Nutzerauftrag | Gemeinsame Höhe aus dem k38-Leading-Bereich und dem bestehenden Kopf-Padding. |
 | ACC-025 | ACC | Bei ausgeblendeten Aktionen endet Trailing wie bei Geschwistern ohne Aktionen mit --k16, in Wrapped mit --k12. Das gilt auch bei eigener Aktionszeile. | CONFIRMED | Jannik, 2026-12-28 | Aktionen behalten --k16 und die Bewegung aus ACC-021 bleibt erhalten. |
 | ACC-026 | ACC | Bis einschließlich 320 px bleiben Aktionen und Griff neben dem Titel, wenn nach Abzug der tatsächlichen Aktionsbreite samt Abstand mindestens 180 px für den Aufklappbutton bleiben. Sonst wechseln sie in eine eigene Zeile. | CONFIRMED | Jannik, 2026-12-28 | Ersetzt die pauschale Aktionszeile aus der Erweiterung zu ACC-022 vom 22.12. Die offene Suche behält ihre eigene Zeile. Oberhalb von 320 px unverändert. |
+| ACC-027 | ACC | Ein direkter IconButton in Accordion.Head.actions hat wie der Kontextmenü-Auslöser --k28 Seitenlänge, 8 px Radius und --fs-body als Icongröße. Die Variantenfarben bleiben erhalten. | CONFIRMED | Jannik, 2026-12-28 | Der Griff behält --k16 Breite und --k10 Abstand. ACC-025 und ACC-026 gelten weiter. |
 
 ## Dialogs
 

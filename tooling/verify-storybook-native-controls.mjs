@@ -1,4 +1,5 @@
 import { verifyProfileImage } from './verify-storybook-profile-image.mjs';
+import { verifyAccordionIconActions } from './verify-storybook-accordion-icon-actions.mjs';
 import { verifyResponsiveCore } from './verify-storybook-responsive-core.mjs';
 import {
   verifyAccordionActions,
@@ -73,6 +74,7 @@ export async function verifyNativeControls(page, origin) {
   await verifyMessageRendering(page, story);
   await verifyAccordionHover(page, story);
   await verifyAccordionActions(page, origin);
+  await verifyAccordionIconActions(page, origin);
   await verifyAlignedBadges(page, origin);
   await verifyResponsiveActions(page, origin);
   const previousSize = page.viewportSize();

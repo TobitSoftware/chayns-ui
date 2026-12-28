@@ -1,10 +1,13 @@
 import type { ReactNode } from 'react';
 import Badge from '../src/components/badge/Badge.js';
 import ContextMenu from '../src/components/context-menu/ContextMenu.js';
-import { ResponsiveActions as ResponsiveActionsExample } from './examples/AccordionActions.js';
+import {
+  AccordionActions,
+  DeleteActionExample,
+  ResponsiveActions as ResponsiveActionsExample,
+} from './examples/AccordionActions.js';
 import { NestedReorder as ReorderExample } from './examples/NestedReorder.js';
 import { AddEntry } from './examples/AddEntry.js';
-import { AccordionActions } from './examples/AccordionActions.js';
 import './Accordion.stories.css';
 import { AccordionMotionFrames } from './examples/AccordionMotionFrames.js';
 import { AccordionInsetExample, AccordionMotionExample } from './examples/AccordionMotion.js';
@@ -486,6 +489,10 @@ export const InsetGroupWithFields: Story = {
   },
 };
 export const HeaderActions: Story = { render: () => <AccordionActions /> };
+
+export const DeleteAction: Story = { render: () => <DeleteActionExample /> };
+
+export const DeleteActionDark: Story = { ...DeleteAction, globals: { colorMode: 'dark' } };
 
 export const HeaderActionFocus: Story = {
   render: () => <AccordionActions />,
