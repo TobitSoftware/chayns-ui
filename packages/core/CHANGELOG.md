@@ -1,5 +1,16 @@
 # @chayns-ui/core
 
+## 0.37.0
+
+### Minor Changes
+
+- 46f0052: Add an optional `icon` to the `DayAgenda` header. Omit `sources` to hide the source legend.
+
+### Patch Changes
+
+- 3ba9572: Keep the text of `CalendarTimeGrid` events inside the event when the chayns base CSS is loaded.
+- f919c12: Keep the background of `MessageBubble` hover actions transparent on hover and press; only the icon color changes.
+
 ## 0.36.3
 
 ### Patch Changes
