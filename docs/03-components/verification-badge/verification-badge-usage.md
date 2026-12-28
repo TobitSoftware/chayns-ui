@@ -19,7 +19,7 @@ Direkt neben dem angezeigten Namen.
 Importiere das zum Baustein gehörige CSS am Verwendungsort.
 
 ```tsx
-import '@chayns-ui/core/verification-badge.css';
+import '@chayns-ui/core/styles.css';
 import { VerificationBadge } from '@chayns-ui/core';
 
 <span>Eva Fischer <VerificationBadge aria-label="Konto verifiziert" /></span>;

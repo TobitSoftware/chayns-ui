@@ -1,5 +1,3 @@
-@import url('../icon/icon.css');
-
 @layer chayns.components {
   .chayns-activity {
     display: flex;

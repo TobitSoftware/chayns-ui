@@ -19,7 +19,7 @@ Die Fläche selbst nicht als Ersatz für einen Link oder Button anklickbar mache
 Inhalt direkt als `children` einsetzen oder mit den optionalen Bereichen `Card.Header`, `Card.Content` und `Card.Footer` strukturieren. Die Bereiche müssen direkte Children von `Card` sein, nicht innerhalb von Fragmenten oder eigenen Komponenten stehen. Der Header kann ein führendes Icon anzeigen. Header und Footer haben eine durchgehende Trennlinie zum Inhalt; jeder Bereich erhält das übliche Card-Padding.
 
 ```tsx
-import '@chayns-ui/core/card.css';
+import '@chayns-ui/core/styles.css';
 import { Card } from '@chayns-ui/core';
 
 <Card>
@@ -38,7 +38,7 @@ Card bleibt eine nicht-interaktive Oberfläche. Aktionen und Navigation gehören
 Wenn eine Card visuell inline bleiben muss, unterdrückt `disableHover` ausschließlich diese dekorative Behandlung. Die Card bleibt dabei weiterhin eine nicht-interaktive Oberfläche.
 
 ```tsx
-import '@chayns-ui/core/card.css';
+import '@chayns-ui/core/styles.css';
 import { Card } from '@chayns-ui/core';
 
 <Card disableHover>

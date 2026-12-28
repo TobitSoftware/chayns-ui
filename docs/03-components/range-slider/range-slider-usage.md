@@ -19,7 +19,7 @@ Mit TextFields für eine exakte Eingabe derselben Grenzwerte.
 Die Anwendung kontrolliert beide Werte und formatiert ihre sichtbare und gesprochene Darstellung.
 
 ```tsx
-import '@chayns-ui/core/range-slider.css';
+import '@chayns-ui/core/styles.css';
 import { RangeSlider } from '@chayns-ui/core';
 
 <RangeSlider

@@ -27,6 +27,10 @@ import { AppLayout } from '@chayns-ui/layout';
 `items[]`-Vertrag wurde vor 1.0 entfernt. Tabs verwendet `Tabs.List`,
 `Tabs.Tab value` und `Tabs.Panel value` statt `tabs[]`.
 
-Alternatively, the component stylesheet is available as
-`@chayns-ui/layout/app-layout.css` or
-`@chayns-ui/layout/tabs.css`.
+Layout stylesheets do not import Core CSS. Load `@chayns-ui/core/styles.css` once before
+them. To load single files instead, import these Core files first:
+
+| Layout stylesheet | Required Core stylesheets, in order |
+|---|---|
+| `@chayns-ui/layout/app-layout.css` | `icon.css`, `button.css`, `popup.css`, `split-button.css` |
+| `@chayns-ui/layout/tabs.css` | `icon.css`, `button.css`, `popup.css` |

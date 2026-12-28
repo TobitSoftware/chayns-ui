@@ -19,7 +19,7 @@ Keine unabhängige Mehrfachauswahl, lange Optionsliste oder sofortige Ein/Aus-Ei
 `RadioGroup.Radio` mit eindeutigen Werten unter der Gruppe verwenden. `name` verbindet die nativen Radios für Auswahl und Formularübermittlung; `label` erzeugt eine sichtbare Gruppenlegende.
 
 ```tsx
-import '@chayns-ui/core/radio-group.css';
+import '@chayns-ui/core/styles.css';
 import { RadioGroup } from '@chayns-ui/core';
 
 <RadioGroup name="delivery" label="Versand" defaultValue="standard">
@@ -45,7 +45,7 @@ Verwende `appearance="cards"` oder `RadioGroupAppearances.Cards` für vergleichb
 Über 743 px Containerbreite stehen drei Karten in einer Zeile, sonst eine. Pfeiltasten ändern die Auswahl innerhalb der Gruppe. Eine Buchung bestätigt die Anwendung separat außerhalb der Labels. Die Beispiele [drei Angebote](?path=/story/core-radiogroup--three-cards) und [fünf Angebote](?path=/story/core-radiogroup--five-cards) formatieren Eurobeträge in der Anwendung mit `Intl.NumberFormat`.
 
 ```tsx
-import '@chayns-ui/core/radio-group.css';
+import '@chayns-ui/core/styles.css';
 import { RadioGroup } from '@chayns-ui/core';
 
 const euro = new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' });

@@ -1,6 +1,3 @@
-@import url('../date-time-picker/date-time-picker.css');
-@import url('../calendar-date-picker/calendar-date-picker.css');
-
 @layer chayns.components {
   .chayns-date-range-picker {
     display: grid;

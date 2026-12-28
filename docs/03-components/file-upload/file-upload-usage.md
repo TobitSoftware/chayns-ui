@@ -19,7 +19,7 @@ Mit TextField in Formularen. Die Anwendung kontrolliert den Upload.
 Importiere das zum Baustein gehörige CSS am Verwendungsort.
 
 ```tsx
-import '@chayns-ui/core/file-upload.css';
+import '@chayns-ui/core/styles.css';
 import { FileUpload } from '@chayns-ui/core';
 
 <FileUpload

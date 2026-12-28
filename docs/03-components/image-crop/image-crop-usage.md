@@ -19,7 +19,7 @@ In einem bereits geöffneten Dialog verwenden.
 Beispiel für ein quadratisches App-Icon.
 
 ```tsx
-import '@chayns-ui/core/image-crop.css';
+import '@chayns-ui/core/styles.css';
 import { ImageCrop } from '@chayns-ui/core';
 
 export function AppIcon({saveIcon,cancel}:{saveIcon:(blob:Blob)=>void;cancel:()=>void}) {

@@ -1,5 +1,3 @@
-@import url('../button/button.css');
-
 @layer chayns.components {
   .chayns-timeline {
     display: flex;

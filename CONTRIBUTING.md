@@ -55,6 +55,19 @@ READY-Bewertung dokumentiert ist (siehe `docs/03-components/` und
 `docs/01-decisions/ui-decision-register.md`). Bei Mehrdeutigkeit gilt: nicht raten,
 sondern offen markieren und klären. Details in `AGENTS.md`.
 
+## Komponenten-CSS
+
+Komponenten-CSS enthält kein `@import`. Braucht eine Komponente Styles einer anderen,
+etwa von Icon oder Button, kommen diese über die `styles.css` des Pakets. Bei einer neuen
+CSS-Datei:
+
+1. In `packages/<paket>/src/styles.css` genau einmal eintragen, nach ihren Abhängigkeiten.
+2. Den CSS-Export in der `package.json` ergänzen (Core und Layout).
+3. Die Abhängigkeiten in der Tabelle der Paket-README eintragen.
+
+`corepack pnpm lint:css` meldet unerlaubte Importe. Hintergrund: DIST-017 und
+[ADR 0002](./docs/01-decisions/adrs/0002-package-and-css-distribution.md).
+
 ## Änderungen einbringen
 
 1. Branch von `main` erstellen.

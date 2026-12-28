@@ -25,7 +25,7 @@ eine lokalisierte Zusammenfassung mit Anzahl und optionaler Dauer.
 
 ```tsx
 import { ActivityDisclosure } from '@chayns-ui/core';
-import '@chayns-ui/core/activity-disclosure.css';
+import '@chayns-ui/core/styles.css';
 
 <ActivityDisclosure
   completedLabel="2 Arbeitsschritte"
@@ -42,7 +42,7 @@ import '@chayns-ui/core/activity-disclosure.css';
 Nur Schritte mit Details sind selbst aufklappbar. Stabile IDs erhalten ihren
 Zustand auch bei neuer Reihenfolge. Eine neue Nachricht bekommt einen neuen
 React-Key. Bei der Migration laufende Aufrufe ohne completedLabel durch
-ActivityStatus mit der aktuellen Aktion ersetzen und dessen CSS importieren.
+ActivityStatus mit der aktuellen Aktion ersetzen.
 
 Bei Verlauf und Details zeigt der Chevron geschlossen nach rechts und
 geöffnet nach unten. Schritte ohne Details bleiben reine Textzeilen.

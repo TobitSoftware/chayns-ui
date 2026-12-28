@@ -1,5 +1,3 @@
-@import url('../icon/icon.css');
-
 @layer chayns.components {
   .chayns-text-field__search {
     display: flex;

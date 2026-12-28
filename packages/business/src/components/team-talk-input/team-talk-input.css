@@ -1,5 +1,3 @@
-@import url('@chayns-ui/core/icon.css');
-
 @layer chayns.components {
   .chayns-team-talk-input {
     min-inline-size: 0;

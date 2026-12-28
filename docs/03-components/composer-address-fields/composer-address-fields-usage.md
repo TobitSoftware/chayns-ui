@@ -19,7 +19,7 @@ Mit ComposerFrame und einer anwendungsseitigen Empfängersuche.
 Die Anwendung liefert Suchzustände, lokalisierte Beschriftungen und Callbacks.
 
 ```tsx
-import '@chayns-ui/core/composer-frame.css';
+import '@chayns-ui/core/styles.css';
 import { ComposerAddressFields, ComposerFrame } from '@chayns-ui/core';
 import type { ComposerAddressRow } from '@chayns-ui/core';
 

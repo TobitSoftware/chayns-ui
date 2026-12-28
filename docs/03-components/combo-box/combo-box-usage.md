@@ -19,7 +19,7 @@ Wenige unabhängige Optionen nicht unnötig verstecken. ComboBox ist kein Freite
 Optionen als `ComboBox.Option` mit stabilen `value`-Werten und sichtbaren Labels einsetzen. Ohne Auswahl erscheint der Platzhalter einmal im Feld. Nach der Auswahl steht er als Beschriftung über dem Wert. Ohne sichtbare Beschriftung einen zugänglichen Namen bereitstellen.
 
 ```tsx
-import '@chayns-ui/core/combo-box.css';
+import '@chayns-ui/core/styles.css';
 import { ComboBox } from '@chayns-ui/core';
 
 <ComboBox aria-label="Kategorie" placeholder="Kategorie" defaultValue="design">
@@ -51,7 +51,7 @@ Mit `aria-busy` bleibt die Auswahl bedienbar. `disabled` sperrt Änderungen und 
 Der Feldname bleibt stabil. Der ausgewählte Text ergänzt die zugängliche Beschreibung. Siehe [Einzelauswahl](?path=/story/core-combobox--composed-single) und [Mehrfachauswahl](?path=/story/core-combobox--composed-multiple).
 
 ```tsx
-import '@chayns-ui/core/combo-box.css';
+import '@chayns-ui/core/styles.css';
 import { ComboBox } from '@chayns-ui/core';
 
 const label = 'Alle';

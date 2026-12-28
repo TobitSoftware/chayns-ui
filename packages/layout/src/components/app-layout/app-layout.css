@@ -1,7 +1,3 @@
-@import url('@chayns-ui/core/icon.css');
-@import url('@chayns-ui/core/button.css');
-@import url('@chayns-ui/core/split-button.css');
-
 @layer chayns.components {
   .chayns-app-layout {
     --chayns-app-layout-bg: var(--accent);

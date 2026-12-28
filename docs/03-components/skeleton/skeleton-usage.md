@@ -19,7 +19,7 @@ Keine Platzhalter erfinden, wenn das spätere Layout unbekannt ist. Skeleton ste
 Form über `shape` und Abmessungen entsprechend dem späteren Inhalt wählen. Der umgebende Ladebereich erhält einen Namen und `aria-busy`; der Platzhalter selbst ist dekorativ.
 
 ```tsx
-import '@chayns-ui/core/skeleton.css';
+import '@chayns-ui/core/styles.css';
 import { Skeleton, SkeletonShapes } from '@chayns-ui/core';
 
 <section aria-label="Profil" aria-busy="true">
@@ -43,7 +43,7 @@ Bedienelement bei einer Aktualisierung nach Möglichkeit erhalten. Für einen
 sichtbar beschrifteten Ladezustand bleibt SectionState zuständig.
 
 ```tsx
-import '@chayns-ui/core/skeleton.css';
+import '@chayns-ui/core/styles.css';
 import { Skeleton } from '@chayns-ui/core';
 
 export function Member({ name, label }: { name?: string; label: string }) {

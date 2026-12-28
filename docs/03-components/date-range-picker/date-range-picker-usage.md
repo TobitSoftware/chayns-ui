@@ -19,7 +19,7 @@ Mit einem Accordion über der Verbrauchsliste.
 Für den Verbrauch reicht SideKick die aufgelösten Texte, die lokalen Daten und den Speicherhandler an Core weiter.
 
 ```tsx
-import '@chayns-ui/core/date-range-picker.css';
+import '@chayns-ui/core/styles.css';
 import { DateRangePicker, type DateRangePickerProps } from '@chayns-ui/core';
 
 export function ConsumptionPeriod({value, onChange, today, labels}: Pick<DateRangePickerProps, 'value' | 'onChange' | 'today' | 'labels'>) {

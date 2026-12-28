@@ -1,6 +1,3 @@
-@import url('@chayns-ui/core/icon.css');
-@import url('@chayns-ui/core/popup.css');
-
 @layer chayns.components {
   .chayns-tabs__icon {
     pointer-events: none;

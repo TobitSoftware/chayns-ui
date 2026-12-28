@@ -1,7 +1,3 @@
-@import url('../avatar/avatar.css');
-@import url('../list/list.css');
-@import url('../tag/tag.css');
-
 @layer chayns.components {
   .chayns-list-item.chayns-conversation-entry {
     display: flex;

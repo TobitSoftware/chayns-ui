@@ -19,7 +19,7 @@ Bei unbekannter Dauer keinen erfundenen Prozentwert anzeigen. Progress reservier
 Den bereits berechneten `value` und einen sichtbaren lokalisierten `label` übergeben. Die Komponente zeigt daraus den Balken und die zugehörige Prozentzahl.
 
 ```tsx
-import '@chayns-ui/core/progress.css';
+import '@chayns-ui/core/styles.css';
 import { Progress } from '@chayns-ui/core';
 
 <Progress label="Upload" value={65} />;
@@ -36,7 +36,7 @@ Ohne Segmente bleibt `value` eine Prozentangabe. Bei [segmentiertem Verbrauch](?
 `remainingLabel` und `remainingValueText` gemeinsam setzen oder beide weglassen. Formatiere den Rest aus `max - value` in der Anwendung. Die Werte müssen endlich und nicht negativ sein. Ein Maximum von null, ein überschrittenes Maximum oder eine abweichende Summe der Segmente führt zu einem `RangeError`. Bei noch unbekanntem Verbrauch zuerst die Daten laden. Der [Prozentwert](?path=/story/core-progress--narrow-percentage) bleibt auch bei langen Beschriftungen zusammen.
 
 ```tsx
-import '@chayns-ui/core/progress.css';
+import '@chayns-ui/core/styles.css';
 import { Progress } from '@chayns-ui/core';
 
 <Progress

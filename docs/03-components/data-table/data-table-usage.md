@@ -19,7 +19,7 @@ Avatar und Badge können Identität und Status in den Zellen darstellen. Aktione
 Die erste Datenspalte trägt die Priorität primary, höchstens eine weitere Spalte status. Jede Spalte erhält eine ID, eine Beschriftung und die Breite einer einzelnen CSS-Grid-Spur für breite Container. Jede Zeile hat eine stabile ID, Zellen mit denselben Spalten-IDs und eine lokalisierte Zusammenfassung für schmale Container. Dieses Beispiel zeigt eine lesende Tabelle.
 
 ```tsx
-import '@chayns-ui/core/data-table.css';
+import '@chayns-ui/core/styles.css';
 import { DataTable } from '@chayns-ui/core';
 
 <DataTable

@@ -46,9 +46,8 @@ import { Button, IconButton, SplitButton } from '@chayns-ui/core';
 import '@chayns-ui/tokens/baseline.css';
 import '@chayns-ui/tokens/patch.css';
 
-// Pro genutzter Komponente das zugehörige CSS importieren:
-import '@chayns-ui/core/button.css';
-import '@chayns-ui/core/split-button.css';
+// Einmal pro App das CSS aller Core-Komponenten laden:
+import '@chayns-ui/core/styles.css';
 
 export function Example() {
   return (
@@ -68,12 +67,14 @@ export function Example() {
 }
 ```
 
-Der globale Import von `@chayns-ui/tokens/baseline.css` (Alias `@chayns-ui/tokens/token.css`) lädt Roboto und Font Awesome 7 vom chayns-CDN. Er setzt auf `html` die vererbbare Basisgröße aus `--fs-body`: S 12,6 px, M 14 px und L 15,75 px. Komponentenspezifische Textrollen verwenden weiterhin ihre eigenen Tokens. Importiere zusätzlich das CSS der verwendeten Komponenten.
+Der globale Import von `@chayns-ui/tokens/baseline.css` (Alias `@chayns-ui/tokens/token.css`) lädt Roboto und Font Awesome 7 vom chayns-CDN. Er setzt auf `html` die vererbbare Basisgröße aus `--fs-body`: S 12,6 px, M 14 px und L 15,75 px. Komponentenspezifische Textrollen verwenden weiterhin ihre eigenen Tokens. Importiere zusätzlich einmal `@chayns-ui/core/styles.css`.
 
-Verfügbare CSS-Exports von `@chayns-ui/core` umfassen `button.css`, `card.css`,
-`avatar.css`, `list.css`, `accordion.css`, `badge.css`, `banner.css`,
-`combo-box.css`, `popup.css`, `split-button.css` und die Form-Control-Dateien;
-alternativ steht gebündelt `styles.css` zur Verfügung.
+Komponenten-CSS importiert keine anderen Stylesheets. Lade `styles.css` einmal pro
+App und kombiniere es nicht mit Einzeldateien, sonst wird CSS doppelt geladen.
+`@chayns-ui/layout/styles.css` und `@chayns-ui/business/styles.css` enthalten nur ihr
+eigenes CSS und werden nach dem Core-CSS geladen. Wer nur einzelne Dateien lädt, muss
+deren Abhängigkeiten selbst importieren; die
+[Zuordnung](./packages/core/README.md#enthaltene-komponenten) nennt sie.
 
 Der Anwendungseinstieg setzt Farbmodus und Dichte gemeinsam auf dem Dokumentelement, zum Beispiel `<html class="theme-light theme-density-m">`. Die Baseline enthält Skala, Motion und Farben. Die Komponentenbeispiele in Storybook zeigen ihre öffentlichen CSS-Imports. Die [Core-Paketdokumentation](./packages/core/README.md) enthält die vollständige Zuordnung sowie die Diagnose bei abweichender Button-Höhe.
 

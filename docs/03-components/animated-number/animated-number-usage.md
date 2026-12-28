@@ -19,7 +19,7 @@ Mit Kennzahlen in einer Card.
 Übergib den fertig formatierten Wert inklusive Vorzeichen und Trennzeichen.
 
 ```tsx
-import '@chayns-ui/core/animated-number.css';
+import '@chayns-ui/core/styles.css';
 import { AnimatedNumber } from '@chayns-ui/core';
 
 <AnimatedNumber value="−1.234,56" />;

@@ -19,7 +19,7 @@ Popup und Slider sind bereits integriert.
 Beispiel mit optionaler Transparenz.
 
 ```tsx
-import '@chayns-ui/core/color-picker.css';
+import '@chayns-ui/core/styles.css';
 import { useState } from 'react';
 import { ColorPicker } from '@chayns-ui/core';
 

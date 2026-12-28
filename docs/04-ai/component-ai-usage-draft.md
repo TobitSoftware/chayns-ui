@@ -15,7 +15,7 @@ to see why an explicitly confirmed library contract differs from its reference.
 
 ## Installing components in an application
 
-Start with the README shipped in the installed package and check its version and public `exports`. Load `@chayns-ui/tokens/baseline.css` followed by `@chayns-ui/tokens/patch.css` once in the application entry. On `html`, set a color mode and a density, for example `class="theme-light theme-density-m"`. Copy the explicit CSS import(s) from the component's usage example. Storybook loads the aggregate styles in its preview. For portals and iframe applications, check the document that owns the actual control. See the [package setup and Button diagnostic](../../packages/core/README.md).
+Start with the README shipped in the installed package and check its version and public `exports`. Load `@chayns-ui/tokens/baseline.css` followed by `@chayns-ui/tokens/patch.css` once in the application entry. On `html`, set a color mode and a density, for example `class="theme-light theme-density-m"`. Load `@chayns-ui/core/styles.css` once, followed by the Layout or Business `styles.css` when used. Component stylesheets do not import each other (DIST-017). Storybook loads the aggregate styles in its preview. For portals and iframe applications, check the document that owns the actual control. See the [package setup and Button diagnostic](../../packages/core/README.md).
 
 ## Selection and composition
 

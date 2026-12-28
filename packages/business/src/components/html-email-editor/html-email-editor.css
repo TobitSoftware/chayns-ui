@@ -1,7 +1,3 @@
-@import url('@chayns-ui/core/icon.css');
-@import url('@chayns-ui/core/combo-box.css');
-@import url('@chayns-ui/core/context-menu.css');
-
 .chayns-html-email-editor {
   display: flex;
   flex-direction: column;

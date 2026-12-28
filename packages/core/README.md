@@ -27,8 +27,8 @@ import { Button, IconButton } from '@chayns-ui/core';
 import '@chayns-ui/tokens/baseline.css';
 import '@chayns-ui/tokens/patch.css';
 
-// Pro genutzter Komponente:
-import '@chayns-ui/core/button.css';
+// Einmal pro App, CSS aller Core-Komponenten:
+import '@chayns-ui/core/styles.css';
 
 <Button icon="fa-floppy-disk" variant="primary">Speichern</Button>;
 <IconButton aria-label="Optionen" icon="fa-ellipsis" variant="ghost" />;
@@ -38,66 +38,81 @@ Die Anwendung setzt auf `html` einen Farbmodus (`theme-light`, `theme-dark` oder
 
 ## Enthaltene Komponenten
 
-| Import | CSS-Export |
-|---|---|
-| `Button`, `IconButton` | `@chayns-ui/core/button.css` |
-| `Icon` | `@chayns-ui/core/icon.css` |
-| `Badge` | `@chayns-ui/core/badge.css` |
-| `Skeleton` | `@chayns-ui/core/skeleton.css` |
-| `Spinner` | `@chayns-ui/core/spinner.css` |
-| `Progress` | `@chayns-ui/core/progress.css` |
-| `MessageBox` | `@chayns-ui/core/message-box.css` |
-| `Banner` | `@chayns-ui/core/banner.css` |
-| `ComboBox` | `@chayns-ui/core/combo-box.css` |
-| `SearchBox` | `@chayns-ui/core/search-box.css` |
-| `DataTable` | `@chayns-ui/core/data-table.css` |
-| `Card` | `@chayns-ui/core/card.css` |
-| `Avatar`, `AvatarGroup` | `@chayns-ui/core/avatar.css` |
-| `Attachment` | `@chayns-ui/core/attachment.css` |
-| `List` | `@chayns-ui/core/list.css` |
-| `Accordion`, `AccordionGroup` | `@chayns-ui/core/accordion.css` |
-| `Popup`, `PopupList` | `@chayns-ui/core/popup.css` |
-| `SplitButton` | `@chayns-ui/core/split-button.css` |
-| `TextField` | `@chayns-ui/core/text-field.css` |
-| `DateTimePicker` | `@chayns-ui/core/date-time-picker.css` |
-| `TextArea` | `@chayns-ui/core/text-area.css` |
-| `Checkbox` | `@chayns-ui/core/checkbox.css` |
-| `Switch` | `@chayns-ui/core/switch.css` |
-| `RadioGroup` | `@chayns-ui/core/radio-group.css` |
-| `SegmentedControl` | `@chayns-ui/core/segmented-control.css` |
-| `Breadcrumb` | `@chayns-ui/core/breadcrumb.css` |
-| `Pagination` | `@chayns-ui/core/pagination.css` |
-| `Slider` | `@chayns-ui/core/slider.css` |
-| `Stepper` | `@chayns-ui/core/stepper.css` |
-| `Tooltip` | `@chayns-ui/core/tooltip.css` |
-| `RichTextEditor` | `@chayns-ui/core/rich-text-editor.css` |
-| `MessageComposer` | `@chayns-ui/core/message-composer.css` |
-| `CalendarDatePicker` | `@chayns-ui/core/calendar-date-picker.css` |
-| `DateRangePicker` | `@chayns-ui/core/date-range-picker.css` |
-| `RangeSlider` | `@chayns-ui/core/range-slider.css` |
-| `AnimatedNumber` | `@chayns-ui/core/animated-number.css` |
-| `FileUpload` | `@chayns-ui/core/file-upload.css` |
-| `ExpandableContent` | `@chayns-ui/core/expandable-content.css` |
-| `Timeline` | `@chayns-ui/core/timeline.css` |
-| `ImageGallery` | `@chayns-ui/core/image-gallery.css` |
-| `SetupAssistant` | `@chayns-ui/core/setup-assistant.css` |
-| `CommandPalette` | `@chayns-ui/core/command-palette.css` |
-| `Tag` | `@chayns-ui/core/tag.css` |
-| `ReactionChip` | `@chayns-ui/core/reaction-chip.css` |
-| `VerificationBadge` | `@chayns-ui/core/verification-badge.css` |
-| `SectionState` | `@chayns-ui/core/section-state.css` |
-| `ToastQueue` | `@chayns-ui/core/toast-queue.css` |
-| `ContextMenu` | `@chayns-ui/core/context-menu.css` |
-| `ApprovalCard` | `@chayns-ui/core/approval-card.css` |
-| `PriorityRow` | `@chayns-ui/core/priority-row.css` |
-| `TaskRow` | `@chayns-ui/core/task-row.css` |
-| `ConversationEntry` | `@chayns-ui/core/conversation-entry.css` |
-| `ComposerFrame` | `@chayns-ui/core/composer-frame.css` |
-| `ContactProfile`, `RelationshipTrend` | `@chayns-ui/core/contact-profile.css` |
-| `DayAgenda` | `@chayns-ui/core/day-agenda.css` |
-| `NoteCard` | `@chayns-ui/core/note-card.css` |
+Komponenten-CSS importiert keine anderen Stylesheets. Lade `styles.css` einmal pro
+App und kombiniere es nicht mit Einzeldateien, sonst wird CSS doppelt geladen.
 
-Alternativ lädt `@chayns-ui/core/styles.css` das gebündelte CSS aller Komponenten.
+Für kleinere Bundles lassen sich stattdessen einzelne Dateien laden. Importiere dann
+auch jede unter „Zusätzlich benötigt“ genannte Datei genau einmal, und zwar vor der
+Komponente. Die Reihenfolge in der Tabelle ist bereits passend.
+
+| Import | CSS-Export | Zusätzlich benötigt |
+|---|---|---|
+| `Button`, `IconButton` | `@chayns-ui/core/button.css` | `icon.css` |
+| `Icon` | `@chayns-ui/core/icon.css` | – |
+| `Badge` | `@chayns-ui/core/badge.css` | – |
+| `Skeleton` | `@chayns-ui/core/skeleton.css` | – |
+| `Spinner` | `@chayns-ui/core/spinner.css` | – |
+| `Progress` | `@chayns-ui/core/progress.css` | – |
+| `MessageBox` | `@chayns-ui/core/message-box.css` | `icon.css` |
+| `Banner` | `@chayns-ui/core/banner.css` | `icon.css`, `button.css` |
+| `ComboBox` | `@chayns-ui/core/combo-box.css` | `icon.css`, `button.css` |
+| `SearchBox` | `@chayns-ui/core/search-box.css` | `icon.css` |
+| `DataTable` | `@chayns-ui/core/data-table.css` | `icon.css`, `button.css` |
+| `Card` | `@chayns-ui/core/card.css` | `icon.css`, `button.css` |
+| `Avatar`, `AvatarGroup` | `@chayns-ui/core/avatar.css` | – |
+| `Attachment` | `@chayns-ui/core/attachment.css` | `icon.css`, `button.css` |
+| `List` | `@chayns-ui/core/list.css` | `icon.css`, `button.css`, `tooltip.css`, `popup.css` |
+| `Accordion`, `AccordionGroup` | `@chayns-ui/core/accordion.css` | `icon.css`, `button.css` |
+| `Popup`, `PopupList` | `@chayns-ui/core/popup.css` | `icon.css`, `button.css` |
+| `SplitButton` | `@chayns-ui/core/split-button.css` | `icon.css`, `button.css`, `popup.css` |
+| `TextField` | `@chayns-ui/core/text-field.css` | `icon.css` |
+| `DateTimePicker` | `@chayns-ui/core/date-time-picker.css` | – |
+| `TextArea` | `@chayns-ui/core/text-area.css` | – |
+| `Checkbox` | `@chayns-ui/core/checkbox.css` | `icon.css` |
+| `Switch` | `@chayns-ui/core/switch.css` | – |
+| `RadioGroup` | `@chayns-ui/core/radio-group.css` | – |
+| `SegmentedControl` | `@chayns-ui/core/segmented-control.css` | `icon.css`, `button.css`, `tooltip.css`, `badge.css` |
+| `Breadcrumb` | `@chayns-ui/core/breadcrumb.css` | `icon.css`, `button.css` |
+| `Pagination` | `@chayns-ui/core/pagination.css` | `icon.css`, `button.css` |
+| `Slider` | `@chayns-ui/core/slider.css` | – |
+| `Stepper` | `@chayns-ui/core/stepper.css` | `icon.css`, `button.css` |
+| `Tooltip` | `@chayns-ui/core/tooltip.css` | – |
+| `RichTextEditor` | `@chayns-ui/core/rich-text-editor.css` | – |
+| `MessageComposer` | `@chayns-ui/core/message-composer.css` | `icon.css`, `button.css`, `avatar.css`, `spinner.css`, `rich-text-editor.css`, `attachment.css` |
+| `CalendarDatePicker` | `@chayns-ui/core/calendar-date-picker.css` | `icon.css`, `button.css` |
+| `DateRangePicker` | `@chayns-ui/core/date-range-picker.css` | `icon.css`, `button.css`, `date-time-picker.css`, `calendar-date-picker.css` |
+| `RangeSlider` | `@chayns-ui/core/range-slider.css` | – |
+| `AnimatedNumber` | `@chayns-ui/core/animated-number.css` | – |
+| `FileUpload` | `@chayns-ui/core/file-upload.css` | `icon.css`, `button.css` |
+| `ExpandableContent` | `@chayns-ui/core/expandable-content.css` | `icon.css`, `button.css` |
+| `Timeline` | `@chayns-ui/core/timeline.css` | `icon.css`, `button.css` |
+| `ImageGallery` | `@chayns-ui/core/image-gallery.css` | – |
+| `SetupAssistant` | `@chayns-ui/core/setup-assistant.css` | `icon.css`, `button.css` |
+| `CommandPalette` | `@chayns-ui/core/command-palette.css` | `icon.css`, `button.css` |
+| `Tag` | `@chayns-ui/core/tag.css` | `icon.css`, `button.css` |
+| `ReactionChip` | `@chayns-ui/core/reaction-chip.css` | – |
+| `VerificationBadge` | `@chayns-ui/core/verification-badge.css` | `icon.css`, `button.css` |
+| `SectionState` | `@chayns-ui/core/section-state.css` | `icon.css`, `button.css`, `spinner.css` |
+| `ToastQueue` | `@chayns-ui/core/toast-queue.css` | `icon.css`, `button.css` |
+| `ContextMenu` | `@chayns-ui/core/context-menu.css` | `icon.css`, `button.css`, `popup.css` |
+| `ApprovalCard` | `@chayns-ui/core/approval-card.css` | `icon.css`, `button.css`, `spinner.css` |
+| `PriorityRow` | `@chayns-ui/core/priority-row.css` | `icon.css`, `button.css`, `tooltip.css`, `popup.css`, `badge.css`, `list.css` |
+| `TaskRow` | `@chayns-ui/core/task-row.css` | `icon.css`, `button.css`, `avatar.css`, `tooltip.css`, `popup.css`, `list.css`, `checkbox.css` |
+| `ConversationEntry` | `@chayns-ui/core/conversation-entry.css` | `icon.css`, `button.css`, `avatar.css`, `tooltip.css`, `popup.css`, `list.css`, `tag.css` |
+| `ComposerFrame` | `@chayns-ui/core/composer-frame.css` | `icon.css`, `button.css`, `search-box.css` |
+| `ContactProfile`, `RelationshipTrend` | `@chayns-ui/core/contact-profile.css` | `icon.css`, `button.css`, `avatar.css`, `tooltip.css`, `popup.css`, `list.css`, `tag.css` |
+| `DayAgenda` | `@chayns-ui/core/day-agenda.css` | `icon.css`, `button.css` |
+| `NoteCard` | `@chayns-ui/core/note-card.css` | – |
+| `MessageBubble` | `@chayns-ui/core/message-bubble.css` | `icon.css`, `button.css`, `avatar.css`, `tooltip.css`, `popup.css`, `reaction-chip.css` |
+| `CalendarTimeGrid` | `@chayns-ui/core/calendar-time-grid.css` | `icon.css` |
+| `ProfileImagePicker` | `@chayns-ui/core/profile-image-picker.css` | `icon.css`, `button.css`, `avatar.css`, `popup.css`, `context-menu.css` |
+| `Typewriter` | `@chayns-ui/core/typewriter.css` | – |
+| `ActivityDisclosure` | `@chayns-ui/core/activity-disclosure.css` | `icon.css` |
+| `ActivityStatus` | `@chayns-ui/core/activity-status.css` | – |
+| `ColorPicker` | `@chayns-ui/core/color-picker.css` | `icon.css`, `button.css`, `popup.css`, `text-field.css`, `slider.css` |
+| `ImageCrop` | `@chayns-ui/core/image-crop.css` | `icon.css`, `button.css`, `slider.css`, `file-upload.css` |
+| `ValueScale` | `@chayns-ui/core/value-scale.css` | – |
+| `ThemeScope` | `@chayns-ui/core/theme-scope.css` | – |
 
 `ListItem` wurde vor 1.0 durch `List.Item` ersetzt. Komponiere Zeilen mit
 `List.Item.Action`, `List.Item.Body`, `List.Item.Title` und optionalen Slots.

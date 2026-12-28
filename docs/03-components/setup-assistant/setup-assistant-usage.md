@@ -19,7 +19,7 @@ Mit TextField und Checkbox innerhalb eines Schritts.
 Die Anwendung definiert Reihenfolge, Abschluss und angezeigten Inhalt.
 
 ```tsx
-import '@chayns-ui/core/setup-assistant.css';
+import '@chayns-ui/core/styles.css';
 import { SetupAssistant } from '@chayns-ui/core';
 
 <SetupAssistant steps={[{ id: 'connect', label: 'Konten verbinden', completed: false }]}

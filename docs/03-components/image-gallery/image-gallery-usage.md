@@ -19,7 +19,7 @@ Mit Anhängen einer Nachricht oder als Abschnitt in einer Card.
 Die Anwendung liefert Alt-Texte, zugängliche Aktionsnamen und öffnet das ausgewählte Bild.
 
 ```tsx
-import '@chayns-ui/core/image-gallery.css';
+import '@chayns-ui/core/styles.css';
 import { ImageGallery } from '@chayns-ui/core';
 
 <ImageGallery

@@ -23,7 +23,7 @@ Dekorative Icons brauchen keinen Accessible Name. Informative Icons erhalten
 bei Bedarf einen aufgelösten lokalisierten Namen und bleiben Regular.
 
 ```tsx
-import '@chayns-ui/core/icon.css';
+import '@chayns-ui/core/styles.css';
 import { Icon } from '@chayns-ui/core';
 
 <Icon icon="fa-circle-info" interactive={false} aria-label="Information" />;

@@ -24,7 +24,7 @@ von der Anwendung gesteuerten Upload entgegen. Für eine eigene Dateidarstellung
 Die Anwendung übergibt die Dateidaten und die gewünschten Aktionen.
 
 ```tsx
-import '@chayns-ui/core/attachment.css';
+import '@chayns-ui/core/styles.css';
 import { Attachment } from '@chayns-ui/core';
 
 function ReportAttachment({

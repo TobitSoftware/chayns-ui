@@ -19,7 +19,7 @@ Mit den Core-Formularelementen.
 Importiere das zum Baustein gehörige CSS am Verwendungsort.
 
 ```tsx
-import '@chayns-ui/core/composer-frame.css';
+import '@chayns-ui/core/styles.css';
 import { ComposerFrame } from '@chayns-ui/core';
 
 <ComposerFrame heading="Neue Nachricht" status="Entwurf gespeichert">Nachrichtenfelder</ComposerFrame>;

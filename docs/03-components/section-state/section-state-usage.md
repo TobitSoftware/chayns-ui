@@ -19,7 +19,7 @@ Mit geladenen Listeneinträgen, wenn der Datenbestand nur teilweise verfügbar i
 Die Anwendung bestimmt den Status. Übergib eine Aktion, wenn tatsächlich ein nächster Schritt verfügbar ist.
 
 ```tsx
-import '@chayns-ui/core/section-state.css';
+import '@chayns-ui/core/styles.css';
 import { SectionState } from '@chayns-ui/core';
 
 <SectionState state="offline" title="Offline">Änderungen werden bei bestehender Verbindung übernommen.</SectionState>;

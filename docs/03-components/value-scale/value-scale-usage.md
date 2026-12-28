@@ -19,7 +19,7 @@ Als lesender Wert in einer DataTable-Zelle.
 Drei von fünf Kostenstufen.
 
 ```tsx
-import '@chayns-ui/core/value-scale.css';
+import '@chayns-ui/core/styles.css';
 import { ValueScale } from '@chayns-ui/core';
 
 <ValueScale value={3} max={5} aria-label="Kosten" aria-valuetext="3 von 5">€</ValueScale>;
@@ -34,7 +34,7 @@ Verwende dasselbe dekorative Symbol und denselben Maximalwert für alle Zeilen.
 Den vollständigen Wertetext liefert die Anwendung in der aktuellen Sprache.
 
 ```tsx
-import '@chayns-ui/core/value-scale.css';
+import '@chayns-ui/core/styles.css';
 import { ValueScale } from '@chayns-ui/core';
 
 <ValueScale fixedWidth value={3} max={5} aria-label="Modellkosten" aria-valuetext="3 von 5">€</ValueScale>;

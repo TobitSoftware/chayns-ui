@@ -1,9 +1,3 @@
-@import url('../avatar/avatar.css');
-@import url('../button/button.css');
-@import url('../tooltip/tooltip.css');
-@import url('../popup/popup.css');
-@import url('../reaction-chip/reaction-chip.css');
-
 @layer chayns.components {
   .chayns-message-bubble {
     display: flex;

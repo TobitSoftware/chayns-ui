@@ -19,7 +19,7 @@ Mit einem Listeneintrag oder einem Dateiobjekt.
 Der Auslöser bleibt sichtbar. Ein optionales Ziel kann dasselbe Menü per Rechtsklick öffnen.
 
 ```tsx
-import '@chayns-ui/core/context-menu.css';
+import '@chayns-ui/core/styles.css';
 import { ContextMenu } from '@chayns-ui/core';
 
 <ContextMenu aria-label="Dateiaktionen" items={[
