@@ -110,7 +110,7 @@ export default function useUnderlineIndicator(
       characterData: true,
       attributes: true,
     });
-    list.addEventListener('scroll', schedule, { passive: true });
+    // The indicator scrolls with the tabs in the same coordinate system.
     window.addEventListener('resize', schedule);
     preference?.addEventListener('change', stopMotion);
     return () => {
@@ -120,7 +120,6 @@ export default function useUnderlineIndicator(
       if (frame !== undefined) cancelAnimationFrame(frame);
       resize?.disconnect();
       mutations.disconnect();
-      list.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', schedule);
       preference?.removeEventListener('change', stopMotion);
     };

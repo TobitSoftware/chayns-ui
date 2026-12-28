@@ -169,6 +169,17 @@ The user subsequently requested releasing the space of hidden buttons; READY
 includes this correction with the existing focus, sizing and scroll contracts.
 Storybook `ScrollableSmallOverflow` covers small overflows and both boundaries.
 
+## Fixed overflow viewport — 2026-12-28
+
+READY for the user-approved overlaid scroll buttons and faded edges in
+both appearances. This supersedes the earlier reserved-space rule in LAYOUT-068.
+Use the same Add reference, target sizes, icons, focus, native scroll timing
+and Reduced Motion behavior. Keep the list width constant and fade only behind
+visible controls. The user approved the short Attached fade and the longer
+Underline fade on 2026-12-28 after comparing both appearances, including
+an active tile under a chevron. Evidence uses the three scrollable stories
+and AppLayout's WorkspaceScrolled.
+
 ## Independent tab remove hover — 2026-12-15
 
 READY for the user-confirmed remove-affordance visual correction: its own pointer

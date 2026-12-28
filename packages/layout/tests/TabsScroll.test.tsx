@@ -30,19 +30,23 @@ function setup(disabled = false) {
   let width = 200;
   Object.defineProperty(shell, 'clientWidth', { configurable: true, get: () => width });
   Object.defineProperty(slot, 'offsetWidth', { configurable: true, value: 32 });
-  Object.defineProperty(list, 'clientWidth', { configurable: true, value: 136 });
+  Object.defineProperty(list, 'clientWidth', { configurable: true, get: () => width });
   Object.defineProperty(list, 'scrollWidth', { configurable: true, value: 300 });
-  vi.spyOn(list, 'getBoundingClientRect').mockReturnValue(new DOMRect(32, 0, 136, 42));
-  screen.getAllByRole('tab').forEach((tab, index) => {
-    vi.spyOn(tab, 'getBoundingClientRect').mockImplementation(
-      () => new DOMRect(32 + index * 100 - list.scrollLeft, 0, 100, 42),
+  list.style.scrollPaddingLeft = '36px';
+  vi.spyOn(list, 'getBoundingClientRect').mockImplementation(() => new DOMRect(0, 0, width, 42));
+  const measurements = screen
+    .getAllByRole('tab')
+    .map((tab, index) =>
+      vi
+        .spyOn(tab, 'getBoundingClientRect')
+        .mockImplementation(() => new DOMRect(index * 100 - list.scrollLeft, 0, 100, 42)),
     );
-  });
   const scrollTo = vi.fn();
   list.scrollTo = scrollTo;
   fireEvent(window, new Event('resize'));
   return {
     controls: within(shell),
+    measurements,
     list,
     ref,
     scrollTo,
@@ -66,23 +70,38 @@ describe('Tabs overflow scrolling', () => {
     expect(right).toHaveAttribute('aria-controls', list.id);
     fireEvent.click(right);
     fireEvent.click(right);
-    expect(scrollTo).toHaveBeenNthCalledWith(1, { left: 64, behavior: 'smooth' });
-    expect(scrollTo).toHaveBeenNthCalledWith(2, { left: 164, behavior: 'smooth' });
+    expect(scrollTo).toHaveBeenNthCalledWith(1, { left: 36, behavior: 'smooth' });
+    expect(scrollTo).toHaveBeenNthCalledWith(2, { left: 100, behavior: 'smooth' });
     expect(onValueChange).not.toHaveBeenCalled();
     expect(screen.getByRole('tab', { name: 'one' })).toHaveAttribute('aria-selected', 'true');
+  });
+
+  it('reuses measured tab bounds while scrolling and refreshes them on resize', async () => {
+    const { controls, list, measurements, resize } = setup();
+    await controls.findByRole('button', { name: 'Scroll right' });
+    for (const measure of measurements) measure.mockClear();
+    list.scrollLeft = 50;
+    fireEvent.scroll(list);
+    await controls.findByRole('button', { name: 'Scroll left' });
+    for (const measure of measurements) expect(measure).not.toHaveBeenCalled();
+    resize(400);
+    await waitFor(() =>
+      expect(controls.queryByRole('button', { name: 'Scroll right' })).toBeNull(),
+    );
+    for (const measure of measurements) expect(measure).toHaveBeenCalled();
   });
 
   it('moves focus to the opposite button at either scroll boundary', async () => {
     const { controls, list } = setup();
     const right = await controls.findByRole('button', { name: 'Scroll right' });
     right.focus();
-    list.scrollLeft = 164;
+    list.scrollLeft = 100;
     fireEvent.scroll(list);
     await waitFor(() =>
       expect(controls.queryByRole('button', { name: 'Scroll right' })).toBeNull(),
     );
     expect(controls.getByRole('button', { name: 'Scroll left' })).toHaveFocus();
-    expect(list.scrollLeft).toBe(164);
+    expect(list.scrollLeft).toBe(100);
     list.scrollLeft = 0;
     fireEvent.scroll(list);
     await waitFor(() =>
@@ -96,28 +115,30 @@ describe('Tabs overflow scrolling', () => {
     const { controls, list, scrollTo } = setup();
     const right = await controls.findByRole('button', { name: 'Scroll right' });
     right.focus();
-    list.scrollLeft = 163.25;
+    list.scrollLeft = 99.25;
     fireEvent.scroll(list);
     await waitFor(() =>
       expect(controls.queryByRole('button', { name: 'Scroll right' })).toBeNull(),
     );
     expect(controls.getByRole('button', { name: 'Scroll left' })).toHaveFocus();
 
-    // The second tab ends 0.75px outside the list, so the next target is the third tab.
-    list.scrollLeft = 63.25;
+    // The second tab ends 0.75px inside the fade, so the next target is the third tab.
+    list.scrollLeft = 35.25;
     fireEvent.scroll(list);
     fireEvent.click(await controls.findByRole('button', { name: 'Scroll right' }));
-    expect(scrollTo).toHaveBeenLastCalledWith({ left: 164, behavior: 'smooth' });
+    expect(scrollTo).toHaveBeenLastCalledWith({ left: 100, behavior: 'smooth' });
   });
 
   it('tracks the first partially visible selected tab and an empty viewport', async () => {
     const { controls, list } = setup();
     await controls.findByRole('button', { name: 'Scroll right' });
     await waitFor(() => expect(list).toHaveClass('chayns-tabs__list--first-visible-selected'));
-    list.scrollLeft = 99;
+    // The 32px overlay covers the first tab entirely at scrollLeft 68.
+    list.scrollLeft = 67;
     fireEvent.scroll(list);
+    await controls.findByRole('button', { name: 'Scroll left' });
     await waitFor(() => expect(list).toHaveClass('chayns-tabs__list--first-visible-selected'));
-    list.scrollLeft = 100;
+    list.scrollLeft = 68;
     fireEvent.scroll(list);
     await waitFor(() => expect(list).not.toHaveClass('chayns-tabs__list--first-visible-selected'));
     fireEvent.click(screen.getByRole('tab', { name: 'two' }));
@@ -144,7 +165,7 @@ describe('Tabs overflow scrolling', () => {
     const { controls, list, resize } = setup(true);
     const right = await controls.findByRole('button', { name: 'Scroll right' });
     right.focus();
-    list.scrollLeft = 164;
+    list.scrollLeft = 100;
     fireEvent.scroll(list);
     await waitFor(() =>
       expect(controls.getByRole('button', { name: 'Scroll left' })).toHaveFocus(),
@@ -167,7 +188,7 @@ describe('Tabs overflow scrolling', () => {
       const { controls, scrollTo } = setup();
       const right = await controls.findByRole('button', { name: 'Scroll right' });
       fireEvent.click(right);
-      expect(scrollTo).toHaveBeenCalledWith({ left: 64, behavior: 'instant' });
+      expect(scrollTo).toHaveBeenCalledWith({ left: 36, behavior: 'instant' });
     } finally {
       vi.unstubAllGlobals();
     }
@@ -180,7 +201,7 @@ describe('Tabs overflow scrolling', () => {
       vi.spyOn(tab, 'getBoundingClientRect').mockImplementation(
         () =>
           new DOMRect(
-            32 + (index === 0 ? 0 : 600 + (index - 1) * 100) - list.scrollLeft,
+            (index === 0 ? 0 : 600 + (index - 1) * 100) - list.scrollLeft,
             0,
             index === 0 ? 600 : 100,
             42,
@@ -191,8 +212,8 @@ describe('Tabs overflow scrolling', () => {
     const right = await controls.findByRole('button', { name: 'Scroll right' });
     fireEvent.click(right);
     fireEvent.click(right);
-    expect(scrollTo).toHaveBeenNthCalledWith(1, { left: 136, behavior: 'smooth' });
-    expect(scrollTo).toHaveBeenNthCalledWith(2, { left: 272, behavior: 'smooth' });
+    expect(scrollTo).toHaveBeenNthCalledWith(1, { left: 128, behavior: 'smooth' });
+    expect(scrollTo).toHaveBeenNthCalledWith(2, { left: 256, behavior: 'smooth' });
   });
 
   it('rejects missing or blank action labels', () => {

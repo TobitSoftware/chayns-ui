@@ -495,12 +495,17 @@ or is immediate with Reduced Motion. Repeated clicks advance to successive tabs;
 the animation continues from the current position. The existing small `Tabs.Add` button in
 each appearance is the chosen visual reference for the chevrons. When `Tabs.Add`
 is present, the right scroll button sits between the tabs and Add. Scroll controls
-reserve space outside the scrolling tab area and do not overlap tabs. Underline
+overlay the scrolling tab area without changing the viewport. Underline
 calculations include the existing `--k6` focus/indicator extension so that it
-is not clipped. Only visible buttons occupy space; when a button appears or
-disappears, keep the visible content at the same screen position where possible
-without scrolling beyond either boundary (user correction 2026-12-14). Scroll only
-as far as necessary to reveal the target tab; an oversized tab is traversed by
+is not clipped. When a button appears or disappears, the list keeps its origin and
+width. Only the edge with a visible button fades into the underlying surface
+(user correction 2026-12-28). Keep the chevrons, Add and focus rings clear.
+The mask stays transparent through `--k28`. Attached reaches full opacity at
+`--k44` and Underline at `--k48` plus `--k6`. At the 20rem breakpoint these
+become `--k36` and `--k36` plus `--k6`, respectively. Cap both at half the
+viewport. Use 15% and 85% opacity at one and three quarters of the fade.
+Scroll only as far as necessary to reveal the target tab.
+An oversized tab is traversed by
 one visible strip width per click, or the remaining distance at its end. At narrow
 widths the scroll buttons retain their minimum size and the remaining tab area may
 become very narrow. If the necessary controls themselves no longer fit, hide the
@@ -527,7 +532,7 @@ reduced motion, zoom, forced colors and narrow containers. `ScrollableWithoutScr
 is the Storybook evidence for both appearances and exercises the buttons and
 `Tabs.Add`; `ScrollableOversizedTab` covers oversized content and resizing.
 `ScrollableSmallOverflow` exercises boundary visibility when only a few pixels
-overflow, including the space released by hidden controls.
+overflow, including stable geometry when the controls switch sides.
 Keyboard, screenreader, visual and contrast checks remain required for release.
 
 The user authorized the implementer to decide and document purely technical

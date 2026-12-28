@@ -47,10 +47,7 @@ const List = forwardRef<HTMLDivElement, TabsListProps>(function List(
   useUnderlineIndicator(element, indicator, tabs);
   return (
     <div className="chayns-tabs__list-shell" ref={shell}>
-      <div
-        className={`chayns-tabs__scroll-slot${scroll.left ? ' chayns-tabs__scroll-slot--visible' : ''}`}
-        ref={leftSlot}
-      >
+      <div className="chayns-tabs__scroll-slot" ref={leftSlot}>
         <button
           aria-controls={listId}
           aria-label={scrollLeftLabel}
@@ -67,6 +64,8 @@ const List = forwardRef<HTMLDivElement, TabsListProps>(function List(
         {...props}
         className={[
           'chayns-tabs__list',
+          scroll.left && 'chayns-tabs__list--fade-left',
+          scroll.right && 'chayns-tabs__list--fade-right',
           scroll.firstVisibleSelected && 'chayns-tabs__list--first-visible-selected',
           className,
         ]
@@ -109,9 +108,7 @@ const List = forwardRef<HTMLDivElement, TabsListProps>(function List(
           <span aria-hidden="true" className="chayns-tabs__indicator" ref={indicator} />
         ) : null}
       </div>
-      <div
-        className={`chayns-tabs__scroll-slot${scroll.right ? ' chayns-tabs__scroll-slot--visible' : ''}`}
-      >
+      <div className="chayns-tabs__scroll-slot">
         <button
           aria-controls={listId}
           aria-label={scrollRightLabel}
