@@ -104,6 +104,9 @@ const Navigation = forwardRef<HTMLElement, AppLayoutNavigationProps>(function Na
   if (splitButton && Object.is(splitButton.props.variant, 'ghost')) {
     throw new Error('AppLayout.Navigation does not support a ghost SplitButton.');
   }
+  const parts = Children.toArray(children);
+  const isLogo = (child: ReactNode) => isValidElement(child) && child.type === Logo;
+  const logo = parts.filter(isLogo);
   return (
     <NavigationContext.Provider value="navigation">
       <nav
@@ -111,6 +114,7 @@ const Navigation = forwardRef<HTMLElement, AppLayoutNavigationProps>(function Na
         className={['chayns-app-layout__navigation', className].filter(Boolean).join(' ')}
         ref={ref}
       >
+        {logo.length ? <div className="chayns-app-layout__navigation-logo">{logo}</div> : null}
         {splitButton ? (
           <div className="chayns-app-layout__split-button">
             {cloneElement(splitButton, {
@@ -122,7 +126,7 @@ const Navigation = forwardRef<HTMLElement, AppLayoutNavigationProps>(function Na
             })}
           </div>
         ) : null}
-        <ul className="chayns-app-layout__list">{children}</ul>
+        <ul className="chayns-app-layout__list">{parts.filter((child) => !isLogo(child))}</ul>
       </nav>
     </NavigationContext.Provider>
   );

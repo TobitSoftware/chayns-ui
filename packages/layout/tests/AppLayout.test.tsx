@@ -45,6 +45,31 @@ describe('AppLayout', () => {
     expect(container.firstElementChild).not.toHaveAttribute('appearance');
   });
 
+  it('places a navigation logo above the split button and outside the item list', () => {
+    render(
+      <AppLayout>
+        <AppLayout.Navigation
+          aria-label="Navigation"
+          splitButton={
+            <SplitButton icon="fa-plus" items={[]} variant="primary">
+              Create
+            </SplitButton>
+          }
+        >
+          <AppLayout.Navigation.Item label="Inbox" />
+          <AppLayout.Logo className="custom" src="/logo.svg" />
+        </AppLayout.Navigation>
+      </AppLayout>,
+    );
+    const navigation = screen.getByRole('navigation', { name: 'Navigation' });
+    const logo = navigation.querySelector('img')!;
+    expect(logo).toHaveClass('chayns-app-layout__logo', 'custom');
+    expect(logo).toHaveAttribute('alt', '');
+    expect(navigation.firstElementChild).toContainElement(logo);
+    expect(logo.closest('ul')).toBeNull();
+    expect(navigation.querySelectorAll('ul > li')).toHaveLength(1);
+  });
+
   it('places a controlled split button before navigation items and preserves its primary action', async () => {
     const user = userEvent.setup();
     const primaryClick = vi.fn();

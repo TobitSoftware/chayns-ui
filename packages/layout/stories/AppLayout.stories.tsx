@@ -1,3 +1,4 @@
+import NavigationLogoExample from './examples/NavigationLogo.js';
 import { AppLayoutHeader } from './docs/AppLayoutHeader.js';
 import { AppLayoutLogo } from './docs/AppLayoutLogo.js';
 import { AppLayoutNavigation } from './docs/AppLayoutNavigation.js';
@@ -920,5 +921,80 @@ export const FooterAvatar: Story = {
     await userEvent.click(canvas.getByRole('button', { name: 'Expand navigation' }));
     await checkMotion();
     await expect(rect(profile).right).toBeLessThanOrEqual(rect(settings).left);
+  },
+};
+
+export const WithoutHeader: Story = {
+  args: { appearance: AppLayoutAppearances.Surface, children: null },
+  decorators: [
+    (Story) => (
+      <div className="chayns-storybook-example-layout">
+        <Story />
+      </div>
+    ),
+  ],
+  render: (args) => (
+    <AppLayout {...args}>
+      <AppLayout.Navigation aria-label="Application navigation">
+        <AppLayout.Navigation.Item icon="fa-house" isActive label="Home" />
+        <AppLayout.Navigation.Item icon="fa-inbox" label="Inbox" />
+      </AppLayout.Navigation>
+      <AppLayout.Footer>
+        <AppLayout.Footer.Item icon="fa-gear" label="Settings" />
+        <AppLayout.CollapseToggle
+          collapseLabel="Collapse navigation"
+          expandLabel="Expand navigation"
+        />
+      </AppLayout.Footer>
+      <AppLayout.Content>
+        <div className="chayns-storybook-example-layout-content">Workspace</div>
+      </AppLayout.Content>
+    </AppLayout>
+  ),
+  play: async ({ canvasElement }) => {
+    const root = canvasElement.querySelector('.chayns-app-layout')!;
+    const content = within(canvasElement).getByRole('main');
+    const sidebar = root.querySelector('.chayns-app-layout__sidebar')!;
+    const top = (element: Element) => element.getBoundingClientRect().top;
+    await expect(Math.abs(top(content) - top(root))).toBeLessThan(1);
+    await expect(Math.abs(top(sidebar) - top(root))).toBeLessThan(1);
+    await expect(getComputedStyle(content).borderStartStartRadius).toBe('0px');
+  },
+};
+
+export const NavigationLogo: Story = {
+  args: { appearance: AppLayoutAppearances.Surface, children: null },
+  decorators: [
+    (Story) => (
+      <div className="chayns-storybook-example-layout">
+        <Story />
+      </div>
+    ),
+  ],
+  render: ({ appearance }) => <NavigationLogoExample {...(appearance ? { appearance } : {})} />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const navigation = canvas.getByRole('navigation', { name: 'Application navigation' });
+    const logoElement = navigation.querySelector<HTMLImageElement>('.chayns-app-layout__logo')!;
+    const root = canvasElement.querySelector('.chayns-app-layout')!;
+    const rect = (element: Element) => element.getBoundingClientRect();
+    await waitFor(() => expect(rect(logoElement).height).toBeGreaterThan(0));
+    const { left, top, height } = rect(logoElement);
+    const homeTop = rect(canvas.getByRole('button', { name: 'Home' })).top;
+    await expect(rect(logoElement).bottom).toBeLessThanOrEqual(homeTop);
+
+    await userEvent.click(canvas.getByRole('button', { name: 'Collapse navigation' }));
+    await Promise.all(root.getAnimations().map(({ finished }) => finished));
+    // The application swaps the image; the logo and the items keep their position.
+    await waitFor(() =>
+      expect(Math.abs(rect(logoElement).width - rect(logoElement).height)).toBeLessThan(1),
+    );
+    await expect(Math.abs(rect(logoElement).left - left)).toBeLessThan(1);
+    await expect(Math.abs(rect(logoElement).top - top)).toBeLessThan(1);
+    await expect(Math.abs(rect(logoElement).height - height)).toBeLessThan(1);
+    await expect(
+      Math.abs(rect(canvas.getByRole('button', { name: 'Home' })).top - homeTop),
+    ).toBeLessThan(1);
+    await userEvent.click(canvas.getByRole('button', { name: 'Expand navigation' }));
   },
 };

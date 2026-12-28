@@ -1,5 +1,18 @@
 # AppLayout — Component Implementation Readiness Gate
 
+## Navigation logo — 2026-12-28
+
+**READY** within LAYOUT-078. The user chose `AppLayout.Logo` as a child of Navigation and
+left the collapsed presentation to the application. Existing `--ctrl-h`, `--sp-2` and
+`--k10` tokens are used; the logo stays decorative, so keyboard, focus and accessible
+names are unchanged. Storybook evidence: `Layout/AppLayout:NavigationLogo`.
+
+## Without header — 2026-12-28
+
+**READY** within LAYOUT-077. The user chose the presentation without a header. It uses
+the existing `--sp-2` token; semantics, motion, keyboard and focus are unchanged.
+Storybook evidence: `Layout/AppLayout:WithoutHeader`.
+
 ## Footer avatar size — 2026-12-28
 
 **READY** within LAYOUT-076. The user asked for a slightly smaller footer avatar beside
