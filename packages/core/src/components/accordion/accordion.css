@@ -393,12 +393,16 @@
     display: flex;
   }
 
+  .chayns-accordion__actions > .chayns-icon-button:not(.chayns-accordion__grip),
   .chayns-accordion__actions > .chayns-context-menu__scope > .chayns-icon-button {
     inline-size: var(--k28);
     block-size: var(--k28);
     border-radius: 8px;
-    color: var(--muted);
     font-size: var(--fs-body);
+  }
+
+  .chayns-accordion__actions > .chayns-context-menu__scope > .chayns-icon-button {
+    color: var(--muted);
   }
 
   .chayns-accordion__grip {

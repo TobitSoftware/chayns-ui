@@ -2,6 +2,7 @@ import Avatar from '../../src/components/avatar/Avatar.js';
 import { useRef, useState } from 'react';
 import Accordion from '../../src/components/accordion/Accordion.js';
 import AccordionGroup from '../../src/components/accordion-group/AccordionGroup.js';
+import Badge from '../../src/components/badge/Badge.js';
 import ContextMenu from '../../src/components/context-menu/ContextMenu.js';
 import IconButton from '../../src/components/icon-button/IconButton.js';
 
@@ -182,3 +183,99 @@ export function ResponsiveActions() {
 }
 
 ResponsiveActions.displayName = 'ResponsiveActions';
+
+export function DeleteActionExample() {
+  const [message, setMessage] = useState('');
+  const [order, setOrder] = useState(['Notiz', 'Gesperrt', 'Laufend']);
+
+  function remove(name: string) {
+    setMessage(name + ' zum Löschen ausgewählt.');
+  }
+
+  function deleteAction(name: string) {
+    return (
+      <IconButton
+        variant="danger"
+        icon="fa-trash"
+        aria-label={name + ' löschen'}
+        disabled={name === 'Gesperrt'}
+        loading={name === 'Laufend'}
+        onClick={() => remove(name)}
+      />
+    );
+  }
+
+  function heading(name: string) {
+    return (
+      <>
+        <Accordion.Head.Content title={name} />
+        <Accordion.Head.Trailing>
+          <Badge>3</Badge>
+        </Accordion.Head.Trailing>
+      </>
+    );
+  }
+
+  return (
+    <div className="chayns-storybook-example-accordion">
+      <AccordionGroup defaultOpenId="Archiv">
+        <Accordion id="Entwurf">
+          <Accordion.Head actions={deleteAction('Entwurf')}>{heading('Entwurf')}</Accordion.Head>
+          <Accordion.Content>Aktueller Entwurf</Accordion.Content>
+        </Accordion>
+        <Accordion id="Vorlage">
+          <Accordion.Head
+            actions={
+              <ContextMenu
+                aria-label="Aktionen für Vorlage"
+                items={[
+                  {
+                    id: 'delete',
+                    text: 'Löschen',
+                    icon: 'fa-trash',
+                    destructive: true,
+                    onClick: () => remove('Vorlage'),
+                  },
+                ]}
+              />
+            }
+          >
+            {heading('Vorlage')}
+          </Accordion.Head>
+          <Accordion.Content>Gespeicherte Vorlage</Accordion.Content>
+        </Accordion>
+        <Accordion id="Archiv">
+          <Accordion.Head>{heading('Archiv')}</Accordion.Head>
+          <Accordion.Content>
+            <AccordionGroup
+              reorder={{
+                order,
+                canMove: () => true,
+                handleLabel: (name) => name + ' verschieben',
+                instructions:
+                  'Mit Eingabe aufnehmen, mit Pfeiltasten bewegen und mit Eingabe ablegen. Escape bricht ab.',
+                announcement: (name, index, total) =>
+                  name + ' an Position ' + (index + 1) + ' von ' + total,
+                onReorder: (name, index) => {
+                  const next = order.filter((item) => item !== name);
+                  next.splice(index, 0, name);
+                  setOrder(next);
+                },
+              }}
+            >
+              {order.map((name) => (
+                <Accordion id={name} key={name}>
+                  <Accordion.Head actions={deleteAction(name)}>{heading(name)}</Accordion.Head>
+                  <Accordion.Content>Archivierter Eintrag</Accordion.Content>
+                </Accordion>
+              ))}
+            </AccordionGroup>
+          </Accordion.Content>
+        </Accordion>
+      </AccordionGroup>
+      <p role="status">{message}</p>
+    </div>
+  );
+}
+
+DeleteActionExample.displayName = 'DeleteActionExample';
