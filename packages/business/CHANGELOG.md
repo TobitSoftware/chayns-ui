@@ -1,5 +1,16 @@
 # @chayns-ui/business
 
+## 0.11.1
+
+### Patch Changes
+
+- Updated dependencies [3ba9572]
+- Updated dependencies [46f0052]
+- Updated dependencies [f919c12]
+- Updated dependencies [79cc3b0]
+  - @chayns-ui/core@0.37.0
+  - @chayns-ui/tokens@0.15.1
+
 ## 0.11.0
 
 ### Minor Changes
