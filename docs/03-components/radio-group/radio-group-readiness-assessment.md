@@ -4,7 +4,7 @@
 
 - Component Specification: `radio-group-specification.md`
 - Gate Result: READY
-- Evidence: CORE-010–012, INPUT-008, RADIO-001–003 and Bodywork `radio`.
+- Evidence: CORE-010–012, INPUT-008, RADIO-001–005 and Bodywork `radio`.
 
 ## Gate Checks
 
@@ -36,3 +36,11 @@ Checked #picker radios; k20 ring and k10 dot scale with density; border, scale a
 RadioGroup erhält appearance cards. Radio nimmt quota, price, period und status auf. Nur die Anwendung bestätigt und bucht.
 
 [Bodywork reference](https://tappqa.tobit.com/Bodywork/Sidekick/#/settings/abo) checked on 2026-12-22 for package and usage states. See the component specification for token mapping. Storybook evidence: ThreeCards, FiveCards. No unresolved design review for this scope.
+
+### RADIO-005 · READY · 2026-12-28
+
+Jannik confirmed the host reset for both appearances. The Bodywork radio and
+card reviews above still apply. In Core/RadioGroup:InAccordion check zero fieldset
+padding, margin and border, legend color `--text` and aligned options inside and
+outside the panel with unlayered host styles. No change to native semantics,
+keyboard or motion. No open design review.

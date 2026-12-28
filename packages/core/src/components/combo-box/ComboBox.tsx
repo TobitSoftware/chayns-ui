@@ -139,30 +139,40 @@ const ComboBoxRoot = forwardRef<HTMLButtonElement, ComboBoxProps>(
       () => new Map(optionElements.map((option) => [option.props.value, option])),
       [optionElements],
     );
-    const focusableValues = optionElements
-      .filter((option) => !option.props.disabled)
-      .map((option) => option.props.value);
-    const defaultValues = multiple
-      ? ((defaultValue as ReactElement<ComboBoxOptionProps>[] | undefined)?.map(
-          (option) => option.props.value,
-        ) ?? [])
-      : [];
-    const controlledValues = multiple
-      ? ((value as ReactElement<ComboBoxOptionProps>[] | undefined)?.map(
-          (option) => option.props.value,
-        ) ?? [])
-      : [];
+    const focusableValues = useMemo(
+      () =>
+        optionElements
+          .filter((option) => !option.props.disabled)
+          .map((option) => option.props.value),
+      [optionElements],
+    );
     const [uncontrolledValue, setUncontrolledValue] = useState(
       multiple ? '' : ((defaultValue as string | undefined) ?? ''),
     );
-    const [uncontrolledValues, setUncontrolledValues] = useState(defaultValues);
+    const [uncontrolledValues, setUncontrolledValues] = useState(() =>
+      props.multiple ? (props.defaultValue?.map((option) => option.props.value) ?? []) : [],
+    );
     const [open, setOpen] = useState(false);
     const [popupMounted, setPopupMounted] = useState(false);
     const [popupClosing, setPopupClosing] = useState(false);
     const [activeValue, setActiveValue] = useState<string>();
     const isControlled = value !== undefined;
     const selectedValue = multiple ? '' : isControlled ? (value as string) : uncontrolledValue;
-    const selectedValues = multiple ? (isControlled ? controlledValues : uncontrolledValues) : [];
+    const selectedValues = useMemo(
+      () =>
+        !multiple
+          ? []
+          : Array.isArray(value)
+            ? value.map((option) => option.props.value)
+            : uncontrolledValues,
+      [multiple, value, uncontrolledValues],
+    );
+    const selectedSet = useMemo(
+      () => (multiple ? new Set(selectedValues) : undefined),
+      [multiple, selectedValues],
+    );
+    const isSelected = (optionValue: string) =>
+      selectedSet ? selectedSet.has(optionValue) : selectedValue === optionValue;
     const selectedOptions = selectedValues
       .map((selected) => optionMap.get(selected))
       .filter((option): option is ReactElement<ComboBoxOptionProps> => option !== undefined);
@@ -245,11 +255,14 @@ const ComboBoxRoot = forwardRef<HTMLButtonElement, ComboBoxProps>(
         }
 
         const { bottom, left, width } = trigger.getBoundingClientRect();
-        setPopupStyle({
-          insetBlockStart: `calc(${bottom}px + var(--k4))`,
-          insetInlineStart: left,
-          inlineSize: width,
-        });
+        const insetBlockStart = `calc(${bottom}px + var(--k4))`;
+        setPopupStyle((previous) =>
+          previous?.insetBlockStart === insetBlockStart &&
+          previous.insetInlineStart === left &&
+          previous.inlineSize === width
+            ? previous
+            : { insetBlockStart, insetInlineStart: left, inlineSize: width },
+        );
       }
 
       function closeOnOutsidePress(event: PointerEvent) {
@@ -307,7 +320,7 @@ const ComboBoxRoot = forwardRef<HTMLButtonElement, ComboBoxProps>(
       if (disabled) return;
       if (multiple) {
         setActiveValue(nextValue);
-        const nextValues = selectedValues.includes(nextValue)
+        const nextValues = isSelected(nextValue)
           ? selectedValues.filter((selected) => selected !== nextValue)
           : [...selectedValues, nextValue];
         emitValues(nextValues);
@@ -323,9 +336,7 @@ const ComboBoxRoot = forwardRef<HTMLButtonElement, ComboBoxProps>(
         return;
       }
 
-      const selectedFocusableValue = focusableValues.find((optionValue) =>
-        multiple ? selectedValues.includes(optionValue) : selectedValue === optionValue,
-      );
+      const selectedFocusableValue = focusableValues.find(isSelected);
       setActiveValue(selectedFocusableValue ?? focusableValues[0]);
       setPopupMounted(true);
       setPopupClosing(true);
@@ -404,8 +415,7 @@ const ComboBoxRoot = forwardRef<HTMLButtonElement, ComboBoxProps>(
       <ComboBoxContext.Provider
         value={{
           activeValue,
-          isSelected: (optionValue) =>
-            multiple ? selectedValues.includes(optionValue) : selectedValue === optionValue,
+          isSelected,
           multiple,
           optionId: (optionValue) => `${listboxId}-${encodeURIComponent(optionValue)}`,
           select,

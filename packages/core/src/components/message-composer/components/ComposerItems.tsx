@@ -198,16 +198,12 @@ function DictationWaveform({
       element.width = Math.round(width * dpr);
       element.height = Math.round(height * dpr);
       context.setTransform(dpr, 0, 0, dpr, 0, 0);
+      schedule();
     };
-    const resizeObserver = new ResizeObserver(updateSize);
-    resizeObserver.observe(element);
-    updateSize();
 
     const animate = (now: number) => {
-      if (!width) {
-        frame = window.requestAnimationFrame(animate);
-        return;
-      }
+      frame = 0;
+      if (!width) return;
 
       const bars = Math.max(1, Math.floor(width / step));
       if (!paused && now - lastSample >= 33) {
@@ -227,11 +223,9 @@ function DictationWaveform({
 
       context.clearRect(0, 0, width, height);
       context.fillStyle = getComputedStyle(element).color;
-      const visibleHistory = history.current.slice(-bars);
-      const levels = Array.from({ length: bars - visibleHistory.length }, () => 0.035).concat(
-        visibleHistory,
-      );
-      levels.forEach((level, index) => {
+      const start = history.current.length - bars;
+      for (let index = 0; index < bars; index++) {
+        const level = history.current[start + index] ?? 0.035;
         const fade = Math.min(1, (index + 1) / 3, (bars - index) / 3);
         const barHeight = Math.max(2, level * (height - 4)) * fade;
         const x = index * step;
@@ -239,11 +233,24 @@ function DictationWaveform({
         context.beginPath();
         context.roundRect(x, y, barWidth, barHeight, 1.5);
         context.fill();
-      });
-      frame = window.requestAnimationFrame(animate);
+      }
+      if (!paused) schedule();
     };
-    frame = window.requestAnimationFrame(animate);
+    function schedule() {
+      if (width && !frame) frame = window.requestAnimationFrame(animate);
+    }
+    const resizeObserver = new ResizeObserver(updateSize);
+    resizeObserver.observe(element);
+    updateSize();
+    // A paused waveform only needs repainting after a resize or theme change.
+    const theme = paused ? new MutationObserver(schedule) : undefined;
+    if (theme) {
+      for (let node: HTMLElement | null = element; node; node = node.parentElement) {
+        theme.observe(node, { attributeFilter: ['class', 'style'] });
+      }
+    }
     return () => {
+      theme?.disconnect();
       resizeObserver.disconnect();
       window.cancelAnimationFrame(frame);
     };

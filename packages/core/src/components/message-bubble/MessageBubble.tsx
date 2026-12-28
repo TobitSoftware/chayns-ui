@@ -1,5 +1,5 @@
 /* eslint-disable jsx-a11y/no-noninteractive-tabindex -- The confirmed root Tab stop reveals otherwise hidden message actions. */
-import { forwardRef, useCallback, useEffect, useRef, useState } from 'react';
+import { forwardRef, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import Avatar from '../avatar/Avatar.js';
 import Button from '../button/Button.js';
@@ -180,6 +180,23 @@ function MessageReactions({
 }
 MessageReactions.displayName = 'MessageReactions';
 
+// Reuse the formatter for adjacent messages in the same render task. Do not
+// keep the browser's implicit time zone or a request's locale across tasks.
+let currentFormat: { locale: string; formatter: Intl.DateTimeFormat } | undefined;
+function formatTime(locale: string, timestamp: number) {
+  if (!currentFormat)
+    queueMicrotask(() => {
+      currentFormat = undefined;
+    });
+  if (currentFormat?.locale !== locale) {
+    currentFormat = {
+      locale,
+      formatter: new Intl.DateTimeFormat(locale, { hour: 'numeric', minute: '2-digit' }),
+    };
+  }
+  return currentFormat.formatter.format(timestamp);
+}
+
 const MessageBubble = forwardRef<HTMLDivElement, MessageBubbleProps>(function MessageBubble(
   {
     id,
@@ -215,12 +232,15 @@ const MessageBubble = forwardRef<HTMLDivElement, MessageBubbleProps>(function Me
     setReactionRowHeight((current) => (current === height ? current : height));
   }, []);
 
-  if (!locale.trim() || Intl.DateTimeFormat.supportedLocalesOf([locale]).length !== 1) {
-    throw new Error('MessageBubble: a supported locale is required.');
-  }
-  if (time !== undefined && (!(time instanceof Date) || !Number.isFinite(time.getTime()))) {
-    throw new Error('MessageBubble: time must be a valid Date.');
-  }
+  const timestamp = time === undefined ? undefined : time instanceof Date ? time.getTime() : NaN;
+  const timeLabel = useMemo(() => {
+    if (!locale.trim() || Intl.DateTimeFormat.supportedLocalesOf([locale]).length !== 1) {
+      throw new Error('MessageBubble: a supported locale is required.');
+    }
+    if (timestamp === undefined) return undefined;
+    if (!Number.isFinite(timestamp)) throw new Error('MessageBubble: time must be a valid Date.');
+    return formatTime(locale, timestamp);
+  }, [locale, timestamp]);
   if (hasActions && !nativeProps['aria-label']?.trim() && !nativeProps['aria-labelledby']?.trim()) {
     throw new Error('MessageBubble: hover actions require an aria-label or aria-labelledby.');
   }
@@ -243,9 +263,6 @@ const MessageBubble = forwardRef<HTMLDivElement, MessageBubbleProps>(function Me
     }
     ids.add(action.id);
   }
-  const timeLabel = time
-    ? new Intl.DateTimeFormat(locale, { hour: 'numeric', minute: '2-digit' }).format(time)
-    : undefined;
   return (
     <div
       {...nativeProps}

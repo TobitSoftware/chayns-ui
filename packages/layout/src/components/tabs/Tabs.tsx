@@ -73,9 +73,8 @@ const Tab = forwardRef<HTMLButtonElement, TabsTabProps>(function Tab(
     [register, setElement, value],
   );
   useLayoutEffect(() => notify(), [notify, props.disabled]);
-  const entries = tabs.orderedTabs();
-  const index = entries.findIndex(([entry]) => entry === value);
-  const movable = !!tabs.reorder && !props.disabled && entries.length > 1 && index >= 0;
+  const index = tabs.positions.get(value) ?? -1;
+  const movable = !!tabs.reorder && !props.disabled && tabs.positions.size > 1 && index >= 0;
   const describedBy =
     [props['aria-describedby'], movable ? `${tabs.baseId}-reorder-instructions` : undefined]
       .filter(Boolean)
@@ -132,7 +131,7 @@ const Tab = forwardRef<HTMLButtonElement, TabsTabProps>(function Tab(
           },
         ]
       : []),
-    ...(index < entries.length - 1
+    ...(index < tabs.positions.size - 1
       ? [
           {
             icon: 'fa-arrow-right' as const,
@@ -204,14 +203,16 @@ const Root = forwardRef<HTMLDivElement, TabsProps>(function Root(
     [onValueChange, value],
   );
   const notify = useCallback(() => setRegistryVersion((current) => current + 1), []);
-  const lastOrder = useRef('');
+  // Share the committed order across all tab menus. The DOM can change order
+  // while keeping the same keyed elements and refs.
+  const [positions, setPositions] = useState(() => new Map<string, number>());
   useLayoutEffect(() => {
-    const order = JSON.stringify(reorderState.orderedTabs().map(([tabValue]) => tabValue));
-    if (lastOrder.current !== order) {
-      lastOrder.current = order;
+    const entries = reorderState.orderedTabs();
+    if (positions.size !== entries.length || entries.some(([key], i) => positions.get(key) !== i)) {
+      setPositions(new Map(entries.map(([key], i) => [key, i])));
       notify();
     }
-  });
+  }, [notify, positions, reorderState]);
   const register = useCallback(
     (tabValue: string, node: HTMLButtonElement | null) => {
       if (node) tabMap.set(tabValue, node);
@@ -267,6 +268,7 @@ const Root = forwardRef<HTMLDivElement, TabsProps>(function Root(
       entryValue: selection.entry,
       value: selection.valid ? selectedValue : undefined,
       registryVersion,
+      positions,
       reorderLabels,
       reorder: reorderState.reorder,
       orderedTabs: reorderState.orderedTabs,
@@ -286,6 +288,7 @@ const Root = forwardRef<HTMLDivElement, TabsProps>(function Root(
       reorderState.reorder,
       reorderState.orderedTabs,
       registryVersion,
+      positions,
     ],
   );
   return (

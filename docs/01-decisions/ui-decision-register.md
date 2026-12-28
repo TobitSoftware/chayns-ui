@@ -521,6 +521,7 @@ Diese bestätigten Teilentscheidungen ersetzen keine komponentenspezifische READ
 | RADIO-002 | RADIO | RadioGroup.Radio benötigt immer ein sichtbares `children`-Label. | CONFIRMED | User decision, 2026-09-17 | |
 | RADIO-003 | RADIO | RadioGroup benötigt ein sichtbares `label`; es wird als native `legend` gerendert. | CONFIRMED | User decision, 2026-09-17 | |
 | RADIO-004 | RADIO | RadioGroup erhält appearance cards. Radio nimmt quota, price, period und status auf. Nur die Anwendung bestätigt und bucht. | CONFIRMED | User, 2026-12-22 | Settings |
+| RADIO-005 | RADIO | Bei default und cards bleiben Innenabstand, Außenabstand und Rahmen des Fieldsets auch unter ungelayerten Host-Regeln null. Die Legende nutzt --text, auch in Accordion.Content. | CONFIRMED | Jannik, 2026-12-28 | Der Abstand unter der Legende bleibt --k12. |
 | SEGMENT-001 | SEGMENT | SegmentedControl ist eine Single-Selection-`radiogroup`. `SegmentedControl.Segment` rendert einen nativen Button mit `role="radio"` und verwendet Roving Focus. | CONFIRMED | User decision, 2026-09-17 | Keyboard-, State-, Native-Prop- und Label-Vertrag spezifizieren. |
 | SEGMENT-002 | SEGMENT | SegmentedControl.Segment benötigt immer ein sichtbares `children`-Label. | CONFIRMED | User decision, 2026-09-17 | |
 | SEGMENT-003 | SEGMENT | SegmentedControl benötigt ein sichtbares `label`; eine Auswahl wird über `value` (controlled) oder `defaultValue` (uncontrolled) verpflichtend festgelegt. | CONFIRMED | User decision, 2026-09-17 | |
@@ -568,6 +569,8 @@ Diese bestätigten Teilentscheidungen ersetzen keine komponentenspezifische READ
 | ACC-022 | ACC | Bei Platzmangel in Köpfen mit Aktionen wechselt die geöffnete Suche unter Titel und Aktionen in eine zweite Zeile über die verfügbare Breite. | CONFIRMED | Nutzerentscheidung, 2026-12-21 | Die Breite des einzelnen Accordions entscheidet, auch bei Verschachtelung. |
 | ACC-023 | ACC | Accordion und Accordion.Head ersetzen mit add das Chevron im selben Slot durch ein statisches Plus. Das Panel behält seine Motion. | CONFIRMED | User, 2026-12-22 | Settings |
 | ACC-024 | ACC | Accordion im Listenstil nutzt für Köpfe mit Bild, mit Untertitel oder mit beidem dieselbe reguläre Zeilenhöhe. | CONFIRMED | Nutzerauftrag | Gemeinsame Höhe aus dem k38-Leading-Bereich und dem bestehenden Kopf-Padding. |
+| ACC-025 | ACC | Bei ausgeblendeten Aktionen endet Trailing wie bei Geschwistern ohne Aktionen mit --k16, in Wrapped mit --k12. Das gilt auch bei eigener Aktionszeile. | CONFIRMED | Jannik, 2026-12-28 | Aktionen behalten --k16 und die Bewegung aus ACC-021 bleibt erhalten. |
+| ACC-026 | ACC | Bis einschließlich 320 px bleiben Aktionen und Griff neben dem Titel, wenn nach Abzug der tatsächlichen Aktionsbreite samt Abstand mindestens 180 px für den Aufklappbutton bleiben. Sonst wechseln sie in eine eigene Zeile. | CONFIRMED | Jannik, 2026-12-28 | Ersetzt die pauschale Aktionszeile aus der Erweiterung zu ACC-022 vom 22.12. Die offene Suche behält ihre eigene Zeile. Oberhalb von 320 px unverändert. |
 
 ## Dialogs
 

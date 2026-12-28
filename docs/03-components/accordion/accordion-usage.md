@@ -68,6 +68,12 @@ In einer AccordionGroup besitzt die Gruppe den Öffnungszustand. Verschachtelung
 
 Für Aktionen wie „Mitglied hinzufügen“ steht eine Aktionszeile mit Button in `Accordion.Content`. Eine anschließende Liste steht direkt daneben im selben Panel.
 
+### Zähler am rechten Rand
+
+Setze einen Zähler in `Accordion.Head.Trailing`. Solange die Aktionen ausgeblendet
+sind, steht er bündig mit Zählern ohne Aktionen, auch bei separater Aktionszeile.
+Der Endabstand beträgt außen `--k16` und verschachtelt `--k12` (ACC-025).
+
 ### Aktionen und Verschieben
 
 `Accordion.Head` zeigt `actions` und `dragHandle` neben dem Aufklappbutton bei Hover oder Fokus, auf Touch dauerhaft. Das gilt auch geöffnet, verschachtelt und mit Suche. Bei deaktivierten Accordions entfallen die Aktionen. In schmalen Köpfen mit Aktionen nutzt die geöffnete Suche automatisch eine eigene Zeile.
@@ -101,9 +107,13 @@ Mit `<Accordion add title="Hinzufügen">` oder `<Accordion.Head add>` steht ein 
 
 Für die SideKick-Verwaltung übernimmt [AccordionGroup](../accordion-group/accordion-group-usage.md)
 mit `reorder` die Bedienung. Entferne `dragHandle`, `onDragOver` und `onDrop`.
-Menü oder IconButton bleiben in `Accordion.Head.actions`. Bis 320 px Kopfbreite
-reserviert Core dafür eine zweite Zeile, auch während die Aktionen ausgeblendet
-sind. Gib die Textsprache für die Silbentrennung an.
+Menü oder IconButton bleiben in `Accordion.Head.actions`. Bis einschließlich
+320 px bleiben Aktionen und Griff neben dem Titel, wenn nach Abzug ihrer
+Breite samt Abstand mindestens 180 px für den Aufklappbutton übrig sind
+(ACC-026). Bei Dichte M passen Menü und Griff bei 286 px daneben, bei 207 px
+stehen sie unter dem Titel. Browser ohne CSS `sign()` behalten bis einschließlich
+320 px die separate Aktionszeile. Die offene Suche behält bis 320 px ihre
+eigene Zeile. Gib die Textsprache für die Silbentrennung an.
 
 ```tsx
 import '@chayns-ui/core/styles.css';

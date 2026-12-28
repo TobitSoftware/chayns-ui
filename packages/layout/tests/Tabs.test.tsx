@@ -22,6 +22,27 @@ function Example({ onValueChange = vi.fn() }: { onValueChange?: (value: string) 
   );
 }
 describe('Tabs', () => {
+  it('does not sort the full tab list once per tab', () => {
+    const comparisons = vi.spyOn(Node.prototype, 'compareDocumentPosition');
+    const count = 60;
+    try {
+      render(
+        <Tabs defaultValue="0">
+          <Tabs.List scrollLeftLabel="Left" scrollRightLabel="Right">
+            {Array.from({ length: count }, (_, i) => (
+              <Tabs.Tab key={i} value={String(i)}>
+                Tab {i}
+              </Tabs.Tab>
+            ))}
+          </Tabs.List>
+        </Tabs>,
+      );
+      expect(comparisons.mock.calls.length).toBeLessThan(count * 15);
+    } finally {
+      comparisons.mockRestore();
+    }
+  });
+
   it('owns a decorative leading icon without changing the label or removal action', async () => {
     const onRemove = vi.fn();
     const user = userEvent.setup();

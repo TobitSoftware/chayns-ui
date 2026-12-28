@@ -2,6 +2,8 @@ import { verifyProfileImage } from './verify-storybook-profile-image.mjs';
 import { verifyResponsiveCore } from './verify-storybook-responsive-core.mjs';
 import {
   verifyAccordionActions,
+  verifyAlignedBadges,
+  verifyResponsiveActions,
   verifyNestedReorder,
 } from './verify-storybook-accordion-actions.mjs';
 import assert from 'node:assert/strict';
@@ -67,8 +69,12 @@ export async function verifyNativeControls(page, origin) {
     assert.ok(await page.getByRole('button', { name }).evaluate((node) => node.matches(':focus')));
   }
 
+  await verifyRadioHostStyles(page, story);
+  await verifyMessageRendering(page, story);
   await verifyAccordionHover(page, story);
   await verifyAccordionActions(page, origin);
+  await verifyAlignedBadges(page, origin);
+  await verifyResponsiveActions(page, origin);
   const previousSize = page.viewportSize();
   await verifyNestedReorder(page, origin);
   await verifyResponsiveCore(page, origin);
@@ -248,6 +254,89 @@ export async function verifyNativeControls(page, origin) {
   }
 }
 
+async function verifyMessageRendering(page, story) {
+  await story('core-messagebubble--short-content');
+  // The story resizes each bubble in play, which also triggers a contrast measurement.
+  await page.waitForFunction(
+    () =>
+      globalThis.__STORYBOOK_ADDONS_CHANNEL__.last('storyRendered')?.[0] ===
+      'core-messagebubble--short-content',
+  );
+  const sharedReads = await page.evaluate(async () => {
+    const surfaces = Array.from(
+      globalThis.document.querySelectorAll('.chayns-message-bubble__surface'),
+    );
+    const frame = () => new Promise((resolve) => globalThis.requestAnimationFrame(resolve));
+    // Let the final story resize finish before instrumenting a single color change.
+    await globalThis.document.fonts.ready;
+    await frame();
+    await frame();
+    const proto = globalThis.CanvasRenderingContext2D.prototype;
+    const read = proto.getImageData;
+    let reads = 0;
+    proto.getImageData = function (...args) {
+      reads++;
+      return read.apply(this, args);
+    };
+    try {
+      for (const node of surfaces) {
+        node.style.backgroundColor = 'white';
+        node.style.color = 'black';
+      }
+      // The mutation observer queues its measurement in the next frame.
+      await Promise.resolve();
+      await frame();
+      return reads;
+    } finally {
+      proto.getImageData = read;
+    }
+  });
+  assert.equal(sharedReads, 2);
+  // MBUB-013 rounds up to thousandths. React can commit the resulting state
+  // several frames after the measurement on a busy runner.
+  const waitForOpacities = (expected) =>
+    page.waitForFunction((values) => {
+      const times = globalThis.document.querySelectorAll('.chayns-message-bubble time');
+      return (
+        times.length === values.length &&
+        values.every((value, i) => Number(times[i].style.opacity) === value)
+      );
+    }, expected);
+  await waitForOpacities([0.538, 0.538, 0.538]);
+  await page.locator('#short-own .chayns-message-bubble__surface').evaluate((node) => {
+    node.style.color = 'rgb(100, 100, 100)';
+  });
+  await waitForOpacities([0.885, 0.538, 0.538]);
+
+  await story('core-messagecomposer--dictation-paused');
+  await page.getByRole('button', { name: 'Diktierung fortsetzen' }).waitFor();
+  const redraws = await page
+    .locator('.chayns-message-composer__dictation-waveform')
+    .evaluate(async (canvas) => {
+      const context = canvas.getContext('2d');
+      const clear = context.clearRect;
+      const frame = () => new Promise((resolve) => globalThis.requestAnimationFrame(resolve));
+      await frame();
+      await frame();
+      let count = 0;
+      context.clearRect = function (...args) {
+        count++;
+        clear.apply(this, args);
+      };
+      try {
+        for (let i = 0; i < 5; i++) await frame();
+        const idle = count;
+        canvas.style.color = 'red';
+        await frame();
+        await frame();
+        return { idle, count };
+      } finally {
+        context.clearRect = clear;
+      }
+    });
+  assert.deepEqual(redraws, { idle: 0, count: 1 });
+}
+
 async function verifyAccordionHover(page, story) {
   for (const [id, title, hasSearch] of [
     ['standalone', 'Was ist chayns UI?', false],
@@ -260,6 +349,14 @@ async function verifyAccordionHover(page, story) {
     const header = page.getByRole('button', { name: title });
     await header.waitFor();
     await page.locator('body:not(.sb-preparing-story)').waitFor();
+    // List.play reopens the budget item. Let it finish before testing the closed state.
+    if (id === 'list') {
+      await page.waitForFunction(
+        () =>
+          globalThis.__STORYBOOK_ADDONS_CHANNEL__.last('storyRendered')?.[0] ===
+          'core-accordion--list',
+      );
+    }
     const surface = hasSearch ? page.locator('.chayns-accordion__search-header') : header;
     if ((await header.getAttribute('aria-expanded')) === 'true') await header.click();
     await page.mouse.move(0, 0);
@@ -640,5 +737,46 @@ async function verifyCalendarRange(page, story) {
   } finally {
     await page.setViewportSize(viewport);
     await page.emulateMedia({ reducedMotion: null });
+  }
+}
+
+async function verifyRadioHostStyles(page, story) {
+  await story('core-radiogroup--in-accordion');
+  const groups = page.locator('fieldset.chayns-radio-group');
+  await groups.first().waitFor();
+  const host = await page.addStyleTag({
+    content: `
+      fieldset { padding: 0.35em 0.75em 0.625em }
+      legend { color: inherit; display: table; padding: 0 }
+    `,
+  });
+  try {
+    for (const mode of ['light', 'dark']) {
+      const results = await groups.evaluateAll((fields, mode) => {
+        const root = globalThis.document.documentElement;
+        root.classList.remove('theme-light', 'theme-dark');
+        root.classList.add('theme-' + mode);
+        return fields.map((field) => {
+          const style = globalThis.getComputedStyle(field);
+          const legend = field.querySelector('legend');
+          const options = field.querySelector('.chayns-radio-group__options');
+          return {
+            padding: style.padding,
+            margin: style.margin,
+            border: style.borderWidth,
+            text:
+              globalThis.getComputedStyle(legend).color ===
+              globalThis.getComputedStyle(field.querySelector('label')).color,
+            aligned: [legend, options].every(
+              (node) => node.getBoundingClientRect().left === field.getBoundingClientRect().left,
+            ),
+          };
+        });
+      }, mode);
+      const expected = { padding: '0px', margin: '0px', border: '0px', text: true, aligned: true };
+      assert.deepEqual(results, Array(4).fill(expected), mode);
+    }
+  } finally {
+    await host.evaluate((style) => style.remove());
   }
 }

@@ -25,8 +25,10 @@
     "Core/Accordion:AddLocation",
     "Core/Accordion:AddLocationCompound",
     "Core/Accordion:HeaderActions",
+    "Core/Accordion:AlignedBadges",
     "Core/Accordion:HeaderActionFocus",
     "Core/Accordion:WithSearch",
+    "Core/Accordion:ResponsiveActions",
     "Core/Accordion:SearchHeaderHover",
     "Core/Accordion:DefaultOpen",
     "Core/Accordion:Grouped",
@@ -216,8 +218,8 @@ them visible for an expanded menu and show them continuously on touch. Expanded
 headers stay transparent. Keep the title wrappable and actions clear of search at zoom.
 Use k16 end inset, k10 gap, k28 square muted menu (8px radius, fs-body),
 muted fa-grip-dots-vertical at icon size in k16 with ≥24px hit area and grab cursor.
-Use visible button focus rings. Move trailing information by the actions width plus
-k10 (64px for both at M). Opacity and transform use dur-micro and ease-enter,
+Use visible button focus rings. On the first level, move trailing information by the controls width plus
+k10 (64px for both at M). See ACC-025 for the wrapped inset. Opacity and transform use dur-micro and ease-enter,
 immediate with reduced motion. Verify in Core/Accordion:HeaderActions.
 
 ACC-022 (2026-12-21) extends only heads combining search and actions.
@@ -476,7 +478,7 @@ ACC-023. Optional boolean add on Accordion (shorthand) or Accordion.Head (compou
 
 ## ACC-022 · READY · 2026-12-22
 
-Core/Accordion NestedReorder. ACC-021 remains the default. Group reorder provides the grip instead of dragHandle for stable id children. At up to 320px with actions, reserve a separate wrapping action row, retaining hover, focus and coarse pointer visibility and search placement. Preserve k10/k16 spacing and visible focus. Use lang hyphenation. See AccordionGroup for interaction.
+Core/Accordion NestedReorder. ACC-021 remains the default. Group reorder provides the grip instead of dragHandle for stable id children. ACC-026 supersedes the unconditional action row up to 320px. Retain hover, focus and coarse pointer visibility and search placement. Preserve k10/k16 spacing and visible focus. Use lang hyphenation. See AccordionGroup for interaction.
 
 User-confirmed extension to the existing Bodywork mapping. DesignSystem returned HTTP 404. No pending design review, new motion or change to other native prop/ref contracts.
 
@@ -489,3 +491,36 @@ und Untertitel gilt der Zeilenabstand 1.4 wie im List-Eintrag, damit beide
 Zeilen in denselben Bereich passen. Das vorhandene Kopf-Padding kommt hinzu.
 Längere Titel dürfen bei wenig Platz wie bisher umbrechen und den Kopf bei
 Bedarf vergrößern. Der Untertitel behält seine vorhandene Ellipse.
+
+## ACC-025 · Trailing alignment · 2026-12-28
+
+With actions hidden, align the end of `Accordion.Head.Trailing` to the same edge
+as a sibling without actions. Use the existing content end inset (`--k16` at
+depth one, `--k12` when wrapped). For inline actions, move Trailing clear of
+the controls on reveal using ACC-021 motion, immediately with reduced motion.
+On a separate row actions take no horizontal space from the title. Keep
+the action inset at `--k16` in both layouts. Verify Core/Accordion:AlignedBadges.
+
+## ACC-026 · Action reflow · 2026-12-28
+
+At up to 320 CSS px of Accordion content width, subtract the intrinsic action
+strip width (including grip, gaps and end padding) and the existing `--k10`
+separation. Keep controls inline if at least 180 CSS px remain for the
+disclosure. Otherwise wrap actions onto their own end-aligned row with
+`--k10` bottom padding. Hidden and visible controls occupy the same space.
+At density M a menu needs 54 px including separation, a menu and grip 80 px.
+Both fit at 286 and 320 px and wrap at 207 px. Keep the wide layout above 320 px.
+
+Without CSS `sign()`, keep the separate action row through 320 px. Apply the
+180 px calculation only when `@supports (order: sign(1px))` matches. Keep the
+ACC-025 badge insets in both cases.
+
+The action grid, search row and ACC-021 interaction states must also work
+without CSS nesting or `:has()`. Determine the presence of actions during
+render, including managed grips and disabled items. Hover and focus in the
+panel must not reveal the parent actions.
+
+Keep the open search on its own full row per ACC-022 and retain tab order,
+language-aware hyphenation, SSR and ACC-021 visibility and motion. Resizing
+the head or its controls must settle without alternating layouts. Verify
+Core/Accordion:ResponsiveActions, NestedReorder and HeaderActions.

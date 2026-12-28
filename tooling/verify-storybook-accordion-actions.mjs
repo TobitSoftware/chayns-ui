@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { pressTab } from './press-tab.mjs';
 
 export async function verifyAccordionActions(page, origin) {
@@ -50,6 +51,10 @@ export async function verifyAccordionActions(page, origin) {
   close(handle.x - trigger.x - trigger.width, 10 * unit);
   close(row.x + row.width - handle.x - handle.width, 16 * unit);
   close(initial.x - (await trailing.boundingBox()).x, 64 * unit);
+  await menu.hover();
+  await settled();
+  assert.equal(await opacity(), '1');
+  close(initial.x - (await trailing.boundingBox()).x, 64 * unit);
   await header.click();
   await page.mouse.move(0, 0);
   await header.focus();
@@ -71,6 +76,8 @@ export async function verifyAccordionActions(page, origin) {
   await settled();
   const search = page.getByRole('searchbox');
   await search.fill('Beta');
+  await settled();
+  assert.equal(await opacity(), '0', 'Focus inside a nested panel must not reveal parent actions');
   await button('Suche löschen').click();
   assert.equal(await search.inputValue(), '');
   assert.equal(await button('Archiv').getAttribute('aria-expanded'), 'true');
@@ -154,6 +161,212 @@ export async function verifyNestedReorder(page, origin) {
       assert.equal(await page.locator('[data-insert]').count(), 0);
       assert.ok(await grip.evaluate((node) => node.matches(':focus')));
     }
+  } finally {
+    await page.emulateMedia({ reducedMotion: null });
+  }
+}
+
+export async function verifyAlignedBadges(page, origin) {
+  // The package ships the original selectors, even when Storybook transpiles them.
+  const css = await readFile(
+    new URL('../packages/core/dist/accordion.css', import.meta.url),
+    'utf8',
+  );
+  const unsupported = await page.evaluate((source) => {
+    const sheet = new globalThis.CSSStyleSheet();
+    sheet.replaceSync(source);
+    function inspect(rules) {
+      return Array.from(rules).flatMap((rule) => {
+        if (rule.selectorText && (rule.selectorText.includes(':has(') || rule.cssRules?.length))
+          return [rule.selectorText];
+        return rule.cssRules ? inspect(rule.cssRules) : [];
+      });
+    }
+    return inspect(sheet.cssRules);
+  }, css);
+  assert.deepEqual(unsupported, [], 'Accordion CSS must work without nesting and :has()');
+  await checkBadgeLayout(page, origin, true);
+
+  // Rename the function in both the @supports condition and the declaration.
+  // Replacing CSS.supports in JavaScript would not affect the stylesheet.
+  const styles = origin + '/**/*.css';
+  const withoutSign = async (route) => {
+    const response = await route.fetch();
+    const body = (await response.text()).replaceAll(/\bsign\(/g, 'unsupported-sign(');
+    await route.fulfill({ response, body });
+  };
+  await page.route(styles, withoutSign);
+  try {
+    await checkBadgeLayout(page, origin, false);
+    await verifyResponsiveActions(page, origin, false);
+  } finally {
+    await page.unroute(styles, withoutSign);
+  }
+}
+
+async function checkBadgeLayout(page, origin, hasSign) {
+  await page.mouse.move(0, 0);
+  await page.goto(origin + '/iframe.html?id=core-accordion--aligned-badges&viewMode=story');
+  const groups = page.locator('.chayns-accordion-group');
+  await groups.last().waitFor();
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  try {
+    for (const depth of [0, 1]) {
+      const group = groups.nth(depth);
+      const action = group.locator(':scope > .chayns-accordion > .chayns-accordion__actions');
+      const header = group
+        .locator(':scope > .chayns-accordion > .chayns-accordion__header')
+        .first();
+      for (const width of [207, 286, 320, 321, 360]) {
+        await group.evaluate((node, width) => {
+          node.style.width = width + 2 + 'px';
+        }, width);
+        const { insets, stacked, overflow } = await group.evaluate((node) => {
+          const row = node.querySelector(':scope > .chayns-accordion');
+          const button = row.querySelector('.chayns-accordion__header');
+          const strip = row.querySelector('.chayns-accordion__actions');
+          return {
+            insets: Array.from(
+              node.querySelectorAll(
+                ':scope > .chayns-accordion > .chayns-accordion__header .chayns-badge',
+              ),
+              (badge) =>
+                node.getBoundingClientRect().right - 1 - badge.getBoundingClientRect().right,
+            ),
+            stacked:
+              strip.getBoundingClientRect().top >= button.getBoundingClientRect().bottom - 0.1,
+            overflow: [node, row, strip].some((el) => el.scrollWidth > el.clientWidth + 1),
+          };
+        });
+        const context = `sign=${hasSign}, depth ${depth}, width ${width}`;
+        assert.equal(stacked, width === 207 || (!hasSign && width <= 320), context);
+        assert.equal(overflow, false, context);
+        assert.equal(insets.length, 2);
+        for (const inset of insets)
+          assert.ok(Math.abs(inset - (depth ? 12 : 16)) < 0.1, `${context}, inset ${inset}`);
+        await header.hover();
+        const badge = await header.locator('.chayns-badge').boundingBox();
+        const menu = await action.locator('button').boundingBox();
+        assert.ok(badge.x + badge.width <= menu.x || badge.y + badge.height <= menu.y);
+        await page.mouse.move(0, 0);
+      }
+      await group.evaluate((node) => node.style.removeProperty('width'));
+    }
+  } finally {
+    await page.emulateMedia({ reducedMotion: null });
+  }
+}
+
+export async function verifyResponsiveActions(page, origin, hasSign = true) {
+  await page.goto(origin + '/iframe.html?id=core-accordion--responsive-actions&viewMode=story');
+  const group = page.locator('.chayns-accordion-group');
+  await group.waitFor();
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  try {
+    for (const density of ['m', 's', 'l']) {
+      for (const mode of ['light', 'dark']) {
+        await group.evaluate(
+          (node, theme) => {
+            node.ownerDocument.documentElement.className = theme;
+          },
+          'theme-' + mode + ' theme-density-' + density,
+        );
+        const widths = [207, 286, 320, 321];
+        if (density === 'm') widths.push(233, 234, 259, 260, 259, 234);
+        if (density === 'l') widths.push(269, 270);
+        for (const width of widths) {
+          const rows = await group.evaluate(async (node, width) => {
+            node.style.width = width + 2 + 'px';
+            const frame = () => new Promise((resolve) => globalThis.requestAnimationFrame(resolve));
+            await frame();
+            await frame();
+            return Array.from(node.querySelectorAll(':scope > .chayns-accordion'), (row) => {
+              const header = row.querySelector('.chayns-accordion__header');
+              const strip = row.querySelector('.chayns-accordion__actions');
+              const title = row.querySelector('.chayns-accordion__title');
+              const search = row.querySelector('.chayns-accordion__search');
+              const button = header.getBoundingClientRect();
+              const actions = strip.getBoundingClientRect();
+              const field = search?.getBoundingClientRect();
+              return {
+                id: row.id,
+                grip: !!strip.querySelector('.chayns-accordion__grip'),
+                stacked: actions.top >= button.bottom - 0.1,
+                overflow: [row, header, title, strip].some(
+                  (el) => el.scrollWidth > el.clientWidth + 1,
+                ),
+                searchBelow: field && field.top >= button.bottom - 0.1,
+                overlap:
+                  field &&
+                  field.left < actions.right &&
+                  field.right > actions.left &&
+                  field.top < actions.bottom &&
+                  field.bottom > actions.top,
+              };
+            });
+          }, width);
+          assert.equal(rows.length, 3);
+          for (const row of rows) {
+            const context = [row.id, width, density, mode, 'sign=' + hasSign].join(' ');
+            const scale = { s: 0.9, m: 1, l: 1.125 }[density];
+            const stacked = hasSign ? width < 180 + (row.grip ? 80 : 54) * scale : width <= 320;
+            assert.equal(row.stacked, stacked, context);
+            assert.equal(row.overflow, false, context);
+            if (row.id === 'Archiv') {
+              assert.equal(row.searchBelow, width <= 320, context);
+              assert.equal(row.overlap, false, context);
+            }
+          }
+        }
+      }
+    }
+
+    // Resize just the menu. A stretched strip would feed the entire row width
+    // back into the measurement and trap the actions on the second row.
+    const samples = await group.evaluate(async (node) => {
+      node.ownerDocument.documentElement.className = 'theme-light theme-density-m';
+      node.style.width = '288px';
+      const header = node.querySelector('#Team-header');
+      const menu = node.querySelector('#Team .chayns-accordion__actions button');
+      const samples = [];
+      for (const width of [80, 81, 80]) {
+        menu.style.inlineSize = width + 'px';
+        await new Promise((resolve) => globalThis.requestAnimationFrame(resolve));
+        for (let frame = 0; frame < 3; frame++) {
+          await new Promise((resolve) => globalThis.requestAnimationFrame(resolve));
+          samples.push(menu.getBoundingClientRect().top >= header.getBoundingClientRect().bottom);
+        }
+      }
+      return samples;
+    });
+    assert.deepEqual(
+      samples,
+      hasSign ? [false, false, false, true, true, true, false, false, false] : Array(9).fill(true),
+    );
+
+    const search = page.getByRole('searchbox');
+    await page.locator('#Archiv-header').focus();
+    await pressTab(page);
+    assert.ok(await search.evaluate((node) => node.matches(':focus')));
+    await pressTab(page);
+    const menu = page.getByRole('button', { name: 'Aktionen für Archiv' });
+    assert.ok(await menu.evaluate((node) => node.matches(':focus')));
+    await menu.press('Enter');
+    await page.getByRole('menuitem').waitFor();
+    assert.equal(
+      await page
+        .locator('#Archiv > .chayns-accordion__actions')
+        .evaluate((node) => globalThis.getComputedStyle(node).opacity),
+      '1',
+    );
+    await page.keyboard.press('Escape');
+    await page.waitForFunction((node) => node.matches(':focus'), await menu.elementHandle());
+    await pressTab(page);
+    assert.ok(
+      await page
+        .locator('#Archiv .chayns-accordion__grip')
+        .evaluate((node) => node.matches(':focus')),
+    );
   } finally {
     await page.emulateMedia({ reducedMotion: null });
   }

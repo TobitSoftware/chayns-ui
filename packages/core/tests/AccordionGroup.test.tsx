@@ -150,6 +150,8 @@ it('keeps locked sources and drafts inert even with a legacy handle, and rejects
     </>,
   );
   expect(screen.queryAllByRole('button', { name: 'Legacy' })).toHaveLength(0);
+  expect(document.getElementById('locked')).not.toHaveClass('chayns-accordion--has-actions');
+  expect(document.getElementById('first')).toHaveClass('chayns-accordion--has-actions');
   const grip = screen.getByRole('button', { name: 'Move first' });
   grip.focus();
   await user.keyboard('{Enter}');

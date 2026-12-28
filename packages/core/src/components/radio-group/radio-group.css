@@ -220,3 +220,14 @@
     }
   }
 }
+
+/* Keep unlayered host fieldset and legend defaults out of both appearances. */
+.chayns-radio-group {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.chayns-radio-group__legend {
+  color: var(--text);
+}

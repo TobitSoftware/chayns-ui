@@ -12,6 +12,7 @@ export function useAccordionReorder(config?: AccordionReorder) {
   const [active, setActive] = useState<string | null>(null);
   const [message, setMessage] = useState('');
   const suppressClick = useRef(false);
+  const ids = config && new Set(config.order);
 
   function start(id: string, handle: HTMLButtonElement) {
     const group = handle.closest('.chayns-accordion-group');
@@ -122,7 +123,7 @@ export function useAccordionReorder(config?: AccordionReorder) {
   function grip(id: string): AccordionHeadDragHandleProps | undefined {
     if (
       !config ||
-      !config.order.includes(id) ||
+      !ids?.has(id) ||
       !config.order.some((other, i) => other !== id && config.canMove(id, i))
     )
       return;

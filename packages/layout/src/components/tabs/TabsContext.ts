@@ -13,6 +13,7 @@ export interface TabsContextValue {
   notify: () => void;
   value: string | undefined;
   registryVersion: number;
+  positions: ReadonlyMap<string, number>;
   reorderLabels: TabsReorderLabels | undefined;
   reorder:
     ((value: string, index: number, source: 'keyboard' | 'menu' | 'drag') => void) | undefined;
