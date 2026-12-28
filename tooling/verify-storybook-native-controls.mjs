@@ -256,13 +256,21 @@ export async function verifyNativeControls(page, origin) {
 
 async function verifyMessageRendering(page, story) {
   await story('core-messagebubble--short-content');
-  await page.locator('#short-system time').waitFor();
-  const result = await page.evaluate(async () => {
+  // The story resizes each bubble in play, which also triggers a contrast measurement.
+  await page.waitForFunction(
+    () =>
+      globalThis.__STORYBOOK_ADDONS_CHANNEL__.last('storyRendered')?.[0] ===
+      'core-messagebubble--short-content',
+  );
+  const sharedReads = await page.evaluate(async () => {
     const surfaces = Array.from(
       globalThis.document.querySelectorAll('.chayns-message-bubble__surface'),
     );
     const frame = () => new Promise((resolve) => globalThis.requestAnimationFrame(resolve));
-    const opacity = () => surfaces.map((node) => Number(node.querySelector('time').style.opacity));
+    // Let the final story resize finish before instrumenting a single color change.
+    await globalThis.document.fonts.ready;
+    await frame();
+    await frame();
     const proto = globalThis.CanvasRenderingContext2D.prototype;
     const read = proto.getImageData;
     let reads = 0;
@@ -275,25 +283,30 @@ async function verifyMessageRendering(page, story) {
         node.style.backgroundColor = 'white';
         node.style.color = 'black';
       }
+      // The mutation observer queues its measurement in the next frame.
+      await Promise.resolve();
       await frame();
-      await frame();
-      await frame();
-      const first = opacity();
-      const sharedReads = reads;
-      surfaces[0].style.color = 'rgb(100, 100, 100)';
-      await frame();
-      await frame();
-      await frame();
-      return { sharedReads, first, next: opacity() };
+      return reads;
     } finally {
       proto.getImageData = read;
     }
   });
-  assert.equal(result.sharedReads, 2);
-  assert.equal(result.first.length, 3);
-  assert.equal(new Set(result.first).size, 1);
-  assert.ok(result.next[0] > result.first[0]);
-  assert.deepEqual(result.next.slice(1), result.first.slice(1));
+  assert.equal(sharedReads, 2);
+  // MBUB-013 rounds up to thousandths. React can commit the resulting state
+  // several frames after the measurement on a busy runner.
+  const waitForOpacities = (expected) =>
+    page.waitForFunction((values) => {
+      const times = globalThis.document.querySelectorAll('.chayns-message-bubble time');
+      return (
+        times.length === values.length &&
+        values.every((value, i) => Number(times[i].style.opacity) === value)
+      );
+    }, expected);
+  await waitForOpacities([0.538, 0.538, 0.538]);
+  await page.locator('#short-own .chayns-message-bubble__surface').evaluate((node) => {
+    node.style.color = 'rgb(100, 100, 100)';
+  });
+  await waitForOpacities([0.885, 0.538, 0.538]);
 
   await story('core-messagecomposer--dictation-paused');
   await page.getByRole('button', { name: 'Diktierung fortsetzen' }).waitFor();
