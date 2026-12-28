@@ -92,20 +92,14 @@ export async function verifyAccordionMotion(context, origin, browserName) {
           if (scenario === 'switch') scroller.scrollTop = scroller.scrollHeight;
           const frames = [sample(await frame())];
 
-          if (scenario === 'switch') nextHeader.click();
-          else if (scenario === 'late') element('load').click();
-          else header.click();
-
           // Trigger overlapping transitions at a measured fraction of the open row.
           const overlaps = ['opening', 'nested', 'reverse'].includes(scenario);
           let triggered = !overlaps;
           let action = 1;
           const deadline = performance.now() + 10_000;
           const sought = new Set();
-          let stable = 0;
-          while (stable < 3) {
-            const current = sample(await frame());
-            const previous = frames.at(-1);
+          function sampleTransition(time) {
+            const current = sample(time);
             frames.push(current);
             // A slow machine can skip every intermediate frame. Seek each transition to about a
             // third of its height and read it synchronously, so it is always part of the samples.
@@ -127,12 +121,33 @@ export async function verifyAccordionMotion(context, origin, browserName) {
               triggered = true;
               action = frames.length;
             }
+            return current;
+          }
+
+          // A delayed first frame can already be past the reversal point or even the end.
+          // Sample both animations in the microtask that observes their installation.
+          const reversal = new globalThis.MutationObserver(() => {
+            if (active(first)) sampleTransition(performance.now());
+          });
+          if (scenario === 'reverse' && !reduced)
+            reversal.observe(first, { attributes: true, attributeFilter: ['data-motion'] });
+
+          if (scenario === 'switch') nextHeader.click();
+          else if (scenario === 'late') element('load').click();
+          else header.click();
+
+          let stable = 0;
+          while (stable < 3) {
+            const time = await frame();
+            const previous = frames.at(-1);
+            const current = sampleTransition(time);
             const unchanged = ['first', 'second', 'header', 'scroll'].every(
               (key) => current[key] === previous[key],
             );
             stable = triggered && unchanged && !current.moving ? stable + 1 : 0;
             if (current.time > deadline) throw new Error(`${scenario}: frame sampling timed out`);
           }
+          reversal.disconnect();
 
           return {
             frames,
@@ -231,6 +246,12 @@ export async function verifyAccordionMotion(context, origin, browserName) {
         if (scenario === 'reverse') {
           assert.equal(timeline.length, 2, label);
           assert.ok(timeline[1][0] < timeline[0][0] * 0.8, label);
+          const before = frames[action - 1];
+          const distance = before.intrinsic * (timeline[1][0] / timeline[0][0]);
+          assert.ok(
+            Math.abs(distance - before.first) <= 1,
+            `${label}: reversal duration implies ${distance}px for a visible ${before.first}px`,
+          );
           assert.ok(
             timeline.every(([panel, icon]) => panel === icon),
             label,
