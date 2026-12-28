@@ -1,5 +1,11 @@
 # AppLayout — Component Implementation Readiness Gate
 
+## Footer avatar size — 2026-12-28
+
+**READY** within LAYOUT-076. The user asked for a slightly smaller footer avatar beside
+the icons. It uses the existing `--k28` and `--fs-micro` tokens; the `--ctrl-h` item box,
+motion and accessibility are unchanged. Storybook evidence: `Layout/AppLayout:FooterAvatar`.
+
 ## Footer avatar — 2026-12-24
 
 **READY** for the user-requested Avatar beside the footer items, moving like them.

@@ -481,6 +481,12 @@
     flex: none;
   }
 
+  .chayns-app-layout__avatar > .chayns-avatar {
+    inline-size: var(--k28);
+    block-size: var(--k28);
+    font-size: var(--fs-micro);
+  }
+
   @media (hover: hover) {
     .chayns-app-layout__action:hover:not(:disabled) > .chayns-app-layout__avatar > .chayns-avatar {
       box-shadow: 0 0 0 2px var(--accent-200);
