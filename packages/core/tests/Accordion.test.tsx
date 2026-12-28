@@ -37,6 +37,8 @@ describe('Accordion', () => {
       </Accordion>
     );
     expect(renderToString(item(false))).toContain('fa-grip-dots-vertical');
+    expect(renderToString(item(false))).toContain('chayns-accordion--has-actions');
+    expect(renderToString(item(true))).not.toContain('chayns-accordion--has-actions');
     const { rerender } = render(item(false));
     const header = screen.getByRole('button', { name: 'Section' });
     const grip = screen.getByRole('button', { name: 'Move' });
@@ -52,6 +54,8 @@ describe('Accordion', () => {
     expect(action).toHaveBeenCalledOnce();
     expect(toggle).not.toHaveBeenCalled();
     rerender(item(true));
+    expect(header.parentElement).not.toHaveClass('chayns-accordion--has-actions');
+    expect(header.parentElement).not.toHaveAttribute('data-actions-active');
     expect(ref.current).toBeNull();
     expect(screen.getAllByRole('button')).toEqual([header]);
   });

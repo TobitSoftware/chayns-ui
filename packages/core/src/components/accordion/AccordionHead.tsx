@@ -6,11 +6,13 @@ import type { AccordionHeadProps } from './Accordion.types.js';
 import { useAccordionItemContext } from './AccordionContext.js';
 
 const AccordionHead = forwardRef<HTMLButtonElement, AccordionHeadProps>(function AccordionHead(
-  { actions, add, children, className, dragHandle: customHandle, onClick, search, ...buttonProps },
+  { actions, add, children, className, dragHandle: _dragHandle, onClick, search, ...buttonProps },
   ref,
 ) {
-  const { disabled, grip, headerId, isOpen, onToggle, panelId } = useAccordionItemContext('Head');
-  const dragHandle = grip === null ? undefined : (grip ?? customHandle);
+  // The root resolves custom and group handles before choosing the layout.
+  void _dragHandle;
+  const { disabled, grip, hasActions, headerId, isOpen, onToggle, panelId } =
+    useAccordionItemContext('Head');
 
   function handleClick(event: MouseEvent<HTMLButtonElement>) {
     onClick?.(event);
@@ -78,9 +80,7 @@ const AccordionHead = forwardRef<HTMLButtonElement, AccordionHeadProps>(function
   return (
     <>
       {header}
-      {!disabled && (actions || dragHandle) ? (
-        <HeadActions actions={actions} dragHandle={dragHandle} />
-      ) : null}
+      {hasActions ? <HeadActions actions={actions} dragHandle={grip} /> : null}
     </>
   );
 });
@@ -93,6 +93,30 @@ function HeadActions({
   dragHandle: AccordionHeadProps['dragHandle'];
 }) {
   const strip = useRef<HTMLDivElement>(null);
+
+  // Mirror only this strip's state. The panel may contain another accordion,
+  // and a menu can move focus to a portal while its trigger stays expanded.
+  useLayoutEffect(() => {
+    const node = strip.current;
+    const root = node?.parentElement;
+    if (!node || !root) return;
+    const sync = () => {
+      root.toggleAttribute(
+        'data-actions-active',
+        node.matches(':hover, :focus-within') || !!node.querySelector('[aria-expanded="true"]'),
+      );
+    };
+    const events = ['mouseenter', 'mouseleave', 'focusin', 'focusout'];
+    for (const event of events) node.addEventListener(event, sync);
+    const observer = new MutationObserver(sync);
+    observer.observe(node, { subtree: true, childList: true, attributeFilter: ['aria-expanded'] });
+    sync();
+    return () => {
+      observer.disconnect();
+      for (const event of events) node.removeEventListener(event, sync);
+      root.removeAttribute('data-actions-active');
+    };
+  }, []);
 
   // Custom controls can change width independently of the disclosure.
   useLayoutEffect(() => {

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { pressTab } from './press-tab.mjs';
 
 export async function verifyAccordionActions(page, origin) {
@@ -50,6 +51,10 @@ export async function verifyAccordionActions(page, origin) {
   close(handle.x - trigger.x - trigger.width, 10 * unit);
   close(row.x + row.width - handle.x - handle.width, 16 * unit);
   close(initial.x - (await trailing.boundingBox()).x, 64 * unit);
+  await menu.hover();
+  await settled();
+  assert.equal(await opacity(), '1');
+  close(initial.x - (await trailing.boundingBox()).x, 64 * unit);
   await header.click();
   await page.mouse.move(0, 0);
   await header.focus();
@@ -71,6 +76,8 @@ export async function verifyAccordionActions(page, origin) {
   await settled();
   const search = page.getByRole('searchbox');
   await search.fill('Beta');
+  await settled();
+  assert.equal(await opacity(), '0', 'Focus inside a nested panel must not reveal parent actions');
   await button('Suche löschen').click();
   assert.equal(await search.inputValue(), '');
   assert.equal(await button('Archiv').getAttribute('aria-expanded'), 'true');
@@ -160,6 +167,24 @@ export async function verifyNestedReorder(page, origin) {
 }
 
 export async function verifyAlignedBadges(page, origin) {
+  // The package ships the original selectors, even when Storybook transpiles them.
+  const css = await readFile(
+    new URL('../packages/core/dist/accordion.css', import.meta.url),
+    'utf8',
+  );
+  const unsupported = await page.evaluate((source) => {
+    const sheet = new globalThis.CSSStyleSheet();
+    sheet.replaceSync(source);
+    function inspect(rules) {
+      return Array.from(rules).flatMap((rule) => {
+        if (rule.selectorText && (rule.selectorText.includes(':has(') || rule.cssRules?.length))
+          return [rule.selectorText];
+        return rule.cssRules ? inspect(rule.cssRules) : [];
+      });
+    }
+    return inspect(sheet.cssRules);
+  }, css);
+  assert.deepEqual(unsupported, [], 'Accordion CSS must work without nesting and :has()');
   await checkBadgeLayout(page, origin, true);
 
   // Rename the function in both the @supports condition and the declaration.
@@ -173,6 +198,7 @@ export async function verifyAlignedBadges(page, origin) {
   await page.route(styles, withoutSign);
   try {
     await checkBadgeLayout(page, origin, false);
+    await verifyResponsiveActions(page, origin, false);
   } finally {
     await page.unroute(styles, withoutSign);
   }
@@ -231,7 +257,7 @@ async function checkBadgeLayout(page, origin, hasSign) {
   }
 }
 
-export async function verifyResponsiveActions(page, origin) {
+export async function verifyResponsiveActions(page, origin, hasSign = true) {
   await page.goto(origin + '/iframe.html?id=core-accordion--responsive-actions&viewMode=story');
   const group = page.locator('.chayns-accordion-group');
   await group.waitFor();
@@ -281,9 +307,9 @@ export async function verifyResponsiveActions(page, origin) {
           }, width);
           assert.equal(rows.length, 3);
           for (const row of rows) {
-            const context = [row.id, width, density, mode].join(' ');
+            const context = [row.id, width, density, mode, 'sign=' + hasSign].join(' ');
             const scale = { s: 0.9, m: 1, l: 1.125 }[density];
-            const stacked = width < 180 + (row.grip ? 80 : 54) * scale;
+            const stacked = hasSign ? width < 180 + (row.grip ? 80 : 54) * scale : width <= 320;
             assert.equal(row.stacked, stacked, context);
             assert.equal(row.overflow, false, context);
             if (row.id === 'Archiv') {
@@ -313,7 +339,10 @@ export async function verifyResponsiveActions(page, origin) {
       }
       return samples;
     });
-    assert.deepEqual(samples, [false, false, false, true, true, true, false, false, false]);
+    assert.deepEqual(
+      samples,
+      hasSign ? [false, false, false, true, true, true, false, false, false] : Array(9).fill(true),
+    );
 
     const search = page.getByRole('searchbox');
     await page.locator('#Archiv-header').focus();

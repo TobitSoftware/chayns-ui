@@ -515,6 +515,11 @@ Without CSS `sign()`, keep the separate action row through 320 px. Apply the
 180 px calculation only when `@supports (order: sign(1px))` matches. Keep the
 ACC-025 badge insets in both cases.
 
+The action grid, search row and ACC-021 interaction states must also work
+without CSS nesting or `:has()`. Determine the presence of actions during
+render, including managed grips and disabled items. Hover and focus in the
+panel must not reveal the parent actions.
+
 Keep the open search on its own full row per ACC-022 and retain tab order,
 language-aware hyphenation, SSR and ACC-021 visibility and motion. Resizing
 the head or its controls must settle without alternating layouts. Verify

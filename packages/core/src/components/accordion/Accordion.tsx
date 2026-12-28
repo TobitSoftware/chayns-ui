@@ -130,7 +130,6 @@ const AccordionRoot = forwardRef<HTMLDivElement, AccordionProps>(function Accord
   const panelId = `${baseId}-panel`;
   const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen);
   const isGrouped = group !== null;
-  const reorderHandle = id && !disabled ? group?.grip?.(id) : undefined;
   const isOpen = isGrouped ? group.isOpen(baseId) : (open ?? uncontrolledOpen);
   const wrapped = depth > 0;
   const isList = appearance === 'list';
@@ -148,13 +147,16 @@ const AccordionRoot = forwardRef<HTMLDivElement, AccordionProps>(function Accord
 
   const directChildren = Children.toArray(children);
   const compoundHead = directChildren.find(
-    (child) => isValidElement(child) && child.type === AccordionHead,
+    (child): child is ReactElement<AccordionHeadProps> =>
+      isValidElement(child) && child.type === AccordionHead,
   );
-  const hasCompoundLeading =
-    isValidElement(compoundHead) &&
-    Children.toArray((compoundHead as ReactElement<AccordionHeadProps>).props.children).some(
-      (child) => isValidElement(child) && child.type === HeadLeading,
-    );
+  const head = compoundHead?.props;
+  // A locked item in a managed group must not fall back to a legacy handle.
+  const grip = group?.grip ? (id && !disabled ? group.grip(id) : undefined) : head?.dragHandle;
+  const hasActions = !disabled && (Boolean(head?.actions) || Boolean(grip));
+  const hasCompoundLeading = Children.toArray(head?.children).some(
+    (child) => isValidElement(child) && child.type === HeadLeading,
+  );
   const rootClassName = [
     'chayns-accordion',
     isGrouped ? 'chayns-accordion--grouped' : null,
@@ -162,6 +164,7 @@ const AccordionRoot = forwardRef<HTMLDivElement, AccordionProps>(function Accord
     !isGrouped && !wrapped ? 'chayns-accordion--standalone' : null,
     isOpen ? 'chayns-accordion--open' : null,
     disabled ? 'chayns-accordion--disabled' : null,
+    hasActions ? 'chayns-accordion--has-actions' : null,
     leading || hasCompoundLeading ? 'chayns-accordion--has-leading' : null,
     isList ? 'chayns-accordion--list' : null,
     className,
@@ -184,8 +187,8 @@ const AccordionRoot = forwardRef<HTMLDivElement, AccordionProps>(function Accord
       <AccordionItemContext.Provider
         value={{
           disabled,
-          // A locked item in a managed group must not fall back to a legacy handle.
-          grip: group?.grip ? (reorderHandle ?? null) : undefined,
+          grip,
+          hasActions,
           hasContentPadding: hasCompoundContent,
           headerId,
           isOpen,

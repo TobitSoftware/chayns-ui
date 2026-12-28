@@ -27,7 +27,8 @@ export interface AccordionGroupContextValue {
 export const AccordionGroupContext = createContext<AccordionGroupContextValue | null>(null);
 
 export interface AccordionItemContextValue {
-  grip: AccordionHeadDragHandleProps | null | undefined;
+  grip: AccordionHeadDragHandleProps | undefined;
+  hasActions: boolean;
   disabled: boolean;
   hasContentPadding: boolean;
   nestedContent: ReactNode;
