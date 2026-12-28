@@ -70,6 +70,7 @@ export async function verifyNativeControls(page, origin) {
   }
 
   await verifyRadioHostStyles(page, story);
+  await verifyMessageRendering(page, story);
   await verifyAccordionHover(page, story);
   await verifyAccordionActions(page, origin);
   await verifyAlignedBadges(page, origin);
@@ -251,6 +252,76 @@ export async function verifyNativeControls(page, origin) {
     assert.notEqual(boxShadow, 'none');
     assert.equal(transform, 'none');
   }
+}
+
+async function verifyMessageRendering(page, story) {
+  await story('core-messagebubble--short-content');
+  await page.locator('#short-system time').waitFor();
+  const result = await page.evaluate(async () => {
+    const surfaces = Array.from(
+      globalThis.document.querySelectorAll('.chayns-message-bubble__surface'),
+    );
+    const frame = () => new Promise((resolve) => globalThis.requestAnimationFrame(resolve));
+    const opacity = () => surfaces.map((node) => Number(node.querySelector('time').style.opacity));
+    const proto = globalThis.CanvasRenderingContext2D.prototype;
+    const read = proto.getImageData;
+    let reads = 0;
+    proto.getImageData = function (...args) {
+      reads++;
+      return read.apply(this, args);
+    };
+    try {
+      for (const node of surfaces) {
+        node.style.backgroundColor = 'white';
+        node.style.color = 'black';
+      }
+      await frame();
+      await frame();
+      await frame();
+      const first = opacity();
+      const sharedReads = reads;
+      surfaces[0].style.color = 'rgb(100, 100, 100)';
+      await frame();
+      await frame();
+      await frame();
+      return { sharedReads, first, next: opacity() };
+    } finally {
+      proto.getImageData = read;
+    }
+  });
+  assert.equal(result.sharedReads, 2);
+  assert.equal(result.first.length, 3);
+  assert.equal(new Set(result.first).size, 1);
+  assert.ok(result.next[0] > result.first[0]);
+  assert.deepEqual(result.next.slice(1), result.first.slice(1));
+
+  await story('core-messagecomposer--dictation-paused');
+  await page.getByRole('button', { name: 'Diktierung fortsetzen' }).waitFor();
+  const redraws = await page
+    .locator('.chayns-message-composer__dictation-waveform')
+    .evaluate(async (canvas) => {
+      const context = canvas.getContext('2d');
+      const clear = context.clearRect;
+      const frame = () => new Promise((resolve) => globalThis.requestAnimationFrame(resolve));
+      await frame();
+      await frame();
+      let count = 0;
+      context.clearRect = function (...args) {
+        count++;
+        clear.apply(this, args);
+      };
+      try {
+        for (let i = 0; i < 5; i++) await frame();
+        const idle = count;
+        canvas.style.color = 'red';
+        await frame();
+        await frame();
+        return { idle, count };
+      } finally {
+        context.clearRect = clear;
+      }
+    });
+  assert.deepEqual(redraws, { idle: 0, count: 1 });
 }
 
 async function verifyAccordionHover(page, story) {
