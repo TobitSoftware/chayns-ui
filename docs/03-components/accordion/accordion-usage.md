@@ -76,6 +76,12 @@ Der Endabstand beträgt außen `--k16` und verschachtelt `--k12` (ACC-025).
 
 ### Aktionen und Verschieben
 
+Ein einzelner `IconButton` direkt in `Accordion.Head.actions` übernimmt die
+Maße des Kontextmenü-Auslösers (ACC-027). Bei Dichte M sind das 28 × 28 px
+mit 8 px Radius und einem Icon in `--fs-body`. Die Farbe richtet sich weiter
+nach der Variante. Ein zusätzlicher Griff behält seine Breite von `--k16`
+und den Abstand von `--k10`. Eigene Größenangaben sind nicht nötig.
+
 `Accordion.Head` zeigt `actions` und `dragHandle` neben dem Aufklappbutton bei Hover oder Fokus, auf Touch dauerhaft. Das gilt auch geöffnet, verschachtelt und mit Suche. Bei deaktivierten Accordions entfallen die Aktionen. In schmalen Köpfen mit Aktionen nutzt die geöffnete Suche automatisch eine eigene Zeile.
 
 ```tsx

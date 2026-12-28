@@ -240,3 +240,13 @@ inset and ACC-022 search row. Verify Core/Accordion:ResponsiveActions at 207,
 Check long German labels, subtitle, avatar, search, overflow, focus, touch,
 density and reduced motion alongside HeaderActions and NestedReorder.
 No open design review.
+
+## ACC-027 · READY · 2026-12-28
+
+Jannik confirmed the single IconButton uses the menu geometry from the
+Bodywork Accordions review of 2026-12-21 (ACC-021). Reuse `--k28`, 8 px
+radius and `--fs-body` without changing variant colors, grip or motion.
+Check DeleteAction and DeleteActionDark against the menu and plain header,
+including keyboard, hover, touch targets, disabled and loading states.
+ResponsiveActions covers the nested grip, density changes and ACC-026 reflow.
+No new API or open design review.
