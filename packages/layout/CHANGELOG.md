@@ -1,5 +1,19 @@
 # @chayns-ui/layout
 
+## 1.4.0
+
+### Minor Changes
+
+- f45c1dd: `AppLayout.Logo` can now be a direct child of `AppLayout.Navigation`, for example in an AppLayout without a header. It is placed above the SplitButton and the items. The application decides how the logo changes when the sidebar collapses.
+
+### Patch Changes
+
+- 39e0291: Avatars in `AppLayout.Footer.Item` are smaller (`--k28` instead of `--k36`), so they match the neighbouring footer icons better. The clickable area is unchanged.
+- 8c49d3c: Nested `AppLayout.Navigation.Item` entries now have the same distance between their background and icon as root items. Icons and labels keep their position.
+- f45c1dd: AppLayout without `AppLayout.Header` no longer reserves the empty header row. Content starts at the top edge without its rounded top corner, and the sidebar keeps a small top spacing.
+- Updated dependencies [0fd139f]
+  - @chayns-ui/core@0.36.3
+
 ## 1.3.0
 
 ### Minor Changes
