@@ -59,3 +59,23 @@ verified for the root import only (`tooling/verify-tree-shaking.mjs`). This is t
 (CONFIRMED) in the UI Decision Register, which supersedes DIST-012. DIST-013 (side-effect-free
 JavaScript, explicit CSS exports) is unchanged by this addendum.
 
+## Addendum (2026-12-28): component stylesheets no longer import each other
+
+Component stylesheets used to import the CSS of the components they render. Combined with the
+aggregate `styles.css`, a browser resolving the packaged Core CSS loaded `icon.css` 62 times and
+`button.css` 52 times. Layout and Business added further copies of the Core files.
+
+Per user decision (DIST-017), component stylesheets contain no `@import`:
+
+- Only `packages/*/src/styles.css` imports component stylesheets, each exactly once.
+- Order matters for rules of equal specificity. A stylesheet comes after those of the components
+  it renders, so `icon` and `button` come first in Core.
+- Layout and Business expect `@chayns-ui/core/styles.css` to be loaded before their own CSS.
+- Single CSS exports remain available, but consumers must load their dependencies themselves. The
+  package READMEs list them. This is a breaking change for consumers of single files.
+
+Stylelint rejects `@import` in every other package stylesheet. `packages/tokens/src/fonts.css` is
+exempt because it loads the external icon font.
+
+When adding a component, add its file to `styles.css` after its dependencies and add a row with
+those dependencies to the Core README table.

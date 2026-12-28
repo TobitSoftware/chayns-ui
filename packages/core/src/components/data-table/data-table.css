@@ -1,5 +1,3 @@
-@import url('../button/button.css');
-
 @layer chayns.components {
   .chayns-data-table__action-label {
     position: absolute;

@@ -19,7 +19,7 @@ Mit einem Button als optionale Folgeaktion.
 Die Anwendung pflegt eine geordnete Liste und entfernt geschlossene Meldungen.
 
 ```tsx
-import '@chayns-ui/core/toast-queue.css';
+import '@chayns-ui/core/styles.css';
 import { ToastQueue } from '@chayns-ui/core';
 
 <ToastQueue aria-label="Benachrichtigungen" items={[{ id: 'save', title: 'Gespeichert', tone: 'success', dismissLabel: 'Meldung schließen' }]} onDismiss={(id) => console.log(id)} />;

@@ -19,7 +19,7 @@ Mit der globalen Befehlsregistrierung einer Anwendung.
 Die Anwendung steuert Öffnung, Suchtext, Ergebnisse und Befehle.
 
 ```tsx
-import '@chayns-ui/core/command-palette.css';
+import '@chayns-ui/core/styles.css';
 import { CommandPalette } from '@chayns-ui/core';
 
 <CommandPalette open={false} aria-label="Befehlspalette" query="" commands={[]}

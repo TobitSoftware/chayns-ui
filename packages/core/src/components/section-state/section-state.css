@@ -1,6 +1,3 @@
-@import url('../button/button.css');
-@import url('../spinner/spinner.css');
-
 @layer chayns.components {
   .chayns-section-state {
     padding: var(--k26) var(--k20);

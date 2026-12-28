@@ -19,7 +19,7 @@ Für mehrere gleichzeitig vergleichbare Eigenschaften ist eine Tabelle geeignete
 `List.Item` unter List und die Inhalts-Parts unter dem jeweiligen Item einsetzen. `List.Item.Action` mit `href` ist ein Link; ohne `href` ein Button für einen Handler.
 
 ```tsx
-import '@chayns-ui/core/list.css';
+import '@chayns-ui/core/styles.css';
 import { List } from '@chayns-ui/core';
 
 <List>
@@ -36,7 +36,7 @@ wird nach zwei Zeilen gekürzt. Zeit und Beschriftungen kommen bereits lokalisie
 von der Anwendung.
 
 ```tsx
-import '@chayns-ui/core/list.css';
+import '@chayns-ui/core/styles.css';
 import { List, ListItemAppearances } from '@chayns-ui/core';
 
 <List>
@@ -82,7 +82,7 @@ Für Popup-Aktionen steht zusätzlich `popup: ({ close }) => ReactNode` bereit:
 
 ```tsx
 import { List } from '@chayns-ui/core';
-import '@chayns-ui/core/list.css';
+import '@chayns-ui/core/styles.css';
 
 <List>
   <List.Item
@@ -137,7 +137,7 @@ Gesamtzahl verwende -1 für die Größe. Aktualisiere Positionen nach Filterung.
 Beispiel für das gerenderte Fenster innerhalb dieser Adapter:
 
 ```tsx
-import '@chayns-ui/core/list.css';
+import '@chayns-ui/core/styles.css';
 import { List } from '@chayns-ui/core';
 
 export function MemberWindow({ rows, start, total, label }: {
@@ -179,7 +179,7 @@ an den Fenstergrenzen gehört in die jeweilige Anwendung.
 import { forwardRef } from 'react';
 import { Virtuoso } from 'react-virtuoso';
 import { List } from '@chayns-ui/core';
-import '@chayns-ui/core/list.css';
+import '@chayns-ui/core/styles.css';
 
 const components = {
   List: forwardRef(function MemberList({ context, ...props }, ref) {
@@ -218,11 +218,7 @@ Mit `appearance="responsive"` oder `ListItemAppearances.Responsive` liegen `Lead
 Bei asynchronen Änderungen behält die Anwendung die Zeile und ihre Controls unter stabilen Schlüsseln im DOM. `aria-busy` meldet die laufende Anfrage. Bei Fensterung verwaltet die Anwendung `aria-posinset` und `aria-setsize`, misst die tatsächliche Höhe über den li-Ref nach Änderungen und hält die fokussierte Zeile im gerenderten Ausschnitt. Keine feste Zeilenhöhe voraussetzen. Siehe [Aktionen](?path=/story/core-list--responsive-actions) und [257 px](?path=/story/core-list--narrow-actions).
 
 ```tsx
-import '@chayns-ui/core/list.css';
-import '@chayns-ui/core/avatar.css';
-import '@chayns-ui/core/badge.css';
-import '@chayns-ui/core/context-menu.css';
-import '@chayns-ui/core/switch.css';
+import '@chayns-ui/core/styles.css';
 import { Avatar, Badge, ContextMenu, List, Switch } from '@chayns-ui/core';
 
 <List aria-label="Mitglieder">
@@ -248,8 +244,7 @@ bleibt der Umbruch innerhalb langer Einzelwörter möglich. Bei variablen
 Zeilenhöhen muss eine virtualisierte Liste nach Breitenänderungen neu messen.
 
 ```tsx
-import '@chayns-ui/core/list.css';
-import '@chayns-ui/core/avatar.css';
+import '@chayns-ui/core/styles.css';
 import { Avatar, List } from '@chayns-ui/core';
 
 <List lang="de">

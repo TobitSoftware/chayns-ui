@@ -19,7 +19,7 @@ Neben dem Terminvorschlag einer Kalenderansicht.
 Importiere das zum Baustein gehörige CSS am Verwendungsort.
 
 ```tsx
-import '@chayns-ui/core/day-agenda.css';
+import '@chayns-ui/core/styles.css';
 import { DayAgenda } from '@chayns-ui/core';
 
 <DayAgenda dayLabel="Donnerstag, 3. Dezember" groups={[]} />;

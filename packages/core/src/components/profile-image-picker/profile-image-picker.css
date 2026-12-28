@@ -1,6 +1,3 @@
-@import url('../avatar/avatar.css');
-@import url('../context-menu/context-menu.css');
-
 @layer chayns.components {
   .chayns-profile-image-picker {
     inline-size: min(100%, 2 * var(--k56));

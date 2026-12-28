@@ -19,7 +19,7 @@ Mit Beziehungsradar und Kontaktkanälen.
 Importiere das zum Baustein gehörige CSS am Verwendungsort.
 
 ```tsx
-import '@chayns-ui/core/contact-profile.css';
+import '@chayns-ui/core/styles.css';
 import { ContactProfile } from '@chayns-ui/core';
 
 <ContactProfile name="Eva Fischer" context="Fischer Ingenieurbüro" historyLabel="Beziehungshistorie" events={[]} />;

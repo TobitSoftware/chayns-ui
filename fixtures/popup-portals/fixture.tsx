@@ -3,8 +3,7 @@ import { createPortal } from 'react-dom';
 import { createRoot } from 'react-dom/client';
 
 import { Popup, ThemeScope } from '../../packages/core/dist/index.js';
-import '../../packages/core/dist/popup.css';
-import '../../packages/core/dist/theme-scope.css';
+import '../../packages/core/dist/styles.css';
 import '../../packages/tokens/dist/scoped.css';
 import './fixture.css';
 

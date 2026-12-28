@@ -1,7 +1,3 @@
-@import url('../badge/badge.css');
-@import url('../button/button.css');
-@import url('../tooltip/tooltip.css');
-
 @layer chayns.components {
   .chayns-segmented-control {
     display: grid;

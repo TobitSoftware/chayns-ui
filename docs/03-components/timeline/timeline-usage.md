@@ -19,7 +19,7 @@ In einer Kontaktakte oder als Inhalt eines Accordion.
 Importiere das zum Baustein gehörige CSS am Verwendungsort.
 
 ```tsx
-import '@chayns-ui/core/timeline.css';
+import '@chayns-ui/core/styles.css';
 import { Timeline } from '@chayns-ui/core';
 
 <Timeline items={[{

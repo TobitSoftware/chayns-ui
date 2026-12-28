@@ -19,7 +19,7 @@ Mit ContactProfile als Nebeninformation.
 Die Anwendung liefert Skala, Verlauf, Beschriftungen und den zusammenfassenden Text.
 
 ```tsx
-import '@chayns-ui/core/contact-profile.css';
+import '@chayns-ui/core/styles.css';
 import { RelationshipTrend } from '@chayns-ui/core';
 
 <RelationshipTrend title="Beziehungsradar" trendLabel="Steigend" increasing firstLabel="Vor vier Wochen" lastLabel="Heute"

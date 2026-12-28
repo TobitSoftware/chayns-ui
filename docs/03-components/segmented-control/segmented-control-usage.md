@@ -19,7 +19,7 @@ Keine Mehrfachfilter, umfangreiche Optionsmenge oder eigene Tab-Panels damit abb
 Segmente mit eindeutigen Werten unter `SegmentedControl` setzen und die Gruppe über `label` benennen. `defaultValue` gibt eine Anfangsauswahl vor; `value`/`onValueChange` steuert sie kontrolliert.
 
 ```tsx
-import '@chayns-ui/core/segmented-control.css';
+import '@chayns-ui/core/styles.css';
 import { SegmentedControl } from '@chayns-ui/core';
 
 <SegmentedControl label="Ansicht" defaultValue="list">
@@ -37,7 +37,7 @@ Im normalen Modus sind die Segmente wie im DesignSystem gleich breit. Die Leiste
 Mit `activeLabelOnly` zeigt nur das gewählte Segment sein Label. Jedes Segment benötigt dafür ein Icon und ein nicht leeres Text-Label. Die Breite folgt der Auswahl, auch bei unterschiedlich langen Übersetzungen. Ausgeblendete und gekürzte Labels sind bei aktivierten Segmenten über einen Tooltip lesbar. Die Leiste reserviert weder Platz für inaktive Texte noch für Scrollleisten.
 
 ```tsx
-import '@chayns-ui/core/segmented-control.css';
+import '@chayns-ui/core/styles.css';
 import { SegmentedControl } from '@chayns-ui/core';
 
 <SegmentedControl activeLabelOnly label="Status" defaultValue="open">

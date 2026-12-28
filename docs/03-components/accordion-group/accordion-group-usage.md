@@ -19,7 +19,7 @@ Für unabhängiges Öffnen mehrere [Accordions](?path=/story/core-accordion--sta
 Accordions mit stabilen `id`-Werten als Kinder einfügen. Normalen Inhalt jedes Accordions in `Accordion.Content` setzen, damit seine Innenabstände stimmen. `defaultOpenId` benennt den anfangs geöffneten Eintrag. Für kontrollierten Zustand `openId` zusammen mit `onOpenChange` verwenden.
 
 ```tsx
-import '@chayns-ui/core/accordion.css';
+import '@chayns-ui/core/styles.css';
 import { Accordion, AccordionGroup } from '@chayns-ui/core';
 
 <AccordionGroup defaultOpenId="details">
@@ -50,7 +50,7 @@ Gruppenrahmen unter dessen Slot. Die Breite des Slots und der Abstand zum
 Titel kommen nicht zum Einzug hinzu.
 
 ```tsx
-import '@chayns-ui/core/accordion.css';
+import '@chayns-ui/core/styles.css';
 import { Accordion, AccordionGroup } from '@chayns-ui/core';
 
 <Accordion title="Konto">
@@ -77,7 +77,7 @@ eindeutig und bleiben als React-Keys stabil. Entferne die bisherigen
 bisherige Bedienung in der Anwendung möglich.
 
 ```tsx
-import '@chayns-ui/core/accordion.css';
+import '@chayns-ui/core/styles.css';
 import { Accordion, AccordionGroup, type AccordionReorder } from '@chayns-ui/core';
 
 export function Sections({order, canMove, onReorder, handleLabel, instructions, announcement, titles}:

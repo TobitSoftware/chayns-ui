@@ -1,5 +1,3 @@
-@import url('../popup/popup.css');
-
 @layer chayns.components {
   .chayns-split-button {
     display: inline-flex;

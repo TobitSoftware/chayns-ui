@@ -27,7 +27,7 @@ oder Screenreader-Ankündigung.
 Die Anwendung lädt die globale Token-Baseline und den Komponentenstil.
 
 ```tsx
-import '@chayns-ui/core/typewriter.css';
+import '@chayns-ui/core/styles.css';
 import { Typewriter } from '@chayns-ui/core';
 
 <Typewriter locale="de-DE">Hallo Welt</Typewriter>;

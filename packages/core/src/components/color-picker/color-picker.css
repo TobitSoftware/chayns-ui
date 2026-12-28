@@ -1,7 +1,3 @@
-@import url('../popup/popup.css');
-@import url('../text-field/text-field.css');
-@import url('../slider/slider.css');
-
 @layer chayns.components {
   .chayns-color-picker,
   .chayns-color-picker__presets {

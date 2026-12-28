@@ -1,5 +1,3 @@
-@import url('../button/button.css');
-
 @layer chayns.components {
   .chayns-file-upload__zone {
     margin-block-end: var(--k14);

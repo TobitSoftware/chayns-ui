@@ -19,7 +19,7 @@ In einem Gespräch oder Kommentarverlauf.
 Importiere das zum Baustein gehörige CSS am Verwendungsort.
 
 ```tsx
-import '@chayns-ui/core/reaction-chip.css';
+import '@chayns-ui/core/styles.css';
 import { ReactionChip } from '@chayns-ui/core';
 
 <ReactionChip emoji="👍" countLabel="2" aria-label="Gefällt mir, zwei Reaktionen" pressed={false} onClick={() => console.log('toggle')} />;

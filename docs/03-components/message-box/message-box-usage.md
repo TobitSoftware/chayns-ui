@@ -19,7 +19,7 @@ Ein [Button](?path=/docs/core-button--docs) kann über den Slot `action` eine Fo
 Die Überschrift bestimmt standardmäßig den zugänglichen Namen. Mit headingLevel passt sich die semantische Ebene an den umgebenden Abschnitt an.
 
 ```tsx
-import '@chayns-ui/core/message-box.css';
+import '@chayns-ui/core/styles.css';
 import { MessageBox } from '@chayns-ui/core';
 
 <MessageBox heading="Hinweis zur Aufbewahrung" headingLevel={2}>

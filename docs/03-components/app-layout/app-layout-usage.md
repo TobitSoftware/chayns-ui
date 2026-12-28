@@ -19,8 +19,8 @@ Für eine einfache Seite ohne wiederkehrende Navigation reicht eine native Seite
 Die Header-, Navigation- und Content-Parts unter AppLayout zusammensetzen. Navigation benennen und Einträge mit sichtbarem `label` versehen; `href` erzeugt einen nativen Link.
 
 ```tsx
-import '@chayns-ui/layout/app-layout.css';
-import '@chayns-ui/core/badge.css';
+import '@chayns-ui/core/styles.css';
+import '@chayns-ui/layout/styles.css';
 import { AppLayout } from '@chayns-ui/layout';
 import { Badge, SplitButton } from '@chayns-ui/core';
 
@@ -58,7 +58,7 @@ import { Badge, SplitButton } from '@chayns-ui/core';
 
 ## Besonderheiten
 
-Die Anwendung liefert Ziele und `isActive`. Ohne `href` ist ein Navigation.Item eine Aktion oder ein Disclosure für Untereinträge. `Footer.Item` verwendet dieselbe Link-/Button-API im Footer; dort wird das Label als zugänglicher Name und natives `title` bereitgestellt, visuell erscheint nur das optionale Icon. Mit `avatar={<Avatar name="…" />}` statt `icon` zeigt ein Footer-Item einen kleinen Core-`Avatar`, zum Beispiel für das eigene Profil; dafür `@chayns-ui/core/avatar.css` laden. `isHidden` blendet ein Item unabhängig vom Zustand vollständig aus. Footer-Items stehen ausgefahren nebeneinander und eingeklappt untereinander; der CollapseToggle wechselt vom rechten Rand unter die Items. `onCollapsedChange` meldet beide Richtungen. `collapsed` steuert kontrolliert, `defaultCollapsed` setzt den Anfangszustand. Ein CollapseToggle benötigt lokalisierte `expandLabel`-/`collapseLabel`-Texte. Routing und Persistenz bleiben in der Anwendung.
+Die Anwendung liefert Ziele und `isActive`. Ohne `href` ist ein Navigation.Item eine Aktion oder ein Disclosure für Untereinträge. `Footer.Item` verwendet dieselbe Link-/Button-API im Footer; dort wird das Label als zugänglicher Name und natives `title` bereitgestellt, visuell erscheint nur das optionale Icon. Mit `avatar={<Avatar name="…" />}` statt `icon` zeigt ein Footer-Item einen kleinen Core-`Avatar`, zum Beispiel für das eigene Profil. `isHidden` blendet ein Item unabhängig vom Zustand vollständig aus. Footer-Items stehen ausgefahren nebeneinander und eingeklappt untereinander; der CollapseToggle wechselt vom rechten Rand unter die Items. `onCollapsedChange` meldet beide Richtungen. `collapsed` steuert kontrolliert, `defaultCollapsed` setzt den Anfangszustand. Ein CollapseToggle benötigt lokalisierte `expandLabel`-/`collapseLabel`-Texte. Routing und Persistenz bleiben in der Anwendung.
 
 `AppLayout.Header` ist optional. Ohne Header beginnen Navigation und Inhalt ganz oben, und der Inhalt hat keine runde Ecke.
 

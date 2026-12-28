@@ -1,5 +1,3 @@
-@import url('@chayns-ui/core/icon.css');
-
 .chayns-markdown-editor__toolbar {
   display: flex;
   flex-wrap: wrap;

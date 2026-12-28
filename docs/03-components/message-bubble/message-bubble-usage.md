@@ -28,7 +28,7 @@ Formatierungssprache. `time` verwendet die lokale Browser-Zeitzone.
 
 ```tsx
 import { MessageBubble, MessageBubbleTypes } from '@chayns-ui/core';
-import '@chayns-ui/core/message-bubble.css';
+import '@chayns-ui/core/styles.css';
 
 <MessageBubble
   id="message-42"
@@ -47,7 +47,7 @@ bereitstellen. Das gilt genauso für `List.Item.hoverActions`.
 
 ```tsx
 import { MessageBubble } from '@chayns-ui/core';
-import '@chayns-ui/core/message-bubble.css';
+import '@chayns-ui/core/styles.css';
 
 <MessageBubble
   id="message-popup"
@@ -90,7 +90,7 @@ reserviert. Systemnachrichten haben unabhängig davon kein Avatar.
 
 ```tsx
 import { MessageBubble } from '@chayns-ui/core';
-import '@chayns-ui/core/message-bubble.css';
+import '@chayns-ui/core/styles.css';
 
 <MessageBubble
   id="message-without-avatar"
@@ -142,7 +142,7 @@ import {
   MessageBubbleReactionEmojis,
   MessageBubbleTypes,
 } from '@chayns-ui/core';
-import '@chayns-ui/core/message-bubble.css';
+import '@chayns-ui/core/styles.css';
 
 <MessageBubble
   id="message-with-reactions"

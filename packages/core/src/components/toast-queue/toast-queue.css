@@ -1,5 +1,3 @@
-@import url('../button/button.css');
-
 @layer chayns.components {
   .chayns-toast-queue {
     position: fixed;

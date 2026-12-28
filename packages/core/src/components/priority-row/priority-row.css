@@ -1,7 +1,3 @@
-@import url('../badge/badge.css');
-@import url('../button/button.css');
-@import url('../list/list.css');
-
 @layer chayns.components {
   .chayns-list-item.chayns-priority-row {
     align-items: center;

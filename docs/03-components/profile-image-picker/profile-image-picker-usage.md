@@ -22,7 +22,7 @@ Die Anwendung übergibt die aktuelle Bildquelle und aktualisiert sie nach
 erfolgreichem Speichern oder bestätigtem Löschen.
 
 ```tsx
-import '@chayns-ui/core/profile-image-picker.css';
+import '@chayns-ui/core/styles.css';
 import { ProfileImagePicker, type ProfileImagePickerProps } from '@chayns-ui/core';
 
 export function AgentImage(props: Pick<ProfileImagePickerProps, 'src' | 'onUpload' | 'onDelete'>) {

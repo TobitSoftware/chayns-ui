@@ -22,7 +22,7 @@ Die aktuelle Aktion mit stabiler ID und lokalisiertem Text übergeben.
 
 ```tsx
 import { ActivityStatus } from '@chayns-ui/core';
-import '@chayns-ui/core/activity-status.css';
+import '@chayns-ui/core/styles.css';
 
 <ActivityStatus action={{ id: 'report', label: 'Daten werden ausgewertet' }} />;
 ```

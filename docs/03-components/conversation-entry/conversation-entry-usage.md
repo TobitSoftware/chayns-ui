@@ -19,7 +19,7 @@ Mit ReactionChip in einer List.
 Importiere das zum Baustein gehörige CSS am Verwendungsort.
 
 ```tsx
-import '@chayns-ui/core/conversation-entry.css';
+import '@chayns-ui/core/styles.css';
 import { ConversationEntry, List } from '@chayns-ui/core';
 
 <List><ConversationEntry author="Eva Fischer" dateTime="2026-12-03T09:30:00+01:00" timeLabel="09:30">

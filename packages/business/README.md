@@ -4,6 +4,11 @@ The installed package includes checked examples for coding agents and developers
 
 Business components compose Core UI with application-controlled product data and actions. Core and React are peers; React 18 and 19 are supported.
 
+## Styles
+
+Business stylesheets do not import Core CSS. Load `@chayns-ui/core/styles.css` once,
+then `@chayns-ui/business/styles.css`.
+
 ## TeamTalkInput
 
 Load the token baseline once, then import Core and Business styles. Supply the controlled draft, members, search query, search results and localized labels. The component calls `onAddPeople` when the user confirms the temporary selection. `onSend` distinguishes a message from an explicit agreement. The consumer controls membership, transport and draft clearing. The complete checked example ships in `dist/usage/team-talk-input.md`.
@@ -16,7 +21,7 @@ import { SideKickInput, type SideKickDraft } from '@chayns-ui/business';
 import type { ComposerLabels, RichTextDocument } from '@chayns-ui/core';
 import '@chayns-ui/tokens/baseline.css';
 import '@chayns-ui/tokens/patch.css';
-import '@chayns-ui/core/message-composer.css';
+import '@chayns-ui/core/styles.css';
 
 function ChatInput({ labels, name, retainAndSend }: {
   labels: ComposerLabels;

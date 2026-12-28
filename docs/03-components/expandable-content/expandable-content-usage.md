@@ -19,7 +19,7 @@ Innerhalb einer Card oder einer Textzusammenfassung.
 Importiere das zum Baustein gehörige CSS am Verwendungsort.
 
 ```tsx
-import '@chayns-ui/core/expandable-content.css';
+import '@chayns-ui/core/styles.css';
 import { ExpandableContent } from '@chayns-ui/core';
 
 <ExpandableContent preview="Die Zusammenfassung in Kürze." moreLabel="Mehr anzeigen" lessLabel="Weniger anzeigen">

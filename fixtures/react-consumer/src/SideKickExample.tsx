@@ -3,8 +3,6 @@ import { SideKickInput } from '@chayns-ui/business';
 import { RichTextEditor, MessageComposerLayouts } from '@chayns-ui/core';
 import type { RichTextDocument } from '@chayns-ui/core';
 import { composerLabels } from './ComposerLabels.js';
-import '@chayns-ui/core/message-composer.css';
-import '@chayns-ui/core/rich-text-editor.css';
 
 export default function SideKickExample() {
   const [value, setValue] = useState<RichTextDocument>({ version: 1, content: [] });

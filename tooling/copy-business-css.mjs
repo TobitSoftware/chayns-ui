@@ -1,4 +1,4 @@
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { basename, resolve } from 'node:path';
 import { copyUsageGuides } from './copy-usage-guides.mjs';
 
@@ -15,12 +15,7 @@ const copyTasks = imports.map((importPath) => {
   const fileName = basename(importPath);
   flattenedCss = flattenedCss.replace(importPath, `./${fileName}`);
 
-  return readFile(resolve(packageDirectory, 'src', importPath), 'utf8').then((source) => {
-    const packagedCss = source.replace(importPattern, (statement, dependency) =>
-      dependency.startsWith('.') ? `@import url('./${basename(dependency)}');` : statement,
-    );
-    return writeFile(resolve(outputDirectory, fileName), packagedCss, 'utf8');
-  });
+  return copyFile(resolve(packageDirectory, 'src', importPath), resolve(outputDirectory, fileName));
 });
 
 await Promise.all([

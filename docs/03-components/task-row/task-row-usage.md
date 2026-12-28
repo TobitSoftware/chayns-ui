@@ -19,7 +19,7 @@ Innerhalb einer Core List.
 Importiere das zum Baustein gehörige CSS am Verwendungsort.
 
 ```tsx
-import '@chayns-ui/core/task-row.css';
+import '@chayns-ui/core/styles.css';
 import { List, TaskRow } from '@chayns-ui/core';
 
 <List><TaskRow title="Angebot versenden" completionLabel="Angebot als erledigt markieren" completed={false}

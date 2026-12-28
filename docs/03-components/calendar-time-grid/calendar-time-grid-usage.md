@@ -19,7 +19,7 @@ CalendarDatePicker in der Seitenleiste, Button und SegmentedControl in der Werkz
 Importiere das zum Baustein gehörige CSS am Verwendungsort. Die Anwendung liefert die sichtbaren Tage als lokale Daten, die Kalenderwoche als Text und alle Formatierer.
 
 ```tsx
-import '@chayns-ui/core/calendar-time-grid.css';
+import '@chayns-ui/core/styles.css';
 import { CalendarTimeGrid } from '@chayns-ui/core';
 
 <CalendarTimeGrid

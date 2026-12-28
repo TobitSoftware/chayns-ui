@@ -1,7 +1,3 @@
-@import url('../button/button.css');
-@import url('../tooltip/tooltip.css');
-@import url('../popup/popup.css');
-
 @layer chayns.components {
   .chayns-list {
     display: flex;

@@ -19,7 +19,7 @@ Popup, Tooltip, ComboBox und alle anderen Core-Portale.
 Beispiel für einen dunklen Anwendungsbereich.
 
 ```tsx
-import '@chayns-ui/core/theme-scope.css';
+import '@chayns-ui/core/styles.css';
 import { ThemeScope, Popup } from '@chayns-ui/core';
 
 export function EmbeddedApp() {

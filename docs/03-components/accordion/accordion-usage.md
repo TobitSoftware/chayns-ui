@@ -19,7 +19,7 @@ Informationen, die jeder unmittelbar sehen muss, gehören nicht hinter einen Auf
 Den Abschnitt mit `title` benennen und normale Inhalte in genau ein direktes `Accordion.Content` setzen. Dieser Part stellt die passenden Innenabstände und die Typografie bereit; das gilt auch für `AccordionAppearances.List`. `defaultOpen` öffnet ihn anfangs; für extern gesteuertes Öffnen gemeinsam `open` und `onOpenChange` verwenden.
 
 ```tsx
-import '@chayns-ui/core/accordion.css';
+import '@chayns-ui/core/styles.css';
 import { Accordion } from '@chayns-ui/core';
 
 <Accordion title="Details" defaultOpen>
@@ -45,7 +45,7 @@ behalten ihre bisherige Position. Innerhalb von `List.Item` stehen Accordions
 und Gruppen außerhalb der Action und der Text-Parts.
 
 ```tsx
-import '@chayns-ui/core/accordion.css';
+import '@chayns-ui/core/styles.css';
 import { Accordion } from '@chayns-ui/core';
 
 <Accordion title="Erweiterte Einstellungen">
@@ -73,7 +73,7 @@ Für Aktionen wie „Mitglied hinzufügen“ steht eine Aktionszeile mit Button 
 `Accordion.Head` zeigt `actions` und `dragHandle` neben dem Aufklappbutton bei Hover oder Fokus, auf Touch dauerhaft. Das gilt auch geöffnet, verschachtelt und mit Suche. Bei deaktivierten Accordions entfallen die Aktionen. In schmalen Köpfen mit Aktionen nutzt die geöffnete Suche automatisch eine eigene Zeile.
 
 ```tsx
-import '@chayns-ui/core/accordion.css';
+import '@chayns-ui/core/styles.css';
 import { Accordion, ContextMenu, type AccordionHeadDragHandleProps } from '@chayns-ui/core';
 
 export function Project({ handle }: { handle: AccordionHeadDragHandleProps }) {
@@ -93,7 +93,7 @@ export function Project({ handle }: { handle: AccordionHeadDragHandleProps }) {
 }
 ```
 
-Lade für das Menü auch `@chayns-ui/core/context-menu.css`. Übergib in `handle` ein lokalisiertes `aria-label`, optional `ref` sowie die nativen Button-Props für Drag, Klick und Tastatur. Der Griff ist ein eigener Button. Die Anwendung verschiebt das gesamte Accordion mit stabilem React-Key, erhält den Fokus und meldet die neue Position über eine Live-Region. Biete neben Ziehen auch Tastaturbedienung und eine einfache Klickalternative an. Das [Beispiel mit zwei Einträgen](?path=/story/core-accordion--header-actions) zeigt den Tausch per Griff oder Menü.
+Übergib in `handle` ein lokalisiertes `aria-label`, optional `ref` sowie die nativen Button-Props für Drag, Klick und Tastatur. Der Griff ist ein eigener Button. Die Anwendung verschiebt das gesamte Accordion mit stabilem React-Key, erhält den Fokus und meldet die neue Position über eine Live-Region. Biete neben Ziehen auch Tastaturbedienung und eine einfache Klickalternative an. Das [Beispiel mit zwei Einträgen](?path=/story/core-accordion--header-actions) zeigt den Tausch per Griff oder Menü.
 
 ### Hinzufügen
 
@@ -106,7 +106,7 @@ reserviert Core dafür eine zweite Zeile, auch während die Aktionen ausgeblende
 sind. Gib die Textsprache für die Silbentrennung an.
 
 ```tsx
-import '@chayns-ui/core/accordion.css';
+import '@chayns-ui/core/styles.css';
 import { Accordion, AccordionGroup, IconButton, type AccordionReorder } from '@chayns-ui/core';
 
 export function Prompts({ reorder, remove }: { reorder: AccordionReorder; remove: (id: string) => void }) {

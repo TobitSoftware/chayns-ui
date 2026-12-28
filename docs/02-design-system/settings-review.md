@@ -6,15 +6,7 @@ Ausgangspunkt ist Core 0.33.0 auf main. Der [Bodywork-Leitfaden](https://tappqa.
 
 ```tsx
 import '@chayns-ui/tokens/baseline.css';
-import '@chayns-ui/core/accordion.css';
-import '@chayns-ui/core/button.css';
-import '@chayns-ui/core/combo-box.css';
-import '@chayns-ui/core/context-menu.css';
-import '@chayns-ui/core/data-table.css';
-import '@chayns-ui/core/switch.css';
-import '@chayns-ui/core/text-field.css';
-import '@chayns-ui/core/radio-group.css';
-import '@chayns-ui/core/color-picker.css';
+import '@chayns-ui/core/styles.css';
 import { Accordion, AccordionGroup, Button, ComboBox, ContextMenu, DataTable,
   Switch, TextField, RadioGroup, ColorPicker } from '@chayns-ui/core';
 ```

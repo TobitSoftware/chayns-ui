@@ -1,5 +1,9 @@
-@import url('./components/button/button.css');
 @import url('./components/icon/icon.css');
+@import url('./components/button/button.css');
+@import url('./components/avatar/avatar.css');
+@import url('./components/tooltip/tooltip.css');
+@import url('./components/popup/popup.css');
+@import url('./components/reaction-chip/reaction-chip.css');
 @import url('./components/message-bubble/message-bubble.css');
 @import url('./components/badge/badge.css');
 @import url('./components/skeleton/skeleton.css');
@@ -9,10 +13,8 @@
 @import url('./components/combo-box/combo-box.css');
 @import url('./components/search-box/search-box.css');
 @import url('./components/card/card.css');
-@import url('./components/avatar/avatar.css');
 @import url('./components/list/list.css');
 @import url('./components/accordion/accordion.css');
-@import url('./components/popup/popup.css');
 @import url('./components/split-button/split-button.css');
 @import url('./components/text-field/text-field.css');
 @import url('./components/date-time-picker/date-time-picker.css');
@@ -25,7 +27,6 @@
 @import url('./components/pagination/pagination.css');
 @import url('./components/slider/slider.css');
 @import url('./components/stepper/stepper.css');
-@import url('./components/tooltip/tooltip.css');
 @import url('./components/rich-text-editor/rich-text-editor.css');
 @import url('./components/attachment/attachment.css');
 @import url('./components/message-composer/message-composer.css');
@@ -41,7 +42,6 @@
 @import url('./components/animated-number/animated-number.css');
 @import url('./components/image-gallery/image-gallery.css');
 @import url('./components/tag/tag.css');
-@import url('./components/reaction-chip/reaction-chip.css');
 @import url('./components/verification-badge/verification-badge.css');
 @import url('./components/setup-assistant/setup-assistant.css');
 @import url('./components/section-state/section-state.css');

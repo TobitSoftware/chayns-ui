@@ -19,7 +19,7 @@ Unbekannte oder mehrdeutige Aktionen benötigen sichtbaren Text. IconButton erse
 `variant`, `icon` und genau eine zugängliche Benennung über `aria-label` oder `aria-labelledby` angeben. Der Handler `remove` ist die Anwendungsaktion; IconButton definiert keine Löschlogik.
 
 ```tsx
-import '@chayns-ui/core/button.css';
+import '@chayns-ui/core/styles.css';
 import { ButtonVariants, IconButton } from '@chayns-ui/core';
 
 <IconButton

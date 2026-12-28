@@ -21,7 +21,7 @@ In einem Formular mit TextField und einer gemeinsamen Beschriftung.
 Importiere das zum Baustein gehörige CSS am Verwendungsort.
 
 ```tsx
-import '@chayns-ui/core/calendar-date-picker.css';
+import '@chayns-ui/core/styles.css';
 import { CalendarDatePicker, CalendarWeekdays } from '@chayns-ui/core';
 
 const month = new Intl.DateTimeFormat('de-DE', { month: 'long', year: 'numeric' });
@@ -56,7 +56,7 @@ Zeitraum benötigst, prüfe `range?.end` vor der Weiterverarbeitung.
 
 ```tsx
 import { useState } from 'react';
-import '@chayns-ui/core/calendar-date-picker.css';
+import '@chayns-ui/core/styles.css';
 import {
   CalendarDatePicker,
   CalendarWeekdays,

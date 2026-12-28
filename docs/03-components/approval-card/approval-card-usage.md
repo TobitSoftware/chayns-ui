@@ -19,7 +19,7 @@ Mit den nativen Button-Aktionen im Action-Slot.
 Importiere das zum Baustein gehörige CSS am Verwendungsort.
 
 ```tsx
-import '@chayns-ui/core/approval-card.css';
+import '@chayns-ui/core/styles.css';
 import { ApprovalCard } from '@chayns-ui/core';
 
 <ApprovalCard state="proposed" title="Termin eintragen" origin="Sidekick" status="Vorgeschlagen">

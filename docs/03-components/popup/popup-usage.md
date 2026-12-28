@@ -19,7 +19,7 @@ Keine modale Bestätigung oder komplexen eigenständigen Workflow darin versteck
 `Popup.Trigger` und `Popup.Content` unter demselben Popup zusammensetzen. Der Trigger öffnet die Fläche; `open`/`onOpenChange` kann den Zustand extern steuern, `defaultOpen` setzt den Anfang.
 
 ```tsx
-import '@chayns-ui/core/popup.css';
+import '@chayns-ui/core/styles.css';
 import { Popup } from '@chayns-ui/core';
 
 <Popup>
@@ -42,9 +42,7 @@ Trennlinien lassen sich als native `hr` zwischen Gruppen einfügen.
 
 ```tsx
 import { Accordion, Popup, Progress } from '@chayns-ui/core';
-import '@chayns-ui/core/popup.css';
-import '@chayns-ui/core/accordion.css';
-import '@chayns-ui/core/progress.css';
+import '@chayns-ui/core/styles.css';
 
 <Popup interactiveContent>
   <Popup.Trigger>Marketing</Popup.Trigger>
@@ -69,7 +67,7 @@ Verwende einen nicht interaktiven Titel. Markiere die aktuelle Auswahl etwa mit
 das Schließen. Siehe Core/Popup → ResponsiveAccount.
 
 ```tsx
-import '@chayns-ui/core/popup.css';
+import '@chayns-ui/core/styles.css';
 import { Popup } from '@chayns-ui/core';
 
 export function Account() {
