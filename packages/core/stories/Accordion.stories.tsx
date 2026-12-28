@@ -1,3 +1,6 @@
+import type { ReactNode } from 'react';
+import Badge from '../src/components/badge/Badge.js';
+import ContextMenu from '../src/components/context-menu/ContextMenu.js';
 import { NestedReorder as ReorderExample } from './examples/NestedReorder.js';
 import { AddEntry } from './examples/AddEntry.js';
 import { AccordionActions } from './examples/AccordionActions.js';
@@ -571,3 +574,47 @@ export const AddLocationCompound: Story = {
   render: () => <AddEntry compound />,
 };
 export const NestedReorder: Story = { render: () => <ReorderExample /> };
+
+export const AlignedBadges: Story = {
+  render: () => {
+    function sections(first: string, second: string, nested?: ReactNode) {
+      return (
+        <AccordionGroup defaultOpenId={nested ? second : null}>
+          <Accordion id={first}>
+            <Accordion.Head
+              actions={
+                <ContextMenu
+                  aria-label={'Aktionen für ' + first}
+                  items={[
+                    { id: 'copy', text: 'Kopieren', icon: 'fa-copy', onClick: () => undefined },
+                  ]}
+                />
+              }
+            >
+              <Accordion.Head.Content title={first} />
+              <Accordion.Head.Trailing>
+                <Badge>3</Badge>
+              </Accordion.Head.Trailing>
+            </Accordion.Head>
+            <Accordion.Content>Aktuelle Einträge</Accordion.Content>
+          </Accordion>
+          <Accordion id={second}>
+            <Accordion.Head>
+              <Accordion.Head.Content title={second} />
+              <Accordion.Head.Trailing>
+                <Badge>5</Badge>
+              </Accordion.Head.Trailing>
+            </Accordion.Head>
+            <Accordion.Content>{nested ?? 'Alle Einträge'}</Accordion.Content>
+          </Accordion>
+        </AccordionGroup>
+      );
+    }
+
+    return (
+      <div className="chayns-storybook-example-accordion">
+        {sections('Projekte', 'Assistenten', sections('Entwürfe', 'Aktiv'))}
+      </div>
+    );
+  },
+};

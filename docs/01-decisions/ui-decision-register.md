@@ -569,6 +569,7 @@ Diese bestätigten Teilentscheidungen ersetzen keine komponentenspezifische READ
 | ACC-022 | ACC | Bei Platzmangel in Köpfen mit Aktionen wechselt die geöffnete Suche unter Titel und Aktionen in eine zweite Zeile über die verfügbare Breite. | CONFIRMED | Nutzerentscheidung, 2026-12-21 | Die Breite des einzelnen Accordions entscheidet, auch bei Verschachtelung. |
 | ACC-023 | ACC | Accordion und Accordion.Head ersetzen mit add das Chevron im selben Slot durch ein statisches Plus. Das Panel behält seine Motion. | CONFIRMED | User, 2026-12-22 | Settings |
 | ACC-024 | ACC | Accordion im Listenstil nutzt für Köpfe mit Bild, mit Untertitel oder mit beidem dieselbe reguläre Zeilenhöhe. | CONFIRMED | Nutzerauftrag | Gemeinsame Höhe aus dem k38-Leading-Bereich und dem bestehenden Kopf-Padding. |
+| ACC-025 | ACC | Bei ausgeblendeten Aktionen endet Trailing wie bei Geschwistern ohne Aktionen mit --k16, in Wrapped mit --k12. Das gilt auch bei eigener Aktionszeile. | CONFIRMED | Jannik, 2026-12-28 | Aktionen behalten --k16 und die Bewegung aus ACC-021 bleibt erhalten. |
 
 ## Dialogs
 

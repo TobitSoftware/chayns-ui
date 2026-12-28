@@ -158,3 +158,47 @@ export async function verifyNestedReorder(page, origin) {
     await page.emulateMedia({ reducedMotion: null });
   }
 }
+
+export async function verifyAlignedBadges(page, origin) {
+  await page.mouse.move(0, 0);
+  await page.goto(origin + '/iframe.html?id=core-accordion--aligned-badges&viewMode=story');
+  const groups = page.locator('.chayns-accordion-group');
+  await groups.last().waitFor();
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  try {
+    for (const depth of [0, 1]) {
+      const group = groups.nth(depth);
+      const action = group.locator(':scope > .chayns-accordion > .chayns-accordion__actions');
+      const header = group
+        .locator(':scope > .chayns-accordion > .chayns-accordion__header')
+        .first();
+      for (const width of [360, 207]) {
+        await group.evaluate((node, width) => {
+          node.style.width = width + 2 + 'px';
+        }, width);
+        const insets = await group.evaluate((node) =>
+          Array.from(
+            node.querySelectorAll(
+              ':scope > .chayns-accordion > .chayns-accordion__header .chayns-badge',
+            ),
+            (badge) => node.getBoundingClientRect().right - 1 - badge.getBoundingClientRect().right,
+          ),
+        );
+        assert.equal(insets.length, 2);
+        for (const inset of insets)
+          assert.ok(
+            Math.abs(inset - (depth ? 12 : 16)) < 0.1,
+            `depth ${depth}, width ${width}, inset ${inset}`,
+          );
+        await header.hover();
+        const badge = await header.locator('.chayns-badge').boundingBox();
+        const menu = await action.locator('button').boundingBox();
+        assert.ok(badge.x + badge.width <= menu.x || badge.y + badge.height <= menu.y);
+        await page.mouse.move(0, 0);
+      }
+      await group.evaluate((node) => node.style.removeProperty('width'));
+    }
+  } finally {
+    await page.emulateMedia({ reducedMotion: null });
+  }
+}

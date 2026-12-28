@@ -437,7 +437,8 @@
     .chayns-accordion__header:has(+ .chayns-accordion__actions) > .chayns-accordion__trailing {
       /* Measuring the controls must not animate the initial position. */
       --chayns-accordion-shift: calc(
-        var(--chayns-accordion-actions-width, var(--k16)) - var(--k16) + var(--k10)
+        var(--chayns-accordion-actions-width, var(--chayns-accordion-content-end)) -
+          var(--chayns-accordion-content-end) + var(--k10)
       );
 
       position: relative;
@@ -492,6 +493,14 @@
       display: none;
     }
 
+    .chayns-accordion > .chayns-accordion__header:has(+ .chayns-accordion__actions) {
+      padding-inline-end: var(--chayns-accordion-content-end);
+
+      > .chayns-accordion__trailing {
+        --chayns-accordion-shift: 0px;
+      }
+    }
+
     .chayns-accordion--open
       > .chayns-accordion__search-header:has(+ .chayns-accordion__actions)
       > .chayns-accordion__header {
@@ -504,10 +513,6 @@
       flex-wrap: wrap;
       justify-content: flex-end;
       padding-block-end: var(--k10);
-    }
-
-    .chayns-accordion__header:has(+ .chayns-accordion__actions) > .chayns-accordion__trailing {
-      --chayns-accordion-shift: 0px;
     }
 
     .chayns-accordion__title {

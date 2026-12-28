@@ -2,6 +2,7 @@ import { verifyProfileImage } from './verify-storybook-profile-image.mjs';
 import { verifyResponsiveCore } from './verify-storybook-responsive-core.mjs';
 import {
   verifyAccordionActions,
+  verifyAlignedBadges,
   verifyNestedReorder,
 } from './verify-storybook-accordion-actions.mjs';
 import assert from 'node:assert/strict';
@@ -70,6 +71,7 @@ export async function verifyNativeControls(page, origin) {
   await verifyRadioHostStyles(page, story);
   await verifyAccordionHover(page, story);
   await verifyAccordionActions(page, origin);
+  await verifyAlignedBadges(page, origin);
   const previousSize = page.viewportSize();
   await verifyNestedReorder(page, origin);
   await verifyResponsiveCore(page, origin);

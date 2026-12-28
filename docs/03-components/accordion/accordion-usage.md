@@ -68,6 +68,12 @@ In einer AccordionGroup besitzt die Gruppe den Öffnungszustand. Verschachtelung
 
 Für Aktionen wie „Mitglied hinzufügen“ steht eine Aktionszeile mit Button in `Accordion.Content`. Eine anschließende Liste steht direkt daneben im selben Panel.
 
+### Zähler am rechten Rand
+
+Setze einen Zähler in `Accordion.Head.Trailing`. Solange die Aktionen ausgeblendet
+sind, steht er bündig mit Zählern ohne Aktionen, auch bei separater Aktionszeile.
+Der Endabstand beträgt außen `--k16` und verschachtelt `--k12` (ACC-025).
+
 ### Aktionen und Verschieben
 
 `Accordion.Head` zeigt `actions` und `dragHandle` neben dem Aufklappbutton bei Hover oder Fokus, auf Touch dauerhaft. Das gilt auch geöffnet, verschachtelt und mit Suche. Bei deaktivierten Accordions entfallen die Aktionen. In schmalen Köpfen mit Aktionen nutzt die geöffnete Suche automatisch eine eigene Zeile.

@@ -222,3 +222,11 @@ Bodywork-Listenreferenz (`k38` Leading und vorhandenes Kopf-Padding).
 Der Textbereich reserviert `k38` mit dem Zeilenabstand der List. Die Story
 Core/Accordion List vergleicht Bild und Titel mit Bild, Titel und Untertitel,
 auch nach einem Wechsel des geöffneten Eintrags. Keine neue API oder Motion.
+
+## ACC-025 · READY · 2026-12-28
+
+Jannik confirmed the trailing edge at both depths using the existing Bodywork
+insets from ACC-019 and the action states reviewed for ACC-021. Compare badge
+edges in Core/Accordion:AlignedBadges at rest (`--k16`, wrapped `--k12`) with
+inline and stacked controls. Check clearance on hover and focus, including
+reduced motion. No open design review.

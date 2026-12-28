@@ -25,6 +25,7 @@
     "Core/Accordion:AddLocation",
     "Core/Accordion:AddLocationCompound",
     "Core/Accordion:HeaderActions",
+    "Core/Accordion:AlignedBadges",
     "Core/Accordion:HeaderActionFocus",
     "Core/Accordion:WithSearch",
     "Core/Accordion:SearchHeaderHover",
@@ -216,8 +217,8 @@ them visible for an expanded menu and show them continuously on touch. Expanded
 headers stay transparent. Keep the title wrappable and actions clear of search at zoom.
 Use k16 end inset, k10 gap, k28 square muted menu (8px radius, fs-body),
 muted fa-grip-dots-vertical at icon size in k16 with ≥24px hit area and grab cursor.
-Use visible button focus rings. Move trailing information by the actions width plus
-k10 (64px for both at M). Opacity and transform use dur-micro and ease-enter,
+Use visible button focus rings. On the first level, move trailing information by the controls width plus
+k10 (64px for both at M). See ACC-025 for the wrapped inset. Opacity and transform use dur-micro and ease-enter,
 immediate with reduced motion. Verify in Core/Accordion:HeaderActions.
 
 ACC-022 (2026-12-21) extends only heads combining search and actions.
@@ -489,3 +490,12 @@ und Untertitel gilt der Zeilenabstand 1.4 wie im List-Eintrag, damit beide
 Zeilen in denselben Bereich passen. Das vorhandene Kopf-Padding kommt hinzu.
 Längere Titel dürfen bei wenig Platz wie bisher umbrechen und den Kopf bei
 Bedarf vergrößern. Der Untertitel behält seine vorhandene Ellipse.
+
+## ACC-025 · Trailing alignment · 2026-12-28
+
+With actions hidden, align the end of `Accordion.Head.Trailing` to the same edge
+as a sibling without actions. Use the existing content end inset (`--k16` at
+depth one, `--k12` when wrapped). For inline actions, move Trailing clear of
+the controls on reveal using ACC-021 motion, immediately with reduced motion.
+On a separate row actions take no horizontal space from the title. Keep
+the action inset at `--k16` in both layouts. Verify Core/Accordion:AlignedBadges.
