@@ -144,9 +144,10 @@ and sidebar width; the reference defines the following.
 - **Row:** The native action fills the whole row. The disclosure is a separate
   button of `max(24px, --k24)`, `--k4` after the label; the Badge stays at the
   inline end. Long labels are ellipsized before the disclosure and Badge.
-- **Hierarchy:** The first nested level is indented by `--k24`, deeper levels by
+- **Hierarchy:** The first nested level is indented by `--k18`, deeper levels by
   `--k16`. Nested rows use the root height `--ctrl-h` with `--k2` between them,
-  `--fs-meta` text, `--k14` icons and `--k6` inset and gap.
+  `--fs-meta` text, `--k14` icons and a `--k6` gap. The icon starts `--sp-3` after the
+  surface edge on every level (LAYOUT-079); the inline-end inset of nested rows is `--k6`.
 - **Surface:** Hover, focus and active surfaces cover one row, never its children.
   Only the deepest visible entry on the path to the active item has the active
   surface. Every item on that path uses weight 500, and ancestors expose

@@ -1,5 +1,12 @@
 # AppLayout — Component Implementation Readiness Gate
 
+## Nested item inset — 2026-12-28
+
+**READY** within LAYOUT-079. The user asked for the same distance between surface edge and
+icon on nested and root items. It uses the existing `--sp-3` and `--k18` tokens; icon and
+label positions, semantics and motion are unchanged.
+Storybook evidence: `Layout/AppLayout:NestedNavigation`.
+
 ## Navigation logo — 2026-12-28
 
 **READY** within LAYOUT-078. The user chose `AppLayout.Logo` as a child of Navigation and

@@ -739,6 +739,14 @@ export const NestedNavigation: Story = {
       Math.abs(budget.getBoundingClientRect().height - action.getBoundingClientRect().height),
     ).toBeLessThan(1);
 
+    // Every level keeps the same distance between its surface and its icon.
+    const iconInset = (element: HTMLElement) =>
+      element.querySelector('.chayns-app-layout__icon')!.getBoundingClientRect().left -
+      element.parentElement!.getBoundingClientRect().left;
+    const customers = canvas.getByRole('button', { name: 'Customers' });
+    for (const item of [customers, internal, budget])
+      await expect(Math.abs(iconInset(item) - iconInset(action))).toBeLessThan(1);
+
     // Ancestors show the Solid icon, as they do on hover.
     for (const ancestor of [action, internal]) {
       const icon = ancestor.querySelector('.chayns-app-layout__icon')!;

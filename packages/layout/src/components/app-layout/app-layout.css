@@ -192,7 +192,7 @@
     display: grid;
     grid-template-rows: 0fr;
     min-inline-size: 0;
-    padding-inline-start: var(--k24);
+    padding-inline-start: var(--k18);
     overflow: hidden;
   }
 
@@ -226,6 +226,7 @@
 
   .chayns-app-layout__item {
     --chayns-app-layout-item-inset: var(--sp-3);
+    --chayns-app-layout-item-inset-end: var(--sp-3);
     --chayns-app-layout-item-gap: var(--sp-2);
     --chayns-app-layout-item-icon: var(--icon);
 
@@ -233,7 +234,7 @@
   }
 
   .chayns-app-layout__children .chayns-app-layout__item {
-    --chayns-app-layout-item-inset: var(--k6);
+    --chayns-app-layout-item-inset-end: var(--k6);
     --chayns-app-layout-item-gap: var(--k6);
     --chayns-app-layout-item-icon: var(--k14);
   }
@@ -278,7 +279,8 @@
     min-block-size: var(--ctrl-h);
     min-inline-size: 0;
     max-inline-size: 100%;
-    padding: var(--sp-2) var(--chayns-app-layout-item-inset);
+    padding-block: var(--sp-2);
+    padding-inline: var(--chayns-app-layout-item-inset) var(--chayns-app-layout-item-inset-end);
     border-radius: var(--k8);
     background: transparent;
     text-align: start;
