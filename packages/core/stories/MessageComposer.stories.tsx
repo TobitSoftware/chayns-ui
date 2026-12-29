@@ -454,6 +454,7 @@ export const ReversibleExpansion: Story = {
     const animate = spyOn(add, 'animate');
     await userEvent.click(editor);
     await userEvent.type(editor, 'Erste Zeile');
+    await expect(editor.textContent).toBe('Erste Zeile');
     await userEvent.keyboard('{Shift>}{Enter}{/Shift}');
     await waitFor(() => expect(root).toHaveClass('chayns-message-composer--expanded'));
     const surface = root.querySelector('.chayns-message-composer__surface')!;
@@ -468,6 +469,7 @@ export const ReversibleExpansion: Story = {
     ).toBe(false);
     await waitFor(() => expect(animate).toHaveBeenCalled());
     animate.mockClear();
+    await expect(editor.textContent).toBe('Erste Zeile');
     await userEvent.keyboard('{Backspace}');
     await waitFor(() => expect(root).not.toHaveClass('chayns-message-composer--expanded'));
     await waitFor(() => expect(animate).toHaveBeenCalled());
