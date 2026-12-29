@@ -288,7 +288,9 @@ export function useComposerCapture(
     if (!isActive) expectedValue.current = null;
   }, [isActive, props.value]);
 
-  useEffect(() => {
+  // Compare during commit, before the next recognition result can advance
+  // expectedValue and make this controlled echo look like a replacement.
+  useLayoutEffect(() => {
     const serialized = JSON.stringify(normalizeDocument(props.value));
     if (isActive && expectedValue.current !== null && serialized !== expectedValue.current)
       cancel();

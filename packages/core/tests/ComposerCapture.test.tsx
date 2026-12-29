@@ -1,4 +1,6 @@
+import { useLayoutEffect } from 'react';
 import { StoryRecognition } from '../stories/mocks/native-capture.js';
+import { textDocument } from '../src/components/rich-text-editor/utils/document.js';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { useComposerCapture } from '../src/components/message-composer/hooks/useComposerCapture.js';
@@ -357,6 +359,47 @@ describe('default capture configuration', () => {
 });
 
 describe('native dictation defaults', () => {
+  it('keeps rapid recognition results active until an external draft replaces them', async () => {
+    vi.stubGlobal('SpeechRecognition', StoryRecognition);
+    audioContext();
+    const request = permission();
+    const owned = media();
+    const onValueChange = vi.fn();
+    const interim = textDocument('Interim');
+    const { result, rerender } = renderHook(
+      function useTestCapture(value) {
+        const capture = useComposerCapture(
+          { ...base, value, onValueChange },
+          () => undefined,
+          () => undefined,
+        );
+        // The next result arrives after the interim text commits, before passive effects.
+        useLayoutEffect(() => {
+          if (value === interim) StoryRecognition.current!.result('Final', true);
+        }, [value]);
+        return capture;
+      },
+      { initialProps: base.value },
+    );
+    await act(async () => {
+      const start = result.current.startDictation();
+      request.resolve(owned.stream);
+      await start;
+    });
+    act(() => StoryRecognition.current!.result('Interim', false));
+    expect(onValueChange).toHaveBeenLastCalledWith(interim);
+    rerender(interim);
+    expect(onValueChange).toHaveBeenLastCalledWith(textDocument('Final'));
+    rerender(textDocument('Final'));
+    expect(result.current.dictationState).toBe('listening');
+    expect(owned.track.stop).not.toHaveBeenCalled();
+
+    rerender(textDocument('Restored draft'));
+    expect(result.current.dictationState).toBe('idle');
+    expect(owned.track.stop).toHaveBeenCalledOnce();
+    expect(onValueChange).toHaveBeenCalledTimes(2);
+  });
+
   it('hands the analysis stream to the consumer and ends it after cleanup', async () => {
     vi.stubGlobal('SpeechRecognition', StoryRecognition);
     audioContext();
