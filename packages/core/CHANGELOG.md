@@ -4,7 +4,17 @@
 
 ### Minor Changes
 
-- b7891a1: Add the compact Progress variant for a single usage limit. Pass the actual percentage as value and localized strings as valueText and percentageText. Usage above 100% remains visible and accessible when the bar is full.
+- b7891a1: Use `<Progress variant="compact">` for a single usage limit. Pass the unrounded percentage as `value`, the localized amount and limit as `valueText`, and the complete localized percentage including its sign as `percentageText`. Replace custom summary rows and hidden labels with a single control. Usage above 100% remains visible and accessible when the bar is full.
+
+  ```tsx
+  <Progress
+    variant="compact"
+    label="Workspace"
+    value={27.6408}
+    valueText="69.102 / 250.000"
+    percentageText="28 %"
+  />
+  ```
 
 ### Patch Changes
 
