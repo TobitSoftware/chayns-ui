@@ -1,5 +1,12 @@
 # @chayns-ui/business
 
+## 0.12.3
+
+### Patch Changes
+
+- Updated dependencies [54089b6]
+  - @chayns-ui/core@0.41.0
+
 ## 0.12.2
 
 ### Patch Changes

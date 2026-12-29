@@ -1,5 +1,11 @@
 # @chayns-ui/core
 
+## 0.41.0
+
+### Minor Changes
+
+- 54089b6: Pass `imageBackground` to `ProfileImagePicker` to set a CSS background behind transparent images, for example `imageBackground="linear-gradient(135deg, var(--surface), var(--accent-200))"`. Initials keep their usual color even when an image fails to load. Omitting the prop preserves the existing appearance.
+
 ## 0.40.0
 
 ### Minor Changes
