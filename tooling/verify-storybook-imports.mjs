@@ -94,7 +94,7 @@ const compoundDocs = {
     'List.Item.Trailing': ['children'],
   },
   'core-popup': {
-    Popup: ['open', 'onOpenChange', 'children'],
+    Popup: ['open', 'alignment', 'onOpenChange', 'children'],
     'Popup.Trigger': ['asChild', 'disabled', 'children'],
     'Popup.Content': ['children'],
     'Popup.Submenu': ['label', 'disabled', 'children'],
