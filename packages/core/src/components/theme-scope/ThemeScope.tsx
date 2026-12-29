@@ -29,6 +29,8 @@ export interface ThemeScopeProps extends Omit<
   themeColors?: Readonly<Record<`--theme-accent-${string}`, string>>;
 }
 const PortalTarget = createContext<HTMLElement | null>(null);
+/** Internal: keeps nested overlays inside a surface that closes on outside focus. */
+export const PortalTargetProvider = PortalTarget.Provider;
 export function usePortalTarget() {
   return useContext(PortalTarget);
 }

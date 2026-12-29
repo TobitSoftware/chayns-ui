@@ -998,6 +998,7 @@ Bodywork does not show. It is not stored in the repository because it contains r
 | ADMIN-012 | UI | List bleibt eine native Liste. Virtuoso und die Fensterverwaltung liegen bei der Anwendung. | CONFIRMED | User, 2026-12-16 | Komponenten-Spezifikation und Storybook |
 | ADMIN-013 | UI | DataTable.showActionLabel zeigt das vorhandene actionLabel oberhalb der kompakten Ansicht in einer automatisch bemessenen, umbrechenden Spalte. | CONFIRMED | User, 2026-12-22 | Settings |
 | ADMIN-014 | UI | Settings-Zeilen sind eine dokumentierte Komposition bestehender Controls ohne neue öffentliche Komponente. | CONFIRMED | User, 2026-12-22 | Settings |
+| ADMIN-015 | UI | ColorPicker ersetzt den Inhalt aus ADMIN-003 durch den Farbwähler des Settings-Prototyps: Farbfläche als Auslöser, Fläche für Sättigung und Helligkeit, Farbton, optionale Deckkraft, Hex/RGB-Eingabe, Palette und optional gespeicherte Farben. Ziehen gilt beim Loslassen, eine Palettenfarbe übernimmt und schließt. Native range-Controls tragen Fläche und Regler, ComboBox und TextField in kompakter Größe Format, Farbwert und Deckkraft. Der Browser-Farbdialog entfällt. | CONFIRMED | Nutzerauftrag mit Prototyp „TobitOne Einstellungen“, 2026-12-29 | Ergänzt ADMIN-003. Bodywork am 29.12.2026 HTTP 404. |
 
 ## Core · 2026-12-22 · CONFIRMED
 

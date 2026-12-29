@@ -45,7 +45,7 @@
     flex-basis: 100%;
   }
   .settings-control,
-  .settings-control > * {
+  .settings-control > :not(.chayns-color-picker__trigger) {
     inline-size: 100%;
   }
 }
