@@ -1,5 +1,26 @@
 # @chayns-ui/core
 
+## 0.40.0
+
+### Minor Changes
+
+- b7891a1: Use `<Progress variant="compact">` for a single usage limit. Pass the unrounded percentage as `value`, the localized amount and limit as `valueText`, and the complete localized percentage including its sign as `percentageText`. Replace custom summary rows and hidden labels with a single control. Usage above 100% remains visible and accessible when the bar is full.
+
+  ```tsx
+  <Progress
+    variant="compact"
+    label="Workspace"
+    value={27.6408}
+    valueText="69.102 / 250.000"
+    percentageText="28 %"
+  />
+  ```
+
+### Patch Changes
+
+- 0c79add: Keep the FileUpload button label and folder icon readable on hover and press by letting the outline button control its background.
+- 3a67749: Align inline Popup.Submenu item icons with the trigger title when the trigger has a leading icon. Floating panels and triggers without an icon keep their existing spacing.
+
 ## 0.39.0
 
 ### Minor Changes
