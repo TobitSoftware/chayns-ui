@@ -1,5 +1,13 @@
 # @chayns-ui/tokens
 
+## 0.16.1
+
+### Patch Changes
+
+- 949a3f4: Lighten dark mode accents as needed to keep text contrast at or above 4.5:1 on `--surface-alt`. This improves readability for ghost buttons, selected options and calendar days.
+- dcd5469: Calibrate dark mode accent colors against the surface used by outline buttons so their labels reach at least 4.5:1 contrast. Update the default dark accent palette to match the theme resolver.
+- 824da1f: Darken light mode accents as needed to maintain 4.5:1 text contrast on `--surface-alt`. Improve contrast on pressed primary buttons while preserving the default blue at rest.
+
 ## 0.16.0
 
 ### Minor Changes

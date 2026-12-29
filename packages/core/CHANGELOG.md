@@ -1,5 +1,16 @@
 # @chayns-ui/core
 
+## 0.40.0
+
+### Minor Changes
+
+- b7891a1: Add the compact Progress variant for a single usage limit. Pass the actual percentage as value and localized strings as valueText and percentageText. Usage above 100% remains visible and accessible when the bar is full.
+
+### Patch Changes
+
+- 0c79add: Keep the FileUpload button label and folder icon readable on hover and press by letting the outline button control its background.
+- 3a67749: Align inline Popup.Submenu item icons with the trigger title when the trigger has a leading icon. Floating panels and triggers without an icon keep their existing spacing.
+
 ## 0.39.0
 
 ### Minor Changes

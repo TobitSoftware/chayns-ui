@@ -1,6 +1,6 @@
 {
   "name": "@chayns-ui/core",
-  "version": "0.39.0",
+  "version": "0.40.0",
   "description": "Accessible React core components for chayns UI",
   "license": "MIT",
   "type": "module",
