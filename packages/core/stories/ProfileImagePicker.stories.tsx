@@ -3,6 +3,7 @@ import { fn } from 'storybook/test';
 import usage from '../../../docs/03-components/profile-image-picker/profile-image-picker-usage.md?raw';
 import ProfileImagePicker from '../src/components/profile-image-picker/ProfileImagePicker.js';
 import ProfileImageExample from './examples/ProfileImageExample.js';
+import { transparentAvatar } from './mocks/transparent-avatar.js';
 
 const meta = {
   title: 'Core/ProfileImagePicker',
@@ -36,5 +37,13 @@ export const SideKick: Story = {
 };
 
 export const WithoutImage: Story = {
+  render: (args) => <ProfileImageExample key={args.src} {...args} />,
+};
+
+export const WithImageBackground: Story = {
+  args: {
+    src: transparentAvatar,
+    imageBackground: 'linear-gradient(135deg, var(--surface), var(--accent-200))',
+  },
   render: (args) => <ProfileImageExample key={args.src} {...args} />,
 };

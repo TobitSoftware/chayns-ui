@@ -83,4 +83,25 @@ export async function verifyProfileImage(page, story) {
   assert.equal(await background(), hoverColor);
   await upload(add);
   assert.notEqual(await photo.getAttribute('src'), changed);
+
+  const avatar = picture.getByRole('img');
+  const avatarBackground = () =>
+    avatar.evaluate((node) => globalThis.getComputedStyle(node).background);
+  const standardBackground = await avatarBackground();
+  await story('core-profileimagepicker--without-image');
+  await add.waitFor();
+  assert.equal(await avatarBackground(), standardBackground);
+
+  await story('core-profileimagepicker--with-image-background');
+  await photo.waitFor();
+  assert.match(await avatarBackground(), /linear-gradient\(135deg/);
+  assert.equal(await background(), hoverColor);
+  await photo.dispatchEvent('error');
+  await picture.locator('.chayns-avatar__initials').waitFor();
+  assert.equal(await avatarBackground(), standardBackground);
+  await actions.click();
+  await remove.click();
+  await dialog.getByRole('button', { name: 'Löschen' }).click();
+  await add.waitFor();
+  assert.equal(await avatarBackground(), standardBackground);
 }
