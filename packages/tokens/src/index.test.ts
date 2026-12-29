@@ -34,10 +34,10 @@ describe('resolveThemeColors', () => {
       '--theme-accent-light-hover': '#176ac5',
       '--theme-accent-light-active': '#2071cc',
       '--theme-accent-light-rgb': '0, 94, 184',
-      '--theme-accent-dark': '#3a89e6',
-      '--theme-accent-dark-hover': '#4d9cfb',
-      '--theme-accent-dark-active': '#71b0ff',
-      '--theme-accent-dark-rgb': '58, 137, 230',
+      '--theme-accent-dark': '#4b99f8',
+      '--theme-accent-dark-hover': '#6cadff',
+      '--theme-accent-dark-active': '#8fc1ff',
+      '--theme-accent-dark-rgb': '75, 153, 248',
       '--theme-accent-high-contrast-light': '#0058ad',
       '--theme-accent-high-contrast-light-hover': '#0058ad',
       '--theme-accent-high-contrast-light-active': '#0058ad',
@@ -49,15 +49,23 @@ describe('resolveThemeColors', () => {
     });
   });
 
-  it.each(['#005eb8', '#3180dc', '#e56a06', '#000000', '#ffffff'])(
-    'maintains 4.5:1 contrast for %s on both surfaces and on dark accent fills',
+  it.each(['#005eb8', '#3a89e6', '#003366', '#3180dc', '#e56a06', '#000000', '#ffffff'])(
+    'maintains 4.5:1 contrast for %s on light and dark surfaces and on dark accent fills',
     (input) => {
       const colors = resolveThemeColors(input);
-      const darkSurface = '#172329';
+      const darkSurfaces = {
+        '--page': '#0e171b',
+        '--surface': '#172329',
+        '--surface-2': '#131e22',
+        '--surface-alt': '#21333b',
+      };
       const darkOnAccent = '#0e171b';
 
       expect(hasColorContrast(colors['--theme-accent-light'], '#ffffff', 4.5)).toBe(true);
-      expect(hasColorContrast(colors['--theme-accent-dark'], darkSurface, 4.5)).toBe(true);
+      for (const [name, surface] of Object.entries(darkSurfaces)) {
+        expect(hasColorContrast(colors['--theme-accent-dark'], surface, 4.5), name).toBe(true);
+      }
+
       for (const token of [
         '--theme-accent-dark',
         '--theme-accent-dark-hover',
