@@ -429,6 +429,7 @@ Diese bestätigten Teilentscheidungen ersetzen keine komponentenspezifische READ
 | TYPE-002 | TYPE | Die Font Family wird global außerhalb der Komponenten bereitgestellt. | CONFIRMED | Architecture | |
 | TYPE-003 | TYPE | Aktuelle Grundlage: Roboto; Roboto Mono für technische Inhalte. | CONFIRMED | Architecture | |
 | TYPE-004 | TYPE | Typografieparameter dürfen über Tokens verwendet werden. | CONFIRMED | Architecture | |
+| TYPE-005 | TYPE | In eingebetteten Anwendungen (`scoped.css`) setzt chayns UI weiterhin keine Schriftfamilie und keine Basisgröße, aber die Farben: normaler Text `--text`, Überschriften `h1`–`h6` `--accent`. Beides überschreibt das chayns-CSS des Hosts. | CONFIRMED | User decision, 2026-12-29 | Ungelayert mit der Spezifität einer Klasse. `footer` erbt die Textfarbe, weil das Host-CSS sie grau setzt. Überschriften in MessageBox, NoteCard und SetupAssistant behalten ihr spezifiziertes `--text`. Die globale Baseline bleibt unverändert. |
 
 ## Accessibility
 

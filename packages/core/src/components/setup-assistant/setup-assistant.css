@@ -121,3 +121,8 @@
     }
   }
 }
+
+/* TYPE-005: keep the specified text color against unlayered heading colors. */
+.chayns-setup-assistant .chayns-setup-assistant__heading {
+  color: var(--text);
+}

@@ -70,3 +70,8 @@
     margin-top: var(--k12);
   }
 }
+
+/* TYPE-005: keep the specified text color against unlayered heading colors. */
+.chayns-message-box .chayns-message-box__heading {
+  color: var(--text);
+}
