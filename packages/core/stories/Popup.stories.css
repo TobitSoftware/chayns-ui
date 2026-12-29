@@ -3,18 +3,26 @@
   justify-content: flex-end;
 }
 .account-example__panel {
-  inline-size: min(100%, 21rem);
+  inline-size: min(100%, 300px);
 }
 .account-example__panel hr {
   border: 0;
   border-block-start: 1px solid var(--border);
 }
-.account-example__panel .chayns-popup-list__item[aria-pressed='true'] > :last-child {
+.account-example__choice-name {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.account-example__panel .chayns-popup-list__item[aria-current='true'] > :last-child {
+  flex: none;
   margin-inline-start: auto;
   color: var(--accent);
 }
 .account-example__usage {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--sp-3);
   padding: var(--k9) var(--k12);
 }

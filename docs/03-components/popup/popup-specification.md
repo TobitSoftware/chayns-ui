@@ -15,9 +15,10 @@
     "modal dialog (not implemented)"
   ],
   "sourceReferences": [
+    "https://tappqa.tobit.com/Bodywork/Sidekick/#/settings/abo",
     "https://tappqa.tobit.com/Bodywork/Designsystem/"
   ],
-  "checkedOn": "2026-12-23",
+  "checkedOn": "2026-12-29",
   "stories": [
     "Core/Popup:ActionList",
     "Core/Popup:KeyboardNavigation",
@@ -185,3 +186,18 @@ für SplitButton und das Kontextmenü der Tabs, die PopupList verwenden.
 ContextMenu erhält dadurch seinen spezifizierten `--k6`-Innenabstand, den
 zuvor die Popup-Basis überschrieb. Triggerabstand, Radien, Farben, Bewegung
 und Bedienung bleiben unverändert.
+
+## POPUP-017 · READY · 2026-12-29
+
+[Bodywork user menu](https://tappqa.tobit.com/Bodywork/Sidekick/#/settings/abo) checked on 2026-12-29 at desktop width and 390 × 844.
+In the expanded inline Workspace section, the leading icon of each row and
+the title start at x = 141 px in the mobile reference. With a leading Icon,
+indent by the shared 16 px icon column plus the item gap (`--k12`) at inline
+start. Equal button padding cancels out. Apply this to touch and insufficient
+side space in either direction. Keep `--sp-4` without a leading Icon and
+`--k6` on all sides for floating panels. Recheck side space after the parent popup
+moves on resize even if its own width does not change. Preserve POPUP-010/011 interaction,
+focus, motion and reduced motion. The example alone truncates workspace names
+visually and keeps the full accessible name, check and `aria-current`.
+Verify Core/Popup ResponsiveAccount within 1 CSS px, including RTL, keyboard,
+Escape, selection and floating desktop. No open design review in this scope.

@@ -1,5 +1,8 @@
 @layer chayns.components {
   .chayns-popup {
+    --chayns-popup-icon-width: 16px;
+    --chayns-popup-item-gap: var(--k12);
+
     position: fixed;
     box-sizing: border-box;
     overflow: auto;
@@ -16,7 +19,7 @@
     display: flex;
     inline-size: 100%;
     align-items: center;
-    gap: var(--k12);
+    gap: var(--chayns-popup-item-gap);
     min-block-size: 24px;
     padding: var(--k9) var(--k12);
     border: 0;
@@ -30,7 +33,7 @@
   }
 
   .chayns-popup-list__item > .chayns-icon:first-child {
-    inline-size: 16px;
+    inline-size: var(--chayns-popup-icon-width);
     flex: none;
     text-align: center;
   }
@@ -83,6 +86,12 @@
     overflow: hidden;
     min-block-size: 0;
     padding-inline-start: var(--sp-4);
+  }
+
+  :where(.chayns-submenu__trigger:has(> .chayns-icon:first-child:not(.chayns-submenu__arrow)))
+    + .chayns-submenu__panel:not([data-floating])
+    > .chayns-submenu__items {
+    padding-inline-start: calc(var(--chayns-popup-icon-width) + var(--chayns-popup-item-gap));
   }
 
   .chayns-submenu__panel[data-floating] {

@@ -66,12 +66,17 @@ function observePosition(
   const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(update);
   observer?.observe(button);
   observer?.observe(content);
-  observer?.observe(button.closest('.chayns-popup')!);
+  const dialog = button.closest('.chayns-popup')!;
+  observer?.observe(dialog);
+  // The overlay can move after a resize without changing its dimensions.
+  const positionObserver = new MutationObserver(update);
+  positionObserver.observe(dialog, { attributes: true, attributeFilter: ['style'] });
   media.addEventListener('change', update);
   window.addEventListener('resize', update);
   window.addEventListener('scroll', update, true);
   return () => {
     observer?.disconnect();
+    positionObserver.disconnect();
     media.removeEventListener('change', update);
     window.removeEventListener('resize', update);
     window.removeEventListener('scroll', update, true);

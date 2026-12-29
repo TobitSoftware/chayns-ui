@@ -112,3 +112,8 @@ Token-Zuordnung stehen in der Specification. Abnahme über Core/Popup
 ActionList und ResponsiveAccount, Core/SplitButton Primary und
 Core/ContextMenu SecondaryActions. Keine neue API, Farbe oder Bewegung und
 keine offene Designfrage in diesem Umfang.
+
+## POPUP-017 · READY · 2026-12-29
+
+[Bodywork user menu](https://tappqa.tobit.com/Bodywork/Sidekick/#/settings/abo) checked on 2026-12-29 at desktop width and 390 × 844.
+Inline and floating Workspace selection follow POPUP-017 in the specification. Verify icon alignment, selection and keyboard focus in Core/Popup ResponsiveAccount. Existing pointer, motion and accessibility contracts remain in force. All required tokens exist. No unresolved design review.

@@ -205,6 +205,8 @@ export const AccountPanel: Story = {
   },
 };
 
+const longWorkspace = 'Communication & Entertainment International';
+
 function AccountChoices({
   label,
   icon,
@@ -223,7 +225,7 @@ function AccountChoices({
       label={
         <>
           <Icon icon={icon} />
-          {label}
+          <span>{label}</span>
         </>
       }
     >
@@ -232,11 +234,11 @@ function AccountChoices({
           type="button"
           className="chayns-popup-list__item"
           key={name}
-          aria-pressed={name === value}
+          aria-current={name === value || undefined}
           onClick={() => onSelect(name)}
         >
           <Icon icon={icon} />
-          {name}
+          <span className="account-example__choice-name">{name}</span>
           {name === value && <Icon icon="fa-check" interactive={false} />}
         </button>
       ))}
@@ -247,7 +249,7 @@ AccountChoices.displayName = 'AccountChoices';
 
 function ResponsiveAccountExample() {
   const [server, setServer] = useState('tobit.com');
-  const [workspace, setWorkspace] = useState('Marketing');
+  const [workspace, setWorkspace] = useState(longWorkspace);
   const [open, setOpen] = useState(false);
   return (
     <div className="account-example">
@@ -271,7 +273,7 @@ function ResponsiveAccountExample() {
           <AccountChoices
             label="Workspace"
             icon="fa-briefcase"
-            choices={['Marketing', 'Studio Nord']}
+            choices={[longWorkspace, 'Studio Nord']}
             value={workspace}
             onSelect={setWorkspace}
           />
@@ -281,9 +283,20 @@ function ResponsiveAccountExample() {
               <strong>Nutzung</strong>
               <small>Credits im Abrechnungszeitraum</small>
             </div>
-            <Progress label="Du · 1.250 / 5.000" value={25} />
-            <Progress label="Workspace · 5.000 / 20.000" value={25} />
-            <Progress label="Server · 42.000 / 100.000" value={42} />
+            <Progress
+              variant="compact"
+              label="Persönlich"
+              value={51.925}
+              valueText="51.925 / 100.000"
+              percentageText="52 %"
+            />
+            <Progress
+              variant="compact"
+              label="Workspace"
+              value={27.6408}
+              valueText="69.102 / 250.000"
+              percentageText="28 %"
+            />
           </section>
           <hr />
           <button type="button" className="chayns-popup-list__item" onClick={() => setOpen(false)}>
@@ -316,6 +329,15 @@ export const ResponsiveAccount: Story = {
     if (server.getAttribute('aria-expanded') === 'false') await userEvent.keyboard('{Enter}');
     const choice = page.getByRole('button', { name: 'tappqa.tobit.com' });
     await userEvent.click(choice);
-    await expect(choice).toHaveAttribute('aria-pressed', 'true');
+    await expect(choice).toHaveAttribute('aria-current', 'true');
+    await userEvent.keyboard('{Escape}');
+    await expect(server).toHaveFocus();
+    const workspace = page.getByRole('button', { name: 'Workspace' });
+    await userEvent.hover(workspace);
+    if (workspace.getAttribute('aria-expanded') === 'false') await userEvent.click(workspace);
+    await expect(page.getByRole('button', { name: longWorkspace })).toHaveAttribute(
+      'aria-current',
+      'true',
+    );
   },
 };

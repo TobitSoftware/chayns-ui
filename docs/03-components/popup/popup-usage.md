@@ -100,3 +100,7 @@ CSS-basierte Host-Overlays können dann darunter liegen. Im CSS-Fallback
 kann ein transformierter Vorfahr die Positionierung beeinflussen oder die
 Fläche abschneiden. Zusätzliche ThemeScopes und Portal-Workarounds für
 diese Browser bleiben möglich.
+
+### Einzug im Untermenü
+
+Bei einem führenden `Icon` im Trigger beginnen die Icons der Untereinträge inline auf Höhe des Titelanfangs. Verwende dafür gleich gepolsterte Zeilen wie in [ResponsiveAccount](?path=/story/core-popup--responsive-account). Ohne Icon bleibt der bisherige Einzug erhalten. Die seitliche Liste hat ihre eigenen Innenabstände. Die Anwendung setzt `aria-current` auf die aktuelle Auswahl und kann lange Namen lokal per Ellipsis kürzen. Lass dabei den vollständigen Namen im DOM.

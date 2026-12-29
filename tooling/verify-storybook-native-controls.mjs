@@ -10,6 +10,7 @@ import {
 import assert from 'node:assert/strict';
 import { pressTab } from './press-tab.mjs';
 import { verifySegmentedControl } from './verify-storybook-segmented-control.mjs';
+import { verifyPopupSubmenu } from './verify-storybook-popup-submenu.mjs';
 import { verifyCompactProgress } from './verify-storybook-compact-progress.mjs';
 import { verifyAccentContrast } from './verify-storybook-accent-contrast.mjs';
 
@@ -24,6 +25,7 @@ export async function verifyNativeControls(page, origin) {
   await story('tokens-scrollbars--native-scrollbars');
   await verifyScrollbars(page);
   await verifyAccentContrast(page, story);
+  await verifyPopupSubmenu(page.context(), origin);
   await verifyCompactProgress(page, story);
 
   for (const [id, finalTab] of [
