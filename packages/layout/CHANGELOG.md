@@ -1,5 +1,15 @@
 # @chayns-ui/layout
 
+## 2.0.3
+
+### Patch Changes
+
+- 8530eea: `AppLayout` navigation and footer labels use a line height of 1 without clipping descenders or diacritics.
+- Updated dependencies [f02589f]
+- Updated dependencies [4a61ad1]
+- Updated dependencies [1027d6f]
+  - @chayns-ui/core@0.39.0
+
 ## 2.0.2
 
 ### Patch Changes
