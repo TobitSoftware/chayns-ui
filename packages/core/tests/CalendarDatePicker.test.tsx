@@ -70,3 +70,29 @@ it('keeps the default date callback and ignores navigation cancelled by the cons
   await user.keyboard('{ArrowRight}{Enter}');
   expect(onChange).toHaveBeenCalledWith(day(28));
 });
+
+it.each([
+  [1, [23, 2, 9, 16, 23, 30]],
+  [0, [1, 8, 15, 22, 29, 5]],
+] as const)('labels each week from its first displayed day (weekday %i)', (firstWeekday, days) => {
+  const formatWeekNumber = vi.fn((weekStart: Date) => 'W' + weekStart.getDate());
+  const picker = (weekNumbers: boolean) => (
+    <CalendarDatePicker
+      {...props}
+      firstWeekday={firstWeekday}
+      labels={{ ...labels, weekNumber: 'Week', shortWeekNumber: 'Wk' }}
+      value={null}
+      onChange={vi.fn()}
+      formatWeekNumber={weekNumbers ? formatWeekNumber : undefined}
+    />
+  );
+  const view = render(picker(true));
+  expect(screen.getByRole('columnheader', { name: 'Week' })).toHaveTextContent('Wk');
+  expect(screen.getAllByRole('rowheader').map((cell) => cell.textContent)).toEqual(
+    days.map((date) => 'W' + date),
+  );
+  expect(formatWeekNumber.mock.calls.every(([date]) => date.getHours() === 0)).toBe(true);
+  view.rerender(picker(false));
+  expect(screen.queryByRole('rowheader')).toBeNull();
+  expect(screen.getAllByRole('columnheader')).toHaveLength(7);
+});

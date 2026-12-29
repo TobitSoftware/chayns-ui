@@ -109,7 +109,7 @@ Komponente. Die Reihenfolge in der Tabelle ist bereits passend.
 | `Typewriter` | `@chayns-ui/core/typewriter.css` | – |
 | `ActivityDisclosure` | `@chayns-ui/core/activity-disclosure.css` | `icon.css` |
 | `ActivityStatus` | `@chayns-ui/core/activity-status.css` | – |
-| `ColorPicker` | `@chayns-ui/core/color-picker.css` | `icon.css`, `button.css`, `popup.css`, `text-field.css`, `slider.css` |
+| `ColorPicker` | `@chayns-ui/core/color-picker.css` | `icon.css`, `button.css`, `popup.css`, `text-field.css`, `combo-box.css` |
 | `ImageCrop` | `@chayns-ui/core/image-crop.css` | `icon.css`, `button.css`, `slider.css`, `file-upload.css` |
 | `ValueScale` | `@chayns-ui/core/value-scale.css` | – |
 | `ThemeScope` | `@chayns-ui/core/theme-scope.css` | – |

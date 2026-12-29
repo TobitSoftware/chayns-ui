@@ -1,21 +1,297 @@
 @layer chayns.components {
-  .chayns-color-picker,
-  .chayns-color-picker__presets {
-    display: flex;
-    gap: var(--sp-2);
+  .chayns-color-picker__trigger,
+  .chayns-color-picker {
+    --chayns-color-picker-edge: color-mix(in srgb, var(--text) 12%, transparent);
+    --chayns-color-picker-checker: repeating-conic-gradient(#d9d9d9 0 25%, #fff 0 50%) 0 0 / 8px 8px;
+  }
+
+  .chayns-color-picker__trigger,
+  .chayns-color-picker__swatch {
+    background:
+      linear-gradient(var(--chayns-color-picker-color), var(--chayns-color-picker-color)),
+      var(--chayns-color-picker-checker);
+    box-shadow: inset 0 0 0 1px var(--chayns-color-picker-edge);
+    cursor: pointer;
+    forced-color-adjust: none;
+  }
+
+  .chayns-color-picker__trigger {
+    flex: none;
+    inline-size: var(--k32);
+    block-size: var(--k32);
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+  }
+
+  .chayns-color-picker__trigger:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
   }
 
   .chayns-color-picker {
+    display: flex;
     flex-direction: column;
+    gap: var(--k14);
+
+    /* Below 240px neighbouring swatches would come closer than 24px. */
+    inline-size: max(240px, calc(240 * var(--u)));
+    padding: var(--k12);
   }
 
-  .chayns-color-picker__presets {
-    flex-wrap: wrap;
+  /* Leaves room for a complete RGB value beside the opacity field. */
+  .chayns-color-picker:has([data-alpha]) {
+    inline-size: max(272px, calc(272 * var(--u)));
   }
 
-  .chayns-color-picker__swatch {
-    inline-size: var(--icon);
-    block-size: var(--icon);
-    border: 1px solid var(--input-border);
+  .chayns-color-picker__area {
+    position: relative;
+    flex: none;
+    block-size: calc(150 * var(--u));
+    border-radius: 8px;
+    background:
+      linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, transparent),
+      hsl(var(--chayns-color-picker-hue) 100% 50%);
+    box-shadow: inset 0 0 0 1px var(--chayns-color-picker-edge);
+    cursor: crosshair;
+    direction: ltr;
+    forced-color-adjust: none;
+    touch-action: none;
+    user-select: none;
+  }
+
+  .chayns-color-picker__area input {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    margin: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .chayns-color-picker__knob {
+    position: absolute;
+    box-sizing: border-box;
+    inline-size: 16px;
+    block-size: 16px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: var(--chayns-color-picker-color);
+    box-shadow:
+      0 0 0 1px rgb(0 0 0 / 25%),
+      0 1px 4px rgb(0 0 0 / 30%);
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+  }
+
+  .chayns-color-picker__area:has(:focus-visible) .chayns-color-picker__knob {
+    outline: var(--focus-ring-size) solid var(--accent);
+    outline-offset: 1px;
+  }
+
+  .chayns-color-picker__range {
+    --chayns-color-picker-travel: calc(100% - 18px);
+
+    appearance: none;
+    flex: none;
+    inline-size: 100%;
+    block-size: 24px;
+
+    /* The bar looks 10px high but keeps a 24px target. */
+    margin: -7px 0;
+    background: transparent;
+    cursor: pointer;
+    direction: ltr;
+    forced-color-adjust: none;
+    outline: none;
+  }
+
+  .chayns-color-picker__range--hue {
+    --chayns-color-picker-track: linear-gradient(
+      to right,
+      #f00 9px,
+      #ff0 calc(9px + var(--chayns-color-picker-travel) / 6),
+      #0f0 calc(9px + var(--chayns-color-picker-travel) / 3),
+      #0ff 50%,
+      #00f calc(9px + var(--chayns-color-picker-travel) * 2 / 3),
+      #f0f calc(9px + var(--chayns-color-picker-travel) * 5 / 6),
+      #f00 calc(100% - 9px)
+    );
+    --chayns-color-picker-thumb: hsl(var(--chayns-color-picker-hue) 100% 50%);
+  }
+
+  .chayns-color-picker__range--alpha {
+    --chayns-color-picker-track:
+      linear-gradient(to right, transparent 9px, var(--chayns-color-picker-color) calc(100% - 9px)),
+      var(--chayns-color-picker-checker);
+    --chayns-color-picker-thumb: var(--chayns-color-picker-color);
+  }
+
+  .chayns-color-picker__range::-webkit-slider-runnable-track {
+    block-size: 10px;
+    border-radius: 999px;
+    background: var(--chayns-color-picker-track);
+  }
+
+  .chayns-color-picker__range::-moz-range-track {
+    block-size: 10px;
+    border-radius: 999px;
+    background: var(--chayns-color-picker-track);
+  }
+
+  .chayns-color-picker__range::-webkit-slider-thumb {
+    appearance: none;
+    box-sizing: border-box;
+    inline-size: 18px;
+    block-size: 18px;
+    margin-block-start: -4px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: var(--chayns-color-picker-thumb);
+    box-shadow:
+      0 0 0 1px rgb(0 0 0 / 25%),
+      0 1px 4px rgb(0 0 0 / 30%);
+  }
+
+  .chayns-color-picker__range::-moz-range-thumb {
+    box-sizing: border-box;
+    inline-size: 18px;
+    block-size: 18px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: var(--chayns-color-picker-thumb);
+    box-shadow:
+      0 0 0 1px rgb(0 0 0 / 25%),
+      0 1px 4px rgb(0 0 0 / 30%);
+  }
+
+  .chayns-color-picker__range:focus-visible::-webkit-slider-thumb {
+    outline: var(--focus-ring-size) solid var(--accent);
+    outline-offset: 1px;
+  }
+
+  .chayns-color-picker__range:focus-visible::-moz-range-thumb {
+    outline: var(--focus-ring-size) solid var(--accent);
+    outline-offset: 1px;
+  }
+
+  /* Compact ComboBox and TextField: 32px high at density M through their own size tokens. */
+  .chayns-color-picker__fields {
+    --fs-body: var(--fs-meta);
+    --input-py: calc((var(--k32) - 1.2 * var(--fs-meta) - 3px) / 2);
+    --input-pt: var(--input-py);
+    --input-pb: var(--input-py);
+    --input-px: var(--k8);
+
+    display: grid;
+    grid-template-columns: calc(72 * var(--u)) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--k6);
+    font-size: var(--fs-meta);
+  }
+
+  .chayns-color-picker__fields[data-alpha] {
+    grid-template-columns: calc(72 * var(--u)) minmax(0, 1fr) calc(56 * var(--u));
+  }
+
+  .chayns-color-picker__fields :is(.chayns-combo-box__trigger, .chayns-text-field__input) {
+    block-size: var(--k32);
+    min-block-size: 0;
+  }
+
+  .chayns-color-picker__fields .chayns-text-field__input:invalid {
+    border-color: var(--danger);
+  }
+
+  .chayns-color-picker__fields .chayns-text-field[data-unit] .chayns-text-field__input {
+    appearance: textfield;
+    padding-inline: var(--k6) var(--k22);
+    text-align: end;
+  }
+
+  .chayns-color-picker__fields .chayns-text-field__input::-webkit-inner-spin-button {
+    appearance: none;
+    margin: 0;
+  }
+
+  .chayns-color-picker__fields .chayns-text-field__unit {
+    inset-inline-end: var(--k8);
+  }
+
+  .chayns-color-picker__overlays {
+    display: contents;
+  }
+
+  /* The list is wider than its narrow trigger, so the check mark fits. */
+  .chayns-color-picker__overlays > .chayns-combo-box__popup {
+    min-inline-size: calc(104 * var(--u));
+  }
+
+  .chayns-color-picker__palette {
+    display: grid;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    gap: var(--k6);
+  }
+
+  .chayns-color-picker__swatch,
+  .chayns-color-picker__save {
+    aspect-ratio: 1;
+    inline-size: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    transition:
+      filter var(--dur-micro) var(--ease-enter),
+      box-shadow var(--dur-micro) var(--ease-enter);
+  }
+
+  .chayns-color-picker__save {
+    display: grid;
+    place-items: center;
+    background: transparent;
+    box-shadow: inset 0 0 0 1px var(--border);
+    color: var(--text-2);
+    font-size: var(--fs-micro);
+    cursor: pointer;
+  }
+
+  .chayns-color-picker__save[aria-disabled] {
+    color: var(--disabled-fg);
+    cursor: not-allowed;
+  }
+
+  @media (hover: hover) {
+    .chayns-color-picker__swatch:hover {
+      box-shadow:
+        inset 0 0 0 2px rgb(255 255 255 / 55%),
+        inset 0 0 0 1px var(--chayns-color-picker-edge);
+      filter: brightness(1.07);
+    }
+
+    .chayns-color-picker__save:hover:not([aria-disabled]) {
+      background: var(--surface-alt);
+      color: var(--accent);
+    }
+  }
+
+  .chayns-color-picker__trigger:focus-visible,
+  .chayns-color-picker__swatch:focus-visible,
+  .chayns-color-picker__save:focus-visible {
+    outline: var(--focus-ring-size) solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .chayns-color-picker__swatch[aria-pressed='true'] {
+    box-shadow:
+      0 0 0 2px var(--surface),
+      0 0 0 3.5px var(--accent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .chayns-color-picker__swatch,
+    .chayns-color-picker__save {
+      transition: none;
+    }
   }
 }

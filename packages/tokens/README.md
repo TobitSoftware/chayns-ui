@@ -55,6 +55,7 @@ Use `@chayns-ui/tokens/scoped.css` instead of the baseline in a shared host.
 It resolves color, scale, typography and motion on the application element with
 `.chayns-ui` and its theme classes, and restricts scrollbar styling to that tree.
 Typography uses the host's inherited font family and size, with existing text
-roles scaled relative to the body role. Geometry uses the M scale. Use Core
+roles scaled relative to the body role. Normal text uses `--text` and headings
+(`h1` to `h6`) use `--accent`, overriding the element colors of the host's chayns CSS. Geometry uses the M scale. Use Core
 ThemeScope to supply the theme classes and pass `resolveThemeColors(accent)` as
 `themeColors`. Fonts are a separate host import.

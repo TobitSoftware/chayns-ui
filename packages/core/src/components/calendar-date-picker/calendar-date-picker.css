@@ -69,6 +69,10 @@
     text-align: center;
   }
 
+  .chayns-calendar-date-picker__grid--week-numbers [role='row'] {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+
   .chayns-calendar-date-picker__weekdays {
     padding: var(--k4) var(--k14);
     color: var(--text-3);
@@ -92,6 +96,15 @@
     align-items: center;
     justify-content: center;
     padding-block: var(--k3);
+  }
+
+  /* CAL-018: week numbers follow the weekday headings. */
+  .chayns-calendar-date-picker__weeks [role='rowheader'] {
+    align-self: center;
+    overflow-wrap: anywhere;
+    color: var(--text-3);
+    font-size: var(--fs-caption);
+    font-weight: 500;
   }
 
   .chayns-calendar-date-picker__weeks button {

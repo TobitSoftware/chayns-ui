@@ -11,7 +11,7 @@ bounds. No blocking design review for this inline scope.
 
 **READY — 2026-12-14, highlighted range.** CAL-011 takes the band from Bodywork
 `#/muster/kalender` `.calw-strip`, checked 2026-12-14. Storybook `WeekRange`
-covers it. Week numbers, markers, holiday tone and outside-month selection stay
+covers it. Markers, holiday tone and outside-month selection stay
 BLOCKED by CAL-012.
 
 ## CAL-016 · READY · 2026-12-18
@@ -23,3 +23,11 @@ The specification fixes selection, summary, naming, keyboard, bounds, native
 props and motion. RangeSelection, WeekRange and DateSelection cover these
 contracts in Chromium and WebKit. CAL-012 remains outside scope. No pending
 design review for the interval itself.
+
+## CAL-018 · READY · 2026-12-29
+
+The user confirmed caller-supplied week numbers and their appearance without a
+divider. Bodywork returned HTTP 404 on 2026-12-29, so the existing weekday
+heading tokens apply. The specification fixes API, naming, semantics, geometry
+and keyboard scope. No new states or motion. WeekNumbers covers the year change.
+No pending design review for this scope.

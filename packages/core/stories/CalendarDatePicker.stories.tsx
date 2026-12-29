@@ -13,6 +13,15 @@ import type {
 const month = new Intl.DateTimeFormat('de-DE', { month: 'long', year: 'numeric' });
 const date = new Intl.DateTimeFormat('de-DE', { dateStyle: 'full' });
 
+// ISO 8601: the Thursday decides the year and number of a week.
+function isoWeek(weekStart: Date) {
+  const thursday = new Date(weekStart);
+  thursday.setDate(thursday.getDate() + ((11 - thursday.getDay()) % 7));
+  const yearStart = Date.UTC(thursday.getFullYear(), 0, 1);
+  const day = Date.UTC(thursday.getFullYear(), thursday.getMonth(), thursday.getDate());
+  return Math.floor((day - yearStart) / 86_400_000 / 7) + 1;
+}
+
 function ControlledCalendar(args: CalendarDatePickerSingleProps) {
   const [value, setValue] = useState(args.value);
   return (
@@ -49,6 +58,8 @@ const meta = {
       nextMonth: 'Nächster Monat',
       previousMonth: 'Vorheriger Monat',
       placeholder: 'Kein Datum gewählt',
+      weekNumber: 'Kalenderwoche',
+      shortWeekNumber: 'KW',
     },
   },
   render: (args) =>
@@ -90,6 +101,19 @@ export const WeekRange: Story = {
     await expect(monday.closest('[role=gridcell]')).toHaveAttribute('data-range-start');
     const sunday = canvas.getByRole('button', { name: /20. Dezember 2026/ });
     await expect(sunday.closest('[role=gridcell]')).toHaveAttribute('data-range-end');
+  },
+};
+export const WeekNumbers: Story = {
+  args: { formatWeekNumber: (weekStart) => String(isoWeek(weekStart)) },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const weeks = () => canvas.getAllByRole('rowheader').map((cell) => cell.textContent);
+    await expect(canvas.getByRole('columnheader', { name: 'Kalenderwoche' })).toHaveTextContent(
+      'KW',
+    );
+    await expect(weeks()).toEqual(['49', '50', '51', '52', '53', '1']);
+    await userEvent.click(canvas.getByRole('button', { name: 'Nächster Monat' }));
+    await expect(weeks()).toEqual(['53', '1', '2', '3', '4', '5']);
   },
 };
 

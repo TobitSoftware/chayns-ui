@@ -46,3 +46,8 @@
     color: inherit;
   }
 }
+
+/* TYPE-005: keep the specified text color against unlayered heading colors. */
+.chayns-note-card__header > h3 {
+  color: var(--text);
+}

@@ -9,8 +9,8 @@
   "alternatives": ["DateTimePicker"],
   "combinations": ["Card"],
   "sourceReferences": ["https://tappqa.tobit.com/Bodywork/Designsystem/#/komponenten/picker", "../bodywork-implementation-decisions-2026-12-03.md"],
-  "checkedOn": "2026-12-18",
-  "stories": ["Core/CalendarDatePicker:DateSelection", "Core/CalendarDatePicker:SundayFirst", "Core/CalendarDatePicker:WeekRange", "Core/CalendarDatePicker:RangeSelection"]
+  "checkedOn": "2026-12-29",
+  "stories": ["Core/CalendarDatePicker:DateSelection", "Core/CalendarDatePicker:SundayFirst", "Core/CalendarDatePicker:WeekRange", "Core/CalendarDatePicker:RangeSelection", "Core/CalendarDatePicker:WeekNumbers"]
 }
 ---
 # CalendarDatePicker
@@ -60,7 +60,7 @@ zoom, localized month/day names, native forwarding and year rollover.
 example the week shown in a CalendarTimeGrid, with the Bodywork `.calw-strip`
 band: `--surface-alt` behind the day buttons with pill-shaped ends at the range
 and row boundaries. It is visual only and changes neither selection, focus nor
-keyboard behaviour. Week numbers, event markers, a holiday tone and selectable
+keyboard behaviour. Event markers, a holiday tone and selectable
 outside-month days are in DESIGN REVIEW (CAL-012).
 
 ## Inclusive selection · CAL-016 · 2026-12-18
@@ -88,3 +88,21 @@ surface-alt band for a completed range. In range mode the grid owns aria-multise
 and marks all selected in-month days with aria-selected. Keep today and focus
 independent. No new transitions. Check RangeSelection with pointer, keyboard,
 same-day, restart, constraints, year rollover, reflow and reduced motion.
+
+## Week numbers · CAL-018 · 2026-12-29
+
+`formatWeekNumber?: (weekStart: Date) => string` adds a leading column in both
+modes. Without it, the output is unchanged. It is called for each of the six
+rows with a fresh local date at midnight, the first displayed day of that row
+according to `firstWeekday`. The caller owns the numbering scheme (CAL-005).
+Provide `labels.weekNumber` (accessible column name) and
+`labels.shortWeekNumber` (visible heading) together with it. Both are optional
+in the type so existing labels stay valid.
+
+The heading is a columnheader, each number a rowheader. Neither is focusable
+or selectable. Keyboard navigation, selection and range bands cover only the
+seven days. The grid uses eight equal columns. Numbers reuse the weekday
+heading style: fs-caption, text-3, weight 500, no divider and no motion.
+Bodywork returned HTTP 404 on 2026-12-29. The user chose this appearance.
+Check WeekNumbers for the year change, semantics, both modes, density and
+reflow at 320px.

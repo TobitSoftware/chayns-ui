@@ -87,6 +87,41 @@ Alle Daten beziehen sich auf lokale Kalendertage.
 
 [Zeitraum über den Jahreswechsel ausprobieren](?path=/story/core-calendardatepicker--range-selection)
 
+### Kalenderwochen anzeigen
+
+Mit `formatWeekNumber` erscheint links eine Spalte mit den Kalenderwochen. Die
+Funktion erhält den ersten angezeigten Tag jeder Zeile und liefert den Text.
+Die Zählweise bestimmt die Anwendung. Ergänze in `labels` immer auch
+`weekNumber` für Screenreader und `shortWeekNumber` als sichtbaren Spaltenkopf.
+
+```tsx
+import '@chayns-ui/core/styles.css';
+import { CalendarDatePicker, type CalendarDatePickerSingleProps } from '@chayns-ui/core';
+
+// ISO 8601: Der Donnerstag bestimmt Jahr und Nummer der Woche.
+function isoWeek(weekStart: Date) {
+  const thursday = new Date(weekStart);
+  thursday.setDate(thursday.getDate() + ((11 - thursday.getDay()) % 7));
+  const yearStart = Date.UTC(thursday.getFullYear(), 0, 1);
+  const day = Date.UTC(thursday.getFullYear(), thursday.getMonth(), thursday.getDate());
+  return Math.floor((day - yearStart) / 86_400_000 / 7) + 1;
+}
+
+function KalenderMitWochen(props: CalendarDatePickerSingleProps) {
+  return (
+    <CalendarDatePicker
+      {...props}
+      formatWeekNumber={(weekStart) => String(isoWeek(weekStart))}
+      labels={{ ...props.labels, weekNumber: 'Kalenderwoche', shortWeekNumber: 'KW' }}
+    />
+  );
+}
+```
+
+Die Kalenderwochen sind reine Anzeige und nicht auswählbar.
+
+[Kalenderwochen am Jahreswechsel ansehen](?path=/story/core-calendardatepicker--week-numbers)
+
 ## Besonderheiten
 
 Ohne `mode` wählst du weiterhin ein einzelnes Datum. In diesem Modus kannst

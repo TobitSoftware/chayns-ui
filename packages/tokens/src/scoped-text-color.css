@@ -1,0 +1,13 @@
+/* TYPE-005: unlayered, so these win over the element colors of the host's chayns CSS.
+   :where() keeps them at one class, so application classes can still set a color. */
+.chayns-ui {
+  color: var(--text);
+}
+
+.chayns-ui :where(h1, h2, h3, h4, h5, h6) {
+  color: var(--accent);
+}
+
+.chayns-ui :where(footer) {
+  color: inherit;
+}

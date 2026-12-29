@@ -112,7 +112,16 @@ export function SettingsRows() {
             aria-describedby={description}
             value={color}
             onValueChange={setColor}
-            labels={{ color: 'Farbe wählen', hex: 'Hex-Wert', invalid: 'Ungültiger Farbwert' }}
+            labels={{
+              color: 'Sättigung und Helligkeit',
+              saturation: 'Sättigung',
+              brightness: 'Helligkeit',
+              hue: 'Farbton',
+              format: 'Farbformat',
+              hex: 'Hex-Wert',
+              rgb: 'RGB-Wert',
+              invalid: 'Ungültiger Farbwert',
+            }}
           />
         )}
       </Row>

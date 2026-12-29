@@ -5,6 +5,7 @@ import usage from '../../../docs/03-components/theme-scope/theme-scope-usage.md?
 import ThemeScope from '../src/components/theme-scope/ThemeScope.js';
 import Popup from '../src/components/popup/Popup.js';
 import Button from '../src/components/button/Button.js';
+import MessageBox from '../src/components/message-box/MessageBox.js';
 const meta = {
   title: 'Core/ThemeScope',
   component: ThemeScope,
@@ -55,5 +56,53 @@ export const Default: Story = {
         </Popup.Content>
       </Popup>
     ),
+  },
+};
+
+export const HostTextColors: Story = {
+  decorators: [
+    (Story) => (
+      <>
+        {/* Element colors as set by the host's chayns CSS. */}
+        <style>{`body { color: #222; } h1, h2, h3, h4, h5 { color: #808080; } footer { color: gray; }`}</style>
+        <Story />
+      </>
+    ),
+  ],
+  args: {
+    colorMode: 'light',
+    children: (
+      <>
+        <h1>Bestellungen</h1>
+        <p>Hier siehst du alle offenen Bestellungen.</p>
+        <h2>Heute</h2>
+        <MessageBox heading="Hinweis">Die Lieferung kommt morgen.</MessageBox>
+        <footer>Stand: heute</footer>
+      </>
+    ),
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const scope = canvasElement.querySelector('.chayns-ui')!;
+    const probe = document.createElement('span');
+    scope.append(probe);
+    const resolved = (token: string) => {
+      probe.style.color = `var(${token})`;
+      return getComputedStyle(probe).color;
+    };
+    const text = resolved('--text');
+    const accent = resolved('--accent');
+    probe.remove();
+    await expect(accent).not.toBe(text);
+    for (const name of ['Bestellungen', 'Heute']) {
+      await expect(getComputedStyle(canvas.getByRole('heading', { name })).color).toBe(accent);
+    }
+    for (const content of [
+      'Hier siehst du alle offenen Bestellungen.',
+      'Hinweis',
+      'Stand: heute',
+    ]) {
+      await expect(getComputedStyle(canvas.getByText(content)).color).toBe(text);
+    }
   },
 };

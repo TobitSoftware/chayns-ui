@@ -40,6 +40,6 @@ Importiere am App-Einstieg `@chayns-ui/tokens/scoped.css` anstelle der globalen 
 
 ThemeScope ersetzt den bisherigen div-Wrapper. Setze colorMode auf light, dark oder auto. accessibilityMode ist standard, high-contrast oder color-deficiency. Übergib `themeColors={resolveThemeColors(accent)}` aus dem Tokens-Paket. Geöffnete Portale übernehmen Änderungen ohne neuen Mount.
 
-Der Wrapper erbt Schriftfamilie und Basisgröße aus dem globalen chayns-CSS. Textrollen skalieren relativ zu dieser Größe. Die Abstände folgen der M-Skala. Entferne beim Update die bisherige `density`-Prop und aktualisiere Core und Tokens gemeinsam.
+Der Wrapper erbt Schriftfamilie und Basisgröße aus dem globalen chayns-CSS. Textrollen skalieren relativ zu dieser Größe. Die Abstände folgen der M-Skala. Normaler Text verwendet `--text`, Überschriften (`h1` bis `h6`) verwenden `--accent`. Beide überschreiben die Farben aus dem chayns-CSS. Entferne beim Update die bisherige `density`-Prop und aktualisiere Core und Tokens gemeinsam.
 
 Das interne Portalziel bleibt im Wrapper. Lege scrollende oder transformierte Bereiche darunter an. Transform, Filter und Containment an Vorfahren können die feste Positionierung einschränken. Der nächste Scope gewinnt. Ohne Scope bleibt das Portalziel document.body. In separat gemounteten createDialog-Ansichten dieselben Theme-Werte erneut übergeben und bei eigenen Dokumenten die Styles dort laden. In Module Federation müssen Anbieter und Nutzer dieselbe Core-Instanz teilen.

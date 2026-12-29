@@ -97,6 +97,16 @@ describe('generated token CSS', () => {
     expect(scoped).not.toMatch(/\.theme-density-|(?:^|\n)\s*font-(?:size|family):/);
   });
 
+  it('sets text and heading colors only in scoped CSS', async () => {
+    const scoped = await readFile(resolve(packageDirectory, 'dist/scoped.css'), 'utf8');
+    const baseline = await readFile(resolve(packageDirectory, 'dist/baseline.css'), 'utf8');
+
+    expect(ruleDeclarations(scoped, '\n.chayns-ui')).toBe('color: var(--text);');
+    const headings = '.chayns-ui :where(h1, h2, h3, h4, h5, h6)';
+    expect(ruleDeclarations(scoped, headings)).toBe('color: var(--accent);');
+    expect(baseline).not.toContain(':where(h1');
+  });
+
   it('contains the root-scoped accent palette', async () => {
     const color = await readFile(resolve(packageDirectory, 'dist/color.css'), 'utf8');
 

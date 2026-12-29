@@ -1,5 +1,11 @@
 # @chayns-ui/tokens
 
+## 0.16.0
+
+### Minor Changes
+
+- 1027d6f: Embedded apps using `scoped.css` now color headings (`h1` to `h6`) with `--accent` and normal text with `--text`, overriding the host's chayns CSS. Headings in `MessageBox`, `NoteCard` and `SetupAssistant` keep `--text`. Font family and size are still inherited.
+
 ## 0.15.1
 
 ### Patch Changes
