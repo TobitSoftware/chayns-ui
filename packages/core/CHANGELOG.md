@@ -1,5 +1,18 @@
 # @chayns-ui/core
 
+## 0.39.0
+
+### Minor Changes
+
+- f02589f: `CalendarDatePicker` can show a leading week number column. Pass `formatWeekNumber` to supply the text for each displayed week, together with the new optional `labels.weekNumber` and `labels.shortWeekNumber`.
+- 4a61ad1: `ColorPicker` now has its own color panel instead of the browser color dialog: a saturation and brightness area, hue and opacity sliders, Hex/RGB input, a default palette and optional saved colors via `savedColors` and `onSavedColorsChange`.
+
+  Breaking: `labels` also requires `hue`, `saturation`, `brightness`, `format` and `rgb`. The trigger shows only the color. Dragging calls `onValueChange` once on release, and choosing a preset closes the popup. Without `presets` the default palette is shown; pass `[]` to hide it.
+
+### Patch Changes
+
+- 1027d6f: Embedded apps using `scoped.css` now color headings (`h1` to `h6`) with `--accent` and normal text with `--text`, overriding the host's chayns CSS. Headings in `MessageBox`, `NoteCard` and `SetupAssistant` keep `--text`. Font family and size are still inherited.
+
 ## 0.38.2
 
 ### Patch Changes
