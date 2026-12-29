@@ -1,6 +1,8 @@
 import { useEffect } from 'react';
 import type { RefObject } from 'react';
 
+import { createSafeAreaProbe } from './overlayViewport.js';
+
 /** Positions a non-modal surface at its trigger and keeps it inside the viewport. */
 export function useOverlayPosition(
   surfaceRef: RefObject<HTMLElement | null>,
@@ -18,6 +20,7 @@ export function useOverlayPosition(
 
     const view = trigger.ownerDocument.defaultView ?? window;
     const { style } = surface;
+    const { probe, measure } = createSafeAreaProbe(surface, trigger);
 
     let frame: number | undefined;
     const appliedStyles = new Map<string, { requested: string; serialized: string }>();
@@ -40,14 +43,15 @@ export function useOverlayPosition(
       if (!surface?.isConnected || !trigger?.isConnected) return;
       beforeMeasure?.(surface, trigger);
       const anchor = trigger.getBoundingClientRect();
-      setStyle('max-width', `${view.innerWidth}px`);
-      setStyle('max-height', `${view.innerHeight}px`);
-      if (matchTriggerWidth) setStyle('min-width', `${anchor.width}px`);
+      const viewport = measure(setStyle);
+      setStyle('max-width', `${viewport.width}px`);
+      setStyle('max-height', `${viewport.height}px`);
+      if (matchTriggerWidth) setStyle('min-width', `${Math.min(anchor.width, viewport.width)}px`);
       const size = surface.getBoundingClientRect();
       const above = anchor.top - gap - size.height;
       const below = anchor.bottom + gap;
-      const fitsAbove = above >= 0;
-      const fitsBelow = below + size.height <= view.innerHeight;
+      const fitsAbove = above >= viewport.top;
+      const fitsBelow = below + size.height <= viewport.bottom;
       let top = below;
       if (placement.startsWith('top')) {
         if (fitsAbove || !fitsBelow) top = above;
@@ -59,8 +63,8 @@ export function useOverlayPosition(
       else if (placement === 'top' || placement.endsWith('-center')) {
         left = anchor.left + (anchor.width - size.width) / 2;
       }
-      setStyle('top', `${Math.max(0, Math.min(top, view.innerHeight - size.height))}px`);
-      const resolvedLeft = Math.max(0, Math.min(left, view.innerWidth - size.width));
+      setStyle('top', `${Math.max(viewport.top, Math.min(top, viewport.bottom - size.height))}px`);
+      const resolvedLeft = Math.max(viewport.left, Math.min(left, viewport.right - size.width));
       setStyle('left', `${resolvedLeft}px`);
       setStyle('--chayns-overlay-anchor-x', `${anchor.left + anchor.width / 2 - resolvedLeft}px`);
       const resolvedPlacement = top === above ? 'top' : 'bottom';
@@ -81,13 +85,17 @@ export function useOverlayPosition(
     if (followMotion) scheduleUpdate();
     const observer =
       typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(scheduleUpdate);
+    observer?.observe(probe, { box: 'border-box' });
     observer?.observe(surface);
     observer?.observe(trigger);
     view.addEventListener('resize', scheduleUpdate);
+    view.addEventListener('orientationchange', scheduleUpdate);
     view.addEventListener('scroll', scheduleUpdate, true);
     return () => {
       if (frame !== undefined) view.cancelAnimationFrame(frame);
       observer?.disconnect();
+      probe.remove();
+      view.removeEventListener('orientationchange', scheduleUpdate);
       view.removeEventListener('resize', scheduleUpdate);
       view.removeEventListener('scroll', scheduleUpdate, true);
     };
