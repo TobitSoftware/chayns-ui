@@ -35,15 +35,36 @@ export interface ProgressBaseProps extends Omit<
   'aria-valuetext'?: never;
 }
 
-export interface SimpleProgress {
+export enum ProgressVariants {
+  Compact = 'compact',
+}
+
+export type ProgressVariant = 'compact';
+
+interface PercentageProgress {
   segments?: never;
   max?: never;
-  valueText?: never;
   remainingLabel?: never;
   remainingValueText?: never;
 }
 
+export interface SimpleProgress extends PercentageProgress {
+  variant?: never;
+  valueText?: never;
+  percentageText?: never;
+}
+
+export interface CompactProgress extends PercentageProgress {
+  variant: ProgressVariant;
+  /** Localized consumption and limit, displayed together. */
+  valueText: string;
+  /** Localized actual percentage, including the percent sign. */
+  percentageText: string;
+}
+
 type SegmentedProgress = {
+  variant?: never;
+  percentageText?: never;
   segments: readonly ProgressSegment[];
   max: number;
   /** Localized consumption and maximum. */
@@ -53,4 +74,5 @@ type SegmentedProgress = {
   | { remainingLabel?: never; remainingValueText?: never }
 );
 
-export type ProgressProps = ProgressBaseProps & (SimpleProgress | SegmentedProgress);
+export type ProgressProps = ProgressBaseProps &
+  (SimpleProgress | CompactProgress | SegmentedProgress);

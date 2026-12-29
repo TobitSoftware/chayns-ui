@@ -18,8 +18,12 @@
     "https://tappqa.tobit.com/Bodywork/Sidekick/#/settings/abo",
     "https://tappqa.tobit.com/Bodywork/Designsystem/"
   ],
-  "checkedOn": "2026-10-06",
+  "checkedOn": "2026-12-29",
   "stories": [
+    "Core/Progress:CompactPopup",
+    "Core/Progress:CompactPopupDark",
+    "Core/Progress:CompactOverage",
+    "Core/Progress:CompactLongLabel",
     "Core/Progress:Consumption",
     "Core/Progress:NarrowPercentage",
     "Core/Progress:Default",
@@ -53,7 +57,7 @@ Alternatives: Spinner, Skeleton.
 
 ## Purpose
 
-Progress communicates known completion as a visible whole-number percentage.
+Progress communicates known completion or consumption against a limit.
 It owns its visible label, percent, progressbar semantics, and value
 normalization.
 
@@ -113,15 +117,34 @@ interface ProgressBaseProps extends Omit<
   'aria-valuetext'?: never;
 }
 
-interface SimpleProgress {
+export enum ProgressVariants {
+  Compact = 'compact',
+}
+
+export type ProgressVariant = 'compact';
+
+interface PercentageProgress {
   segments?: never;
   max?: never;
-  valueText?: never;
   remainingLabel?: never;
   remainingValueText?: never;
 }
 
+interface SimpleProgress extends PercentageProgress {
+  variant?: never;
+  valueText?: never;
+  percentageText?: never;
+}
+
+interface CompactProgress extends PercentageProgress {
+  variant: ProgressVariant;
+  valueText: string;
+  percentageText: string;
+}
+
 type SegmentedProgress = {
+  variant?: never;
+  percentageText?: never;
   segments: readonly ProgressSegment[];
   max: number;
   /** Localized consumption and maximum. */
@@ -131,10 +154,10 @@ type SegmentedProgress = {
   | { remainingLabel?: never; remainingValueText?: never }
 );
 
-export type ProgressProps = ProgressBaseProps & (SimpleProgress | SegmentedProgress);
+export type ProgressProps = ProgressBaseProps & (SimpleProgress | CompactProgress | SegmentedProgress);
 ```
 
-Without segments, `value` accepts a percentage. Finite decimal values are rounded to the nearest
+Without segments or a variant, `value` accepts a percentage. Finite decimal values are rounded to the nearest
 integer and then clamped to 0 through 100. `NaN` becomes 0; positive and
 negative infinity become 100 and 0 respectively.
 
@@ -142,7 +165,7 @@ negative infinity become 100 and 0 respectively.
 
 | Surface | Native target / ref | Forwarded | Owned / excluded |
 |---|---|---|---|
-| `Progress` | `div[role="progressbar"]` / `HTMLDivElement` | Compatible native `div` props, including `className`, `style`, events, `data-*`, and remaining compatible `aria-*` attributes | `label`, `rootProps`, `value`, `children`, `role`, `tabIndex`, accessible-name ARIA props, and ARIA value props are excluded. |
+| `Progress` | `div[role="progressbar"]` / `HTMLDivElement` | Compatible native `div` props, including `className`, `style`, events, `data-*`, and remaining compatible `aria-*` attributes | `label`, `rootProps`, `variant`, `valueText`, `percentageText`, `segments`, `max`, `remainingLabel`, `remainingValueText`, `value`, `children`, `role`, `tabIndex`, accessible-name ARIA props, and ARIA value props are excluded. |
 | `rootProps` | Layout root `div` | Compatible native `div` props except `children`, including its own `ref`, `className`, `style`, events, `data-*`, and `aria-*` attributes | `children` is excluded. |
 
 The component writes its semantic ARIA attributes after forwarded control props.
@@ -203,3 +226,27 @@ The existing foreground token preserves secondary emphasis with sufficient contr
 Keep percentage normalization for simple progress. With segments, value is the consumed total, max is finite and positive, valueText is the formatted total including maximum. Each segment provides label, value, color and localized valueText. Require finite nonnegative parts summing to value within floating-point tolerance and value in [0,max]. Invalid data raises RangeError. Display remainingLabel and remainingValueText together for max minus value, or omit both. Consumer supplies token colors and localized text. Map cr-dist to k10 track on input-border, k2 gaps, k8 legend dots and k4/k16 wrapping legend. Keep the rounded percent together. Use accent on light surfaces and text on dark surfaces because the default dark accent reaches only 4.01:1 against surface. Stack the heading up to 743px. Direct props and ref remain on the named progressbar with absolute ARIA values. Link the visible text legend outside the bar as a description. No focus, keyboard interaction, animation or live region.
 
 [Bodywork reference](https://tappqa.tobit.com/Bodywork/Sidekick/#/settings/abo) checked on 2026-12-22 for package and usage states. See the component specification for token mapping. Storybook evidence: Consumption, NarrowPercentage. No unresolved design review for this scope.
+
+## PROG-008 · READY · 2026-12-29
+
+[Bodywork user menu](https://tappqa.tobit.com/Bodywork/Sidekick/#/settings/abo) checked on 2026-12-29 at desktop width and 390 × 844.
+Use compact progress for a single known consumption and limit. The requested
+QA labels Persönlich and Workspace and the existing 8 px simple track take
+precedence over the prototype copy and track height. The application supplies
+the actual percentage as `value`, the localized pair as `valueText` and the
+complete localized percentage including its sign as `percentageText`.
+Preserve fractions and clamp only the fill and aria-valuenow to 0–100
+(nonfinite inputs follow simple progress). Keep the visible label as the name,
+hide the redundant visual numbers from assistive technology and expose both
+strings once in aria-valuetext, separated by a middle dot. No legend, extra
+line, interaction, live region or motion. Forward props and refs as before.
+
+Align on the baseline. Use body/text for the label, caption/text-3 for the
+pair and bold (700) meta/accent for the end-aligned percentage (minimum
+`--k48` to fit 130,5 % alongside two-digit readings). Use tabular figures, `--sp-2` horizontal and `--sp-1` vertical
+gaps. Keep both QA examples on one line at 262 px. Wrap long labels and
+move the numbers together below the label when needed. Keep the pair
+together, allowing the percentage its own line if the group exceeds the row.
+Verify LTR/RTL, large fonts, light/dark, 0, fractional, 100 and excess usage
+in Core/Progress CompactPopup, CompactPopupDark, CompactOverage and
+CompactLongLabel. No open design review in this scope.

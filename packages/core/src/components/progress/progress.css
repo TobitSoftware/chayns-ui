@@ -43,6 +43,7 @@
     gap: var(--k8);
   }
 
+  .chayns-progress--compact .chayns-progress__label-row,
   .chayns-progress--segmented .chayns-progress__label-row {
     flex-wrap: wrap;
     align-items: baseline;
@@ -52,6 +53,31 @@
     color: var(--text);
     line-height: 1.4;
     font-variant-numeric: tabular-nums;
+  }
+
+  .chayns-progress--compact .chayns-progress__label-row {
+    gap: var(--sp-1) var(--sp-2);
+    margin-block-end: var(--sp-1);
+  }
+
+  .chayns-progress__label-row > .chayns-progress__values {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: baseline;
+    gap: var(--sp-1) var(--sp-2);
+    max-inline-size: 100%;
+    margin-inline-start: auto;
+    font-size: var(--fs-caption);
+    color: var(--text-3);
+  }
+
+  .chayns-progress__values > :last-child {
+    min-inline-size: var(--k48);
+    text-align: end;
+    font-size: var(--fs-meta);
+    font-weight: 700;
+    color: var(--accent);
   }
 
   .chayns-progress__total {

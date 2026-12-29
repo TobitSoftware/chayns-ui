@@ -38,3 +38,8 @@ contract.
 Progress unterstützt benannte Segmente, ein positives Maximum und eine optionale Restanzeige. Prozentzahl und Zeichen bleiben zusammen.
 
 [Bodywork reference](https://tappqa.tobit.com/Bodywork/Sidekick/#/settings/abo) checked on 2026-12-22 for package and usage states. See the component specification for token mapping. Storybook evidence: Consumption, NarrowPercentage. No unresolved design review for this scope.
+
+## PROG-008 · READY · 2026-12-29
+
+[Bodywork user menu](https://tappqa.tobit.com/Bodywork/Sidekick/#/settings/abo) checked on 2026-12-29 at desktop width and 390 × 844.
+Single consumption, overage and reflow follow PROG-008 in the specification. Check Core/Progress CompactPopup, CompactPopupDark, CompactLongLabel and CompactOverage for baseline alignment, localized values and named, static progressbars. All required tokens exist. No unresolved design review.

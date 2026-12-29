@@ -113,3 +113,70 @@ it.each([
     ),
   ).toThrow(RangeError);
 });
+
+describe('compact Progress', () => {
+  it.each([
+    [0, '0 / 100.000', '0 %', 0],
+    [51.925, '51.925 / 100.000', '52 %', 51.925],
+    [27.6408, '69.102 / 250.000', '28 %', 27.6408],
+    [100, '1.000.000 / 1.000.000', '100 %', 100],
+    [130.5, '130.500 / 100.000', '130,5 %', 100],
+    [-1, '-1 / 100', '-1%', 0],
+  ] as const)('keeps the supplied readings for %s percent', (value, amount, percent, now) => {
+    const { container } = render(
+      <Progress
+        variant="compact"
+        label="Persönlich"
+        value={value}
+        valueText={amount}
+        percentageText={percent}
+      />,
+    );
+
+    const bar = screen.getByRole('progressbar', { name: 'Persönlich' });
+    expect(bar).toHaveAttribute('aria-valuemin', '0');
+    expect(bar).toHaveAttribute('aria-valuemax', '100');
+    expect(bar).toHaveAttribute('aria-valuenow', String(now));
+    expect(bar).toHaveAttribute('aria-valuetext', `${amount} · ${percent}`);
+    expect(bar.firstChild).toHaveStyle({ width: `${now}%` });
+    expect(container.textContent).toBe(`Persönlich${amount}${percent}`);
+    expect(screen.getByText(percent).closest('[aria-hidden="true"]')).toContainElement(
+      screen.getByText(amount),
+    );
+    expect(screen.queryByRole('list')).toBeNull();
+  });
+
+  it('keeps names, refs and consumer descriptions separate across instances', () => {
+    const ref = createRef<HTMLDivElement>();
+    const rootRef = createRef<HTMLDivElement>();
+    const reading = {
+      variant: 'compact',
+      value: 0,
+      valueText: '0 / 10',
+      percentageText: '0%',
+    } as const;
+    render(
+      <>
+        <span id="period">Dezember</span>
+        <Progress
+          {...reading}
+          label="Persönlich"
+          ref={ref}
+          rootProps={{ ref: rootRef }}
+          aria-describedby="period"
+        />
+        <Progress {...reading} label="Workspace" />
+      </>,
+    );
+    const personal = screen.getByRole('progressbar', { name: 'Persönlich' });
+    expect(personal).toBe(ref.current);
+    expect(rootRef.current).toContainElement(personal);
+    expect(personal).toHaveAccessibleDescription('Dezember');
+    expect(personal).not.toHaveAttribute('tabindex');
+    expect(personal).not.toHaveAttribute('variant');
+    expect(personal).not.toHaveAttribute('percentageText');
+    expect(
+      screen.getByRole('progressbar', { name: 'Workspace' }),
+    ).not.toHaveAccessibleDescription();
+  });
+});

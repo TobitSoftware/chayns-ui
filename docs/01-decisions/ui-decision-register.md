@@ -62,6 +62,7 @@ Das UI Decision Register ist die zentrale, kompakte Übersicht konkreter Entsche
 | PROG-005 | PROGRESS | Progress rundet endliche Dezimalwerte auf die nächste ganze Zahl und begrenzt anschließend auf 0 bis 100. `NaN` wird als 0 behandelt; positive und negative Unendlichkeit werden auf 100 beziehungsweise 0 begrenzt. | CONFIRMED | User decision, 2026-09-24 | |
 | PROG-006 | PROGRESS | Progress füllt die verfügbare Breite. Der Balken ist 8px hoch, vollständig gerundet, verwendet `--surface-alt` als Track und `--accent` als Füllung. Wertänderungen werden nicht animiert. Die Label-Zeile nutzt `display: flex`, `justify-content: space-between`, `font-size: var(--fs-meta)`, `color: var(--muted)` und `margin-bottom: 7px`. | CONFIRMED | User decision, 2026-09-24; Bodywork CSS | |
 | PROG-007 | PROGRESS | Progress unterstützt benannte Segmente, ein positives Maximum und eine optionale Restanzeige. Prozentzahl und Zeichen bleiben zusammen. | CONFIRMED | User, 2026-12-22 | Settings |
+| PROG-008 | PROGRESS | Für einen Verbrauch mit Limit unterstützt Progress variant="compact" mit Prozentwert value und lokalisierten Pflichttexten valueText und percentageText. Nur Füllung und aria-valuenow auf 0–100 begrenzen. | CONFIRMED | Nutzerauftrag 2026-12-29 | Einfache und segmentierte Anzeige bleiben unverändert. |
 
 ## MultiChannelComposer
 

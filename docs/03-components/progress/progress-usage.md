@@ -52,3 +52,22 @@ import { Progress } from '@chayns-ui/core';
   remainingValueText="58 GB"
 />;
 ```
+
+### Kompakter Verbrauch
+
+Für einen einzelnen Verbrauch mit Obergrenze verwende [CompactPopup](?path=/story/core-progress--compact-popup). Übergebe den tatsächlichen Prozentwert ohne Rundung als `value`. Die Anwendung formatiert `valueText` und `percentageText` einschließlich Prozentzeichen. `variant="compact"` und `variant={ProgressVariants.Compact}` sind gleichwertig. Segmente, Maximum und Restanzeige gehören ausschließlich zur segmentierten Variante.
+
+```tsx
+import '@chayns-ui/core/styles.css';
+import { Progress } from '@chayns-ui/core';
+
+<Progress
+  variant="compact"
+  label="Persönlich"
+  value={130.5}
+  valueText="130.500 / 100.000"
+  percentageText="130,5 %"
+/>;
+```
+
+Der Balken ist bei einer [Überschreitung](?path=/story/core-progress--compact-overage) voll. `aria-valuenow` bleibt bei 100. Die sichtbaren Texte und `aria-valuetext` enthalten weiterhin den tatsächlichen Verbrauch und Prozentwert. Bei wenig Platz wechselt die Wertegruppe unter die Bezeichnung.

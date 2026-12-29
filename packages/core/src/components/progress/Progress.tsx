@@ -2,20 +2,8 @@ import { forwardRef, useId } from 'react';
 
 import type { ProgressProps } from './Progress.types.js';
 
-function normalizeValue(value: number) {
-  if (Number.isNaN(value)) {
-    return 0;
-  }
-
-  if (value === Infinity) {
-    return 100;
-  }
-
-  if (value === -Infinity) {
-    return 0;
-  }
-
-  return Math.min(100, Math.max(0, Math.round(value)));
+function clampPercentage(value: number) {
+  return Number.isNaN(value) ? 0 : Math.min(100, Math.max(0, value));
 }
 
 const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progress(
@@ -29,6 +17,8 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progress(
     children: _children,
     className,
     label,
+    variant,
+    percentageText,
     segments,
     max = 100,
     remainingLabel,
@@ -54,6 +44,7 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progress(
 
   const labelId = useId();
   const legendId = useId();
+
   if (segments) {
     const total = segments.reduce((sum, segment) => sum + segment.value, 0);
     const tolerance = Number.EPSILON * Math.max(total, value) * segments.length;
@@ -72,12 +63,18 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progress(
       );
     }
   }
-  const normalizedValue = segments ? value : normalizeValue(value);
-  const percentage = `${normalizeValue((normalizedValue / max) * 100)} %`;
+
+  const compact = variant === 'compact';
+  const percentageValue = compact ? value : Math.round(value);
+  const normalizedValue = segments ? value : clampPercentage(percentageValue);
+  const percentage = percentageText ?? `${Math.round((normalizedValue / max) * 100)} %`;
+  const accessibleValue = compact ? `${valueText} · ${percentage}` : (valueText ?? percentage);
+
   const { className: rootClassName, ...remainingRootProps } = rootProps ?? {};
   const resolvedRootClassName = [
     'chayns-progress',
     segments && 'chayns-progress--segmented',
+    compact && 'chayns-progress--compact',
     rootClassName,
   ]
     .filter(Boolean)
@@ -95,7 +92,16 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progress(
             {valueText}
           </span>
         )}
-        <span aria-hidden="true">{percentage}</span>
+        {compact ? (
+          <span className="chayns-progress__values" aria-hidden="true">
+            <bdi>{valueText}</bdi>
+            <span>
+              <bdi>{percentage}</bdi>
+            </span>
+          </span>
+        ) : (
+          <span aria-hidden="true">{percentage}</span>
+        )}
       </div>
       <div
         {...progressbarProps}
@@ -107,7 +113,7 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progress(
         aria-valuemax={max}
         aria-valuemin={0}
         aria-valuenow={normalizedValue}
-        aria-valuetext={valueText ?? percentage}
+        aria-valuetext={accessibleValue}
         className={resolvedProgressbarClassName}
         ref={ref}
         role="progressbar"
