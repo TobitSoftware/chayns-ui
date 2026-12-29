@@ -36,10 +36,10 @@ The application sets the returned CSS variables and one of `.theme-light`, `.the
 `.theme-auto` on `html`. `.theme-auto` uses `prefers-color-scheme` to select Light or Dark mode.
 It can be combined with `.theme-high-contrast` and `.theme-color-deficiency` like the explicit
 mode classes. `resolveThemeColors` calibrates accent colors in OKLCH against the mode surface and
-returns the mode-specific accent, hover and active CSS variables. In standard dark mode, the
-resolver calibrates against `--surface-alt`, the lightest of the four backgrounds used for
-accent text. This keeps contrast at or above 4.5:1 on `--page`, `--surface`, `--surface-2` and
-`--surface-alt`.
+returns the mode-specific accent, hover and active CSS variables. In both standard modes,
+the resolver calibrates against `--surface-alt`. It is the darkest of the four backgrounds
+in light mode and the lightest in dark mode. This keeps accent text contrast at or above
+4.5:1 on `--page`, `--surface`, `--surface-2` and `--surface-alt`.
 
 `scale.css` defaults to density M;
 `.theme-density-s` and `.theme-density-l` override only `--sf`. `cssVar` accepts only exported,

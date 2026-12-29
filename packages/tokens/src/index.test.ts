@@ -32,7 +32,7 @@ describe('resolveThemeColors', () => {
     expect(resolveThemeColors('#005eb8')).toEqual({
       '--theme-accent-light': '#005eb8',
       '--theme-accent-light-hover': '#176ac5',
-      '--theme-accent-light-active': '#2071cc',
+      '--theme-accent-light-active': '#1a6cc8',
       '--theme-accent-light-rgb': '0, 94, 184',
       '--theme-accent-dark': '#4b99f8',
       '--theme-accent-dark-hover': '#6cadff',
@@ -49,29 +49,36 @@ describe('resolveThemeColors', () => {
     });
   });
 
-  it.each(['#005eb8', '#3a89e6', '#003366', '#3180dc', '#e56a06', '#000000', '#ffffff'])(
-    'maintains 4.5:1 contrast for %s on light and dark surfaces and on dark accent fills',
+  it.each(['#005eb8', '#3a89e6', '#003366', '#3180dc', '#e56a06', '#aa9977', '#000000', '#ffffff'])(
+    'maintains 4.5:1 contrast for %s on all four surfaces and accent fills in both modes',
     (input) => {
       const colors = resolveThemeColors(input);
-      const darkSurfaces = {
-        '--page': '#0e171b',
-        '--surface': '#172329',
-        '--surface-2': '#131e22',
-        '--surface-alt': '#21333b',
+      const surfaces = {
+        light: {
+          '--page': '#f4f6f6',
+          '--surface': '#ffffff',
+          '--surface-2': '#fbfcfc',
+          '--surface-alt': '#e9f0f2',
+        },
+        dark: {
+          '--page': '#0e171b',
+          '--surface': '#172329',
+          '--surface-2': '#131e22',
+          '--surface-alt': '#21333b',
+        },
       };
-      const darkOnAccent = '#0e171b';
+      const onAccent = { light: '#ffffff', dark: '#0e171b' };
 
-      expect(hasColorContrast(colors['--theme-accent-light'], '#ffffff', 4.5)).toBe(true);
-      for (const [name, surface] of Object.entries(darkSurfaces)) {
-        expect(hasColorContrast(colors['--theme-accent-dark'], surface, 4.5), name).toBe(true);
-      }
+      for (const mode of ['light', 'dark'] as const) {
+        const accent = colors[`--theme-accent-${mode}`];
+        for (const [name, surface] of Object.entries(surfaces[mode])) {
+          expect(hasColorContrast(accent, surface, 4.5), `${mode} ${name}`).toBe(true);
+        }
 
-      for (const token of [
-        '--theme-accent-dark',
-        '--theme-accent-dark-hover',
-        '--theme-accent-dark-active',
-      ] as const) {
-        expect(hasColorContrast(darkOnAccent, colors[token], 4.5), token).toBe(true);
+        for (const state of ['', '-hover', '-active'] as const) {
+          const token = `--theme-accent-${mode}${state}` as const;
+          expect(hasColorContrast(onAccent[mode], colors[token], 4.5), token).toBe(true);
+        }
       }
     },
   );

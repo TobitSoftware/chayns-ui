@@ -1,5 +1,5 @@
 const HEX_COLOR_PATTERN = /^#[\da-f]{6}$/i;
-const LIGHT_SURFACE = '#f4f6f6';
+const LIGHT_SURFACE_ALT = '#e9f0f2';
 const DARK_SURFACE_ALT = '#21333b';
 const MINIMUM_ACCENT_CONTRAST = 4.5;
 const HIGH_CONTRAST_LIGHT_SURFACE = '#ffffff';
@@ -321,15 +321,15 @@ export function resolveThemeColors(accentColor: string): ThemeColors {
   assertAccentColor(accentColor);
 
   const color = hexToOklch(accentColor);
-  const lightAccent = calibratedAccent(color, LIGHT_SURFACE, 'darker');
+  const lightAccent = calibratedAccent(color, LIGHT_SURFACE_ALT, 'darker');
   const darkAccent = calibratedAccent(color, DARK_SURFACE_ALT, 'lighter');
   const highContrastLightAccent = calibratedAccent(color, HIGH_CONTRAST_LIGHT_SURFACE, 'darker', 7);
   const highContrastDarkAccent = calibratedAccent(color, HIGH_CONTRAST_DARK_SURFACE, 'lighter', 7);
 
   return {
     '--theme-accent-light': lightAccent,
-    '--theme-accent-light-hover': adjustedAccent(lightAccent, LIGHT_SURFACE, 'darker', 0.04),
-    '--theme-accent-light-active': adjustedAccent(lightAccent, LIGHT_SURFACE, 'darker', 0.08),
+    '--theme-accent-light-hover': adjustedAccent(lightAccent, LIGHT_SURFACE_ALT, 'darker', 0.04),
+    '--theme-accent-light-active': adjustedAccent(lightAccent, LIGHT_SURFACE_ALT, 'darker', 0.08),
     '--theme-accent-light-rgb': rgbValue(lightAccent),
     '--theme-accent-dark': darkAccent,
     '--theme-accent-dark-hover': adjustedAccent(darkAccent, DARK_SURFACE_ALT, 'lighter', 0.06),
