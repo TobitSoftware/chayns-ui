@@ -21,6 +21,11 @@ teilen die nächste Zeile. Die TextArea darunter nutzt die ganze Breite.
 Die Anwendung übergibt die aktuelle Bildquelle und aktualisiert sie nach
 erfolgreichem Speichern oder bestätigtem Löschen.
 
+Für freigestellte Bilder kannst du mit `imageBackground` einen CSS-Wert für
+`background` setzen, etwa `var(--surface)` oder einen Verlauf wie im Beispiel.
+Ohne diese Angabe bleibt der bisherige Hintergrund erhalten. Fehlt das Bild
+oder kann es nicht geladen werden, behalten die Initialen ihre gewohnte Farbe.
+
 ```tsx
 import '@chayns-ui/core/styles.css';
 import { ProfileImagePicker, type ProfileImagePickerProps } from '@chayns-ui/core';
@@ -29,6 +34,7 @@ export function AgentImage(props: Pick<ProfileImagePickerProps, 'src' | 'onUploa
   return (
     <ProfileImagePicker
       {...props}
+      imageBackground="linear-gradient(135deg, var(--surface), var(--accent-200))"
       name="Agent mit beschränkter Sichtbarkeit"
       labels={{
         add: 'Bild hinzufügen',

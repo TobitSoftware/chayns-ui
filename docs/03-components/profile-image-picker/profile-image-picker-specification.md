@@ -15,7 +15,7 @@
     "../../01-decisions/ui-decision-register.md#profileimagepicker"
   ],
   "checkedOn": "2026-12-23",
-  "stories": ["Core/ProfileImagePicker:SideKick", "Core/ProfileImagePicker:WithoutImage"]
+  "stories": ["Core/ProfileImagePicker:SideKick", "Core/ProfileImagePicker:WithoutImage", "Core/ProfileImagePicker:WithImageBackground"]
 }
 ---
 
@@ -23,7 +23,7 @@
 
 ## Geltungsbereich
 
-PROFILE-001 und PROFILE-002 gelten für eine einzelne kontrollierte Bildquelle.
+PROFILE-001 bis PROFILE-003 gelten für eine einzelne kontrollierte Bildquelle.
 Die Prüfung von Bodywork am 23.12.2026 ergab runde Avatare mit Initialen,
 kompakte Dateiauswahl für einzelne Bilder in Einstellungen und ein Menü
 für objektbezogene Aktionen. Ein vollständiger Profilbildeditor fehlt.
@@ -38,6 +38,12 @@ separate Speicheraktion. Die Anordnung der Formularfelder gehört der Anwendung.
   und Initialen nach AVATAR-001/002/007. `src` ist die optionale, kontrollierte
   Bild-URL. Eine nicht leere Quelle bleibt auch bei Ladefehler über das Menü
   ersetzbar und löschbar. Bei fehlender Quelle gibt es nur das Plus.
+- `imageBackground?: CSSProperties['background']` ersetzt gemäß PROFILE-003
+  den Hintergrund der runden Avatar-Fläche, solange sie ein Bild enthält.
+  Die Anwendung kann etwa eine Farbe oder einen Verlauf hinter transparenten
+  Bildteilen zeigen. Ohne Prop greift unverändert der Avatar-Standard.
+  Bei fehlender, leerer oder fehlerhafter Quelle behalten Initialen ihre
+  Farbe nach AVATAR-007. Der Aktionsbutton behält seinen eigenen Hintergrund.
 - `labels` liefert die vollständigen lokalisierten Texte für `add`, `actions`,
   `change`, `remove`, `busy` und `error`. Keine Textstring-IDs oder Formate in Core.
 - `onUpload(file: File)` und `onDelete()` liefern je ein Promise<void>.
@@ -73,7 +79,8 @@ separate Speicheraktion. Die Anordnung der Formularfelder gehört der Anwendung.
   Keine neuen Übergänge. Bestehende Fokus-, Hover-, Active-, Disabled- und
   Reduced-Motion-Regeln der Buttons und das notwendige Ladezeichen gelten.
 - Storybook prüft das Zusammenspiel in Core/ProfileImagePicker mit SideKick
-  und WithoutImage. Browser und Unit-Tests decken Dateiauswahl, Callback,
+  und WithoutImage. WithImageBackground zeigt einen Verlauf hinter einem
+  freigestellten Bild. Browser und Unit-Tests decken Dateiauswahl, Callback,
   Abbruch, erneute Auswahl, Fehler, Tastatur, Fokus, Ref, Dichten, helle und
   dunkle Ansicht, hohen Kontrast, schmale Container und gleiche Auslösermaße ab.
 

@@ -1,4 +1,4 @@
-import { forwardRef, useEffect, useMemo, useRef, useState } from 'react';
+import { type CSSProperties, forwardRef, useEffect, useMemo, useRef, useState } from 'react';
 
 import { composeNativeRefs } from '../../utils/native-ref.js';
 import Avatar from '../avatar/Avatar.js';
@@ -6,9 +6,13 @@ import ContextMenu from '../context-menu/ContextMenu.js';
 import IconButton from '../icon-button/IconButton.js';
 import type { ProfileImagePickerProps } from './ProfileImagePicker.types.js';
 
+type ImageStyle = CSSProperties & {
+  '--chayns-profile-image-background': CSSProperties['background'];
+};
+
 const ProfileImagePicker = forwardRef<HTMLButtonElement, ProfileImagePickerProps>(
   function ProfileImagePicker(
-    { name, src, labels, onUpload, onDelete, disabled, onClick, ...buttonProps },
+    { name, src, imageBackground, labels, onUpload, onDelete, disabled, onClick, ...buttonProps },
     ref,
   ) {
     const input = useRef<HTMLInputElement>(null);
@@ -18,6 +22,8 @@ const ProfileImagePicker = forwardRef<HTMLButtonElement, ProfileImagePickerProps
     const busy = state === 'busy';
     const pending = useRef(false);
     const wasBusy = useRef(false);
+
+    const imageStyle: ImageStyle = { '--chayns-profile-image-background': imageBackground };
 
     useEffect(() => {
       const finished = wasBusy.current && !busy;
@@ -48,7 +54,12 @@ const ProfileImagePicker = forwardRef<HTMLButtonElement, ProfileImagePickerProps
     return (
       <div className="chayns-profile-image-picker">
         <div className="chayns-profile-image-picker__picture" data-busy={busy || undefined}>
-          <Avatar name={name} {...(src ? { src } : {})} />
+          <Avatar
+            name={name}
+            {...(src ? { src } : {})}
+            data-image-background={imageBackground ? true : undefined}
+            style={imageStyle}
+          />
           <div className="chayns-profile-image-picker__action">
             {src && !busy ? (
               <ContextMenu

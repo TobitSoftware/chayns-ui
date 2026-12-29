@@ -1,4 +1,4 @@
-import type { ComponentPropsWithRef } from 'react';
+import type { ComponentPropsWithRef, CSSProperties } from 'react';
 
 /** A single controlled profile image. Native button props and ref target the corner action. */
 export interface ProfileImagePickerProps extends Omit<
@@ -18,6 +18,8 @@ export interface ProfileImagePickerProps extends Omit<
   name: string;
   /** Current image URL. Omit to show the add action. */
   src?: string | undefined;
+  /** CSS background behind the displayed image, including gradients. Initials keep their own color. */
+  imageBackground?: CSSProperties['background'];
   /** Localized labels for the actions, busy announcement and visible failure. */
   labels: {
     add: string;

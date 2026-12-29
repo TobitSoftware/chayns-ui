@@ -15,3 +15,13 @@ Motion ab. Die Anwendung liefert alle Texte und die kontrollierte Quelle.
 Prüfnachweis über Core/ProfileImagePicker (SideKick, WithoutImage),
 Unit-Tests und Browserprüfung der nativen Auswahl und Auslösermaße.
 Keine offenen DESIGN REVIEW- oder TECH REVIEW-Punkte in diesem Umfang.
+
+## Ergänzung vom 29.12.2026 · READY für PROFILE-003
+
+Der Nutzerauftrag erweitert ausschließlich die Bildfläche um den optionalen
+CSS-Hintergrund der Anwendung. Die Bodywork-Prüfung vom 23.12.2026 für
+Avatar, Initialen und Auslöser bleibt maßgeblich. Keine neuen Tokens oder
+Änderungen an Geometrie, Fokus, Bedienung, Semantik und Motion.
+Core/ProfileImagePicker:WithImageBackground und die Tests prüfen den
+Verlauf, den Wechsel zu Initialen bei Ladefehler oder Löschen und den
+unveränderten Standard ohne Prop. Keine offenen Review-Punkte.

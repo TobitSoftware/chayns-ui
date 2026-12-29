@@ -16,6 +16,10 @@
     font-size: 30cqi;
   }
 
+  .chayns-profile-image-picker__picture > [data-image-background]:has(> .chayns-avatar__image) {
+    background: var(--chayns-profile-image-background);
+  }
+
   .chayns-profile-image-picker__action {
     position: absolute;
     inset-inline-end: calc(-1 * var(--k2));

@@ -31,6 +31,35 @@ function fileInput(container: HTMLElement) {
 }
 
 describe('ProfileImagePicker', () => {
+  it('updates and clears the image background without styling the action', () => {
+    const { props } = setup();
+    const picker = (imageBackground?: string) => (
+      <ProfileImagePicker
+        {...props}
+        src="agent.png"
+        imageBackground={imageBackground}
+        style={{ background: 'white' }}
+      />
+    );
+    const { rerender } = render(picker());
+    const avatar = screen.getByRole('img');
+    const button = screen.getByRole('button');
+    const background = () => avatar.style.getPropertyValue('--chayns-profile-image-background');
+    expect(background()).toBe('');
+
+    rerender(picker('transparent'));
+    expect(background()).toBe('transparent');
+    const gradient = 'linear-gradient(135deg, white, blue)';
+    rerender(picker(gradient));
+    expect(background()).toBe(gradient);
+    expect(button).not.toHaveAttribute('imageBackground');
+    expect(button.style.background).toBe('white');
+
+    rerender(picker());
+    expect(background()).toBe('');
+    expect(avatar).not.toHaveAttribute('data-image-background');
+  });
+
   it('keeps the menu for a broken URL and allows retrying a failed deletion', async () => {
     const { props, user } = setup();
     props.onDelete.mockRejectedValueOnce(new Error('Failed to remove'));
