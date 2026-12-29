@@ -28,6 +28,35 @@ import { Popup } from '@chayns-ui/core';
 </Popup>;
 ```
 
+### Ausrichtung und sichere Bildschirmränder
+
+Mit `alignment="bottom-left"` liegen die rechten Kanten von Popup und
+Auslöser bündig. Ohne Angabe öffnet das Popup wie bisher linksbündig unter
+dem Auslöser. `top-*` bevorzugt die Fläche darüber, `bottom-*` die darunter.
+`-left` öffnet nach links, `-right` nach rechts und `-center` zentriert.
+Du kannst dafür auch `ContextMenuAlignments.BottomLeft` und die übrigen
+Werte des Enums verwenden. Rolle und Fokus bestimmt weiterhin
+`interactiveContent`.
+
+Die Positionierung verwendet an jeder Seite `env(safe-area-inset-*, 0px)`.
+Setze die folgenden CSS-Variablen auf dem Dokument oder im Bereich des
+Auslösers, wenn die Host-App eigene Abstände liefert. Jede Seite lässt
+sich einzeln überschreiben. Auch CSS-Ausdrücke sind möglich.
+
+```css
+:root {
+  --chayns-safe-area-top: env(safe-area-inset-top, 0px);
+  --chayns-safe-area-right: max(90px, env(safe-area-inset-right, 0px));
+  --chayns-safe-area-bottom: 34px;
+  --chayns-safe-area-left: 0px;
+}
+```
+
+Die Abstände gelten auch im Portal und im Top Layer. Reicht der Platz
+nicht aus, wechselt das Popup die Seite oder rückt in den sicheren Bereich.
+Hohe Popups scrollen. Untermenüs ohne seitlichen Platz klappen inline auf.
+Die [SafeArea-Story](?path=/story/core-popup--safe-area) zeigt die Wirkung.
+
 ## Besonderheiten
 
 Escape und Außenklick schließen standardmäßig; beide Verhaltensweisen sind abschaltbar. Content wird in einem Portal positioniert. Das generische Popup setzt keinen Menüfokus und keine Menürolle: Für ein Aktionsmenü PopupList verwenden. Trigger- und Content-Props sowie Refs adressieren ihre jeweiligen nativen Elemente.

@@ -117,3 +117,14 @@ keine offene Designfrage in diesem Umfang.
 
 [Bodywork user menu](https://tappqa.tobit.com/Bodywork/Sidekick/#/settings/abo) checked on 2026-12-29 at desktop width and 390 × 844.
 Inline and floating Workspace selection follow POPUP-017 in the specification. Verify icon alignment, selection and keyboard focus in Core/Popup ResponsiveAccount. Existing pointer, motion and accessibility contracts remain in force. All required tokens exist. No unresolved design review.
+
+## POPUP-018–020 · READY · 2026-12-29
+
+User-confirmed changes to the existing Popup and shared viewport limits.
+The Bodywork account menu checked on 2026-12-29 for POPUP-017 remains the
+reference for both modes, `--k6`, row geometry, focus and inline motion.
+Floating dismissal has no transition. Alignment reuses POPUP-015. The four
+host inputs in the specification require no new design tokens. Check
+Core/Popup RightAligned, SafeArea and ResponsiveAccount, the portal matrix
+and the existing DateTimePicker, SearchBox and Tooltip tests. No unresolved
+design review in this scope. POPUP-013 stays outside this change.

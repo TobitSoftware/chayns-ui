@@ -132,6 +132,52 @@ async function checkPositionOnlyMotion(page) {
   assert.equal(writes, 0);
 }
 
+async function checkSafeArea(page, url) {
+  for (const variant of ['react-portal', 'transform-clip']) {
+    await page.goto(`${url}?case=${variant}`);
+    await open(page);
+    const surface = page.locator('.chayns-popup');
+    await surface.evaluate((node) => {
+      node.style.width = '100vw';
+      node.style.height = '100vh';
+    });
+    await page.locator('#anchor').evaluate((node) => {
+      node.style.setProperty(
+        '--chayns-safe-area-left',
+        'max(90px, env(safe-area-inset-left, 0px))',
+      );
+      node.style.setProperty('--chayns-safe-area-right', 'calc(10vw + 1px)');
+      node.style.setProperty('--chayns-safe-area-top', '12px');
+      node.style.setProperty('--chayns-safe-area-bottom', '34px');
+    });
+    for (const [width, height] of [
+      [458, 820],
+      [820, 458],
+    ]) {
+      await page.setViewportSize({ width, height });
+      await page.waitForFunction(
+        () => {
+          const rect = document.querySelector('.chayns-popup').getBoundingClientRect();
+          return (
+            rect.left === 90 &&
+            rect.top === 12 &&
+            Math.abs(rect.right - (innerWidth * 0.9 - 1)) < 1 &&
+            rect.bottom === window.innerHeight - 34
+          );
+        },
+        null,
+        { timeout },
+      );
+      assert.equal(
+        await surface.evaluate((node) => node.matches(':popover-open')),
+        variant === 'transform-clip',
+      );
+      await focused(page, 'action');
+    }
+    await clean(page);
+  }
+}
+
 async function checkVariant(page, url, variant) {
   await page.goto(`${url}?case=${variant}`);
   await open(page);
@@ -457,6 +503,7 @@ const builtAssets = [
   'core/dist/components/popup/usePopupPortal.js',
   'core/dist/components/popup/usePopupTopLayer.js',
   'core/dist/hooks/useOverlayPosition.js',
+  'core/dist/hooks/overlayViewport.js',
   'core/dist/popup.css',
   'tokens/dist/scoped.css',
 ];
@@ -503,6 +550,7 @@ try {
         );
       }
       await checkInteractions(page, url);
+      await checkSafeArea(page, url);
       assert.deepEqual(errors, []);
       await checkFallback(browser, url);
       console.log(

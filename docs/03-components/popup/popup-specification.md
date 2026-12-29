@@ -25,7 +25,9 @@
     "Core/Popup:BaseComposition",
     "Core/Popup:LongLocalizedItems",
     "Core/Popup:AccountPanel",
-    "Core/Popup:ResponsiveAccount"
+    "Core/Popup:ResponsiveAccount",
+    "Core/Popup:RightAligned",
+    "Core/Popup:SafeArea"
   ],
   "combinations": [
     "PopupList",
@@ -52,7 +54,7 @@ Alternatives: Tooltip, modal dialog (not implemented).
 
 ## Contract
 
-Popup is a controlled or uncontrolled non-modal overlay. `Popup.Trigger` owns native button props and renders a native `button`; `Popup.Content` owns native div props and renders the portalled surface. Both are valid only below Popup. Popup exposes `open`, `defaultOpen`, `onOpenChange`, `closeOnEscape` and `closeOnOutsidePress`. Its root has no DOM node or ref.
+Popup is a controlled or uncontrolled non-modal overlay. `Popup.Trigger` owns native button props and renders a native `button`; `Popup.Content` owns native div props and renders the portalled surface. Both are valid only below Popup. Popup exposes `alignment`, `open`, `defaultOpen`, `onOpenChange`, `closeOnEscape` and `closeOnOutsidePress`. Its root has no DOM node or ref.
 
 Trigger fixes `type="button"`, `aria-expanded` and `aria-controls`; Content owns its id and position. Trigger click first calls the consumer handler, then toggles unless cancelled. By default Content gets no implicit role and never moves focus. Escape and a programmatic close restore focus to Trigger; outside press and Tab close without restoration. The generic surface uses the ThemeScope portal target with a body fallback. It starts 4px below the trigger, flips and clamps to the viewport, and uses `--z-popover`.
 
@@ -201,3 +203,34 @@ focus, motion and reduced motion. The example alone truncates workspace names
 visually and keeps the full accessible name, check and `aria-current`.
 Verify Core/Popup ResponsiveAccount within 1 CSS px, including RTL, keyboard,
 Escape, selection and floating desktop. No open design review in this scope.
+
+## POPUP-018–020 · 2026-12-29
+
+The [Bodywork account menu](https://tappqa.tobit.com/Bodywork/Sidekick/#/settings/abo)
+checked for POPUP-017 on 2026-12-29 remains the visual reference. The user
+confirmed the following placement rules for the existing surfaces.
+
+- A floating group closes immediately outside normal flow. It stays inert and
+  hidden without an inline transition, including when moving to the next row.
+  Recheck the mode on opening. Inline touch and narrow layouts keep the
+  grid and opacity transition with `--dur-short` and `--ease-enter` only
+  with no motion preference. The pointer bridge and focus rules stay intact.
+- Optional `Popup.alignment` accepts `ContextMenuAlignment` literals or
+  `ContextMenuAlignments` members. `top` and `bottom` prefer above and below,
+  respectively. The suffix `-left` aligns right edges, `-right` aligns left
+  edges, and `-center` aligns centers. By default open below with left edges
+  aligned. Keep the 4 px gap, vertical flip, roles, Tab, Escape and focus.
+- Use the viewport less the resolved physical insets for flipping, clamping,
+  maximum width and maximum height. Cap the existing 200 px minimum and
+  trigger-width minimum at the available width. Tall popups and flyouts scroll.
+  Choose the roomier safe side only if it fits the panel and `--k6` gap.
+- The host can override `--chayns-safe-area-top`, `--chayns-safe-area-right`,
+  `--chayns-safe-area-bottom` and `--chayns-safe-area-left` with CSS lengths.
+  Each defaults to the corresponding `env(safe-area-inset-*, 0px)`. Resolve
+  CSS math to pixels in the owner document. Preserve host values across
+  portals and native top-layer promotion. Remeasure after rotation or resize.
+  Zero insets preserve existing placement.
+- Verify Core/Popup RightAligned, SafeArea and ResponsiveAccount in real
+  browsers. Check consecutive mouse hovers frame by frame, touch, keyboard,
+  focus, reduced motion, scrolling, 458 px width with 90 px on either side,
+  bottom 34 px, top inset, and portal/top-layer resizing.

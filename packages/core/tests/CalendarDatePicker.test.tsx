@@ -83,7 +83,7 @@ it.each([
       labels={{ ...labels, weekNumber: 'Week', shortWeekNumber: 'Wk' }}
       value={null}
       onChange={vi.fn()}
-      formatWeekNumber={weekNumbers ? formatWeekNumber : undefined}
+      {...(weekNumbers ? { formatWeekNumber } : {})}
     />
   );
   const view = render(picker(true));

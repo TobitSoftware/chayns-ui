@@ -42,3 +42,7 @@
 .account-example__panel .chayns-popup-list__item:focus-visible {
   outline: var(--focus-ring-size) solid var(--accent);
 }
+.account-example--safe-area {
+  --chayns-safe-area-right: max(env(safe-area-inset-right, 0px), 90px);
+  --chayns-safe-area-bottom: calc(30px + 4px);
+}

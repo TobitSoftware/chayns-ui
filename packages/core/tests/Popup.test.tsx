@@ -129,6 +129,40 @@ describe('PopupList', () => {
 });
 
 describe('Popup composition', () => {
+  it.each([
+    ['bottom-left', 160, 224],
+    ['bottom-center', 230, 224],
+    ['bottom-right', 300, 224],
+    ['top-left', 160, 116],
+    ['top-center', 230, 116],
+    ['top-right', 300, 116],
+  ] as const)(
+    'positions %s without adding dialog or menu semantics',
+    async (alignment, left, top) => {
+      const user = userEvent.setup();
+      render(
+        <Popup alignment={alignment}>
+          <Popup.Trigger>Open</Popup.Trigger>
+          <Popup.Content
+            ref={(node) => {
+              if (node)
+                vi.spyOn(node, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 200, 80));
+            }}
+          >
+            Details
+          </Popup.Content>
+        </Popup>,
+      );
+      const trigger = screen.getByRole('button');
+      vi.spyOn(trigger, 'getBoundingClientRect').mockReturnValue(new DOMRect(300, 200, 60, 20));
+      await user.click(trigger);
+      const surface = screen.getByText('Details');
+      expect(surface).toHaveStyle({ left: left + 'px', top: top + 'px' });
+      expect(surface).not.toHaveAttribute('role');
+      expect(trigger).toHaveFocus();
+    },
+  );
+
   it('preserves the child action and its cancellation', async () => {
     const user = userEvent.setup();
     const childAction = vi.fn((event: React.MouseEvent<HTMLButtonElement>) =>
@@ -366,6 +400,12 @@ it('opens a flyout on fine hover, reflows on resize and leaves focus in place', 
     expect(group).toHaveAttribute('data-floating');
     expect(group.style.left).toBe('496px');
     expect(screen.getByRole('button', { name: 'Settings' })).toHaveFocus();
+    await user.unhover(server);
+    expect(group).toHaveAttribute('aria-hidden', 'true');
+    expect(group).toHaveAttribute('inert');
+    expect(group).toHaveAttribute('data-floating');
+    await user.hover(server);
+    expect(group).toHaveAttribute('aria-hidden', 'false');
     bounds.mockReturnValue(new DOMRect(0, 20, window.innerWidth, 300));
     fireEvent(window, new Event('resize'));
     expect(group).not.toHaveAttribute('data-floating');

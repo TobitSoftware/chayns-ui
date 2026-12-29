@@ -316,7 +316,7 @@ const Content = forwardRef<HTMLDivElement, PopupContentProps>(function Content(
     portalTarget,
   );
 });
-/** Internal composition for ContextMenu. The public Popup keeps its existing props. */
+/** Shared positioning for Popup and ContextMenu. Only ContextMenu supplies menu focus. */
 export const PopupRoot = ({
   focusMenu,
   menuAlignment,
@@ -327,7 +327,7 @@ export const PopupRoot = ({
   onOpenChange,
   open,
   interactiveContent = false,
-}: PopupProps & {
+}: Omit<PopupProps, 'alignment'> & {
   menuAlignment?: ContextMenuAlignment | undefined;
   focusMenu?: (surface: HTMLDivElement) => void;
 }) => {
@@ -395,7 +395,9 @@ export const PopupRoot = ({
     </PopupContext.Provider>
   );
 };
-const Root = (props: PopupProps) => <PopupRoot {...props} />;
+const Root = ({ alignment, ...props }: PopupProps) => (
+  <PopupRoot {...props} menuAlignment={alignment} />
+);
 PopupRoot.displayName = 'PopupRoot';
 Trigger.displayName = 'Popup.Trigger';
 Content.displayName = 'Popup.Content';

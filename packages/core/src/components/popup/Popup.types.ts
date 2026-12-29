@@ -1,7 +1,10 @@
 import type { ComponentPropsWithRef, ReactNode } from 'react';
 import type { ButtonIcon } from '../button/Button.types.js';
+import type { ContextMenuAlignment } from '../context-menu/ContextMenu.types.js';
 
 export interface PopupProps {
+  /** Preferred opening direction. Left aligns right edges, right aligns left edges. */
+  alignment?: ContextMenuAlignment;
   children: ReactNode;
   open?: boolean;
   defaultOpen?: boolean;

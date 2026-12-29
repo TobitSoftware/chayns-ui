@@ -1,5 +1,6 @@
 /* global document, getComputedStyle */
 import assert from 'node:assert/strict';
+import { verifyPopupGeometry } from './verify-popup-geometry.mjs';
 import { pressTab } from './press-tab.mjs';
 
 const longName = 'Communication & Entertainment International';
@@ -53,6 +54,7 @@ async function checkAlignment(page, floating = false) {
 }
 
 export async function verifyPopupSubmenu(context, origin) {
+  await verifyPopupGeometry(context, origin);
   const page = await context.newPage();
   try {
     await page.setViewportSize({ width: 1280, height: 844 });
@@ -109,6 +111,13 @@ export async function verifyPopupSubmenu(context, origin) {
     await trigger.tap();
     await button(touch, longName).waitFor();
     await checkAlignment(touch);
+    const group = touch.getByRole('group', { name: 'Workspace' });
+    assert.equal(await group.evaluate((node) => getComputedStyle(node).transitionDuration), '0s');
+    await touch.emulateMedia({ reducedMotion: 'no-preference' });
+    assert.match(
+      await group.evaluate((node) => getComputedStyle(node).transitionProperty),
+      /grid-template-rows/,
+    );
     await touch.setViewportSize({ width: 390, height: 844 });
     await touch.waitForFunction(
       () => document.querySelector('[role="dialog"]').getBoundingClientRect().right <= 390,

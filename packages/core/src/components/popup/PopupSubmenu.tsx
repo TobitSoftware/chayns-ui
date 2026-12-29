@@ -67,7 +67,7 @@ const PopupSubmenu = forwardRef<HTMLButtonElement, PopupSubmenuProps>(function P
   const current = sections?.current;
   const open = current?.id === panelId && !disabled;
   const change = sections?.change;
-  const floating = useSubmenuPosition(trigger, panel, open && !current?.touch);
+  useSubmenuPosition(trigger, panel, open, current?.touch ?? false);
 
   useLayoutEffect(() => {
     if (current?.id !== panelId || !change) return;
@@ -141,7 +141,6 @@ const PopupSubmenu = forwardRef<HTMLButtonElement, PopupSubmenuProps>(function P
         aria-hidden={!open}
         {...(!open && inertProps)}
         className="chayns-submenu__panel"
-        data-floating={floating || undefined}
       >
         <div className="chayns-submenu__items">
           <Sections.Provider value={null}>{children}</Sections.Provider>
