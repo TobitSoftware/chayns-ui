@@ -341,3 +341,91 @@ export const ResponsiveAccount: Story = {
     );
   },
 };
+
+export const RightAligned: Story = {
+  render: () => (
+    <div className="account-example">
+      <Popup alignment="bottom-left" interactiveContent>
+        <Popup.Trigger className="chayns-button chayns-button--outline">Details</Popup.Trigger>
+        <Popup.Content aria-label="Details">
+          <button type="button" className="chayns-popup-list__item">
+            Einstellungen
+          </button>
+        </Popup.Content>
+      </Popup>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const trigger = within(canvasElement).getByRole('button', { name: 'Details' });
+    await userEvent.click(trigger);
+    const dialog = within(document.body).getByRole('dialog', { name: 'Details' });
+    await expect(within(dialog).getByRole('button')).toHaveFocus();
+    await expect(dialog.getBoundingClientRect().right).toBeCloseTo(
+      trigger.getBoundingClientRect().right,
+      0,
+    );
+    await userEvent.keyboard('{Escape}');
+    await expect(trigger).toHaveFocus();
+  },
+};
+
+const workspaces = Array.from({ length: 16 }, (_, index) => `Studio ${index + 1}`);
+
+function SafeAreaExample() {
+  const [server, setServer] = useState('tobit.com');
+  const [workspace, setWorkspace] = useState('Studio 1');
+  return (
+    <div className="account-example account-example--safe-area">
+      <Popup alignment="bottom-left" interactiveContent>
+        <Popup.Trigger className="chayns-button chayns-button--outline">Konto</Popup.Trigger>
+        <Popup.Content aria-label="Konto" className="account-example__panel">
+          <button type="button" className="chayns-popup-list__item">
+            Einstellungen
+          </button>
+          <AccountChoices
+            label="Server"
+            icon="fa-server"
+            choices={['tobit.com', 'tappqa.tobit.com']}
+            value={server}
+            onSelect={setServer}
+          />
+          <AccountChoices
+            label="Workspace"
+            icon="fa-briefcase"
+            choices={workspaces}
+            value={workspace}
+            onSelect={setWorkspace}
+          />
+          <hr />
+          {[
+            'Profil',
+            'Nachrichten',
+            'Benachrichtigungen',
+            'Sprache',
+            'Darstellung',
+            'Datenschutz',
+            'Hilfe',
+            'Abmelden',
+          ].map((label) => (
+            <button type="button" className="chayns-popup-list__item" key={label}>
+              {label}
+            </button>
+          ))}
+        </Popup.Content>
+      </Popup>
+    </div>
+  );
+}
+SafeAreaExample.displayName = 'SafeAreaExample';
+
+export const SafeArea: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Simuliert rechts 90 px und unten 34 px freien Platz. Öffne das Konto und wechsle zwischen Server und Workspace.',
+      },
+    },
+  },
+  render: SafeAreaExample,
+};
