@@ -25,6 +25,10 @@ export interface CalendarDatePickerLabels {
   shortWeekdays: WeekdayLabels;
   formatMonth: (value: Date) => string;
   formatDate: (value: Date) => string;
+  /** Accessible name of the week number column. Provide it with `formatWeekNumber`. */
+  weekNumber?: string;
+  /** Visible heading of the week number column, for example "KW". Provide it with `formatWeekNumber`. */
+  shortWeekNumber?: string;
 }
 
 export enum CalendarDatePickerModes {
@@ -51,6 +55,11 @@ interface CalendarDatePickerBaseProps extends Omit<
   minDate?: Date;
   maxDate?: Date;
   labels: CalendarDatePickerLabels;
+  /**
+   * Shows a leading column with the returned week number for each displayed week.
+   * Receives the first displayed local day of that week, according to `firstWeekday`.
+   */
+  formatWeekNumber?: (weekStart: Date) => string;
 }
 
 export interface CalendarDatePickerSingleProps extends CalendarDatePickerBaseProps {

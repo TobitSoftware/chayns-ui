@@ -25,6 +25,7 @@ const CalendarDatePicker = forwardRef<HTMLDivElement, CalendarDatePickerProps>(
       minDate,
       maxDate,
       highlightedRange,
+      formatWeekNumber,
       onChange,
       onKeyDown,
       className,
@@ -122,7 +123,13 @@ const CalendarDatePicker = forwardRef<HTMLDivElement, CalendarDatePickerProps>(
           </div>
           <div
             {...gridProps}
-            className={['chayns-calendar-date-picker__grid', className].filter(Boolean).join(' ')}
+            className={[
+              'chayns-calendar-date-picker__grid',
+              formatWeekNumber && 'chayns-calendar-date-picker__grid--week-numbers',
+              className,
+            ]
+              .filter(Boolean)
+              .join(' ')}
             ref={ref}
             role="grid"
             aria-multiselectable={mode === 'range' ? true : gridProps['aria-multiselectable']}
@@ -130,6 +137,11 @@ const CalendarDatePicker = forwardRef<HTMLDivElement, CalendarDatePickerProps>(
             onKeyDown={handleKeyboard}
           >
             <div className="chayns-calendar-date-picker__weekdays" role="row">
+              {formatWeekNumber && (
+                <span role="columnheader" aria-label={labels.weekNumber}>
+                  {labels.shortWeekNumber}
+                </span>
+              )}
               {CALENDAR_WEEKDAYS.map((day) => {
                 const index = (firstWeekday + day) % 7;
                 return (
@@ -142,6 +154,9 @@ const CalendarDatePicker = forwardRef<HTMLDivElement, CalendarDatePickerProps>(
             <div className="chayns-calendar-date-picker__weeks" role="rowgroup">
               {Array.from({ length: 6 }, (_, week) => (
                 <div role="row" key={week}>
+                  {formatWeekNumber && (
+                    <div role="rowheader">{formatWeekNumber(changeDay(firstCell, week * 7))}</div>
+                  )}
                   {CALENDAR_WEEKDAYS.map((day) => {
                     const date = changeDay(firstCell, week * 7 + day);
                     const time = date.getTime();
