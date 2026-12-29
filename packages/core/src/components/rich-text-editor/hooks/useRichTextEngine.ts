@@ -193,7 +193,9 @@ export function useRichTextEngine(props: RichTextEditorProps) {
     // The engine and its listeners have one lifecycle; callbacks use current props.
   }, [editor]);
 
-  useEffect(() => {
+  // Compare the controlled echo during commit. By the time a passive effect
+  // runs, Lexical may have emitted the next edit, making the echo look external.
+  useLayoutEffect(() => {
     const value = normalizeDocument(props.value);
     const serialized = JSON.stringify(value);
     if (serialized === lastValue.current) return;
