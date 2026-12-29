@@ -45,7 +45,6 @@
   .chayns-button.chayns-file-upload__choose {
     gap: var(--k8);
     border-width: 1.5px;
-    background: var(--surface);
     font-weight: 500;
   }
 

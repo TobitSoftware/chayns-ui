@@ -67,6 +67,27 @@ try {
         );
       }
     }
+
+    const choose = page.getByRole('button', { name: 'Choose file' });
+    for (const mode of ['light', 'dark']) {
+      await page.mouse.move(0, 0);
+      await page.locator('html').evaluate((root, mode) => {
+        root.classList.remove('theme-light', 'theme-dark');
+        root.classList.add(`theme-${mode}`);
+      }, mode);
+      const accent = await choose.evaluate((node) => globalThis.getComputedStyle(node).color);
+      await choose.hover();
+      const { backgroundColor, color } = await choose.evaluate((node) => {
+        const { backgroundColor, color } = globalThis.getComputedStyle(node);
+        return { backgroundColor, color };
+      });
+      const iconColor = await choose
+        .locator('.chayns-icon__weight:visible i')
+        .evaluate((node) => globalThis.getComputedStyle(node).color);
+      assert.equal(backgroundColor, accent, `FileUpload hover background in ${mode} mode`);
+      assert.notEqual(color, backgroundColor);
+      assert.equal(iconColor, color);
+    }
   } finally {
     await browser.close();
   }

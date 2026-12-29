@@ -1,8 +1,7 @@
 import SideKickExample from './SideKickExample.js';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Button } from '@chayns-ui/core';
-import { IconButton } from '@chayns-ui/core';
+import { Button, FileUpload, IconButton } from '@chayns-ui/core';
 import '@chayns-ui/tokens/baseline.css';
 import '@chayns-ui/tokens/patch.css';
 import '@chayns-ui/core/styles.css';
@@ -17,5 +16,12 @@ createRoot(root).render(
       Packed consumer
     </Button>
     <IconButton aria-label="Consumer icon action" icon="fa-star" variant="ghost" />
+    <FileUpload
+      heading="Drop a file here"
+      chooseLabel="Choose file"
+      requirements="PDF"
+      accept=".pdf"
+      onFiles={() => undefined}
+    />
   </StrictMode>,
 );
