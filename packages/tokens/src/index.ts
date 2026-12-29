@@ -1,6 +1,6 @@
 const HEX_COLOR_PATTERN = /^#[\da-f]{6}$/i;
 const LIGHT_SURFACE = '#f4f6f6';
-const DARK_SURFACE = '#0e171b';
+const DARK_SURFACE = '#172329';
 const MINIMUM_ACCENT_CONTRAST = 4.5;
 const HIGH_CONTRAST_LIGHT_SURFACE = '#ffffff';
 const HIGH_CONTRAST_DARK_SURFACE = '#000000';

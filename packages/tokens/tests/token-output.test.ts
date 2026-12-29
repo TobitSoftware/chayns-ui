@@ -3,6 +3,8 @@ import { resolve } from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
+import { resolveThemeColors } from '../src/index.js';
+
 const packageDirectory = resolve(import.meta.dirname, '..');
 
 function ruleDeclarations(css: string, selector: string): string {
@@ -98,10 +100,12 @@ describe('generated token CSS', () => {
   it('contains the root-scoped accent palette', async () => {
     const color = await readFile(resolve(packageDirectory, 'dist/color.css'), 'utf8');
 
-    expect(color).toContain('--theme-accent-color: #005eb8;');
-    expect(color).toContain('--theme-accent-light: #005eb8;');
-    expect(color).toContain('--theme-accent-dark: #3180dc;');
-    expect(color).toContain('--theme-accent-high-contrast-dark: #4997f5;');
+    const root = ruleDeclarations(color, ':root');
+    expect(root).toContain('--theme-accent-color: #005eb8;');
+    for (const [token, value] of Object.entries(resolveThemeColors('#005eb8'))) {
+      expect(root).toContain(`${token}: ${value};`);
+    }
+
     expect(color).toContain('.theme-light');
     expect(color).toContain('.theme-auto');
     expect(color).toContain('@media (prefers-color-scheme: dark)');
