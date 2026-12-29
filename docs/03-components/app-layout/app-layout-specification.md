@@ -187,6 +187,10 @@ Avatar's clickable ring (AVATAR-009). The avatar's stylesheet stays with the
 consumer, as for `badge`. Reference: the user's sidebar screenshot and request,
 2026-12-24. Storybook evidence: `Layout/AppLayout:FooterAvatar`.
 
+Navigation and footer item labels use `line-height: 1` (LAYOUT-080). They clip only in
+the inline direction, so descenders and diacritics stay visible while long labels keep
+their ellipsis. The item height stays `--ctrl-h`.
+
 The footer divider spans the entire sidebar inline width in both collapsed and expanded states, extending through the sidebar's `--sp-2` inline padding. Footer controls keep their existing inset, spacing, color and motion. This full-width geometry is an explicit user correction on 2026-12-07; the Bodywork footer-rail clipping checked 2026-11-26 remains the reference for the other footer states. Storybook evidence: `Layout/AppLayout:FooterNavigation`; no design-review point remains open for this correction.
 
 ## Foundation audit — 2026-10-06

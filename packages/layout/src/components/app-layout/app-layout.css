@@ -310,7 +310,10 @@
   .chayns-app-layout__label {
     min-inline-size: 0;
     opacity: 1;
-    overflow: hidden;
+    line-height: 1;
+
+    /* Clip only inline, so ascenders and descenders may exceed the line box. */
+    overflow: clip visible;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
