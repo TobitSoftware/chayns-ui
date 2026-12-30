@@ -1,5 +1,11 @@
 # @chayns-ui/core
 
+## 0.43.1
+
+### Patch Changes
+
+- 95c5dfb: Vertically center accordion titles without a subtitle in the list appearance. Headers with and without a subtitle keep the same height.
+
 ## 0.43.0
 
 ### Minor Changes
