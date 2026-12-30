@@ -57,6 +57,53 @@ export const WithUnit: Story = {
     defaultValue: '1.250,00',
     unit: { symbol: '€', label: 'Euro' },
   },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const field = canvas.getByRole('textbox', { name: 'Betrag' });
+    await userEvent.click(canvas.getByText('€'));
+    await expect(field).toHaveFocus();
+    await expect(field).toHaveAccessibleDescription('Euro');
+  },
+};
+
+export const CreditLimits: Story = {
+  args: {
+    type: 'text',
+    inputMode: 'numeric',
+    size: 'compact',
+    placeholder: undefined,
+    defaultValue: '250.000',
+    unit: { symbol: 'von 5.000.000 Credits', label: 'von fünf Millionen Credits' },
+  },
+  render: (args) => (
+    <div className="chayns-storybook-example-stack">
+      {[280, 160].map((width) => (
+        <div key={width} style={{ inlineSize: width, maxInlineSize: '100%' }}>
+          <TextField {...args} aria-label={`Credit-Limit (${width} px)`} />
+        </div>
+      ))}
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const units = canvas.getAllByText('von 5.000.000 Credits');
+    const fields = canvas.getAllByRole('textbox');
+    for (const [index, unit] of units.entries()) {
+      const field = fields[index];
+      const label = unit.closest('label');
+      if (!field || !label) throw new Error('Missing credit limit field or unit label');
+
+      await userEvent.click(unit);
+      await expect(field).toHaveFocus();
+      await expect(field).toHaveValue('250.000');
+      await expect(field).toHaveAccessibleDescription('von fünf Millionen Credits');
+      await expect(field.getBoundingClientRect().right).toBeLessThanOrEqual(
+        label.getBoundingClientRect().left,
+      );
+      await expect(field.scrollWidth).toBeLessThanOrEqual(field.clientWidth);
+      await expect(label.scrollWidth > label.clientWidth).toBe(index === 1);
+    }
+  },
 };
 
 export const Validating: Story = {

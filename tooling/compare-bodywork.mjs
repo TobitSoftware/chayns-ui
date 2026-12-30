@@ -24,15 +24,15 @@ const pairs = [
   ],
   [
     'core-textfield--with-unit',
-    '.chayns-text-field__input',
+    '.chayns-text-field__control',
     '#inputs input[inputmode="decimal"]',
-    'paddingRight borderTopWidth fontSize',
+    'unitSpace borderTopWidth fontSize',
   ],
   [
     'core-textfield--with-unit',
     '.chayns-text-field__unit',
     '#inputs .ff-suffix',
-    'right fontSize lineHeight',
+    'unitInset fontSize lineHeight',
   ],
   [
     'core-fileupload--upload-states',
@@ -262,9 +262,29 @@ async function values(page, selector, properties) {
     .locator(selector)
     .first()
     .evaluate((element, properties) => {
-      const style = element.ownerDocument.defaultView.getComputedStyle(element);
+      const view = element.ownerDocument.defaultView;
+      const style = view.getComputedStyle(element);
+      // Bodywork uses input padding and absolute positioning. TextField splits
+      // the same space between the native input and its in-flow unit label.
+      function value(property) {
+        if (property === 'unitSpace') {
+          const input = element.querySelector('input');
+          if (!input) return parseFloat(style.paddingRight).toFixed(1);
+          const unit = element.querySelector('.chayns-text-field__unit');
+          return (
+            unit.getBoundingClientRect().width +
+            parseFloat(view.getComputedStyle(input).paddingRight)
+          ).toFixed(1);
+        }
+        if (property === 'unitInset') {
+          if (style.position === 'absolute') return parseFloat(style.right);
+          const frame = view.getComputedStyle(element.parentElement);
+          return Math.round(parseFloat(style.paddingRight) + parseFloat(frame.borderRightWidth));
+        }
+        return style[property];
+      }
       return Object.fromEntries(
-        properties.split(' ').map((property) => [property, style[property]]),
+        properties.split(' ').map((property) => [property, value(property)]),
       );
     }, properties);
 }

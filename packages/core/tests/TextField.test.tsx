@@ -140,3 +140,63 @@ it('clears controlled searches with Escape or a keyboard button and keeps input 
   await user.keyboard('{Escape}');
   expect(change).toHaveBeenCalledTimes(2);
 });
+
+describe.each(['default', 'compact'] as const)('TextField size %s', (size) => {
+  const unit = { symbol: 'von 5.000.000 Credits', label: 'von fünf Millionen Credits' };
+  const props = { size, unit, defaultValue: '250.000', placeholder: 'Credit-Limit' };
+
+  it.each([280, 160])('focuses and edits the value through the unit at %i px', async (width) => {
+    const user = userEvent.setup();
+    render(
+      <div style={{ width }}>
+        <TextField {...props} />
+      </div>,
+    );
+
+    const field = screen.getByRole('textbox', { name: 'Credit-Limit' });
+    expect(field).not.toHaveAttribute('size');
+    expect(field).toHaveValue('250.000');
+    expect(field).toHaveAccessibleDescription(unit.label);
+    await user.click(screen.getByText(unit.symbol));
+    expect(field).toHaveFocus();
+    await user.keyboard('{End}0');
+    expect(field).toHaveValue('250.0000');
+  });
+
+  it('keeps the unit description through validation, read-only and disabled states', async () => {
+    const user = userEvent.setup();
+    const feedback = { helpText: 'Budget', counter: '7 / 10', validationPending: 'Prüfung läuft' };
+    const { rerender } = render(<TextField {...props} {...feedback} readOnly />);
+    const field = screen.getByRole('textbox', { name: 'Credit-Limit' });
+    expect(field).toHaveAccessibleDescription('Prüfung läuft ' + unit.label);
+    expect(field).toHaveAttribute('aria-busy', 'true');
+    expect(screen.getByRole('status')).toHaveTextContent('Prüfung läuft');
+    await user.click(screen.getByText(unit.symbol));
+    expect(field).toHaveFocus();
+    await user.keyboard('9');
+    expect(field).toHaveValue('250.000');
+    await user.tab();
+
+    rerender(<TextField {...props} {...feedback} error="Limit überschritten" disabled />);
+    expect(field).toHaveAccessibleDescription('Budget Limit überschritten ' + unit.label);
+    expect(field).toBeInvalid();
+    expect(field).not.toHaveAttribute('aria-busy');
+    expect(screen.getByRole('status')).toBeEmptyDOMElement();
+    expect(screen.getByText('7 / 10')).toBeVisible();
+    await user.click(screen.getByText(unit.symbol));
+    expect(field).not.toHaveFocus();
+  });
+});
+
+it('forwards only numeric input sizes and preserves edits when changing the size or unit', async () => {
+  const user = userEvent.setup();
+  const { rerender } = render(<TextField size={12} placeholder="Betrag" />);
+  const field = screen.getByRole('textbox', { name: 'Betrag' });
+  expect(field).toHaveAttribute('size', '12');
+  await user.type(field, '12');
+  rerender(<TextField size="compact" placeholder="Betrag" unit={{ symbol: '€', label: 'Euro' }} />);
+  expect(field).not.toHaveAttribute('size');
+  expect(field).toHaveFocus();
+  expect(field).toHaveValue('12');
+  expect(field).toHaveAccessibleDescription('Euro');
+});
