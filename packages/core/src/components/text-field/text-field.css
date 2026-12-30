@@ -58,19 +58,48 @@
 
   .chayns-text-field {
     --chayns-floating-label-space: 0px;
+    --chayns-unit-inset: calc(14px - 1.5px);
+    --chayns-unit-min: calc(var(--k36) - var(--k8));
 
     position: relative;
     inline-size: 100%;
   }
 
-  .chayns-text-field:has(> .chayns-text-field__label) {
+  .chayns-text-field[data-size='compact'] {
+    --chayns-unit-inset: var(--k8);
+    --chayns-unit-min: calc(var(--fs-meta) + var(--k8));
+    --fs-body: var(--fs-meta);
+    --input-px: var(--k8);
+
+    /* Leave room for the lower half of a floating label at enlarged font sizes. */
+    --input-pt: max(
+      var(--chayns-floating-label-space) * 0.8,
+      (var(--k32) - 1.2 * var(--fs-meta) - 3px) / 2
+    );
+    --input-pb: var(--input-pt);
+  }
+
+  :where(.chayns-text-field[data-size='compact']:not([data-unit])) .chayns-text-field__input,
+  :where(.chayns-text-field[data-size='compact'])
+    :is(.chayns-text-field__search, .chayns-text-field__control) {
+    box-sizing: border-box;
+    min-block-size: var(--k32);
+  }
+
+  .chayns-text-field:has(.chayns-text-field__label) {
     /* Reserve half of the unscaled label's 1.2 line height. */
     --chayns-floating-label-space: calc(var(--fs-body) * 0.6);
 
     padding-block-start: var(--chayns-floating-label-space);
   }
 
-  .chayns-text-field__input {
+  .chayns-text-field__control,
+  .chayns-text-field__entry {
+    display: contents;
+  }
+
+  .chayns-text-field__input,
+  :where(.chayns-text-field[data-unit]) .chayns-text-field__control {
     box-sizing: border-box;
     inline-size: 100%;
     padding: var(--input-pt, var(--input-py)) var(--input-px) var(--input-pb, var(--input-py));
@@ -85,23 +114,6 @@
     transition:
       border-color var(--dur-micro) var(--ease-enter),
       box-shadow var(--dur-micro) var(--ease-enter);
-  }
-
-  :where(.chayns-text-field[data-unit]) .chayns-text-field__input {
-    padding-inline-end: var(--k36);
-  }
-
-  .chayns-text-field__unit {
-    position: absolute;
-    inset-inline-end: 14px;
-    inset-block-start: calc(
-      var(--chayns-floating-label-space) + 1.5px + var(--input-pt, var(--input-py)) + 0.6em
-    );
-    color: var(--text-3);
-    font-size: var(--fs-body);
-    line-height: 1.2;
-    pointer-events: none;
-    transform: translateY(-50%);
   }
 
   .chayns-text-field__label {
@@ -131,24 +143,92 @@
       color var(--dur-micro) var(--ease-enter);
   }
 
-  :where(.chayns-text-field__input:hover:not(:disabled)) {
+  :where(.chayns-text-field[data-unit]) .chayns-text-field__control {
+    position: relative;
+    display: flex;
+    padding: 0;
+  }
+
+  :where(.chayns-text-field[data-unit]) .chayns-text-field__entry {
+    display: block;
+
+    /* Keep editing space for an empty label or browsers without field-sizing. */
+    flex: 1 0 50%;
+    min-inline-size: 0;
+    max-inline-size: calc(100% - var(--chayns-unit-min));
+  }
+
+  /* Reserve the edited value before letting the unit shrink. */
+  @supports (field-sizing: content) {
+    :where(.chayns-text-field[data-unit]) .chayns-text-field__entry:not(:has(:placeholder-shown)) {
+      flex-basis: auto;
+    }
+  }
+
+  :where(.chayns-text-field[data-unit]) .chayns-text-field__input {
+    display: block;
+    field-sizing: content;
+    padding-inline-end: var(--k8);
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  /* Only the resting label shares the value line with the unit. */
+  :where(.chayns-text-field[data-unit])
+    .chayns-text-field__entry:has(:placeholder-shown:not(:focus)) {
+    position: relative;
+  }
+
+  :where(.chayns-text-field[data-unit]) .chayns-text-field__label {
+    inset-block-start: -1.5px;
+    inset-inline-start: calc(var(--input-px) - var(--k5));
+  }
+
+  :where(.chayns-text-field[data-unit] .chayns-text-field__input:placeholder-shown:not(:focus))
+    + .chayns-text-field__label {
+    max-inline-size: calc(100% - var(--input-px) - var(--k8));
+  }
+
+  .chayns-text-field__unit {
+    box-sizing: border-box;
+    min-inline-size: var(--chayns-unit-min);
+    padding-inline-end: var(--chayns-unit-inset);
+    align-content: center;
+    text-align: end;
+    overflow: hidden;
+    color: var(--text-3);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    cursor: text;
+  }
+
+  :where(.chayns-text-field__entry:dir(rtl)) .chayns-text-field__label {
+    transform-origin: right center;
+  }
+
+  :where(.chayns-text-field__input:hover:not(:disabled)),
+  .chayns-text-field__control:where(:hover:has(input:enabled)) {
     border-color: var(--text-3);
   }
 
-  .chayns-text-field__input:focus {
+  :where(.chayns-text-field:not([data-unit])) .chayns-text-field__input:focus,
+  .chayns-text-field__control:focus-within {
     border-color: var(--accent);
     box-shadow: 0 0 0 var(--focus-ring-size)
       rgb(var(--focus-ring-rgb), var(--focus-ring-alpha-soft));
   }
 
-  .chayns-text-field__input:disabled {
+  .chayns-text-field__input:disabled,
+  .chayns-text-field__control:has(:disabled) {
     color: var(--disabled-fg);
     cursor: not-allowed;
-    background: var(--disabled-bg);
     border-color: var(--disabled-border);
+    background: var(--disabled-bg);
   }
 
-  .chayns-text-field__input:read-only:where(:not(:disabled)) {
+  .chayns-text-field__input:read-only:where(:not(:disabled)),
+  .chayns-text-field__control:has(:read-only:where(:enabled)) {
     color: var(--text-2);
     cursor: text;
     background: var(--surface-2);
@@ -168,7 +248,8 @@
     --ff-label-inner: var(--surface-2);
   }
 
-  .chayns-text-field--error .chayns-text-field__input {
+  .chayns-text-field--error .chayns-text-field__input,
+  .chayns-text-field--error .chayns-text-field__control {
     border-color: var(--danger);
   }
 
@@ -189,10 +270,11 @@
     color: var(--danger);
   }
 
-  .chayns-text-field--error .chayns-text-field__input:disabled {
+  .chayns-text-field--error .chayns-text-field__input:disabled,
+  .chayns-text-field--error .chayns-text-field__control:has(:disabled) {
     color: var(--disabled-fg);
-    background: var(--disabled-bg);
     border-color: var(--disabled-border);
+    background: var(--disabled-bg);
   }
 
   .chayns-text-field--error .chayns-text-field__input:disabled + .chayns-text-field__label {
@@ -201,14 +283,19 @@
     --ff-label-inner: var(--disabled-bg);
   }
 
-  .chayns-text-field--error .chayns-text-field__input:focus {
-    box-shadow: 0 0 0 var(--focus-ring-size)
-      rgb(var(--focus-ring-rgb), var(--focus-ring-alpha-soft));
+  .chayns-text-field[data-unit] .chayns-text-field__input:is(:disabled, :read-only) {
+    background: transparent;
+  }
+
+  .chayns-text-field__control:has(:disabled) .chayns-text-field__unit {
+    color: var(--disabled-fg);
+    cursor: not-allowed;
   }
 
   .chayns-text-field__help {
     display: flex;
     align-items: center;
+    overflow-wrap: anywhere;
     justify-content: space-between;
     gap: var(--k10);
     margin-block-start: var(--k6);
@@ -230,7 +317,8 @@
   }
 
   @media (forced-colors: active) {
-    .chayns-text-field__input:focus-visible {
+    .chayns-text-field:not([data-unit]) .chayns-text-field__input:focus-visible,
+    .chayns-text-field[data-unit] .chayns-text-field__control:focus-within {
       outline: var(--focus-ring-size) solid ButtonText;
       outline-offset: 1px;
     }
@@ -238,6 +326,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     .chayns-text-field__input,
+    .chayns-text-field__control,
     .chayns-text-field__label {
       transition: none;
     }

@@ -195,18 +195,19 @@
     grid-template-columns: calc(72 * var(--u)) minmax(0, 1fr) calc(56 * var(--u));
   }
 
-  .chayns-color-picker__fields :is(.chayns-combo-box__trigger, .chayns-text-field__input) {
+  .chayns-color-picker__fields .chayns-combo-box__trigger {
     block-size: var(--k32);
     min-block-size: 0;
   }
 
-  .chayns-color-picker__fields .chayns-text-field__input:invalid {
+  .chayns-color-picker__fields .chayns-text-field__control:has(:invalid) {
     border-color: var(--danger);
   }
 
   .chayns-color-picker__fields .chayns-text-field[data-unit] .chayns-text-field__input {
     appearance: textfield;
-    padding-inline: var(--k6) var(--k22);
+    block-size: calc(var(--k32) - 3px);
+    padding-inline: var(--k6) 0;
     text-align: end;
   }
 
@@ -215,8 +216,9 @@
     margin: 0;
   }
 
-  .chayns-color-picker__fields .chayns-text-field__unit {
-    inset-inline-end: var(--k8);
+  .chayns-color-picker__fields .chayns-text-field[data-unit] {
+    --chayns-unit-inset: calc(var(--k8) - 1.5px);
+    --chayns-unit-min: var(--k22);
   }
 
   .chayns-color-picker__overlays {
