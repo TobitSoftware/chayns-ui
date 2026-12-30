@@ -428,7 +428,17 @@ export const ChangingContentDark: Story = {
   globals: { colorMode: 'dark' },
 };
 
+const insetGroupResizeErrors: string[] = [];
+const captureInsetGroupResizeError = (event: ErrorEvent) => {
+  if (event.message.includes('ResizeObserver loop')) insetGroupResizeErrors.push(event.message);
+};
+
 export const InsetGroupWithFields: Story = {
+  beforeEach: () => {
+    insetGroupResizeErrors.length = 0;
+    window.addEventListener('error', captureInsetGroupResizeError);
+    return () => window.removeEventListener('error', captureInsetGroupResizeError);
+  },
   render: () => <AccordionInsetExample />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -493,6 +503,8 @@ export const InsetGroupWithFields: Story = {
     await expect(inner.right - levelThreeFrame.right).toBeCloseTo(spacing(panel, 12), 1);
     const nestedLeading = nested.querySelector('.chayns-accordion__leading')!;
     await expect(levelThreeFrame.left).toBeCloseTo(nestedLeading.getBoundingClientRect().left, 1);
+    await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+    await expect(insetGroupResizeErrors).toEqual([]);
   },
 };
 export const HeaderActions: Story = { render: () => <AccordionActions /> };

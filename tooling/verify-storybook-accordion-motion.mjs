@@ -3,6 +3,14 @@ import assert from 'node:assert/strict';
 export async function verifyAccordionMotion(context, origin, browserName) {
   const page = await context.newPage();
   try {
+    await page.addInitScript(() => {
+      globalThis.accordionResizeErrors = [];
+      globalThis.addEventListener('error', (event) => {
+        if (event.message.includes('ResizeObserver loop'))
+          globalThis.accordionResizeErrors.push(event.message);
+      });
+    });
+
     // A wide grid track can scroll the entire accordion sideways when focus
     // enters a nested header. Check the actual frames at the largest density.
     await page.setViewportSize({ width: 320, height: 820 });
@@ -23,6 +31,20 @@ export async function verifyAccordionMotion(context, origin, browserName) {
           .map((node) => node.className),
       );
     assert.deepEqual(overflow, [], `${browserName}: nested accordion inline overflow`);
+    const insetResizeErrors = await page.evaluate(
+      () =>
+        new Promise((resolve) => {
+          // ResizeObserver reports errors after the frame callback, during layout.
+          globalThis.requestAnimationFrame(() => {
+            globalThis.requestAnimationFrame(() => resolve(globalThis.accordionResizeErrors));
+          });
+        }),
+    );
+    assert.deepEqual(
+      insetResizeErrors,
+      [],
+      `${browserName}: Inset Group With Fields resize errors`,
+    );
 
     await page.setViewportSize({ width: 360, height: 720 });
     for (const reducedMotion of ['no-preference', 'reduce']) {
@@ -31,11 +53,6 @@ export async function verifyAccordionMotion(context, origin, browserName) {
         await page.goto(`${origin}/iframe.html?id=core-accordion--motion-frames&viewMode=story`);
         await page.locator('#motion-first-header').waitFor();
         const result = await page.evaluate(async (scenario) => {
-          const resizeErrors = [];
-          const captureResizeError = (event) => {
-            if (event.message.includes('ResizeObserver loop')) resizeErrors.push(event.message);
-          };
-          globalThis.addEventListener('error', captureResizeError);
           const element = (id) => globalThis.document.getElementById(`motion-${id}`);
           const first = element('first-panel');
           const second = element('second-panel');
@@ -164,7 +181,6 @@ export async function verifyAccordionMotion(context, origin, browserName) {
           // ResizeObserver reports loop errors at the window boundary after delivery.
           // Let one frame pass after all panel animations settle before checking them.
           await frame();
-          globalThis.removeEventListener('error', captureResizeError);
 
           return {
             frames,
@@ -173,7 +189,7 @@ export async function verifyAccordionMotion(context, origin, browserName) {
             nested: height(nested),
             independent: element('independent-header').getAttribute('aria-expanded'),
             reduced,
-            resizeErrors,
+            resizeErrors: globalThis.accordionResizeErrors,
           };
         }, scenario);
 

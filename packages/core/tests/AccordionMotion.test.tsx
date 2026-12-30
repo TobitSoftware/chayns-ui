@@ -14,7 +14,7 @@ describe('Accordion motion', () => {
     vi.restoreAllMocks();
   });
 
-  it('defers a nested panel resize write until its moving ancestor frame', () => {
+  it('defers nested panel resize writes until the next frame', () => {
     class ResizeObserverMock {
       target?: Element;
 
@@ -85,8 +85,6 @@ describe('Accordion motion', () => {
 
     const rowProperty = '--chayns-accordion-row';
     expect(nestedPanel.style.getPropertyValue(rowProperty)).toBe('100px');
-    const outerPanel = container.querySelector<HTMLElement>('.chayns-accordion__panel')!;
-    outerPanel.setAttribute('data-motion', '');
     nestedWidth = '301px';
     nestedHeight = '150px';
 

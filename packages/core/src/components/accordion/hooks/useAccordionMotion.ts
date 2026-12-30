@@ -136,8 +136,8 @@ export function useAccordionMotion(forwardedRef: ForwardedRef<HTMLDivElement>) {
       return inner?.querySelector('.chayns-accordion__panel[data-motion]') != null;
     }
 
-    function hasMovingAncestor() {
-      return panel?.parentElement?.closest('.chayns-accordion__panel[data-motion]') != null;
+    function isNested() {
+      return panel?.parentElement?.closest('.chayns-accordion__panel') != null;
     }
 
     function followDescendant(to: number) {
@@ -190,7 +190,7 @@ export function useAccordionMotion(forwardedRef: ForwardedRef<HTMLDivElement>) {
     const resize = new ResizeObserver(() => {
       if (!open || reduced.matches) return;
       const movingDescendant = hasMovingDescendant();
-      const deferWrite = movingDescendant || hasMovingAncestor();
+      const deferWrite = movingDescendant || isNested();
       if (resizeFrame) {
         descendantWasMoving ||= movingDescendant;
         return;
