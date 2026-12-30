@@ -31,6 +31,11 @@ export async function verifyAccordionMotion(context, origin, browserName) {
         await page.goto(`${origin}/iframe.html?id=core-accordion--motion-frames&viewMode=story`);
         await page.locator('#motion-first-header').waitFor();
         const result = await page.evaluate(async (scenario) => {
+          const resizeErrors = [];
+          const captureResizeError = (event) => {
+            if (event.message.includes('ResizeObserver loop')) resizeErrors.push(event.message);
+          };
+          globalThis.addEventListener('error', captureResizeError);
           const element = (id) => globalThis.document.getElementById(`motion-${id}`);
           const first = element('first-panel');
           const second = element('second-panel');
@@ -147,7 +152,19 @@ export async function verifyAccordionMotion(context, origin, browserName) {
             stable = triggered && unchanged && !current.moving ? stable + 1 : 0;
             if (current.time > deadline) throw new Error(`${scenario}: frame sampling timed out`);
           }
+          if (scenario === 'nested' && !reduced) {
+            const nestedHeader = element('nested-header');
+            for (let toggle = 0; toggle < 4; toggle += 1) {
+              nestedHeader.click();
+              await new Promise((resolve) => setTimeout(resolve, 350));
+            }
+            await until(() => !active(nested));
+          }
           reversal.disconnect();
+          // ResizeObserver reports loop errors at the window boundary after delivery.
+          // Let one frame pass after all panel animations settle before checking them.
+          await frame();
+          globalThis.removeEventListener('error', captureResizeError);
 
           return {
             frames,
@@ -156,11 +173,13 @@ export async function verifyAccordionMotion(context, origin, browserName) {
             nested: height(nested),
             independent: element('independent-header').getAttribute('aria-expanded'),
             reduced,
+            resizeErrors,
           };
         }, scenario);
 
         const label = `${browserName}, ${reducedMotion}, ${scenario}`;
         const { frames, timeline, action } = result;
+        assert.deepEqual(result.resizeErrors, [], `${label}: ResizeObserver loop errors`);
         const initial = frames[0];
         const final = frames.at(-1);
         const closed = scenario === 'reverse' || scenario === 'switch';
