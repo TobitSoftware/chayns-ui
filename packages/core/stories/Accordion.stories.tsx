@@ -228,16 +228,23 @@ export const List: Story = {
     const canvas = within(canvasElement);
     const twoLines = canvas.getByRole('button', { name: /Q3-Budget/ });
     const oneLine = canvas.getByRole('button', { name: /Entwurf/ });
-    await expect(oneLine.getBoundingClientRect().height).toBe(
-      twoLines.getBoundingClientRect().height,
-    );
+    const title = within(oneLine).getByText('Entwurf');
+
+    async function expectAlignedHeaders() {
+      const { top, height } = oneLine.getBoundingClientRect();
+      const titleTop = title.getBoundingClientRect().top;
+      const titleLineHeight = parseFloat(getComputedStyle(title).lineHeight);
+
+      await expect(height).toBe(twoLines.getBoundingClientRect().height);
+      await expect(titleTop + titleLineHeight / 2 - top).toBeCloseTo(height / 2, 0);
+    }
+
+    await expectAlignedHeaders();
 
     await userEvent.click(oneLine);
     await expect(oneLine).toHaveAttribute('aria-expanded', 'true');
     await expect(twoLines).toHaveAttribute('aria-expanded', 'false');
-    await expect(oneLine.getBoundingClientRect().height).toBe(
-      twoLines.getBoundingClientRect().height,
-    );
+    await expectAlignedHeaders();
     await userEvent.click(twoLines);
   },
 };

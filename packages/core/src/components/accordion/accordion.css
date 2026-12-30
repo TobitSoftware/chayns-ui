@@ -132,6 +132,12 @@
     line-height: 1.4;
   }
 
+  .chayns-accordion--list
+    > :is(.chayns-accordion__header, .chayns-accordion__search-header)
+    .chayns-accordion__title {
+    flex: none;
+  }
+
   .chayns-accordion__subtitle {
     overflow: hidden;
     color: var(--text-3);
