@@ -119,6 +119,11 @@
   }
 }
 
+.chayns-range-slider__rail input:enabled {
+  cursor: grab;
+}
+
+.chayns-range-slider__rail input:disabled,
 .chayns-range-slider__rail:has(input:disabled) {
   cursor: default;
 }

@@ -256,6 +256,18 @@
     padding: 0;
   }
 
+  /* Match the collapsed hover surface without covering the open input or adjacent actions. */
+  .chayns-accordion__search-header > .chayns-accordion__header[aria-expanded='false']:enabled {
+    position: static;
+  }
+
+  .chayns-accordion__search-header
+    > .chayns-accordion__header[aria-expanded='false']:enabled::after {
+    position: absolute;
+    inset: 0;
+    content: '';
+  }
+
   .chayns-accordion__search-header .chayns-accordion__chevron {
     text-align: center;
   }
@@ -575,4 +587,12 @@
 
 .chayns-accordion__grip:enabled {
   cursor: grab;
+}
+
+.chayns-accordion__search input:enabled {
+  cursor: text;
+}
+
+.chayns-accordion__search input:disabled {
+  cursor: not-allowed;
 }

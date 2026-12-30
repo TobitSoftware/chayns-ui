@@ -4,6 +4,14 @@ import assert from 'node:assert/strict';
 // Only check library-owned controls. Consumers can render their own actions in slots.
 export async function verifyStoryCursors(page, storyId) {
   const failures = await page.evaluate(() => {
+    const special = {
+      '.chayns-accordion__grip': 'grab',
+      '.chayns-range-slider__rail input': 'grab',
+      '.chayns-color-picker__area': 'crosshair',
+      '.chayns-image-crop canvas': 'move',
+      '.chayns-text-field__unit': 'text',
+      '.chayns-accordion__search input': 'text',
+    };
     const targets = document.querySelectorAll(
       [
         'button[class*="chayns-"]',
@@ -19,7 +27,7 @@ export async function verifyStoryCursors(page, storyId) {
         '.chayns-search-box__option',
         '.chayns-accordion__title',
         '.chayns-accordion__chevron',
-        '.chayns-text-field__unit',
+        ...Object.keys(special),
       ].join(','),
     );
     const failures = [];
@@ -36,14 +44,10 @@ export async function verifyStoryCursors(page, storyId) {
           target.matches(
             'label:has(:disabled), .chayns-text-field__control:has(:disabled) .chayns-text-field__unit',
           );
+        const expected = Object.entries(special).find(([selector]) => target.matches(selector));
         const valid = disabled
           ? ['default', 'not-allowed', 'wait'].includes(cursor)
-          : cursor ===
-            (target.matches('.chayns-accordion__grip')
-              ? 'grab'
-              : target.matches('.chayns-text-field__unit')
-                ? 'text'
-                : 'pointer');
+          : cursor === (expected?.[1] ?? 'pointer');
         if (!valid) failures.push([source, target.className, cursor]);
       }
     }

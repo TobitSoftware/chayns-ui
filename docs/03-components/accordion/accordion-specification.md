@@ -543,3 +543,5 @@ Verify DeleteAction, DeleteActionDark and ResponsiveActions.
 ## Cursor (CORE-019)
 
 Enabled Accordion.Head buttons show a pointer over the full trigger, including the title and chevron. Disabled headers retain the default cursor. The reorder handle keeps its grab cursor and the search input keeps its text cursor. General host button rules must not mask this feedback.
+
+The entire highlighted surface of a collapsed search header belongs to the native disclosure button, including the insets and the space reserved for the hidden search field. The action strip remains separate. Opening restores the independent search target. Verify both edges and the bottom inset in SearchHeaderHover.
