@@ -93,14 +93,18 @@ findings were checked against source/types/CSS. A spurious PopupList-to-Accordio
 path and missing constant-export call edges mean graph paths are not accepted as
 dependency proof. Cross-language field warnings remain analyzer limitations.
 
+Dependency review (2026-12-30): the approved package names and reachable Lexical
+modules are unchanged from 0.52.0. The updated lockfile resolves @preact/signals-core
+1.15.0 and @types/trusted-types 2.0.7.
+
 Metadata/types research selected lexical, @lexical/plain-text and @lexical/history
-0.52.0 as direct Core dependencies. registerPlainText, registerHistory and
+0.54.0 as direct Core dependencies. registerPlainText, registerHistory and
 createEmptyHistoryState were verified in the published .d.ts files. All are MIT;
 their optional TypeScript peer >=5.2 includes the workspace compiler. They introduce
 no React/ReactDOM peer. Existing React 18–19 compatibility still requires packed
 consumer verification; absence of a peer is not runtime proof.
 
-The reachable Lexical modules at 0.52.0 include internal, utils, dragon, clipboard,
+The reachable Lexical modules at 0.54.0 include internal, utils, dragon, clipboard,
 extension, selection, html and list, in addition to the three direct packages.
 Non-Lexical transitive requirements include @preact/signals-core ^1.14.4 and
 @types/trusted-types ^2.0.7. Preserve exact resolved lockfile versions during
@@ -110,7 +114,7 @@ Yjs, service SDK or icon package is selected. Package metadata does not declare 
 Node engines range; do not interpret that absence as tested Node/browser support.
 
 The scoped Core manifest allowlist is exactly the three direct package names at
-0.52.0. Externalize their module boundaries in the preserved-module build, verify
+0.54.0. Externalize their module boundaries in the preserved-module build, verify
 SSR imports and ensure tree shaking removes the editor for unrelated component use.
 If actual integration requires an additional direct module or a different version,
 update/review the technical contract under the accepted Lexical boundary before

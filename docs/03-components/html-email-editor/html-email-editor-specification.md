@@ -12,7 +12,7 @@
 - Owner / Responsible Area: chayns UI Business
 - Design Reference: toolbar reference image supplied by the user on 2026-12-14; Bodywork has no mail editor (see Bodywork audit 2026-12-03)
 - Relevant Decision IDs: HTMLMAIL-001–016, MARKDOWN-001 (link popup)
-- Foundation Dependencies: React, Tiptap 3.33.0 (HTMLMAIL-006), Core Icon/ComboBox/Popup/TextField/Button, context-menu CSS
+- Foundation Dependencies: React, Tiptap 3.35.3 (HTMLMAIL-006), Core Icon/ComboBox/Popup/TextField/Button, context-menu CSS
 - Related Components: MarkdownEditor
 - Last Reviewed: 2026-12-24
 - Consumer Guide: [html-email-editor-usage.md](./html-email-editor-usage.md)

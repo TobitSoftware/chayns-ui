@@ -34,7 +34,7 @@ visual/release obligation; WCAG 2.2 AA and functional acceptance are not deferre
 | MessageComposer | Core / @chayns-ui/core | READY | Complete source-backed composer UI, accepted functional-first additions, declarative items/selection/actions, native capture and cleanup, tokens/CSS and tests. |
 | SideKickInput | Business / @chayns-ui/business | READY | Core-only composition, identity mapping and optimistic snapshot/clear orchestration; peer-only package and integration tests. |
 
-The acceptance plan records the direct Lexical 0.52.0 allowlist and actual researched
+The acceptance plan records the direct Lexical 0.54.0 allowlist and actual researched
 transitive graph. The scoped implementation includes token transfer, CSS artifacts,
 package/consumer/story integration on the current infrastructure. No service SDK,
 voice transport, arbitrary editor formatting, new global theme input, extra public
