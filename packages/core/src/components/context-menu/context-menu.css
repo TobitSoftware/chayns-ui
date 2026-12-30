@@ -23,7 +23,6 @@
     font: inherit;
     font-size: var(--fs-body);
     text-align: start;
-    cursor: pointer;
   }
 
   .chayns-context-menu__item .chayns-icon {
@@ -60,4 +59,8 @@
     outline: var(--focus-ring-size) solid var(--accent);
     outline-offset: -2px;
   }
+}
+
+.chayns-context-menu__item {
+  cursor: pointer;
 }

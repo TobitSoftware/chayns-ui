@@ -26,7 +26,6 @@
     align-items: center;
     gap: var(--k12);
     color: var(--text);
-    cursor: pointer;
   }
 
   .chayns-radio__input {
@@ -176,7 +175,6 @@
 
   .chayns-radio:has(.chayns-radio__input:disabled) {
     color: var(--disabled-fg);
-    cursor: not-allowed;
   }
 
   .chayns-radio__input:disabled + .chayns-radio__control {
@@ -230,4 +228,16 @@
 
 .chayns-radio-group__legend {
   color: var(--text);
+}
+
+.chayns-radio {
+  cursor: pointer;
+}
+
+.chayns-radio:has(.chayns-radio__input:disabled) {
+  cursor: not-allowed;
+}
+
+.chayns-radio__input {
+  cursor: inherit;
 }

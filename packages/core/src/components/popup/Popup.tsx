@@ -59,6 +59,7 @@ const Trigger = forwardRef<HTMLButtonElement, PopupTriggerProps>(function Trigge
   );
   const triggerProps = {
     ...props,
+    'data-chayns-popup-trigger': '',
     ...(popup.interactiveContent ? { 'aria-haspopup': 'dialog' as const } : {}),
     'aria-controls': popup.contentId,
     'aria-expanded': popup.open,

@@ -118,3 +118,7 @@
     cursor: default;
   }
 }
+
+.chayns-range-slider__rail:has(input:disabled) {
+  cursor: default;
+}

@@ -29,7 +29,6 @@
     block-size: var(--k20);
     margin: 0;
     background: transparent;
-    cursor: pointer;
   }
 
   .chayns-slider__input::-webkit-slider-runnable-track {
@@ -96,14 +95,20 @@
     transform: scale(var(--motion-scale-pop));
   }
 
-  .chayns-slider__input:disabled {
-    cursor: not-allowed;
-  }
-
   @media (prefers-reduced-motion: reduce) {
     .chayns-slider__input::-webkit-slider-thumb,
     .chayns-slider__input::-moz-range-thumb {
       transition: none;
     }
   }
+}
+
+.chayns-slider__input,
+.chayns-slider__label-row label {
+  cursor: pointer;
+}
+
+.chayns-slider__input:disabled,
+.chayns-slider:has(.chayns-slider__input:disabled) label {
+  cursor: not-allowed;
 }

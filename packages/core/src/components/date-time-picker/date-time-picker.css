@@ -20,7 +20,6 @@
     border-radius: var(--k10);
     background: var(--surface);
     color: var(--text);
-    cursor: pointer;
     font: inherit;
     line-height: 1.2;
     outline: none;
@@ -198,7 +197,6 @@
     padding: 0;
     border: 0;
     background: transparent;
-    cursor: pointer;
     font: inherit;
     scroll-snap-align: center;
     transform-origin: center;
@@ -217,4 +215,14 @@
     min-inline-size: 100%;
     padding-inline: var(--k8);
   }
+}
+
+.chayns-date-time-picker__trigger,
+.chayns-date-time-picker__wheel-option[role='option'] {
+  cursor: pointer;
+}
+
+.chayns-date-time-picker__trigger:disabled,
+.chayns-date-time-picker__wheel-option[role='option']:disabled {
+  cursor: not-allowed;
 }

@@ -33,7 +33,6 @@
     color: var(--text-2);
     font: inherit;
     font-size: var(--fs-bodyl);
-    cursor: pointer;
     transition:
       background var(--dur-micro) var(--ease-enter),
       color var(--dur-micro) var(--ease-enter),
@@ -51,7 +50,6 @@
 
   .chayns-stepper__button:disabled {
     color: var(--disabled-text);
-    cursor: not-allowed;
   }
 
   .chayns-stepper__button:focus-visible {
@@ -72,4 +70,12 @@
       transition: none;
     }
   }
+}
+
+.chayns-stepper__button {
+  cursor: pointer;
+}
+
+.chayns-stepper__button:disabled {
+  cursor: not-allowed;
 }

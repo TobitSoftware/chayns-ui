@@ -87,7 +87,6 @@
     min-block-size: 24px;
     padding-inline: 7px;
     border-radius: 6px;
-    cursor: pointer;
   }
 
   .chayns-command-palette__results {
@@ -108,7 +107,6 @@
     font-size: var(--fs-body);
     font-weight: 500;
     text-align: start;
-    cursor: pointer;
   }
 
   .chayns-command-palette__command:focus-visible,
@@ -169,4 +167,9 @@
       }
     }
   }
+}
+
+.chayns-command-palette__close,
+.chayns-command-palette__command {
+  cursor: pointer;
 }

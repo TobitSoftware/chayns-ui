@@ -96,7 +96,6 @@
     color: var(--text-3);
     font: inherit;
     font-size: var(--icon);
-    cursor: pointer;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -112,4 +111,8 @@
       }
     }
   }
+}
+
+.chayns-toast-queue__dismiss {
+  cursor: pointer;
 }

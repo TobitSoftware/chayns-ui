@@ -22,7 +22,6 @@
     border-radius: 10px;
     background: var(--surface);
     color: var(--text);
-    cursor: pointer;
     font: inherit;
     line-height: 1.2;
     outline: none;
@@ -36,10 +35,6 @@
     border-color: var(--accent);
     box-shadow: 0 0 0 var(--focus-ring-size)
       rgb(var(--focus-ring-rgb), var(--focus-ring-alpha-soft));
-  }
-
-  .chayns-combo-box__trigger:disabled {
-    cursor: not-allowed;
   }
 
   .chayns-combo-box__icon {
@@ -126,7 +121,6 @@
     padding: var(--k6) var(--k12);
     border-radius: 8px;
     color: var(--text);
-    cursor: pointer;
     font-size: var(--fs-body);
     outline: none;
   }
@@ -143,7 +137,6 @@
   }
 
   .chayns-combo-box__option--disabled {
-    cursor: not-allowed;
     opacity: 0.5;
   }
 
@@ -197,4 +190,14 @@
       }
     }
   }
+}
+
+.chayns-combo-box__trigger,
+.chayns-combo-box__option[role='option'] {
+  cursor: pointer;
+}
+
+.chayns-combo-box__trigger:disabled,
+.chayns-combo-box__option--disabled[role='option'] {
+  cursor: not-allowed;
 }

@@ -290,3 +290,7 @@
     }
   }
 }
+
+.chayns-team-talk-input__people-search {
+  cursor: text;
+}

@@ -262,7 +262,6 @@
     margin: 0;
     font: inherit;
     color: inherit;
-    cursor: pointer;
     background: transparent;
   }
 
@@ -760,4 +759,16 @@
 /* Link items share the footer foreground instead of the reverted browser link color. */
 .chayns-app-layout footer a.chayns-app-layout__footer-item {
   color: inherit;
+}
+
+.chayns-app-layout__action,
+.chayns-app-layout__disclosure,
+.chayns-app-layout__collapse {
+  cursor: pointer;
+}
+
+.chayns-app-layout__action:disabled,
+.chayns-app-layout__collapse:disabled,
+.chayns-app-layout__disclosure:disabled {
+  cursor: not-allowed;
 }

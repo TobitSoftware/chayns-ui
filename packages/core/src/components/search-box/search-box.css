@@ -78,7 +78,6 @@
     border: 0;
     background: transparent;
     color: var(--accent);
-    cursor: pointer;
     font: inherit;
   }
 
@@ -144,7 +143,6 @@
     padding: var(--k9) var(--k12);
     border-radius: 8px;
     color: var(--text);
-    cursor: pointer;
     outline: none;
   }
 
@@ -156,7 +154,6 @@
   .chayns-search-box__option--selected {
     color: var(--accent);
     font-weight: 600;
-    cursor: not-allowed;
   }
 
   .chayns-search-box__option-content {
@@ -174,4 +171,14 @@
       transition: none;
     }
   }
+}
+
+.chayns-search-box__remove,
+.chayns-search-box__option[role='option'] {
+  cursor: pointer;
+}
+
+.chayns-search-box__option--selected[role='option'],
+.chayns-search-box__remove:disabled {
+  cursor: not-allowed;
 }

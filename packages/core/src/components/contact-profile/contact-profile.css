@@ -155,3 +155,7 @@
     }
   }
 }
+
+.chayns-contact-profile__channels a[href] {
+  cursor: pointer;
+}

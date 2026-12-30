@@ -44,7 +44,6 @@
     border: 0;
     background: transparent;
     color: inherit;
-    cursor: pointer;
   }
 
   .chayns-text-field__search button:focus-visible {
@@ -200,7 +199,6 @@
     color: var(--text-3);
     white-space: nowrap;
     text-overflow: ellipsis;
-    cursor: text;
   }
 
   :where(.chayns-text-field__entry:dir(rtl)) .chayns-text-field__label {
@@ -289,7 +287,6 @@
 
   .chayns-text-field__control:has(:disabled) .chayns-text-field__unit {
     color: var(--disabled-fg);
-    cursor: not-allowed;
   }
 
   .chayns-text-field__help {
@@ -331,4 +328,16 @@
       transition: none;
     }
   }
+}
+
+.chayns-text-field__search button {
+  cursor: pointer;
+}
+
+.chayns-text-field__unit {
+  cursor: text;
+}
+
+.chayns-text-field__control:has(:disabled) .chayns-text-field__unit {
+  cursor: not-allowed;
 }

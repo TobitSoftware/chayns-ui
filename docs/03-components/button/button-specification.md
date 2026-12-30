@@ -406,3 +406,9 @@ This is a repository-confirmed extension, not a new screenshot-derived state.
 Storybook GhostToggle examples, unit/type checks and existing state stories
 provide automated evidence; manual screenreader/theme/zoom acceptance remains
 required. No unresolved DESIGN REVIEW point blocks this scope.
+
+## Cursor (CORE-019)
+
+Enabled Button and IconButton controls show a pointer over the full control. Disabled and loading controls retain the not-allowed cursor. General host button rules must not mask this feedback.
+
+The original rounded hit area must stay clickable during hover lift and press scaling. A transparent pseudo-element compensates the movement using the same motion tokens. This adds no visible surface or extra focus target. Check the right edge in NoHoverLift and the lower edge in Outline with a stationary pointer. Reduced motion needs no compensation.

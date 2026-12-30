@@ -33,11 +33,6 @@
     display: flex;
   }
 
-  .chayns-profile-image-picker__picture[data-busy],
-  .chayns-profile-image-picker__picture[data-busy] .chayns-icon-button {
-    cursor: wait;
-  }
-
   .chayns-profile-image-picker__status {
     position: absolute;
     inline-size: 1px;
@@ -53,4 +48,9 @@
     font-size: var(--fs-meta);
     overflow-wrap: anywhere;
   }
+}
+
+.chayns-profile-image-picker__picture[data-busy],
+.chayns-profile-image-picker__picture[data-busy] .chayns-icon-button {
+  cursor: wait;
 }

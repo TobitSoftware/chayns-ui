@@ -63,7 +63,6 @@
     color: var(--text);
     text-align: start;
     overflow-wrap: anywhere;
-    cursor: pointer;
   }
 
   .chayns-accordion--list > .chayns-accordion__header {
@@ -204,10 +203,6 @@
     font-size: var(--fs-body);
     line-height: 1.55;
     color: var(--text-3);
-  }
-
-  .chayns-accordion--disabled > .chayns-accordion__header {
-    cursor: default;
   }
 
   .chayns-accordion--disabled > .chayns-accordion__header > .chayns-accordion__chevron {
@@ -412,7 +407,6 @@
     background: transparent;
     color: var(--muted);
     font-size: var(--icon);
-    cursor: grab;
   }
 
   .chayns-accordion__grip::before {
@@ -569,4 +563,16 @@
       border-color: Highlight;
     }
   }
+}
+
+.chayns-accordion__header {
+  cursor: pointer;
+}
+
+.chayns-accordion__header:disabled {
+  cursor: default;
+}
+
+.chayns-accordion__grip:enabled {
+  cursor: grab;
 }

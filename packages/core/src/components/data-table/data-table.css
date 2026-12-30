@@ -101,7 +101,6 @@
     font: inherit;
     font-size: var(--fs-micro);
     text-transform: uppercase;
-    cursor: pointer;
   }
 
   .chayns-data-table__sort[data-active] {
@@ -128,7 +127,6 @@
     height: 100%;
     margin: 0;
     opacity: 0;
-    cursor: pointer;
   }
 
   .chayns-data-table__selection > span {
@@ -281,4 +279,17 @@
       display: none;
     }
   }
+}
+
+.chayns-data-table__sort,
+.chayns-data-table__selection {
+  cursor: pointer;
+}
+
+.chayns-data-table__selection:has(input:disabled) {
+  cursor: not-allowed;
+}
+
+.chayns-data-table__selection input {
+  cursor: inherit;
 }

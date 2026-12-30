@@ -4,6 +4,7 @@ import { extname, resolve, sep } from 'node:path';
 import { chromium, webkit } from 'playwright';
 import { verifyAccordionMotion } from './verify-storybook-accordion-motion.mjs';
 import { verifyActivity } from './verify-storybook-activity.mjs';
+import { verifyButtonEdge, verifyStoryCursors } from './verify-storybook-cursors.mjs';
 import { verifyNativeControls } from './verify-storybook-native-controls.mjs';
 import { verifyStoryTypography } from './verify-storybook-typography.mjs';
 
@@ -170,6 +171,8 @@ try {
         if (await page.locator('.sb-errordisplay').isVisible())
           errors.push(await page.locator('.sb-errordisplay').innerText());
         await verifyStoryTypography(page, story.id);
+        await verifyStoryCursors(page, story.id);
+        await verifyButtonEdge(page, story.id);
         if (errors.length) throw new Error(`${name}: ${story.id}\n${errors.join('\n')}`);
       }
       await verifyNativeControls(page, origin);

@@ -20,11 +20,14 @@
   .chayns-image-crop canvas {
     inline-size: 100%;
     block-size: auto;
-    cursor: move;
     touch-action: none;
   }
 
   .chayns-image-crop canvas:focus-visible {
     outline: var(--focus-ring-size) solid var(--accent);
   }
+}
+
+.chayns-image-crop canvas {
+  cursor: move;
 }

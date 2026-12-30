@@ -23,7 +23,6 @@
     font: inherit;
     text-align: start;
     overflow-wrap: anywhere;
-    cursor: pointer;
   }
 
   .chayns-activity > .chayns-activity__trigger {
@@ -39,10 +38,6 @@
 
   .chayns-activity__trigger > span {
     min-inline-size: 0;
-  }
-
-  .chayns-activity__trigger:disabled {
-    cursor: default;
   }
 
   .chayns-activity__trigger:focus-visible {
@@ -153,4 +148,12 @@
         opacity var(--dur-short) var(--ease-enter);
     }
   }
+}
+
+.chayns-activity__trigger {
+  cursor: pointer;
+}
+
+.chayns-activity__trigger:disabled {
+  cursor: default;
 }

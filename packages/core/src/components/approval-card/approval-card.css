@@ -86,3 +86,7 @@
     }
   }
 }
+
+.chayns-approval-card__actions a[href] {
+  cursor: pointer;
+}

@@ -7,7 +7,6 @@
     gap: var(--k14);
     margin: 0;
     color: var(--text);
-    cursor: pointer;
   }
 
   .chayns-switch__content[data-hidden],
@@ -77,7 +76,6 @@
 
   .chayns-switch:has(.chayns-switch__input:disabled) {
     color: var(--disabled-fg);
-    cursor: not-allowed;
   }
 
   .chayns-switch__input:disabled + .chayns-switch__control {
@@ -90,4 +88,16 @@
       transition: none;
     }
   }
+}
+
+.chayns-switch {
+  cursor: pointer;
+}
+
+.chayns-switch:has(.chayns-switch__input:disabled) {
+  cursor: not-allowed;
+}
+
+.chayns-switch__input {
+  cursor: inherit;
 }

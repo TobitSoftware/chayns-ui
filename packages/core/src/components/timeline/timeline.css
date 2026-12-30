@@ -73,3 +73,7 @@
     color: var(--accent);
   }
 }
+
+.chayns-timeline__content a[href] {
+  cursor: pointer;
+}

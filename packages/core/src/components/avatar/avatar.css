@@ -49,10 +49,6 @@
     font-size: var(--fs-bodyl);
   }
 
-  .chayns-avatar--clickable {
-    cursor: pointer;
-  }
-
   @media (hover: hover) {
     .chayns-avatar--clickable:hover {
       box-shadow: 0 0 0 2px var(--accent-200);
@@ -146,4 +142,8 @@
     block-size: var(--k52);
     font-size: var(--fs-body);
   }
+}
+
+.chayns-avatar--clickable {
+  cursor: pointer;
 }

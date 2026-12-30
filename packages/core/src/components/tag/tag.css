@@ -25,11 +25,15 @@
     background: transparent;
     color: inherit;
     font: inherit;
-    cursor: pointer;
   }
 
   .chayns-tag button:focus-visible {
     outline: var(--focus-ring-size) solid var(--accent);
     outline-offset: -2px;
   }
+}
+
+.chayns-tag button,
+.chayns-tag a[href] {
+  cursor: pointer;
 }

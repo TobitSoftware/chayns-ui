@@ -539,3 +539,7 @@ ACC-021 focus and touch behavior with a target of at least 24 × 24 CSS px,
 ACC-025 counter alignment and ACC-026 reflow based on the measured width.
 At M the inline thresholds are 234 px alone and 260 px with a grip.
 Verify DeleteAction, DeleteActionDark and ResponsiveActions.
+
+## Cursor (CORE-019)
+
+Enabled Accordion.Head buttons show a pointer over the full trigger, including the title and chevron. Disabled headers retain the default cursor. The reorder handle keeps its grab cursor and the search input keeps its text cursor. General host button rules must not mask this feedback.

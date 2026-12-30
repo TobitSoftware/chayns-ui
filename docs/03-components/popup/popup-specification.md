@@ -234,3 +234,7 @@ confirmed the following placement rules for the existing surfaces.
   browsers. Check consecutive mouse hovers frame by frame, touch, keyboard,
   focus, reduced motion, scrolling, 458 px width with 90 px on either side,
   bottom 34 px, top inset, and portal/top-layer resizing.
+
+## Cursor (CORE-019)
+
+The native Popup.Trigger and composed button triggers expose a data-chayns-popup-trigger attribute for scoped pointer styling. Disabled triggers do not show a pointer. General host button rules must not mask this feedback.

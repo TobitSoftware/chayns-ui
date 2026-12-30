@@ -62,7 +62,6 @@
     border-radius: 8px;
     background: transparent;
     color: var(--text);
-    cursor: pointer;
     font: inherit;
     font-weight: 500;
     line-height: 1.4;
@@ -164,7 +163,6 @@
 
   .chayns-segmented-control__segment:disabled {
     color: var(--disabled-fg);
-    cursor: not-allowed;
   }
 
   .chayns-segmented-control__segment:hover:not(:disabled) {
@@ -184,4 +182,12 @@
       transition: none;
     }
   }
+}
+
+.chayns-segmented-control__segment {
+  cursor: pointer;
+}
+
+.chayns-segmented-control__segment:disabled {
+  cursor: not-allowed;
 }
