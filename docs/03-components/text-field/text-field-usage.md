@@ -36,3 +36,28 @@ Native `value`/`defaultValue` und `onChange` bleiben erhalten. `error` setzt Feh
 ### Listen filtern
 
 Für die kompakte Suche ohne Vorschläge verwende `<TextField type="search" aria-label="Modelle suchen" value={query} onValueChange={setQuery} clearLabel="Suche löschen" />`. Escape bei Inhalt und der Löschbutton melden den leeren String. Der Fokus bleibt im Suchfeld. Bei leerem Feld bleibt Escape für den Dialog verfügbar. Native Handler laufen zuerst und können mit preventDefault abbrechen. Für Vorschläge und Chips verwende weiterhin SearchBox.
+
+### Credit-Limits in Listen
+
+`size="compact"` verwendet die Feldhöhe des ColorPicker (32 px in Dichte M).
+Ohne Angabe oder mit `size="default"` bleibt die Standardhöhe erhalten.
+Zahlen für das native `size`-Attribut werden weiterhin an das Eingabefeld weitergereicht.
+
+```tsx
+import '@chayns-ui/core/styles.css';
+import { TextField } from '@chayns-ui/core';
+
+<TextField
+  aria-label="Credit-Limit"
+  size="compact"
+  inputMode="numeric"
+  defaultValue="250.000"
+  unit={{ symbol: 'von 5.000.000 Credits', label: 'von fünf Millionen Credits' }}
+/>
+```
+
+Die Anwendung formatiert den Wert und liefert beide Texte der Einheit.
+`unit.symbol` steht einzeilig am Feldende und wird bei Platzmangel gekürzt.
+`unit.label` bleibt vollständig als Beschreibung verknüpft. Klick oder Tap
+auf den Zusatz fokussiert das Feld. Das Beispiel [CreditLimits](?path=/story/core-textfield--credit-limits)
+zeigt beide Breiten.

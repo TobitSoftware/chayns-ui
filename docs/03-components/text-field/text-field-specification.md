@@ -18,9 +18,10 @@
   "sourceReferences": [
     "https://tappqa.tobit.com/Bodywork/Designsystem/"
   ],
-  "checkedOn": "2026-12-03",
+  "checkedOn": "2026-12-30",
   "stories": ["Core/TextField:ListSearch",
     "Core/TextField:WithUnit",
+    "Core/TextField:CreditLimits",
     "Core/TextField:Validating",
     "Core/TextField:ErrorOverridesValidation",
     "Core/TextField:Default",
@@ -52,7 +53,7 @@ Alternatives: ComboBox, TextArea, DateTimePicker.
 - Component Category: Core
 - Specification Status: READY FOR IMPLEMENTATION
 - Design Reference: Bodywork Design System `.ff`, `.input-anim` and `.ff-help`, retrieved 2026-09-17
-- Relevant Decisions: CORE-012, INPUT-006, INPUT-009–012, A11Y-001–007, DENSITY-001–005
+- Relevant Decisions: CORE-012, INPUT-006, INPUT-009–014, A11Y-001–007, DENSITY-001–005
 
 ## Purpose and boundary
 
@@ -63,8 +64,11 @@ TextField is a labelled, single-line native text input with optional help, error
 ```ts
 interface TextFieldProps extends Omit<
   React.ComponentPropsWithRef<'input'>,
-  'aria-describedby' | 'aria-invalid' | 'children'
+  'aria-describedby' | 'aria-invalid' | 'children' | 'size'
 > {
+  size?: 'default' | 'compact' | React.ComponentPropsWithRef<'input'>['size'];
+  unit?: { symbol: string; label: string };
+  validationPending?: string;
   helpText?: React.ReactNode;
   error?: React.ReactNode;
   counter?: React.ReactNode;
@@ -80,7 +84,7 @@ interface TextFieldProps extends Omit<
 | `aria-invalid` | input | omitted; `true` exactly when `error` is present |
 | `children` | n/a | forbidden; a native input has no children |
 
-The ref targets the input. A consumer `id` is preserved; otherwise React generates a stable ID. `placeholder` is the visible, associated Bodywork floating label rather than a literal input placeholder; it is the explicit native-prop collision. Generated `aria-describedby` contains help and error IDs in that order. Counter is intentionally visible but not described. No event handler is wrapped: consumer handlers retain React/native order and cancellation.
+The ref targets the input. A consumer `id` is preserved; otherwise React generates a stable ID. `placeholder` is the visible, associated Bodywork floating label rather than a literal input placeholder; it is the explicit native-prop collision. Generated `aria-describedby` contains help and error IDs or the pending ID, followed by the unit ID when present. Counter is intentionally visible but not described. No event handler is wrapped: consumer handlers retain React/native order and cancellation.
 
 ## DOM, composition and state
 
@@ -92,7 +96,7 @@ Bodywork defines `--input-py`, `--input-px`, a `1.5px` border, `10px` radius, `-
 
 ## Accessibility, content and verification
 
-The native input supplies editing, form and keyboard semantics. When present, the associated floating label supplies its accessible name; compatible `aria-label` or `aria-labelledby` remain available for the documented native control. Help and error remain visible together and are linked; error sets `aria-invalid="true"`. No live region is added. Native Tab, editing, selection, clipboard and input-mode behaviour apply without custom handlers.
+The native input supplies editing, form and keyboard semantics. When present, the associated floating label supplies its accessible name; compatible `aria-label` or `aria-labelledby` remain available for the documented native control. Help and error remain visible together and are linked; error sets `aria-invalid="true"`. Only the pending status has a live region. Native Tab, editing, selection, clipboard and input-mode behaviour apply without custom handlers.
 
 Runtime tests cover label/description wiring, error ownership, native props/ref, controlled/uncontrolled values, disabled/readonly behaviour and SSR. Type tests accept native, data and ARIA props and reject `children`, `aria-describedby` and `aria-invalid`. Stories and manual checks cover placeholder, help/error/counter, input modes, long localized content, keyboard editing, zoom/reflow, forced colors, S/M/L density and light/dark modes.
 
@@ -109,9 +113,8 @@ retains its native value/type/inputMode/ref. A pending message replaces help
 and sets aria-busy while there is no error. When both are supplied, error and
 normal help win and no busy state is exposed. The counter occupies its
 existing slot. A status region announces the pending text politely while
-leaving focus on the input. Supply a short symbol and an expanded localized
-unit label. The layout uses the Bodywork k36 trailing reservation, 14px inset
-and value-baseline position. The suffix never intercepts the pointer.
+leaving focus on the input. Supply a single-line symbol or text and its full localized description.
+INPUT-014 extends the original short-symbol layout.
 Bodywork #inputs and .ff-suffix were checked on 2026-12-03. Core/TextField
 WithUnit, Validating and ErrorOverridesValidation cover density geometry,
 description, pending and error precedence. The suffix itself has no motion.
@@ -125,7 +128,40 @@ Controlled search opts in via type search, clearLabel, string value and onValueC
 
 The field wrapper reserves half of the label's unscaled line height above the
 input whenever a floating label is present. The reservation is stable for
-empty, focused and filled fields and follows the body text role in the active
+empty, focused and filled fields and follows the field text role in the active
 theme. The label and optional unit keep their existing position relative to
 the input border. The search pill and fields without a visible label keep their
 existing height. Evidence: Accordion / Direct Form Fields.
+
+## Compact fields and single-line units · READY · 2026-12-30
+
+INPUT-014 extends the Bodywork `#eingabe` examples for € and % checked on
+2026-12-30. Their markup retains k36. Reloading tobit-ds.css confirmed the .ff input
+padding, border, typography, focus transitions and the 14px .ff-suffix inset.
+The user specified the ColorPicker field mapping (ADMIN-015) for compact
+list rows. No unresolved design review.
+
+- `TextFieldSize` accepts `default` (also omitted) and `compact`, with
+  `TextFieldSizes.Default` and `TextFieldSizes.Compact`. Only native numeric
+  sizes reach the input. The controlled search pill keeps its clear contract
+  and follows the selected field height.
+- Compact uses k32 border-box height at normal scale, fs-meta at 1.2 line
+  height, k8 inline padding and symmetric block padding as in ColorPicker.
+  Allow taller lines when fonts grow. The floating-label reserve stays
+  outside the field. Help, counter, pending and error rows follow the border
+  box and never change its height.
+- In both sizes reserve the inline end for the unit's natural width. Preserve
+  the default 14px end inset and k36 space for short symbols. Use the existing
+  k8 field gap for longer text. The value takes priority, then the unit
+  truncates on one line with ellipsis. Browsers without content-based field
+  sizing reserve half the row for editing and keep native scrolling for
+  longer values. Use logical edges in either direction.
+  A click or tap on the unit activates the input through native label
+  semantics, including read-only focus and disabled suppression. No new tab
+  stop, accessible name, motion or live announcement. The complete unit.label
+  remains available through aria-describedby.
+- Exercise Core/TextField:CreditLimits at 280 and 160px with 250.000 and
+  “von 5.000.000 Credits”. Check typing, touch, focus ring, light/dark,
+  density, enlarged fonts, text direction and validation states alongside
+  WithUnit, ListSearch and ColorPicker:Alpha. Existing contrast, keyboard,
+  forced-colors and reduced-motion requirements apply.
