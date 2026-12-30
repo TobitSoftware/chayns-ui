@@ -1,5 +1,16 @@
 # @chayns-ui/layout
 
+## 2.0.4
+
+### Patch Changes
+
+- 650fc62: Keep the pointer cursor visible on enabled actions, including accordion headers, buttons and tabs, when embedded in pages with their own default cursor rules. Keep button edges clickable during hover and press animations. Preserve distinct feedback for disabled controls, text entry, dragging and busy states.
+- Updated dependencies [650fc62]
+- Updated dependencies [8979b98]
+- Updated dependencies [fe34231]
+- Updated dependencies [1e41601]
+  - @chayns-ui/core@0.43.0
+
 ## 2.0.3
 
 ### Patch Changes
