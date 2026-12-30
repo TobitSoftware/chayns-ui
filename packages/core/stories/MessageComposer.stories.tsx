@@ -489,8 +489,8 @@ export const LongSelectionLabels: Story = {
     selector: {
       selectedItem: {
         id: 'long',
-        label: 'Ein Agent mit einem sehr langen übersetzten Namen',
-        shortLabel: 'Eine längere lokalisierte Kurzbezeichnung',
+        label: 'Kundenservice für internationale Bestellungen und Rücksendungen',
+        shortLabel: 'Kundenservice für internationale Bestellungen',
       },
       groups: [
         {
@@ -498,8 +498,8 @@ export const LongSelectionLabels: Story = {
           items: [
             {
               id: 'long',
-              label: 'Ein Agent mit einem sehr langen übersetzten Namen',
-              shortLabel: 'Eine längere lokalisierte Kurzbezeichnung',
+              label: 'Kundenservice für internationale Bestellungen und Rücksendungen',
+              shortLabel: 'Kundenservice für internationale Bestellungen',
             },
           ],
         },
