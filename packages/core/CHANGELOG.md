@@ -1,5 +1,17 @@
 # @chayns-ui/core
 
+## 0.43.0
+
+### Minor Changes
+
+- 8979b98: Add a compact TextField size and support long single-line units. Units yield space to the entered value, truncate with an ellipsis and focus the field when clicked.
+
+### Patch Changes
+
+- 650fc62: Keep the pointer cursor visible on enabled actions, including accordion headers, buttons and tabs, when embedded in pages with their own default cursor rules. Keep button edges clickable during hover and press animations. Preserve distinct feedback for disabled controls, text entry, dragging and busy states.
+- fe34231: Reveal MessageBubble hover actions only while the pointer is over the visible bubble, not the empty space beside it.
+- 1e41601: Update the internal editor dependencies to Lexical 0.54.0 in Core and Tiptap 3.35.3 in Business. The public editor APIs and supported React versions remain unchanged.
+
 ## 0.42.1
 
 ### Patch Changes

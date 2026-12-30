@@ -1,5 +1,17 @@
 # @chayns-ui/business
 
+## 0.12.5
+
+### Patch Changes
+
+- 650fc62: Keep the pointer cursor visible on enabled actions, including accordion headers, buttons and tabs, when embedded in pages with their own default cursor rules. Keep button edges clickable during hover and press animations. Preserve distinct feedback for disabled controls, text entry, dragging and busy states.
+- 1e41601: Update the internal editor dependencies to Lexical 0.54.0 in Core and Tiptap 3.35.3 in Business. The public editor APIs and supported React versions remain unchanged.
+- Updated dependencies [650fc62]
+- Updated dependencies [8979b98]
+- Updated dependencies [fe34231]
+- Updated dependencies [1e41601]
+  - @chayns-ui/core@0.43.0
+
 ## 0.12.4
 
 ### Patch Changes
