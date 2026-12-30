@@ -99,7 +99,9 @@ in weitere Zeilen um; keine zusätzliche horizontale Scrollfläche.
 Die Bubble erhält nur mit vorhandenen Actions einen zusätzlichen Tab-Stopp.
 Fokus innerhalb der Bubble blendet die Actions ein; Content-Controls und Actions
 folgen in normaler Tab-Reihenfolge. Sie bleiben sichtbar, solange Pointer oder
-Fokus innerhalb der Nachricht oder ihrer Tooltips liegen. Unsichtbare Actions
+Fokus innerhalb der Nachricht oder ihrer Tooltips liegen. Für den Pointer zählt
+nur die sichtbare Bubble-Fläche, nicht der freie Bereich daneben oder der Avatar
+(Nutzerkorrektur vom 30.12.2026). Unsichtbare Actions
 dürfen nicht zu unsichtbaren Tastatur-Fokuszielen werden.
 
 Einflug als gemeinsame Zeile von `translateX(var(--k16))` / `opacity: 0` nach

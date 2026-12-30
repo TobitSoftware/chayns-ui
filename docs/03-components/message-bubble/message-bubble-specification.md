@@ -161,6 +161,9 @@ and avatar ordering; an internal relative bubble owns content and absolute
 metadata. Internal action DOM belongs to MessageBubble; public native props
 target only the root. Pointer enter/leave calls native handlers first, then
 `onHover(boolean)` unless prevented. Prevention never suppresses visibility.
+Only the visible message surface, including its reactions and action overlays,
+is the pointer trigger for action visibility; the empty area of the full-width
+root and the avatar are not (user correction, 2026-12-30).
 Focus does not emit onHover. Other native events propagate unchanged; action
 clicks bubble normally.
 

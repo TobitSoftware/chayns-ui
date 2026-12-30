@@ -82,12 +82,30 @@ describe('MessageBubble', () => {
     );
     const root = screen.getByTestId('root');
     fireEvent.pointerEnter(root);
-    expect(root).toHaveAttribute('data-hovered');
     fireEvent.pointerLeave(root);
-    expect(root).not.toHaveAttribute('data-hovered');
     expect(order).toEqual(['enter', 'true', 'leave']);
     fireEvent.focus(root);
     expect(order).toEqual(['enter', 'true', 'leave']);
+  });
+
+  it('reveals actions only while the pointer is over the visible bubble', () => {
+    render(
+      <MessageBubble
+        {...base}
+        aria-label="Nachricht"
+        hoverActions={[action]}
+        onPointerEnter={(event) => event.preventDefault()}
+        onPointerLeave={(event) => event.preventDefault()}
+      />,
+    );
+    const root = screen.getByLabelText('Nachricht');
+    const surface = root.querySelector('.chayns-message-bubble__surface')!;
+    fireEvent.pointerEnter(root);
+    expect(root).not.toHaveAttribute('data-hovered');
+    fireEvent.pointerEnter(surface);
+    expect(root).toHaveAttribute('data-hovered');
+    fireEvent.pointerLeave(surface);
+    expect(root).not.toHaveAttribute('data-hovered');
   });
 
   it('uses the existing avatar and supports nameless system messages', () => {

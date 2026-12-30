@@ -391,9 +391,14 @@ export const HoverActions: Story = {
         return tooltip;
       });
 
+    const surface = root.querySelector<HTMLElement>('.chayns-message-bubble__surface')!;
+    const actions = root.querySelector<HTMLElement>('.chayns-message-bubble__actions')!;
     await userEvent.hover(root);
+    await expect(getComputedStyle(actions).visibility).toBe('hidden');
+    await userEvent.hover(surface);
     await waitFor(() => expect(canvas.getByRole('button', { name: 'Antworten' })).toBeVisible());
-    await userEvent.unhover(root);
+    await userEvent.unhover(surface);
+    await expect(getComputedStyle(actions).visibility).toBe('hidden');
     root.focus();
     await userEvent.tab();
     await expect(canvas.getByRole('button', { name: 'Antworten' })).toHaveFocus();
@@ -404,7 +409,7 @@ export const HoverActions: Story = {
     await expect(canvas.getByRole('button', { name: 'Antworten' })).toHaveFocus();
     await userEvent.tab();
     await userEvent.tab();
-    await userEvent.hover(root);
+    await userEvent.hover(surface);
     await userEvent.hover(canvas.getByRole('button', { name: 'Antworten' }));
     const reply = canvas.getByRole('button', { name: 'Antworten' });
     await waitFor(async () => {

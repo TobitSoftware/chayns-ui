@@ -279,12 +279,10 @@ const MessageBubble = forwardRef<HTMLDivElement, MessageBubbleProps>(function Me
       tabIndex={hasActions ? 0 : undefined}
       data-hovered={hovered || undefined}
       onPointerEnter={(event) => {
-        setHovered(true);
         onPointerEnter?.(event);
         if (!event.defaultPrevented) onHover?.(true);
       }}
       onPointerLeave={(event) => {
-        setHovered(false);
         onPointerLeave?.(event);
         if (!event.defaultPrevented) onHover?.(false);
       }}
@@ -298,7 +296,12 @@ const MessageBubble = forwardRef<HTMLDivElement, MessageBubbleProps>(function Me
           />
         ) : null}
         <div className="chayns-message-bubble__stack">
-          <div className="chayns-message-bubble__surface" ref={bubble}>
+          <div
+            className="chayns-message-bubble__surface"
+            ref={bubble}
+            onPointerEnter={() => setHovered(true)}
+            onPointerLeave={() => setHovered(false)}
+          >
             <div className="chayns-message-bubble__content">{content}</div>
             {time && type !== 'ai' ? (
               <span className="chayns-message-bubble__time-sizer" aria-hidden="true">
