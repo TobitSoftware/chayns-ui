@@ -208,6 +208,7 @@ const ColorPicker = forwardRef<HTMLButtonElement, ColorPickerProps>(
               </ComboBox>
             </PortalTargetProvider>
             <TextField
+              size="compact"
               aria-label={format === 'hex' ? labels.hex : labels.rgb}
               autoComplete="off"
               dir="ltr"
@@ -229,6 +230,7 @@ const ColorPicker = forwardRef<HTMLButtonElement, ColorPickerProps>(
             />
             {alpha && (
               <TextField
+                size="compact"
                 aria-label={labels.opacity}
                 max={100}
                 min={0}

@@ -11,7 +11,6 @@
       linear-gradient(var(--chayns-color-picker-color), var(--chayns-color-picker-color)),
       var(--chayns-color-picker-checker);
     box-shadow: inset 0 0 0 1px var(--chayns-color-picker-edge);
-    cursor: pointer;
     forced-color-adjust: none;
   }
 
@@ -25,7 +24,6 @@
   }
 
   .chayns-color-picker__trigger:disabled {
-    cursor: not-allowed;
     opacity: 0.5;
   }
 
@@ -53,7 +51,6 @@
       linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, transparent),
       hsl(var(--chayns-color-picker-hue) 100% 50%);
     box-shadow: inset 0 0 0 1px var(--chayns-color-picker-edge);
-    cursor: crosshair;
     direction: ltr;
     forced-color-adjust: none;
     touch-action: none;
@@ -101,7 +98,6 @@
     /* The bar looks 10px high but keeps a 24px target. */
     margin: -7px 0;
     background: transparent;
-    cursor: pointer;
     direction: ltr;
     forced-color-adjust: none;
     outline: none;
@@ -195,18 +191,19 @@
     grid-template-columns: calc(72 * var(--u)) minmax(0, 1fr) calc(56 * var(--u));
   }
 
-  .chayns-color-picker__fields :is(.chayns-combo-box__trigger, .chayns-text-field__input) {
+  .chayns-color-picker__fields .chayns-combo-box__trigger {
     block-size: var(--k32);
     min-block-size: 0;
   }
 
-  .chayns-color-picker__fields .chayns-text-field__input:invalid {
+  .chayns-color-picker__fields .chayns-text-field__control:has(:invalid) {
     border-color: var(--danger);
   }
 
   .chayns-color-picker__fields .chayns-text-field[data-unit] .chayns-text-field__input {
     appearance: textfield;
-    padding-inline: var(--k6) var(--k22);
+    block-size: calc(var(--k32) - 3px);
+    padding-inline: var(--k6) 0;
     text-align: end;
   }
 
@@ -215,8 +212,9 @@
     margin: 0;
   }
 
-  .chayns-color-picker__fields .chayns-text-field__unit {
-    inset-inline-end: var(--k8);
+  .chayns-color-picker__fields .chayns-text-field[data-unit] {
+    --chayns-unit-inset: calc(var(--k8) - 1.5px);
+    --chayns-unit-min: var(--k22);
   }
 
   .chayns-color-picker__overlays {
@@ -253,12 +251,10 @@
     box-shadow: inset 0 0 0 1px var(--border);
     color: var(--text-2);
     font-size: var(--fs-micro);
-    cursor: pointer;
   }
 
   .chayns-color-picker__save[aria-disabled] {
     color: var(--disabled-fg);
-    cursor: not-allowed;
   }
 
   @media (hover: hover) {
@@ -294,4 +290,20 @@
       transition: none;
     }
   }
+}
+
+.chayns-color-picker__trigger,
+.chayns-color-picker__swatch,
+.chayns-color-picker__range,
+.chayns-color-picker__save {
+  cursor: pointer;
+}
+
+.chayns-color-picker__trigger:disabled,
+.chayns-color-picker__save[aria-disabled] {
+  cursor: not-allowed;
+}
+
+.chayns-color-picker__area {
+  cursor: crosshair;
 }

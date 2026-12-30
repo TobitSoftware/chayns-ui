@@ -383,7 +383,31 @@ async function verifyAccordionHover(page, story) {
       [hovered, idle],
       { timeout: 2000 },
     );
-    await header.click();
+    if (hasSearch) {
+      const bounds = await surface.boundingBox();
+      assert.ok(bounds);
+      const { x, y, width, height } = bounds;
+      for (const [left, top] of [
+        [x + 4, y + height / 2],
+        [x + width / 2, y + height - 3],
+        [x + width - 4, y + height / 2],
+      ]) {
+        await page.mouse.move(left, top);
+        const hit = await header.evaluate(
+          (button, point) => {
+            const target = button.ownerDocument.elementFromPoint(point.left, point.top);
+            return (
+              button.contains(target) && globalThis.getComputedStyle(target).cursor === 'pointer'
+            );
+          },
+          { left, top },
+        );
+        assert.ok(hit, 'Collapsed search header must be clickable across the hover surface');
+      }
+      await page.mouse.click(x + width - 4, y + height / 2);
+    } else {
+      await header.click();
+    }
     assert.equal(await header.getAttribute('aria-expanded'), 'true');
     assert.equal(await color(), idle, `${id}: opening should immediately clear hover`);
     await page.mouse.move(0, 0);

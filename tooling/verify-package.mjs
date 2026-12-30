@@ -136,9 +136,9 @@ if (Object.keys(coreManifest.peerDependencies ?? {}).join(',') !== 'react') {
   throw new Error('Core must expose React as its only peer dependency');
 }
 const approvedRuntime = {
-  '@lexical/history': '0.52.0',
-  '@lexical/plain-text': '0.52.0',
-  lexical: '0.52.0',
+  '@lexical/history': '0.54.0',
+  '@lexical/plain-text': '0.54.0',
+  lexical: '0.54.0',
 };
 if (
   JSON.stringify(Object.entries(coreManifest.dependencies ?? {}).sort()) !==
@@ -151,18 +151,18 @@ const businessManifest = JSON.parse(
 );
 const approvedBusinessDependencies = {
   '@chayns-ui/tokens': 'workspace:^',
-  '@tiptap/core': '3.33.0',
-  '@tiptap/markdown': '3.33.0',
-  '@tiptap/react': '3.33.0',
-  '@tiptap/starter-kit': '3.33.0',
-  '@tiptap/extension-highlight': '3.33.0',
-  '@tiptap/extension-image': '3.33.0',
-  '@tiptap/extension-subscript': '3.33.0',
-  '@tiptap/extension-superscript': '3.33.0',
-  '@tiptap/extension-table': '3.33.0',
-  '@tiptap/extension-text-align': '3.33.0',
-  '@tiptap/extension-text-style': '3.33.0',
-  '@tiptap/pm': '3.33.0',
+  '@tiptap/core': '3.35.3',
+  '@tiptap/markdown': '3.35.3',
+  '@tiptap/react': '3.35.3',
+  '@tiptap/starter-kit': '3.35.3',
+  '@tiptap/extension-highlight': '3.35.3',
+  '@tiptap/extension-image': '3.35.3',
+  '@tiptap/extension-subscript': '3.35.3',
+  '@tiptap/extension-superscript': '3.35.3',
+  '@tiptap/extension-table': '3.35.3',
+  '@tiptap/extension-text-align': '3.35.3',
+  '@tiptap/extension-text-style': '3.35.3',
+  '@tiptap/pm': '3.35.3',
 };
 if (
   Object.keys(businessManifest.peerDependencies ?? {})

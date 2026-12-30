@@ -170,7 +170,7 @@ There is no unconfirmed content-length limit, virtualization or debounce policy.
 
 ## Dependencies
 
-Generic editor uses the bounded Lexical 0.52.0 package set researched in the
+Generic editor uses the bounded Lexical 0.54.0 package set researched in the
 [acceptance plan](../sidekick-input/sidekick-input-acceptance-plan.md); no installation yet.
 Composer uses Core UI plus native SpeechRecognition/mediaDevices APIs. Business
 uses the accepted Core/React peer-only package. Dependency direction never points

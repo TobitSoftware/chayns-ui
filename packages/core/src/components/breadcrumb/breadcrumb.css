@@ -59,3 +59,7 @@
     outline: var(--focus-ring-size) solid rgb(var(--focus-ring-rgb), var(--focus-ring-alpha-strong));
   }
 }
+
+.chayns-breadcrumb__link[href] {
+  cursor: pointer;
+}

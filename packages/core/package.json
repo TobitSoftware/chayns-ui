@@ -106,8 +106,8 @@
     "access": "public"
   },
   "dependencies": {
-    "@lexical/history": "0.52.0",
-    "@lexical/plain-text": "0.52.0",
-    "lexical": "0.52.0"
+    "@lexical/history": "0.54.0",
+    "@lexical/plain-text": "0.54.0",
+    "lexical": "0.54.0"
   }
 }

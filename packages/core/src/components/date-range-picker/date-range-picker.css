@@ -28,7 +28,6 @@
 
   .chayns-date-range-picker .chayns-date-time-picker__trigger:disabled {
     color: var(--disabled-fg);
-    cursor: default;
   }
 
   @media (forced-colors: active) {
@@ -78,4 +77,8 @@
       background: var(--backdrop-dialog);
     }
   }
+}
+
+.chayns-date-range-picker .chayns-date-time-picker__trigger:disabled {
+  cursor: default;
 }

@@ -13,7 +13,6 @@
     line-height: 1.1;
     text-align: center;
     color: var(--text);
-    cursor: pointer;
     transition:
       background var(--dur-micro) var(--ease-enter),
       color var(--dur-micro) var(--ease-enter),
@@ -84,7 +83,6 @@
 
   :where(.chayns-button, .chayns-icon-button):disabled {
     color: var(--disabled-fg);
-    cursor: not-allowed;
     box-shadow: none;
     transform: none;
     filter: none;
@@ -162,6 +160,53 @@
     ):active:not(:disabled)
     .chayns-icon__weight--active {
     display: inline-flex;
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    /* Counter the animation on the hit area, keeping the original rounded edge clickable. */
+    :where(
+      .chayns-button,
+      .chayns-icon-button--primary,
+      .chayns-icon-button--outline,
+      .chayns-icon-button--danger,
+      .chayns-icon-button--ghost
+    ):enabled {
+      position: relative;
+
+      &::before {
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        border-radius: inherit;
+        content: '';
+        transition: transform var(--dur-micro) var(--ease-enter);
+      }
+
+      &:active::before {
+        transform: scale(calc(1 / var(--motion-scale-press)));
+      }
+
+      &.chayns-icon-button:active::before {
+        transform: scale(calc(1 / var(--motion-scale-press-s)));
+      }
+
+      &:hover:not(
+          :active,
+          .chayns-button--no-hover-lift,
+          .chayns-button--ghost,
+          .chayns-icon-button--ghost
+        )::before {
+        transform: translateY(var(--motion-lift-s));
+      }
+
+      &.chayns-icon-button:hover:not(
+          :active,
+          .chayns-button--no-hover-lift,
+          .chayns-icon-button--ghost
+        )::before {
+        transform: translateY(var(--motion-lift-m));
+      }
+    }
   }
 
   @media (hover: hover) {
@@ -304,4 +349,14 @@
       transform: rotate(360deg);
     }
   }
+}
+
+.chayns-button,
+.chayns-icon-button {
+  cursor: pointer;
+}
+
+.chayns-button:disabled,
+.chayns-icon-button:disabled {
+  cursor: not-allowed;
 }

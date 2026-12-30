@@ -3,6 +3,7 @@ import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 
+import '@chayns-ui/business/styles.css';
 import MultiChannelComposer from '../src/components/multi-channel-composer/MultiChannelComposer.js';
 import MarkdownEditor from '../src/components/markdown-editor/MarkdownEditor.js';
 import HtmlEmailEditor from '../src/components/html-email-editor/HtmlEmailEditor.js';

@@ -32,7 +32,6 @@
     font: inherit;
     font-size: var(--fs-body);
     text-align: start;
-    cursor: pointer;
   }
 
   .chayns-popup-list__item > .chayns-icon:first-child {
@@ -143,4 +142,13 @@
     margin: 0;
     color: var(--text, inherit);
   }
+}
+
+.chayns-popup-list__item,
+button[data-chayns-popup-trigger] {
+  cursor: pointer;
+}
+
+button[data-chayns-popup-trigger]:disabled {
+  cursor: not-allowed;
 }

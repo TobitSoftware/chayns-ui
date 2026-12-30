@@ -120,7 +120,6 @@
     font-size: var(--fs-body);
     font-weight: 500;
     color: var(--on-accent);
-    cursor: pointer;
   }
 
   :where(
@@ -197,7 +196,6 @@
     border-radius: var(--k12) var(--k12) 0 0;
     color: var(--on-accent);
     font: inherit;
-    cursor: pointer;
     background: transparent;
   }
 
@@ -315,7 +313,6 @@
   .chayns-tabs__tab:disabled,
   .chayns-tabs__add:disabled {
     color: var(--disabled-fg);
-    cursor: not-allowed;
   }
 
   .chayns-tabs--underline {
@@ -497,4 +494,16 @@
   .chayns-tabs--underline .chayns-tabs__remove .chayns-tabs__icon {
     font-size: var(--fs-meta);
   }
+}
+
+.chayns-tabs__tab,
+.chayns-tabs__add,
+.chayns-tabs__scroll {
+  cursor: pointer;
+}
+
+.chayns-tabs__tab:disabled,
+.chayns-tabs__add:disabled,
+.chayns-tabs__scroll:disabled {
+  cursor: not-allowed;
 }

@@ -180,7 +180,6 @@
     border-radius: 6px;
     background: var(--chayns-calendar-time-grid-tint);
     color: var(--text);
-    cursor: pointer;
     font: inherit;
     font-size: var(--fs-caption);
     line-height: 1.5;
@@ -272,4 +271,8 @@
       color: HighlightText;
     }
   }
+}
+
+.chayns-calendar-time-grid__event {
+  cursor: pointer;
 }

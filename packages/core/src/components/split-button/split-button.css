@@ -38,13 +38,11 @@
     border-end-start-radius: 0 !important;
     border-start-end-radius: 999px !important;
     border-end-end-radius: 999px !important;
-    cursor: pointer;
   }
 
   .chayns-split-button__trigger:disabled {
     background: var(--disabled-bg);
     color: var(--disabled-fg);
-    cursor: not-allowed;
   }
 
   .chayns-split-button__trigger.chayns-button--outline:disabled {
@@ -70,4 +68,12 @@
     inline-size: 1em;
     block-size: 1em;
   }
+}
+
+.chayns-split-button__trigger {
+  cursor: pointer;
+}
+
+.chayns-split-button__trigger:disabled {
+  cursor: not-allowed;
 }

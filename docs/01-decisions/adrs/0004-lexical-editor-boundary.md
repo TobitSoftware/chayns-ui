@@ -41,7 +41,7 @@ external domain data and actions. Layout, chips, attachment presentation and ser
 dispatch do not acquire additional dependencies merely because Lexical is approved.
 SIDEKICK-025 subsequently accepts the physical @chayns-ui/business package and
 component APIs in the linked specifications. The shared acceptance plan records the
-selected direct packages lexical, @lexical/plain-text and @lexical/history at 0.52.0,
+selected direct packages lexical, @lexical/plain-text and @lexical/history at 0.54.0 (updated from 0.52.0 on 2026-12-30),
 their reachable dependency graph and mandatory integration checks. Do not add
 @lexical/react, collaboration or service packages as part of this engine exception.
 

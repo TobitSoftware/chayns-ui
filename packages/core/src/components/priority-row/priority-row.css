@@ -35,3 +35,7 @@
     font-size: var(--fs-caption);
   }
 }
+
+.chayns-priority-row__subject a[href] {
+  cursor: pointer;
+}

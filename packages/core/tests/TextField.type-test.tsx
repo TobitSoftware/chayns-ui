@@ -1,5 +1,6 @@
 import { createRef } from 'react';
 
+import { TextFieldSizes } from '../src/index.js';
 import TextField from '../src/components/text-field/TextField.js';
 
 export const validTextField = (
@@ -27,3 +28,10 @@ export const inputChildren = <TextField>Name</TextField>;
 export const customDescription = <TextField aria-describedby="description" />;
 // @ts-expect-error invalid state is component-owned by error
 export const customInvalid = <TextField aria-invalid />;
+
+export const compact = <TextField size="compact" aria-label="Limit" />;
+export const regular = <TextField size={TextFieldSizes.Default} aria-label="Limit" />;
+export const nativeSize = <TextField size={10} aria-label="Limit" />;
+export const optionalNativeSize = <TextField size={undefined} aria-label="Limit" />;
+// @ts-expect-error Global density values are not field sizes
+export const invalidSize = <TextField size="small" />;

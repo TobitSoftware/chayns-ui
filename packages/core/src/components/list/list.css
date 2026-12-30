@@ -52,7 +52,6 @@
     border-radius: 12px;
     background: transparent;
     color: var(--text);
-    cursor: pointer;
     font: inherit;
     font-size: var(--fs-body);
     text-align: start;
@@ -62,7 +61,6 @@
 
   .chayns-list-item__action:disabled {
     color: var(--disabled-fg);
-    cursor: not-allowed;
   }
 
   .chayns-list-item__action:focus-visible {
@@ -426,4 +424,12 @@
       margin-inline-start: var(--k16);
     }
   }
+}
+
+.chayns-list-item__action {
+  cursor: pointer;
+}
+
+.chayns-list-item__action:disabled {
+  cursor: not-allowed;
 }

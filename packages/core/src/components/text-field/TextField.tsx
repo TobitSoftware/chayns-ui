@@ -14,6 +14,7 @@ const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function TextFiel
     helpText,
     id,
     placeholder,
+    size,
     unit,
     validationPending,
     ...inputProps
@@ -22,13 +23,10 @@ const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function TextFiel
 ) {
   const field = useRef<HTMLInputElement>(null);
   const setRef = useMemo(() => composeNativeRefs(field, ref), [ref]);
-  const canClear = !!inputProps.value && !inputProps.readOnly && !inputProps.disabled;
-  function clear() {
-    onValueChange?.('');
-    field.current?.focus();
-  }
   const generatedId = useId();
+
   const inputId = id ?? generatedId;
+  const nativeSize = typeof size === 'number' ? size : undefined;
   const hasError = error !== undefined;
   const isPending = validationPending !== undefined && !hasError;
   const helpId = helpText !== undefined && !isPending ? `${inputId}-help` : undefined;
@@ -40,9 +38,17 @@ const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function TextFiel
     undefined;
   const inputClassName = ['chayns-text-field__input', className].filter(Boolean).join(' ');
 
+  const canClear = !!inputProps.value && !inputProps.readOnly && !inputProps.disabled;
+
+  function clear() {
+    onValueChange?.('');
+    field.current?.focus();
+  }
+
   return (
     <div
       className={`chayns-text-field${hasError ? ' chayns-text-field--error' : ''}`}
+      data-size={typeof size === 'string' ? size : undefined}
       data-unit={!!unit || undefined}
     >
       {onValueChange && clearLabel !== undefined ? (
@@ -50,6 +56,7 @@ const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function TextFiel
           <Icon icon="fa-magnifying-glass" interactive={false} />
           <input
             {...inputProps}
+            size={nativeSize}
             aria-busy={isPending || inputProps['aria-busy']}
             aria-invalid={hasError || undefined}
             aria-describedby={describedBy}
@@ -85,34 +92,37 @@ const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function TextFiel
           )}
         </div>
       ) : (
-        <>
-          <input
-            {...inputProps}
-            aria-busy={isPending || inputProps['aria-busy']}
-            aria-describedby={describedBy}
-            aria-invalid={hasError || undefined}
-            className={inputClassName}
-            id={inputId}
-            placeholder={placeholder === undefined ? undefined : ' '}
-            ref={ref}
-          />
-          {placeholder !== undefined ? (
-            <label className="chayns-text-field__label" htmlFor={inputId}>
-              {placeholder}
+        <div className="chayns-text-field__control" dir={inputProps.dir}>
+          <div className="chayns-text-field__entry">
+            <input
+              {...inputProps}
+              size={nativeSize}
+              aria-busy={isPending || inputProps['aria-busy']}
+              aria-describedby={describedBy}
+              aria-invalid={hasError || undefined}
+              className={inputClassName}
+              id={inputId}
+              placeholder={placeholder === undefined ? undefined : ' '}
+              ref={ref}
+            />
+            {placeholder !== undefined ? (
+              <label className="chayns-text-field__label" htmlFor={inputId}>
+                {placeholder}
+              </label>
+            ) : null}
+          </div>
+          {unit && (
+            <label className="chayns-text-field__unit" htmlFor={inputId}>
+              <span aria-hidden="true">{unit.symbol}</span>
             </label>
-          ) : null}
-        </>
+          )}
+        </div>
       )}
-      {unit ? (
-        <>
-          <span aria-hidden="true" className="chayns-text-field__unit">
-            {unit.symbol}
-          </span>
-          <span id={unitId} hidden>
-            {unit.label}
-          </span>
-        </>
-      ) : null}
+      {unit && (
+        <span id={unitId} hidden>
+          {unit.label}
+        </span>
+      )}
       {helpText !== undefined || hasError || isPending || counter !== undefined ? (
         <div className="chayns-text-field__help">
           <div>

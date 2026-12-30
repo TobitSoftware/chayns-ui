@@ -85,7 +85,8 @@ export type {
 } from './components/composer-frame/ComposerAddressFields.js';
 
 export { default as TextField } from './components/text-field/TextField.js';
-export type { TextFieldProps } from './components/text-field/TextField.types.js';
+export { TextFieldSizes } from './components/text-field/TextField.types.js';
+export type { TextFieldProps, TextFieldSize } from './components/text-field/TextField.types.js';
 
 export { default as DateTimePicker } from './components/date-time-picker/DateTimePicker.js';
 export {

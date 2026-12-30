@@ -51,10 +51,6 @@
     text-align: start;
   }
 
-  button.chayns-setup-assistant__step {
-    cursor: pointer;
-  }
-
   .chayns-setup-assistant__marker {
     display: inline-flex;
     box-sizing: border-box;
@@ -125,4 +121,8 @@
 /* TYPE-005: keep the specified text color against unlayered heading colors. */
 .chayns-setup-assistant .chayns-setup-assistant__heading {
   color: var(--text);
+}
+
+button.chayns-setup-assistant__step {
+  cursor: pointer;
 }

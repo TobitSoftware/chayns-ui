@@ -74,7 +74,6 @@
     border-radius: 50%;
     background: transparent;
     color: var(--text-2);
-    cursor: pointer;
   }
 
   .chayns-banner__close:hover {
@@ -86,4 +85,8 @@
     outline: var(--focus-ring-size) solid rgb(var(--focus-ring-rgb), var(--focus-ring-alpha-strong));
     outline-offset: 2px;
   }
+}
+
+.chayns-banner__close {
+  cursor: pointer;
 }

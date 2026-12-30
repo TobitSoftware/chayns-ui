@@ -29,6 +29,7 @@ B2 confirms a controlled lower and upper pair with individual accessible
 names, non-crossing thumbs and default step 1. The two native range inputs own
 arrow, Home and End handling. Their native bounds depend on one another.
 Each thumb keeps its tab order. onValueChange receives one consistent pair.
+The rail shows a pointer for click selection. The draggable thumbs and their native input targets show a grab cursor, including when both handles coincide. Disabled controls retain the default cursor (CORE-019).
 The overall scale and both values are finite and aligned to step. The owner
 formats the displayed pair and the spoken value of each thumb. Use the
 root div for grouping and compatible native props/ref. The individually

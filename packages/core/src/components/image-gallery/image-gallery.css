@@ -31,7 +31,6 @@
     background: var(--surface-alt);
     color: var(--text);
     font: inherit;
-    cursor: pointer;
   }
 
   :where(.chayns-image-gallery__tiles[data-layout='attachments']:not([data-single]))
@@ -76,4 +75,8 @@
     font-size: var(--fs-bodyl);
     font-weight: 600;
   }
+}
+
+.chayns-image-gallery__tile {
+  cursor: pointer;
 }

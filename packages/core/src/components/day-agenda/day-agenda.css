@@ -146,7 +146,6 @@
     border: 0;
     background: transparent;
     color: inherit;
-    cursor: pointer;
     font: inherit;
     text-align: start;
   }
@@ -196,4 +195,9 @@
     color: var(--text-3);
     font-size: var(--fs-caption);
   }
+}
+
+.chayns-day-agenda__event-title button,
+.chayns-day-agenda__event-title a[href] {
+  cursor: pointer;
 }
