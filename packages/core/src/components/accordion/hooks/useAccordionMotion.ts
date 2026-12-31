@@ -136,6 +136,10 @@ export function useAccordionMotion(forwardedRef: ForwardedRef<HTMLDivElement>) {
       return inner?.querySelector('.chayns-accordion__panel[data-motion]') != null;
     }
 
+    function isNested() {
+      return panel?.parentElement?.closest('.chayns-accordion__panel') != null;
+    }
+
     function followDescendant(to: number) {
       const effect = animation?.effect as KeyframeEffect | undefined;
       const progress = effect?.getComputedTiming().progress;
@@ -167,7 +171,7 @@ export function useAccordionMotion(forwardedRef: ForwardedRef<HTMLDivElement>) {
     });
     visibility.observe(panel, { attributes: true, attributeFilter: ['aria-hidden'] });
 
-    const resize = new ResizeObserver(() => {
+    function updateSize(descendantWasMoving = false) {
       if (!open || reduced.matches) return;
       const next = intrinsicSize();
       const nextWidth = inlineSize();
@@ -176,9 +180,32 @@ export function useAccordionMotion(forwardedRef: ForwardedRef<HTMLDivElement>) {
       if (next === size) return;
       size = next;
       if (reflowed) settle(size);
-      else if (hasMovingDescendant()) followDescendant(size);
+      else if (descendantWasMoving || hasMovingDescendant()) followDescendant(size);
       else if (Math.abs(size - (animation ? target : rowSize())) > 1) animateRow(rowSize(), size);
       else if (!animation) settle(size);
+    }
+
+    let resizeFrame = 0;
+    let descendantWasMoving = false;
+    const resize = new ResizeObserver(() => {
+      if (!open || reduced.matches) return;
+      const movingDescendant = hasMovingDescendant();
+      const deferWrite = movingDescendant || isNested();
+      if (resizeFrame) {
+        descendantWasMoving ||= movingDescendant;
+        return;
+      }
+      if (!deferWrite) {
+        updateSize();
+        return;
+      }
+      descendantWasMoving = movingDescendant;
+      resizeFrame = view.requestAnimationFrame(() => {
+        resizeFrame = 0;
+        const wasMoving = descendantWasMoving;
+        descendantWasMoving = false;
+        updateSize(wasMoving);
+      });
     });
     resize.observe(inner);
 
@@ -198,6 +225,7 @@ export function useAccordionMotion(forwardedRef: ForwardedRef<HTMLDivElement>) {
     return () => {
       visibility.disconnect();
       resize.disconnect();
+      view.cancelAnimationFrame(resizeFrame);
       reduced.removeEventListener('change', motionPreference);
       clearMotion();
       panel.removeAttribute('data-motion');

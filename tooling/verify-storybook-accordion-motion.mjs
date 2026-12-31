@@ -3,6 +3,14 @@ import assert from 'node:assert/strict';
 export async function verifyAccordionMotion(context, origin, browserName) {
   const page = await context.newPage();
   try {
+    await page.addInitScript(() => {
+      globalThis.accordionResizeErrors = [];
+      globalThis.addEventListener('error', (event) => {
+        if (event.message.includes('ResizeObserver loop'))
+          globalThis.accordionResizeErrors.push(event.message);
+      });
+    });
+
     // A wide grid track can scroll the entire accordion sideways when focus
     // enters a nested header. Check the actual frames at the largest density.
     await page.setViewportSize({ width: 320, height: 820 });
@@ -23,6 +31,20 @@ export async function verifyAccordionMotion(context, origin, browserName) {
           .map((node) => node.className),
       );
     assert.deepEqual(overflow, [], `${browserName}: nested accordion inline overflow`);
+    const insetResizeErrors = await page.evaluate(
+      () =>
+        new Promise((resolve) => {
+          // ResizeObserver reports errors after the frame callback, during layout.
+          globalThis.requestAnimationFrame(() => {
+            globalThis.requestAnimationFrame(() => resolve(globalThis.accordionResizeErrors));
+          });
+        }),
+    );
+    assert.deepEqual(
+      insetResizeErrors,
+      [],
+      `${browserName}: Inset Group With Fields resize errors`,
+    );
 
     await page.setViewportSize({ width: 360, height: 720 });
     for (const reducedMotion of ['no-preference', 'reduce']) {
@@ -147,7 +169,18 @@ export async function verifyAccordionMotion(context, origin, browserName) {
             stable = triggered && unchanged && !current.moving ? stable + 1 : 0;
             if (current.time > deadline) throw new Error(`${scenario}: frame sampling timed out`);
           }
+          if (scenario === 'nested' && !reduced) {
+            const nestedHeader = element('nested-header');
+            for (let toggle = 0; toggle < 4; toggle += 1) {
+              nestedHeader.click();
+              await new Promise((resolve) => setTimeout(resolve, 350));
+            }
+            await until(() => !active(nested));
+          }
           reversal.disconnect();
+          // ResizeObserver reports loop errors at the window boundary after delivery.
+          // Let one frame pass after all panel animations settle before checking them.
+          await frame();
 
           return {
             frames,
@@ -156,11 +189,13 @@ export async function verifyAccordionMotion(context, origin, browserName) {
             nested: height(nested),
             independent: element('independent-header').getAttribute('aria-expanded'),
             reduced,
+            resizeErrors: globalThis.accordionResizeErrors,
           };
         }, scenario);
 
         const label = `${browserName}, ${reducedMotion}, ${scenario}`;
         const { frames, timeline, action } = result;
+        assert.deepEqual(result.resizeErrors, [], `${label}: ResizeObserver loop errors`);
         const initial = frames[0];
         const final = frames.at(-1);
         const closed = scenario === 'reverse' || scenario === 'switch';
