@@ -1,5 +1,11 @@
 # @chayns-ui/business
 
+## 0.12.6
+
+### Patch Changes
+
+- 925f8b1: Always show the subject field in MultiChannelComposer, regardless of the selected recipients.
+
 ## 0.12.5
 
 ### Patch Changes
