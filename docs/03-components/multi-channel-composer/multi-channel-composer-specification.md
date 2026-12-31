@@ -34,9 +34,9 @@ delivery outcome per channel. Draft changes propose a copy of the edited
 draft, preserving its id and revision for persistence. The adapter may
 autosave and updates the reported result. A conflict stays visible and
 the local fields remain editable until it is resolved. A reply is restricted
-to its original channel. The subject appears if a selected recipient is email
-capable. Removing the last email recipient hides the field without mutating
-its saved value. Proposals remain separate until explicitly accepted.
+to its original channel. The subject is always visible, with or without
+recipients and for every channel, in both the original and the addressing
+layout (COMPOSER-008). Recipient changes never mutate its saved value. Proposals remain separate until explicitly accepted.
 Discard is delegated through a confirmed application action. An explicit
 Send proposes all distinct eligible channels; retry proposes only failed
 channels. Pending and delivery result updates are controlled. Scope is
@@ -55,15 +55,15 @@ recipient and a channel icon and `#RRGGBB` color. Duplicate person IDs in the
 draft are invalid and reported; suggestions already selected in any row are
 excluded. Each row has an independent controlled query, suggestions and change
 callback. Reply-channel filtering applies to all rows. All rows contribute
-equally to the subject predicate and distinct delivery channel IDs.
+equally to the distinct delivery channel IDs.
 
 Cc/Bcc use native toggle buttons. Initial visibility follows whether their
 draft list is populated; an empty list starts hidden. The buttons remain available
 for every channel. Toggling open retains focus on the button; toggling closed
 proposes removing that row's recipients without modifying other draft fields.
 External additions make the relevant row visible. The application owns the
-controlled draft and persists these changes. The subject retains its saved value
-when no selected recipient is email capable. The application supplies all row
+controlled draft and persists these changes. The subject row stays
+visible and retains its saved value regardless of the selected recipients. The application supplies all row
 labels, placeholders and remove labels in the current language.
 
 Core `ComposerAddressFields` lays out SearchBox controls and the subject field;

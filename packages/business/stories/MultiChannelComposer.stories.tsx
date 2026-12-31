@@ -124,6 +124,9 @@ export const ChatReply: Story = {
       send: fn(),
     },
   },
+  play: async ({ canvasElement }) => {
+    await expect(within(canvasElement).getByRole('textbox', { name: 'Betreff' })).toBeVisible();
+  },
 };
 
 const editorChanges = fn();

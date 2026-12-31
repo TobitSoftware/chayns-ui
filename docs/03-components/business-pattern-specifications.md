@@ -18,11 +18,11 @@ Die Anwendung liefert Sprache, Zeitdarstellung, Fehlertexte und zugängliche Nam
 
 ## Mehrkanal-Nachrichten verfassen · #composer
 
-**Verantwortung.** Empfängerchips tragen Person und Kanal. Eine Antwort verwendet den Ursprungskanal. Das Betrefffeld erscheint, sobald mindestens ein E-Mail-Empfänger beteiligt ist. Der letzte erfolgreiche Speicherstand ist sichtbar. Ein KI-Text bleibt bis zur Übernahme ein getrennter Vorschlag und ist anschließend editierbar. Der Versand ist die einzige primäre Aktion. Verwerfen braucht eine Bestätigung.
+**Verantwortung.** Empfängerchips tragen Person und Kanal. Eine Antwort verwendet den Ursprungskanal. Das Betrefffeld ist immer sichtbar, auch ohne Empfänger (COMPOSER-008). Der letzte erfolgreiche Speicherstand ist sichtbar. Ein KI-Text bleibt bis zur Übernahme ein getrennter Vorschlag und ist anschließend editierbar. Der Versand ist die einzige primäre Aktion. Verwerfen braucht eine Bestätigung.
 
 **Adapter.** Sucht adressierbare Empfänger, liefert erlaubte Versandkanäle, Anhänge, Entwurfsidentität, Speicherstand und Freigaben. Separate Vorgänge für Entwurf sichern, Vorschlag annehmen, verwerfen und versenden. Core SearchBox, TextField, RichTextEditor und Button bilden die Eingabe ab. Die App liefert die Bestätigung für das Verwerfen, solange der Dialog-Scope zurückgestellt ist.
 
-**Abnahme und offene Grenze.** Varianten für E-Mail, Chat, gemischte Empfänger, ausstehende Bestätigung, speichernd, gesichert und fehlgeschlagen. Entwurf bei Fehler erhalten. Label und Fokus des Betrefffelds beim Entfernen des letzten E-Mail-Empfängers prüfen. Bei einem Autosave-Konflikt bleiben die lokalen Eingaben erhalten. Versandstatus wird je Kanal geliefert. Retry enthält die fehlgeschlagenen Kanäle. [MultiChannelComposer](multi-channel-composer/multi-channel-composer-specification.md)
+**Abnahme und offene Grenze.** Varianten für E-Mail, Chat, gemischte Empfänger, ausstehende Bestätigung, speichernd, gesichert und fehlgeschlagen. Entwurf bei Fehler erhalten. Das Betrefffeld bleibt beim Entfernen des letzten E-Mail-Empfängers mit seinem Wert erhalten. Bei einem Autosave-Konflikt bleiben die lokalen Eingaben erhalten. Versandstatus wird je Kanal geliefert. Retry enthält die fehlgeschlagenen Kanäle. [MultiChannelComposer](multi-channel-composer/multi-channel-composer-specification.md)
 
 ## KI-Zusammenfassungen und Freigaben · #ki-sidekick
 

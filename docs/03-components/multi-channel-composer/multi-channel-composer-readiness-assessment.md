@@ -38,3 +38,10 @@ requested removing the outer border of HtmlEmailEditor when composed here.
 The existing editor keeps its internal controls, focus styling and standalone
 appearance. Business/MultiChannelComposer:HtmlContent covers the embedded state;
 manual visual and accessibility reviews remain release obligations.
+
+**Permanent subject READY — 2026-12-31.** The user explicitly requested that the
+subject row is always shown instead of only after an email recipient is selected
+(COMPOSER-008). This replaces the subject predicate from 2026-12-03 and
+deliberately deviates from it; geometry, tokens, labels and focus behavior of the
+row are unchanged. Unit tests cover the empty, chat-only and email states;
+Business/MultiChannelComposer:ChatReply covers a chat-only draft.

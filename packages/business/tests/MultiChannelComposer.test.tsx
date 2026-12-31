@@ -118,7 +118,7 @@ describe('MultiChannelComposer address fields', () => {
     fireEvent.click(cc);
     expect(screen.queryByRole('combobox', { name: 'Cc' })).not.toBeInTheDocument();
     expect(screen.getByRole('combobox', { name: 'An' })).toBeVisible();
-    expect(screen.queryByRole('textbox', { name: 'Betreff' })).not.toBeInTheDocument();
+    expect(screen.getByRole('textbox', { name: 'Betreff' })).toHaveValue('Subject');
     fireEvent.click(screen.getByRole('button', { name: 'Senden' }));
     expect(send).toHaveBeenLastCalledWith({ draftId: 'd', revision: 'r', channelIds: ['chat'] });
     fireEvent.click(cc);
@@ -144,7 +144,7 @@ describe('MultiChannelComposer address fields', () => {
     ).toThrow(/unique, nonempty person IDs/);
   });
 
-  it('counts Bcc-only recipients for subject and delivery', () => {
+  it('counts Bcc-only recipients for delivery and keeps the subject without recipients', () => {
     const send = vi.fn();
     render(
       <Fixture
@@ -163,7 +163,7 @@ describe('MultiChannelComposer address fields', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Senden' }));
     expect(send).toHaveBeenCalledWith({ draftId: 'd', revision: 'r', channelIds: ['email'] });
     fireEvent.click(screen.getByRole('button', { name: 'Bcc' }));
-    expect(screen.queryByRole('textbox', { name: 'Betreff' })).not.toBeInTheDocument();
+    expect(screen.getByRole('textbox', { name: 'Betreff' })).toHaveValue('Kept subject');
     expect(screen.getByRole('button', { name: 'Senden' })).toBeDisabled();
   });
 
@@ -211,6 +211,7 @@ describe('MultiChannelComposer address fields', () => {
       />,
     );
     expect(screen.getByRole('combobox', { name: 'Empfänger' })).toBeVisible();
+    expect(screen.getByRole('textbox', { name: 'Betreff' })).toBeVisible();
     expect(screen.queryByRole('button', { name: 'Cc' })).not.toBeInTheDocument();
     expect(screen.getByRole('textbox', { name: 'Nachricht' })).toBeVisible();
   });

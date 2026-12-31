@@ -111,7 +111,6 @@ function AddressFields({ adapter, labels }: Pick<MultiChannelComposerProps, 'ada
     setOpen(!visible);
     if (visible && lists[field].length) adapter.changeDraft({ ...draft, [field]: [] });
   };
-  const showSubject = [...lists.to, ...lists.cc, ...lists.bcc].some(({ item }) => item.email);
   return (
     <ComposerAddressFields
       to={makeRow('to', addressLabels.to, addressLabels.toPlaceholder)}
@@ -125,16 +124,12 @@ function AddressFields({ adapter, labels }: Pick<MultiChannelComposerProps, 'ada
         visible: bccVisible,
         toggle: () => toggle('bcc', bccVisible, setBccOpen),
       }}
-      {...(showSubject
-        ? {
-            subject: {
-              label: labels.subject,
-              placeholder: addressLabels.subjectPlaceholder,
-              value: draft.subject,
-              onChange: (value: string) => adapter.changeDraft({ ...draft, subject: value }),
-            },
-          }
-        : {})}
+      subject={{
+        label: labels.subject,
+        placeholder: addressLabels.subjectPlaceholder,
+        value: draft.subject,
+        onChange: (value: string) => adapter.changeDraft({ ...draft, subject: value }),
+      }}
     />
   );
 }
@@ -146,7 +141,6 @@ const MultiChannelComposer = forwardRef<HTMLDivElement, MultiChannelComposerProp
     const recipients = adapter.addressing
       ? [...draft.recipients, ...(draft.cc ?? []), ...(draft.bcc ?? [])]
       : draft.recipients;
-    const showSubject = recipients.some(({ item }) => item.email);
     const channelIds = [...new Set(recipients.map(({ item }) => item.channelId))].filter(
       (id) => !replyChannelId || replyChannelId === id,
     );
@@ -201,7 +195,7 @@ const MultiChannelComposer = forwardRef<HTMLDivElement, MultiChannelComposerProp
                 }
               />
             ) : null}
-            {!adapter.addressing && showSubject ? (
+            {!adapter.addressing ? (
               <TextField
                 placeholder={labels.subject}
                 value={draft.subject}
